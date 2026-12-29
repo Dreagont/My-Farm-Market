@@ -86,6 +86,20 @@ it('CF-P06.03–04 MAP-06 Giant preserves the ripe profile, one unit replaces th
     source: { profile: 'rain' },
   });
   expect(count(a.inventory)).toBe(1n);
+  const only = a.inventory.stacks[0]!;
+  expect(only.place).toBe('collection.protected');
+  for (const place of ['store.shelf', 'warehouse.reserved', 'order.escrow', 'warehouse.free'] as const) {
+    expect(() => moveItems(a.inventory, only, { place, owner: 'consumer' }, 1n, 'automatic')).toThrow(
+      'PROTECTED',
+    );
+  }
+  expect(() =>
+    commit(a, { type: 'StockShelf', targetId: storeId, payload: { sku: 'carrot', qty: '1' } }),
+  ).toThrow('NOT_ENOUGH_ITEMS');
+  const later = structuredClone(a);
+  advanceTo(later, 172800000, 'offline');
+  expect(later.inventory).toEqual(a.inventory);
+  expect(later.wallet).toEqual(a.wallet);
   expect(count(a.inventory, 'warehouse.free')).toBe(0n);
   expect(reload(a)).toEqual(a);
 });
@@ -186,6 +200,14 @@ it('CF-P06.06–08 F22 OFF-10 explicit pin, aggregate partial sale, display and 
   expect(count(b.inventory, 'warehouse.locked')).toBe(1n);
   expect(b.collection!.entries).toEqual(history);
   expect(count(b.inventory)).toBe(before - 40n);
+  const next = b.inventory.stacks.find(
+    (i) => i.place === 'collection.protected' && i.sample && !i.sample.pile,
+  )!;
+  const swapped = reload(commit(b, { ...display, targetId: next.sample!.id }));
+  expect(count(swapped.inventory, 'collection.showcase')).toBe(1n);
+  expect(swapped.inventory.stacks.filter((i) => i.sample?.id === targetId)).toHaveLength(1);
+  expect(count(swapped.inventory)).toBe(before - 40n);
+  expect(swapped.collection!.entries).toEqual(history);
   const free = count(b.inventory, 'warehouse.free');
   expect(() =>
     commit(b, { type: 'StockShelf', targetId: storeId, payload: { sku: 'carrot', qty: String(free + 1n) } }),

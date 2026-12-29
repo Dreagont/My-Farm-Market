@@ -19,7 +19,8 @@ async function load(p: Page) {
       now +
       '))',
   ]);
-  await p.clock.install({ time: new Date(now) });
+  // Fix only the visit timestamp. CSS, animation frames and timers run natively.
+  await p.clock.setFixedTime(new Date(now));
   await p.addInitScript(() => {
     const trace: string[] = [];
     const samples: unknown[] = [];
@@ -84,8 +85,9 @@ test('CF-P06.06/07/09/10/11/12 · harvest, protect, sell, shop and resume', asyn
   await b(p, 'Harvest').press('Enter');
   await settled(p, 'Harvest');
   await expect(p.locator('.find-reveal')).toContainText('Golden');
+  await expect(p.locator('body')).toHaveAttribute('data-motion', /animationend find-rise 0.6/);
+  await expect(p.locator('body')).toHaveAttribute('data-motion', /animationend find-star 0.68/);
   await shot(p, 'reveal');
-  await expect(p.locator('body')).toHaveAttribute('data-motion', /animationend find-rise/);
   const save = await disk(p);
   expect(save.collection.latest[0]).toMatchObject({
     tutorial: true,

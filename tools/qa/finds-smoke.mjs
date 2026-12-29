@@ -36,6 +36,17 @@ try {
     .setInputFiles({ name: 'family.json', mimeType: 'application/json', buffer });
   await button('Confirm import').click();
   await p.locator('canvas[data-world]').waitFor();
+  const frames = await p.evaluateHandle(() => {
+    const gaps = [];
+    let last;
+    const tick = (now) => {
+      if (last !== undefined) gaps.push(now - last);
+      last = now;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    return gaps;
+  });
   await button('Harvest').press('Enter');
   await committed('Harvest');
   await button(/^Collection/).click();
@@ -57,6 +68,14 @@ try {
   await expect(panel).toContainText('Tourist Bus');
   await expect(panel).toContainText('Export vehicle');
   const before = await disk(p);
+  const timings = await frames.evaluate((gaps) => {
+    const sorted = [...gaps].sort((a, b) => a - b);
+    return {
+      count: sorted.length,
+      p95FrameMs: sorted[Math.ceil(0.95 * sorted.length) - 1],
+      maxFrameMs: sorted.at(-1),
+    };
+  });
   await p.reload();
   await button('Continue').click();
   await button(/^Collection/).click();
@@ -76,7 +95,8 @@ try {
     JSON.stringify({
       buildId,
       browser: browser.version(),
-      visit: save.family.appleGrant,
+      timings,
+      grant: save.family.appleGrant,
       harvest: save.collection.latest[0],
       owned: save.inventory.stacks.filter((i) => i.sample),
       errors,

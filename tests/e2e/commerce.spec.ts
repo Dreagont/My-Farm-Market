@@ -107,7 +107,13 @@ test('P04 root · depot, orchard, T2–3 retail, supply watermark, warehouse and
   await shot('tier-two');
   await click('Seed chests');
   await submitOnline(p, b('Claim Apple pack · Free'));
+  await expect(dialog).toContainText('3 apples reserved');
+  await click('Continue');
   await expect(dialog).toContainText('Apple pack claimed');
+  await click('Release reservation');
+  await submitOnline(p, b('Release 3 apples'));
+  await expect(dialog).toContainText('Grow more apples');
+  expect((await disk()).receipts.at(-1).events[0].type).toBe('ReleaseApples');
   await click('Close');
   await land();
   await click(/Orchard · Level 1 · Empty/);
