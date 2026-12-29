@@ -12,7 +12,7 @@
 
 `farm_home` không bị xóa rồi tạo lại khi đổi tên. `market` và `ranch` chỉ được tạo bởi giao dịch expansion hợp lệ. Một tab khóa của map tương lai không phải map đang mô phỏng. Supermarket, processing bays, kho, Mega pedestal và dịch vụ có footprint riêng, không chiếm quota production. Owned khác unlocked: được phép mua một ô không đồng nghĩa đã sở hữu ô đó.
 
-Base tile = 16 world pixel. Home có bounds 64 × 56 tile ở Stage 1 và 96 × 80 ở Stage 2/3; market 128 × 112; ranch 96 × 80. Home/ranch có potential grid 6 × 6, mỗi ô 6 × 6 tile, pitch 8, góc trên trái `(8+8c,16+8r)`. Stage 1 chỉ cho mua `r=0..2,c=0..3`; save mới sở hữu `r0c0`. Mở rộng home giữ nguyên mọi tọa độ ô cũ. Các vùng dịch vụ, cửa và collider lấy từ WORLD_DESIGN, không tính từ pixel trong ảnh reference.
+Base tile = 16 world pixel. Home có bounds 64 × 56 tile ở Stage 1 và 96 × 80 ở Stage 2/3; market 128 × 112; ranch 96 × 80. Home and ranch use parcels v2 authored 6×6 footprints and independent unlock links. Stage 1 chỉ cho mua `r=0..2,c=0..3`; save mới sở hữu `r0c0`. Mở rộng home giữ nguyên mọi tọa độ ô cũ. Các vùng dịch vụ, cửa và collider lấy từ WORLD_DESIGN, không tính từ pixel trong ảnh reference.
 
 ## 2. State có một chủ sở hữu
 

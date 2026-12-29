@@ -2,7 +2,7 @@
 
 ## Lưới và kích thước
 
-Một world tile = 16×16 native pixel. Plot sản xuất = 6×6 tile, hai tile đường giữa ô. Character 16×24, icon hàng/HUD 24×24 với hit area 44 CSS px. Đây là quyết định sản xuất V3, không phải số đo từ concept. Mọi asset khai báo native resolution trong [manifest](ASSET_MANIFEST.md).
+Một world tile = 16×16 native pixel. Plot sản xuất = 6×6 tile, lối đi rộng tối thiểu hai tile và khoảng trống theo WORLD_DESIGN. Character 16×24, icon hàng/HUD 24×24 với hit area 44 CSS px. Đây là quyết định sản xuất V3, không phải số đo từ concept. Mọi asset khai báo native resolution trong [manifest](ASSET_MANIFEST.md).
 
 Vẽ ở kích thước gốc; không vẽ 4K rồi resize/pixel filter. Biên 1 px có chủ ý; không anti-alias hoặc lẫn pixel 2×/3× trong một sprite. Chi tiết vật liệu thành cụm 2–3 px; không dùng gradient mịn thay hình. Pixel vuông; nhân vật dùng sheet bốn hướng, không xoay tự do một ảnh.
 

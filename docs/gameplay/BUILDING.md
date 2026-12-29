@@ -8,7 +8,7 @@ Production plot dành crop/pen: Family 12 shared, Growing 36 shared; Empire home
 
 | Lệnh | Điều kiện trước commit | Kết quả |
 |---|---|---|
-| PurchasePlot | Map/stage hợp lệ, chung một cạnh với đất đã sở hữu, nằm trong eligible set, đủ tiền theo ordinal | Mở đất trống, không tự tạo crop/pen |
+| PurchasePlot | Map/stage hợp lệ, có link trong parcels v2 tới đất đã sở hữu, nằm trong eligible set, đủ tiền theo ordinal | Mở đất trống, không tự tạo crop/pen |
 | PlaceBuilding | Đúng loại đất/bay, footprint trống, đã sở hữu, đủ phí hoặc kit, có đường tới điểm tương tác | Tiêu đúng nguồn đã preview, tạo entity và một placement |
 | MoveBuilding | Destination cùng map và đúng loại hợp lệ, không đè đường/collider, store chỉ trong service envelope cho phép | Giữ ID, cycle, level, feed, reserve, pending và RNG stream |
 | PackBuilding / PlaceStoredBuilding | Nguồn trống, ngừng, không cycle/mẻ/pending; warehouse mới còn đủ capacity | Giữ ID/level/config trong depot, đặt lại miễn phí, auto-run tắt cho tới xác nhận |

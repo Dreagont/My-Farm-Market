@@ -4,7 +4,7 @@ Animal farming emphasizes recurring feed decisions, stable herds, habitat invest
 
 ## 1. Species and map ownership
 
-The ranch map is96×80 tiles. Its production grid matches the home6×6 layout:36 potential6×6 pen footprints, pitch8, origin(8,16). Barns, ponds, feeding landmarks, silo, windmill, Animal Shop and access lanes sit in service/decorative zones from [world geometry](../design/WORLD_DESIGN.md). Decor ponds are not extra productive plots.
+The ranch map is96×80 tiles. Use the 36 authored 6×6 pen footprints and explicit ranch links in parcels v2. Barns, ponds, feeding landmarks, silo, windmill, Animal Shop and access lanes sit in service/decorative zones from [world geometry](../design/WORLD_DESIGN.md). Decor ponds are not extra productive plots.
 
 | Species | Output | Gameplay identity | Habitat presentation |
 |---|---|---|---|

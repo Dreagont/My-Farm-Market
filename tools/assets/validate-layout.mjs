@@ -6,16 +6,89 @@ const validRect = r => Array.isArray(r) && r.length === 4 && r.every(Number.isIn
 const contains = (outer, inner) => validRect(outer) && validRect(inner) && inner[0] >= outer[0] && inner[1] >= outer[1] && inner[0] + inner[2] <= outer[0] + outer[2] && inner[1] + inner[3] <= outer[1] + outer[3];
 const overlap = (a, b) => a[0] < b[0] + b[2] && a[0] + a[2] > b[0] && a[1] < b[1] + b[3] && a[1] + a[3] > b[1];
 
+// Flood the fully occupied specification, with a two-tile-wide walker.
+// Coordinates can vary by save. Only the explicit graph grants land access.
+export function district(layout, kind, variant) {
+  const p=layout.parcels
+  if(kind==='ranch')return p.ranch
+  const v=p.variants[variant]
+  return {origins:{...p.home.origins,...v.replace},links:[...p.familyLinks,...p.home.links,v.extraLink]}
+}
+function validateFarm(layout, kind, variant, family, fail){
+  const p=layout.parcels, ranch=kind==='ranch'
+  const area=ranch?layout.ranch:layout.farmHome
+  const [w,h]=family?[64,56]:[96,80]
+  const {origins,links}=district(layout,kind,variant)
+  const ids=Array.from({length:36},(_,i)=>Math.floor(i/6)+':'+i%6)
+  const keys=family?ids.filter(id=>+id[0]<3&&+id[2]<4):ids
+  if(Object.keys(origins).length!==36||ids.some(k=>!Array.isArray(origins[k])||origins[k].length!==2)){
+    fail('Missing or extra stable plot ID');return
+  }
+  const edges=family?p.familyLinks:links
+  const seen=new Set(['0:0']),unique=new Set()
+  for(const [a,b] of edges){
+    const key=[a,b].sort().join('/')
+    if(!keys.includes(a)||!keys.includes(b)||a===b||unique.has(key))fail('Invalid unlock edge '+key)
+    unique.add(key)
+  }
+  for(const id of seen)for(const [a,b] of edges){
+    if(a===id)seen.add(b)
+    if(b===id)seen.add(a)
+  }
+  if(keys.some(id=>!seen.has(id)))fail('Disconnected unlock graph')
+  if(ranch)for(const [i,id] of ids.entries()){
+    const prior=ids.slice(0,i)
+    if(i&&!edges.some(([a,b])=>a===id&&prior.includes(b)||b===id&&prior.includes(a)))fail('Disconnected ranch grant prefix')
+  }
+  const plots=keys.map(k=>[...origins[k],...p.footprint])
+  const services=ranch?[area.animalShop,area.feedSilo,area.remoteDepot,area.research,area.pond]:
+    [area.storeServiceLot,area.processingArea,area.warehouse,area.mega,area.crane,...Object.values(family?area.shops:area.expandedShops)]
+  const blocks=[...plots,...services]
+  const glades=ranch?p.ranchGlades:p.homeGlades
+  const blocked=new Set()
+  for(let i=0;i<blocks.length;i++){
+    const rect=blocks[i]
+    if(!contains([0,0,w,h],rect)){fail('Farm footprint outside stage bounds');return}
+    if(overlap(rect,area.river)||overlap(rect,area.bridge)||glades.some(g=>overlap(rect,g)))fail('Footprint overlaps river, bridge or scenic reserve '+rect)
+    for(const previous of blocks.slice(0,i))if(overlap(previous,rect))fail('Farm footprint overlap '+rect)
+    const [x,y,r,t]=rect
+    for(let j=x;j<x+r;j++)for(let k=y;k<y+t;k++)blocked.add(j+w*k)
+  }
+  for(let y=0;y<h;y++)for(let x=area.river[0];x<area.river[0]+area.river[2];x++){
+    if(!contains(area.bridge,[x,y,1,1]))blocked.add(x+w*y)
+  }
+  const free=(x,y)=>x>=0&&y>=0&&x+2<=w&&y+2<=h&&[0,1,w,w+1].every(i=>!blocked.has(x+w*y+i))
+  const todo=[],reached=new Set()
+  const visit=(x,y)=>{
+    const id=x+w*y
+    if(!reached.has(id)&&free(x,y)){reached.add(id);todo.push([x,y])}
+  }
+  visit(...area.spawn)
+  for(const [x,y] of todo){visit(x+1,y);visit(x-1,y);visit(x,y+1);visit(x,y-1)}
+  const targets=plots.map(([x,y])=>[x+2,y+6])
+  if(!ranch)targets.push(area.gate,[6,45],[6,24],[6,32],[15,12],[30,12])
+  for(const [x,y,r,t] of (ranch?services:services.slice(5)))targets.push([x+Math.floor(r/2),y+t])
+  targets.push([area.bridge[0]+area.bridge[2]-2,area.bridge[1]])
+  for(const [x,y] of targets)if(!reached.has(x+w*y))fail(kind+' '+variant+' unreachable two-tile endpoint '+[x,y])
+}
+
 /** Static specification checks, not a replacement for runtime collision/path tests. */
 export function validateLayout(layout) {
   const errors = [];
   const fail = message => errors.push(message);
   if (layout?.schemaVersion !== 3 || layout?.tileSize !== 16) fail('V3 layout requires schema3 and tile16');
-  const grid = layout?.plotGrid;
-  if (!grid || JSON.stringify(grid.origin) !== '[8,16]' || grid.pitch !== 8 || JSON.stringify(grid.cell) !== '[6,6]' || grid.rows !== 6 || grid.columns !== 6) {
-    fail('Canonical production grid must be origin8,16 pitch8 cell6x6 grid6x6');
-    return errors;
+  const p=layout?.parcels
+  if(!p||p.version!==2||JSON.stringify(p.footprint)!=='[6,6]'||layout.plotGrid||Object.keys(p.variants).join()!=='willow,orchard'){
+    fail('Expected authored parcels v2 and both variants');return errors
   }
+  for(const name of Object.keys(p.variants)){
+    const v=p.variants[name]
+    if(Object.keys(v.replace).some(id=>+id[0]<3&&+id[2]<4))fail('Cannot move a Family ID')
+    validateFarm(layout,'home',name,true,fail)
+    validateFarm(layout,'home',name,false,fail)
+  }
+  if(!Object.keys(p.variants.orchard.replace).length)fail('Missing authored variation')
+  validateFarm(layout,'ranch','fixed',false,fail)
   const stages = layout.stages ?? [];
   for (let i = 0; i < 3; i++) {
     const stage = stages[i];
@@ -30,9 +103,6 @@ export function validateLayout(layout) {
     for (const map of stage.maps ?? []) {
       const expectedSize = map.id === 'market' ? [128,112] : map.id === 'farm_home' && stage.id === 1 ? [64,56] : [96,80];
       if (JSON.stringify(map.size) !== JSON.stringify(expectedSize)) fail(`${map.id}: invalid stage${stage.id} dimensions`);
-      if (map.id === 'market') continue;
-      const rows = stage.id === 1 ? [0,1,2] : [0,1,2,3,4,5], cols = stage.id === 1 ? [0,1,2,3] : [0,1,2,3,4,5];
-      for (const r of rows) for (const c of cols) if (!contains([0,0,...map.size],[8+8*c,16+8*r,6,6])) fail(`${map.id}: plot${r},${c} outside stage bounds`);
     }
   }
   const regions = [

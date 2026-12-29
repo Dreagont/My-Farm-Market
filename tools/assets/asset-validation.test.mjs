@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateManifest } from './validate-manifest.mjs';
-import { validateLayout } from './validate-layout.mjs';
+import { district, validateLayout } from './validate-layout.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'references/assets/manifest.v3.json'), 'utf8'));
@@ -111,4 +111,34 @@ test('CF-P15.01 reference provenance remains independent of layout and missing i
   });
   assert.deepEqual(verify(fs.readFileSync),['ART_STYLE_MASTER.png','FARM_ENDGAME_REFERENCE.png']);
   assert.throws(()=>verify(file=>fs.readFileSync(file+'.absent')),/ENOENT.*ART_STYLE_MASTER/);
+});
+
+rejectsLayout('missing stable ID', d=>delete d.parcels.home.origins['0:0'], /stable plot ID/);
+rejectsLayout('beds collide', d=>d.parcels.home.origins['2:0']=[11,26], /footprint overlap/);
+rejectsLayout('river invasion', d=>d.parcels.home.origins['2:0']=[55,33], /river/);
+rejectsLayout('service lot invasion', d=>d.parcels.home.origins['0:0']=[9,5], /footprint overlap/);
+rejectsLayout('broken crossing', d=>d.farmHome.bridge=[56,26,8,1], /unreachable/);
+rejectsLayout('disconnected ownership', d=>d.parcels.home.links=d.parcels.home.links.filter(e=>!e.includes('5:4')), /Disconnected/);
+rejectsLayout('variant moves owned bed', d=>d.parcels.variants.orchard.replace['0:0']=[10,18], /Cannot move/);
+rejectsLayout('blocked spawn', d=>d.ranch.spawn=[10,5], /unreachable/);
+
+test('stable Family footprints, load/expand identity, distinct choices and fit-to-detail hit oracle',()=>{
+  const a=district(layout,'home','willow'),b=district(layout,'home','orchard');
+  assert.notDeepEqual(a,b);
+  const family=new Set(layout.parcels.familyLinks.flat());
+  assert.equal(family.size,12);
+  for(const id of family)assert.deepEqual(a.origins[id],b.origins[id]);
+  assert.deepEqual(layout.parcels.familyLinks.filter(e=>e.includes('0:0')),[['0:0','0:1'],['0:0','1:0']]);
+  for(const map of [a,b,district(layout,'ranch')]){
+    const loaded=JSON.parse(JSON.stringify(map));
+    for(const [id,[x,y]] of Object.entries(map.origins)){
+      for(const dpr of [1,1.25,1.5,2])for(const z of [Math.min(800/1536,560/1280),0.5,1,2,4]){
+        const tx=400-(x+3)*16*z,ty=280-(y+3)*16*z;
+        const inverse=(offset,pixel)=>(pixel/dpr-offset)/(16*z);
+        const px=inverse(tx,400*dpr),py=inverse(ty,280*dpr);
+        const hits=Object.entries(loaded.origins).filter(([, [u,v]])=>px>=u&&px<u+6&&py>=v&&py<v+6);
+        assert.deepEqual(hits.map(([k])=>k),[id]);
+      }
+    }
+  }
 });

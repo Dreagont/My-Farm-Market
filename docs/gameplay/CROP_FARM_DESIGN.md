@@ -4,15 +4,15 @@ The original home parcel becomes a specialized crop operation after Great Ranch.
 
 ## Land, access and visual identity
 
-Family64×56 expands to Mixed/Crop96×80 tiles, at16 native pixels/tile. Full land uses6 rows×6 columns of6×6 production footprints on8-tile pitch, origin(8,16). Two-tile permanent lanes, river/bridge, home landmark and Mega bed remain recognizable. At Empire all36 eligible home plots accept crop fields/perennial orchards only. Existing owned pen plots become empty crop-eligible land; field level is created at1 only when a new field is actually placed, never copied from the relocated pen.
+Family64×56 expands to Mixed/Crop96×80 tiles, at16 native pixels/tile. Full land uses 36 authored 6×6 footprints, stable IDs and separate unlock links. Two-tile permanent lanes, river/bridge, home landmark and Mega bed remain recognizable. At Empire all36 eligible home plots accept crop fields/perennial orchards only. Existing owned pen plots become empty crop-eligible land; field level is created at1 only when a new field is actually placed, never copied from the relocated pen.
 
 Processors moved into commercial service bays at Grand Opening. Warehouse access on the farm is a remote view of global stock. Decoration edges, irrigation channels, tractor lane and tree canopies do not take invisible crop capacity. Sprinklers/irrigation may overlap a field's art layer as upgrades, but collision and access use the declared logical geometry.
 
 ## Production loop and exact snapshots
 
-`Empty → Growing → Ready → OutputBlocked → Empty` for single harvest; a perennial starts its next fruit cycle only when prior output has left the source. `WaitingSeed` explains why an enabled planter cannot restart. A seed is consumed at Plant; crop, level, yield modifiers and required work snapshot there. Upgrade changes the next cycle. Weather changes work rate only during its actual interval. At maturity, snapshot the weather profile used later by Lucky/mutation, so postponing harvest cannot reroll favorable weather.
+`Empty → Growing → Ready → OutputBlocked → Empty` for single harvest; a perennial starts its next fruit cycle only when prior output has left the source. `WaitingUnlock` explains why an enabled planter cannot restart. Permanent crop rights are checked at Plant; crop, level, yield modifiers and required work snapshot there. Upgrade changes the next cycle. Weather changes work rate only during its actual interval. At maturity, snapshot the weather profile used later by Lucky/mutation, so postponing harvest cannot reroll favorable weather.
 
-One field grows one of the17 catalog crops. Their prices/yield/times remain [WEB_BALANCE_V3 §3](../economy/WEB_BALANCE_V3.md). Single-harvest crops consume one seed per cycle; perennials pay at planting and survive ordinary harvest. Replacing a growing/ready crop requires explicit cancellation, loses the original seed/plant investment and creates no output/XP. Moving the field preserves its crop/cycle rather than replanting.
+One field grows one of the17 catalog crops. Their prices/yield/times remain [WEB_BALANCE_V3 §3](../economy/WEB_BALANCE_V3.md). Planting is free. Perennials survive ordinary harvest. Replacing a growing/ready crop requires explicit cancellation, loses the current work and creates no output/XP. Moving the field preserves its crop/cycle rather than replanting.
 
 Hand watering adds10% of required work once per cycle. Sprinkler uses that same entitlement at cycle start, never a second bonus after hand watering. Rain adds20% speed during the real rain interval. Auto Planter/Harvester/Tractor/Drone invoke the same command handlers with stable cycle IDs. A tool animation without a successful command cannot clear the field, fill inventory or advance mastery.
 
@@ -32,14 +32,14 @@ One Mega bed remains outside the production grid at its home landmark. It uses a
 
 ## Daily decisions and remote controls
 
-The global production panel groups sources by crop/status/map and shows active versus offline sustainable rate, seed budget, output destination and ETA to blocked storage. Batch actions target an explicit selection of stable IDs, with preview for destructive crop replacement and no implicit sale of protected items. Map notifications highlight a rare crop or ready Mega without requiring a visit to continue ordinary automation.
+The global production panel groups sources by crop/status/map and shows active versus offline sustainable rate, crop rights, output destination and ETA to blocked storage. Batch actions target an explicit selection of stable IDs, with preview for destructive crop replacement and no implicit sale of protected items. Map notifications highlight a rare crop or ready Mega without requiring a visit to continue ordinary automation.
 
-An empty seed budget stops only relevant sources; blocked fields keep pending output; retail/other sources may free storage. All owned/built home production continues when viewing Supermarket or Animal Farm. Crop field appearance, shader quality, zoom or unrendered state cannot alter work, RNG, allocation or harvest quantity.
+A missing permanent right stops only relevant sources; blocked fields keep pending output; retail/other sources may free storage. All owned/built home production continues when viewing Supermarket or Animal Farm. Crop field appearance, shader quality, zoom or unrendered state cannot alter work, RNG, allocation or harvest quantity.
 
 ## Acceptance and test evidence
 
 - Crop/mutation/catalog tables cover17 distinct IDs, all5 growth states and all quality variants with final assets or an explicit unimplemented build gate.
 - Migration preserves seeded perennials, fields in each state, a full pending harvest, protected specimens and an active Mega; vacated pen land adds no crop without a placement command.
 - Compare identical timelines at30/60/120 FPS, each active map, renderer disabled, hidden/offline efficiency schedules and all presets. Compare exact economic projections, not camera data.
-- At36 crop plots and very high levels, records scale by source and stack, not one object per item. Test storage/seed bottlenecks and context recovery; future benchmark results must identify build/device/preset.
+- At36 crop plots and very high levels, records scale by source and stack, not one object per item. Test storage/unlock bottlenecks and context recovery; future benchmark results must identify build/device/preset.
 - Visual evidence covers near/far zoom, day/night/rain,36 active plots, mutation readability and tractor activity, compared to approved style references. A document or unviewed screenshot is not visual approval.
