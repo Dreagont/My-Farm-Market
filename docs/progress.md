@@ -4,28 +4,25 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**38/268 VERIFIED hoặc DEPLOYED. Tiếp theo P02.01**
+**39/268 VERIFIED hoặc DEPLOYED. Tiếp theo P02.02**
 
-Checkpoint P02 / [P02.01](phases/P02/TASKS.md#task-p02-01) · Owner amendment 3.1.1 before P02. P15 remains deployed at v3-p15. Baseline main 2dadf30. New requirements are planned.
+Checkpoint P02 / [P02.02](phases/P02/TASKS.md#task-p02-02) · P02 world registry on main baseline 2ca9d9e.
 
-- Build — 0.1.0-789e7ff22e71
+- Build — 0.1.0-f639fc40392e
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
-- Schema — Preview schema 1, strict 3.0.0 import. No DB change. Parcels v2 remains design data.
+- Schema — Preview schema 1, layout v2. Legacy data binds on read and persists on write.
 
 ## Next action
 
-P02.01 eligible on separate instruction. Start with parcels v2. Do not infer geometry from logical IDs.
+Project authoritative parcels and player into the active scene.
 
-Remaining — P02 and later planned. No runtime approval for V3-30 or V3-31.
+Remaining — Runtime integration and visual review pending.
 
 ## Changed
 
-- MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md
-- MY_FARM_MARKET_GDD.md
-- docs/
 - src/
 - tests/
-- tools/
+- docs/
 
 ## Decisions
 
@@ -33,16 +30,15 @@ D311-A permanent crop rights, discovery and earned-coin chests. · D311-B author
 
 ## Observed results
 
-- Local production build, starter migration, 26 Chromium tests and profile smoke. See OWNER_311 for limitations.
-- Nine 90-minute reference ledgers, 64 seeded trials, 1,000 duplicate witness and static layout checks. No human playtest.
+- Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72.
 
 ## Defects and limits
 
-- Paid chest transactions and presentation, loaded world routes, anchored input and desktop performance are pending. Keep P15 timing risks open.
+- Hardware frame budget remains open.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [OWNER_311](evidence/OWNER_311.md) · [SEED_CHESTS](gameplay/SEED_CHESTS.md) · [ECONOMY_MODEL_REPORT](economy/ECONOMY_MODEL_REPORT.md) · [WORLD_DESIGN](design/WORLD_DESIGN.md) · [OVERVIEW](phases/P02/OVERVIEW.md)
+[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [OWNER_311](evidence/OWNER_311.md) · [SEED_CHESTS](gameplay/SEED_CHESTS.md) · [ECONOMY_MODEL_REPORT](economy/ECONOMY_MODEL_REPORT.md) · [WORLD_DESIGN](design/WORLD_DESIGN.md) · [OVERVIEW](phases/P02/OVERVIEW.md) · [P02_WORLD](evidence/P02_WORLD.md)
 
 ## Blocked
 
@@ -76,6 +72,7 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P01.12](phases/P01/TASKS.md#task-p01-12) — Injected quota exception prevented success and left retry and the committed export available. · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [title.png](evidence/p01/title.png) · [sale.png](evidence/p01/sale.png) · [import.png](evidence/p01/import.png) · [reader.png](evidence/p01/reader.png) · [quota.png](evidence/p01/quota.png) · [abort.png](evidence/p01/abort.png) · [recovery.png](evidence/p01/recovery.png) · [damaged.png](evidence/p01/damaged.png)
 - [P01.13](phases/P01/TASKS.md#task-p01-13) — Replays matched across clock jitter and the actual browser command timeline. · [P01_FOUNDATION](evidence/P01_FOUNDATION.md)
 - [P01.14](phases/P01/TASKS.md#task-p01-14) — Read-only title prevented reset/import and disabled the purchase until handoff. · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [title.png](evidence/p01/title.png) · [sale.png](evidence/p01/sale.png) · [import.png](evidence/p01/import.png) · [reader.png](evidence/p01/reader.png) · [quota.png](evidence/p01/quota.png) · [abort.png](evidence/p01/abort.png) · [recovery.png](evidence/p01/recovery.png) · [damaged.png](evidence/p01/damaged.png)
+- [P02.01](phases/P02/TASKS.md#task-p02-01) — Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72. · [P02_WORLD](evidence/P02_WORLD.md)
 - [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
 - [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
 - [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)

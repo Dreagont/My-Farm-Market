@@ -1,5 +1,6 @@
+import { familyMap, frontier } from '../content/world';
 import { balance } from '../content/catalog';
-import { family, starter } from '../content/foundation';
+import { starter } from '../content/foundation';
 import { cycleId, parsePlotId } from '../core/ids';
 import { decodeInteger, type Wallet } from '../core/numeric';
 import { carrotWork } from './seeds';
@@ -34,18 +35,9 @@ function reduce(s: GameState, c: Command) {
   const l = s.inventory;
   if (c.type === 'PurchasePlot') {
     const home = s.world.maps.farm_home!;
-    const { mapId, row, col, id } = parsePlotId(c.targetId);
+    const { id } = parsePlotId(c.targetId);
     const plots = home.ownedPlotIds;
-    if (
-      mapId !== 'farm_home' ||
-      !family.eligibleRows!.includes(row) ||
-      !family.eligibleColumns!.includes(col) ||
-      plots.includes(id) ||
-      !plots.some((p) => {
-        const pos = parsePlotId(p);
-        return Math.abs(row - pos.row) + Math.abs(col - pos.col) === 1;
-      })
-    )
+    if (!frontier(familyMap, plots).has(id))
       throw Error('INVALID_PLOT');
     const price = balance.land.homePriceByOrdinal[plots.length]!;
     if (c.payload.price !== price) throw Error('STALE_STATE');

@@ -1,0 +1,263 @@
+import layout from '../../docs/design/world-layout.v3.json';
+import { BUSINESS_STAGES, type BusinessStage, type MapId } from '../core/identity';
+import { parsePlotId } from '../core/ids';
+
+export const tile = layout.tileSize;
+const { parcels, farmHome: home, ranch, market } = layout;
+export type Variant = keyof typeof parcels.variants;
+export const variantFor = (word: number): Variant => (word % 2 ? 'orchard' : 'willow');
+export type Point = { x: number; y: number };
+export type Rect = Point & { w: number; h: number };
+const point = (a: number[]): Point => ({ x: a[0]!, y: a[1]! });
+const rect = (a: number[]): Rect => ({ ...point(a), w: a[2]!, h: a[3]! });
+export const contains = (r: Rect, p: Point) => p.x >= r.x && p.y >= r.y && p.x < r.x + r.w && p.y < r.y + r.h;
+export const overlap = (a: Rect, b: Rect) =>
+  a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+export type Site = {
+  id: string;
+  name: string;
+  box: Rect;
+  entry: Point;
+  type: 'plot' | 'service' | 'fixture' | 'tree';
+};
+export interface District {
+  id: MapId;
+  name: string;
+  kind: string;
+  width: number;
+  height: number;
+  spawn: Point;
+  river: Rect | null;
+  bridge: Rect | null;
+  glades: Rect[];
+  lots: Rect[];
+  sites: Site[];
+  blocks: Rect[];
+  links: [string, string][];
+  walks: Rect[];
+}
+export const mapsAt = (stage: BusinessStage) => layout.stages[BUSINESS_STAGES.indexOf(stage)]!.maps;
+export function frontier(map: District, owned: readonly string[]) {
+  const from = new Map<string, string>();
+  for (const [a, b] of map.links) {
+    if (owned.includes(a) && !owned.includes(b)) from.set(b, a);
+    if (owned.includes(b) && !owned.includes(a)) from.set(a, b);
+  }
+  return from;
+}
+export function district(
+  stage: BusinessStage,
+  id: MapId,
+  variant: Variant,
+  tier = stage === 'family' ? 1 : stage === 'growing' ? 4 : 6,
+): District {
+  const source = mapsAt(stage).find((m) => m.id === id);
+  if (!source) throw Error('MAP_NOT_UNLOCKED');
+  const family = stage === 'family',
+    animal = id === 'ranch',
+    retail = id === 'market';
+  const area = animal ? ranch : home;
+  const height = source.size[1]!,
+    width = source.size[0]!;
+  const d: District = {
+    id,
+    kind: source.kind,
+    name: retail
+      ? 'Market'
+      : animal
+        ? 'Animal Farm'
+        : family
+          ? 'Family Farm'
+          : stage === 'growing'
+            ? 'Mixed Farm'
+            : 'Crop Farm',
+    width,
+    height,
+    spawn: point(retail ? market.spawn : area.spawn),
+    river: retail ? null : { ...rect(area.river), h: height },
+    bridge: retail ? null : rect(area.bridge),
+    glades: [],
+    lots: [],
+    sites: [],
+    blocks: [],
+    links: [],
+    walks: [],
+  };
+  function site(
+    key: string,
+    name: string,
+    box: Rect,
+    entry: Point,
+    type: Site['type'] = 'service',
+    solid = true,
+  ) {
+    d.sites.push({ id: key, name, box, entry, type });
+    if (solid) d.blocks.push(box);
+  }
+  function service(key: string, name: string, a: number[], entry?: number[]) {
+    const b = rect(a);
+    site(key, name, b, entry ? point(entry) : { x: b.x + Math.floor(b.w / 2), y: b.y + b.h });
+  }
+  if (!retail) {
+    const v = parcels.variants[variant];
+    if (!v) throw Error('UNKNOWN_LAYOUT');
+    const origins = animal ? parcels.ranch.origins : { ...parcels.home.origins, ...v.replace };
+    const edges = animal
+      ? parcels.ranch.links
+      : family
+        ? parcels.familyLinks
+        : [...parcels.familyLinks, ...parcels.home.links, v.extraLink];
+    const keys = new Set(parcels.familyLinks.flat());
+    const address = (key: string) => parsePlotId('plot:' + id + ':' + key).id;
+    d.links = edges.map((e) => [address(e[0]!), address(e[1]!)]);
+    d.glades = (animal ? parcels.ranchGlades : parcels.homeGlades).map(rect).filter((r) => r.y < height);
+    for (const [key, pos] of Object.entries(origins)) {
+      if (family && !keys.has(key)) continue;
+      const b = rect([...pos, ...parcels.footprint]);
+      const name = animal ? 'Paddock' : b.x > home.river[0]! ? 'River bed' : b.y >= 44 ? 'Terrace' : 'Garden';
+      site(
+        address(key),
+        name + ' ' + (1 + d.sites.filter((s) => s.name.startsWith(name + ' ')).length),
+        b,
+        { x: b.x + 2, y: b.y + b.h },
+        'plot',
+        false,
+      );
+      d.blocks.push({ x: b.x + 0.5, y: b.y + 0.5, w: b.w - 1, h: b.h - 1 });
+    }
+  }
+  if (id === 'farm_home') {
+    d.walks = [
+      [6, 12, 2, height - 12],
+      [6, 12, 50, 4],
+      [6, 42, 50, 2],
+      [54, 12, 2, height - 12],
+      [54, 26, width - 54, 3],
+      ...(family
+        ? [
+            [6, 50, 36, 2],
+            [14, 50, 2, 6],
+          ]
+        : [
+            [64, 14, 2, 55],
+            [66, 15, 28, 2],
+            [66, 28, 28, 2],
+          ]),
+    ].map(rect);
+    d.lots = [rect(home.storeServiceLot), rect(home.processingArea)];
+    service('warehouse', family ? 'Warehouse' : 'Farm depot', home.warehouse, [6, 45]);
+    service('mega', 'Mega lot', home.mega, [6, 24]);
+    service('crane', 'Crane lot', home.crane, [6, 32]);
+    for (const [key, a] of Object.entries(family ? home.shops : home.expandedShops)) {
+      service(
+        key,
+        (
+          {
+            seed: 'Seed kiosk',
+            equipment: 'Equipment kiosk',
+            animal: 'Animal kiosk',
+            agriculturalResearch: 'Research',
+          } as Record<string, string>
+        )[key]!,
+        a,
+      );
+    }
+    if (family)
+      site('gate', 'South gate', { ...point(home.gate), w: 2, h: 1 }, point(home.gate), 'service', false);
+  } else if (animal) {
+    d.walks = [
+      [6, 64, 64, 4],
+      [66, 6, 4, 68],
+      [6, 4, 2, 74],
+    ].map(rect);
+    service('ranch.shop', 'Animal shop', ranch.animalShop, [69, 12]);
+    service('silo', 'Feed silo', ranch.feedSilo, [69, 26]);
+    service('depot', 'Ranch depot', ranch.remoteDepot, [69, 66]);
+    service('lab', 'Research', ranch.research, [69, 45]);
+    service('pond', 'Pond', ranch.pond, [69, 55]);
+  } else {
+    d.walks = [[0, 70, 118, 4], [92, 12, 2, 89], market.road].map(rect);
+    d.blocks.push(
+      ...[
+        [0, 102, 18, 8],
+        [22, 102, 64, 8],
+        [90, 102, 38, 8],
+      ].map(rect),
+    );
+    service('warehouse', 'Warehouse', market.warehouse, [93, 28]);
+    service('export', 'Export center', market.export, [92, 86]);
+    service('truck', 'Mystery truck', [82, 76, 10, 8], [84, 85]);
+    service('bus', 'Tourist bus', [8, 92, 12, 6], [20, 94]);
+  }
+  if (family || retail) {
+    const store = layout.tiers[tier - 1];
+    if (!store || family !== tier <= 3) throw Error('INVALID_TIER');
+    const b = rect([...(store.homeOrigin ?? market.storeOrigin), ...store.outerSize]);
+    site(
+      'store',
+      store.displayName ?? 'Farm stall',
+      b,
+      { x: b.x + Math.floor(b.w / 2), y: b.y + b.h },
+      'service',
+      false,
+    );
+    for (const fixture of [...store.shelfFixtures, ...store.checkoutFixtures]) {
+      const r = rect(fixture.localRect);
+      r.x += b.x;
+      r.y += b.y;
+      site(fixture.id, 'Retail fixture', r, { x: r.x, y: r.y + r.h }, 'fixture');
+    }
+    for (const bay of (family ? home : market).processorBays) {
+      const r = rect(bay.rect);
+      site(bay.id, 'Processing bay', r, { x: r.x + 1, y: r.y + 3 }, 'fixture', false);
+      d.blocks.push({ ...r, w: 3, h: 2 });
+    }
+  }
+  // Reserve the outside belts for tree roots. Crowns have independent bounds.
+  for (const x of [2, 6, 12, 17, 24, 33, 42, 47, 51, 55, ...(width > 64 ? [73, 80, 88, 92] : [])]) {
+    const y = 1 + (x % 2);
+    const root = { x, y, w: 1, h: 1 };
+    if (!d.glades.some((r) => overlap(root, r))) site('oak:' + x, 'Oak', root, { x, y: y + 1 }, 'tree');
+  }
+  return d;
+}
+export const familyMap = district('family', 'farm_home', 'willow');
+export function validateDistrict(map: District) {
+  const plots = map.sites.filter((s) => s.type === 'plot');
+  for (const { box: b, entry, id, type } of map.sites) {
+    if (
+      b.x < 0 ||
+      b.y < 0 ||
+      b.x + b.w > map.width ||
+      b.y + b.h > map.height ||
+      entry.x < 0 ||
+      entry.y < 0 ||
+      entry.x >= map.width ||
+      entry.y >= map.height
+    )
+      throw Error('Bounds ' + id);
+    if (
+      type === 'plot' &&
+      [...map.lots, ...map.glades, ...map.sites.filter((s) => s.id !== id).map((s) => s.box)].some((r) =>
+        overlap(r, b),
+      )
+    )
+      throw Error('Overlap ' + id);
+  }
+  if (plots.length) {
+    const ids = plots.map((p) => p.id);
+    if (ids.length !== (map.kind === 'family' ? 12 : 36) || new Set(ids).size !== ids.length)
+      throw Error('Capacity');
+    const visited = new Set([ids[0]!]);
+    for (let round = 0; round < plots.length; round++) {
+      for (const [a, b] of map.links) {
+        if (!ids.includes(a) || !ids.includes(b)) throw Error('Link');
+        if (visited.has(a) || visited.has(b)) {
+          visited.add(a);
+          visited.add(b);
+        }
+      }
+    }
+    if (visited.size !== plots.length) throw Error('Disconnected');
+  }
+}

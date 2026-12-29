@@ -1,8 +1,9 @@
+import { familyMap, frontier, variantFor } from '../content/world';
 import { z } from 'zod';
 import { balance } from '../content/catalog';
 import { family, sizes, stand, starter, storeLot } from '../content/foundation';
 import { CONTENT_VERSION, BALANCE_VERSION } from '../core/identity';
-import { cycleId, parsePlotId } from '../core/ids';
+import { cycleId } from '../core/ids';
 import { decodeInteger, encodeInteger } from '../core/numeric';
 import { RNG_VERSION } from '../core/rng';
 import { carrotWork } from '../sim/seeds';
@@ -85,7 +86,8 @@ const home = record({
   kind: z.literal('family'),
   bounds: same(family.maps[0]!.size),
   layoutRevision: big,
-  layoutVersion: z.literal(1),
+  layoutVersion: z.union([z.literal(1), z.literal(2)]),
+  variant: z.enum(['willow','orchard']).optional(),
   ownedPlotIds: z.array(id).min(1).max(family.productionCapacity),
   placements: record({ [firstPlot]: z.literal(fieldId) }),
   serviceBayAssignments: record({ storeServiceLot: z.literal(storeId) }),
@@ -186,14 +188,13 @@ function validate(s: GameState) {
     map.layoutRevision === s.world.layoutRevision && s.world.layoutRevision === BigInt(owned.length - 1),
   );
   invariant(owned[0] === firstPlot && new Set(owned).size === owned.length);
-  const plots = owned.map(parsePlotId);
-  for (const [i, p] of plots.entries())
-    invariant(
-      p.mapId === 'farm_home' &&
-        family.eligibleRows!.includes(p.row) &&
-        family.eligibleColumns!.includes(p.col) &&
-        (!i || plots.slice(0, i).some((q) => Math.abs(q.col - p.col) + Math.abs(q.row - p.row) === 1)),
-    );
+  if(map.layoutVersion===1){
+    invariant(map.variant===undefined);
+    map.layoutVersion=2;
+    map.variant=variantFor(s.rng.seed[0]);
+  } else invariant(map.layoutVersion===2 && map.variant===variantFor(s.rng.seed[0]));
+  for(let i=1;i<owned.length;i++)
+    invariant(frontier(familyMap,owned.slice(0,i)).has(owned[i]!));
   const field = s.fields[0]!,
     c = field.crop;
   invariant(field.level === 1n && s.rng.allocator.draws === 16n && field.rng.draws >= 12n);
@@ -304,7 +305,7 @@ export function importSave(text: string): GameState {
   )
     throw new FutureSaveError('This save requires a newer version. Keep the original file.');
   const result = schema.safeParse(parsed);
-  if (result.success) return validate(result.data.save);
+  if (result.success) return validate(result.data.save as GameState);
   const old = legacy.safeParse(parsed);
   if (!old.success)
     throw new SaveInputError('Unsupported or damaged save. Choose another export.');
@@ -315,6 +316,7 @@ export function importSave(text: string): GameState {
   const { carrotSeeds, galaxySeeds, ...stats } = s.stats;
   return validate({
     ...s,
+    world:s.world as GameState["world"],
     seedBook: { starter: 'carrot', carrotDuplicates: carrotSeeds, galaxyCopies: galaxySeeds },
     automation: { autoBuyFeed: s.automation.autoBuyFeed },
     grants: { golden: s.grants.golden },

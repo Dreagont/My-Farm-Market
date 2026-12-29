@@ -1,3 +1,4 @@
+import type { Variant } from '../content/world';
 import type { MapId, BusinessStage } from '../core/identity';
 import type { Wallet } from '../core/numeric';
 import type { Stream, Words } from '../core/rng';
@@ -7,6 +8,7 @@ export interface MapState {
   kind: 'family' | 'mixed' | 'crop' | 'animal' | 'supermarket';
   bounds: number[];
   layoutVersion: number;
+  variant?: Variant;
   layoutRevision: bigint;
   ownedPlotIds: string[];
   placements: Record<string, string>;

@@ -1,3 +1,4 @@
+import { variantFor } from '../content/world';
 import { balance } from '../content/catalog';
 import { family, stand, storeLot } from '../content/foundation';
 import { entityId, plotId } from '../core/ids';
@@ -30,7 +31,8 @@ export function newGame(saveId: string, farmName: string, utc: number, seed: Wor
           kind: 'family',
           bounds: [...family.maps[0]!.size],
           layoutRevision: 0n,
-          layoutVersion: 1,
+          layoutVersion: 2,
+          variant: variantFor(seed[0]),
           ownedPlotIds: [firstPlot],
           placements: { [firstPlot]: fieldId },
           serviceBayAssignments: { storeServiceLot: storeId },

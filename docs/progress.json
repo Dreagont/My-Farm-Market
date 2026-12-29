@@ -1,32 +1,28 @@
 {
   "checkpoint": {
     "phase": "P02",
-    "task": "P02.01",
-    "identity": "Owner amendment 3.1.1 before P02. P15 remains deployed at v3-p15. Baseline main 2dadf30. New requirements are planned.",
-    "build": "0.1.0-789e7ff22e71",
+    "task": "P02.02",
+    "identity": "P02 world registry on main baseline 2ca9d9e.",
+    "build": "0.1.0-f639fc40392e",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
-    "schema": "Preview schema 1, strict 3.0.0 import. No DB change. Parcels v2 remains design data.",
+    "schema": "Preview schema 1, layout v2. Legacy data binds on read and persists on write.",
     "changed": [
-      "MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md",
-      "MY_FARM_MARKET_GDD.md",
-      "docs/",
       "src/",
       "tests/",
-      "tools/"
+      "docs/"
     ],
     "decisions": [
       "D311-A permanent crop rights, discovery and earned-coin chests.",
       "D311-B authored parcels with independent links. D311-C preserve accepted history."
     ],
     "results": [
-      "Local production build, starter migration, 26 Chromium tests and profile smoke. See OWNER_311 for limitations.",
-      "Nine 90-minute reference ledgers, 64 seeded trials, 1,000 duplicate witness and static layout checks. No human playtest."
+      "Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72."
     ],
     "defects": [
-      "Paid chest transactions and presentation, loaded world routes, anchored input and desktop performance are pending. Keep P15 timing risks open."
+      "Hardware frame budget remains open."
     ],
-    "remaining": "P02 and later planned. No runtime approval for V3-30 or V3-31.",
-    "next": "P02.01 eligible on separate instruction. Start with parcels v2. Do not infer geometry from logical IDs.",
+    "remaining": "Runtime integration and visual review pending.",
+    "next": "Project authoritative parcels and player into the active scene.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
@@ -34,7 +30,8 @@
       "docs/gameplay/SEED_CHESTS.md",
       "docs/economy/ECONOMY_MODEL_REPORT.md",
       "docs/design/WORLD_DESIGN.md",
-      "docs/phases/P02/OVERVIEW.md"
+      "docs/phases/P02/OVERVIEW.md",
+      "docs/evidence/P02_WORLD.md"
     ]
   },
   "phases": {
@@ -108,7 +105,7 @@
       }
     },
     "P02": {
-      "status": "PLANNED"
+      "status": "IN_PROGRESS"
     },
     "P03": {
       "status": "PLANNED"
@@ -771,7 +768,23 @@
       }
     },
     "P02.01": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f639fc40392e",
+        "utc": "2026-12-29T11:35:11.472Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md"
+        ],
+        "intent": "Separate plot identity, ownership and authored geometry.",
+        "result": "Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72.",
+        "checks": "CF-P02.01 Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72.",
+        "counterfactual": "Family denied market. Out-of-bounds, service and glade collisions, isolated pen and bridge obstruction detected.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "na: Data registry and strict save codec only at this checkpoint."
+      }
     },
     "P02.02": {
       "status": "PLANNED"
