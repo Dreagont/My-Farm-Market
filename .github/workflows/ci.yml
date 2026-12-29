@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Pin npm
+        run: npm install --global npm@11.21.3
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Types and module boundaries
+        run: npm run typecheck && npm run lint
+      - name: Unit and content checks
+        run: npm test && npm run test:content
+      - name: Specification and validator regression
+        run: npm run docs:check && npm run test:docs
+      - name: Build both entries
+        run: npm run build
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Browser acceptance under repository base
+        run: npm run test:e2e
+      - name: Upload diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostics-${{ github.sha }}
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+      - name: Upload verified web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-${{ github.sha }}
+          path: dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

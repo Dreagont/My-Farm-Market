@@ -1,0 +1,14 @@
+export type DeepReadonly<T> = T extends readonly (infer Item)[]
+  ? readonly DeepReadonly<Item>[]
+  : T extends object
+    ? { readonly [Key in keyof T]: DeepReadonly<T[Key]> }
+    : T;
+
+/** Catalogs are immutable at runtime as well as at the TypeScript boundary. */
+export function deepFreeze<T>(value: T): DeepReadonly<T> {
+  if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.values(value).forEach((child: unknown) => deepFreeze(child));
+    Object.freeze(value);
+  }
+  return value as DeepReadonly<T>;
+}

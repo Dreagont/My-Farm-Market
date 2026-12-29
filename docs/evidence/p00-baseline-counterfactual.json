@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-29T08:17:47.204Z",
+  "verdict": "PASS",
+  "cases": [
+    "CF-P00.01",
+    "CF-P00.02"
+  ],
+  "sourceBaseline": "38de079c239d77ca6a99d6cd7b1501335bbf201a",
+  "preservedSource": {
+    "index.html": {
+      "bytes": 19492,
+      "sha256": "03de0552ba28d1c3c19d4fc300bcc685db6a93364119da54c54d39b31a1b7c60"
+    },
+    "MY_FARM_MARKET_GDD.md": {
+      "bytes": 32730,
+      "sha256": "ab07ce6601e0957e4a9139f69bdd692fa332db655ed1594d183ba0bb469fe218"
+    },
+    "MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md": {
+      "bytes": 319630,
+      "sha256": "db313426082fa11ace5c07cf7703cb1767da08e390091db4e4727aa2f06cf664"
+    }
+  },
+  "fixture": {
+    "beforeHead": "3fd82e1cc35878909a2f4cb1a1f9408567f92705",
+    "afterHead": "6984d6e710b57ca772d5f95008b3932d8edda8e6",
+    "statusDetected": "M index.html\n?? qa-untracked.txt"
+  },
+  "scope": "Synthetic temporary Git repository only; original project source bytes remained unchanged."
+}

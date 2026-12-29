@@ -1,0 +1,39 @@
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve, relative } from 'node:path';
+import { defineConfig } from 'vite';
+
+function sourceBuildId(): string {
+  const hash = createHash('sha256');
+  function add(path: string): void {
+    for (const entry of readdirSync(path, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const file = resolve(path, entry.name);
+      if (entry.isDirectory()) add(file);
+      else if (entry.isFile()) hash.update(relative(process.cwd(), file)).update(readFileSync(file));
+    }
+  }
+  for (const directory of ['src', 'public', 'preview']) add(resolve(directory));
+  for (const file of ['package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.json', 'index.html']) {
+    hash.update(file).update(readFileSync(file));
+  }
+  return `0.1.0-${hash.digest('hex').slice(0, 12)}`;
+}
+
+const buildId = sourceBuildId();
+export default defineConfig({
+  base: '/My-Farm-Market/',
+  define: { __BUILD_ID__: JSON.stringify(buildId) },
+  build: {
+    target: 'es2022',
+    rolldownOptions: {
+      input: { main: resolve('index.html'), preview: resolve('preview/index.html') },
+    },
+  },
+  plugins: [{
+    name: 'build-identity',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'build-meta.json', source: JSON.stringify({ buildId, schema: 0, content: 'WEB_BALANCE_V3', stage: 'foundation' }) });
+      this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' });
+    },
+  }],
+});

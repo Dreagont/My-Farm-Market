@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "title": "My Farm Market",
+  "stage": "foundation",
+  "renderer": "webgl"
+}

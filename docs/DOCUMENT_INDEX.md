@@ -61,6 +61,7 @@
 | [docs/architecture/SHARED_ECONOMY.md](architecture/SHARED_ECONOMY.md) | Hand-authored contract, evidence or operating guide |
 | [docs/architecture/SIMULATION.md](architecture/SIMULATION.md) | Hand-authored contract, evidence or operating guide |
 | [docs/architecture/SYSTEM_ARCHITECTURE.md](architecture/SYSTEM_ARCHITECTURE.md) | Hand-authored contract, evidence or operating guide |
+| [docs/baseline.md](baseline.md) | Hand-authored contract, evidence or operating guide |
 | [docs/decisions.md](decisions.md) | Hand-authored contract, evidence or operating guide |
 | [docs/design/ANIMATION.md](design/ANIMATION.md) | Hand-authored contract, evidence or operating guide |
 | [docs/design/ART_DIRECTION.md](design/ART_DIRECTION.md) | Hand-authored contract, evidence or operating guide |
@@ -89,6 +90,7 @@
 | [docs/economy/ECONOMY_MODEL_REPORT.md](economy/ECONOMY_MODEL_REPORT.md) | Hand-authored contract, evidence or operating guide |
 | [docs/economy/FIRST_30_MINUTES.md](economy/FIRST_30_MINUTES.md) | Hand-authored contract, evidence or operating guide |
 | [docs/economy/WEB_BALANCE_V3.md](economy/WEB_BALANCE_V3.md) | Hand-authored contract, evidence or operating guide |
+| [docs/evidence/P00_GAMEPLAY.md](evidence/P00_GAMEPLAY.md) | Hand-authored contract, evidence or operating guide |
 | [docs/evidence/V3_REVISION_VALIDATION.md](evidence/V3_REVISION_VALIDATION.md) | Hand-authored contract, evidence or operating guide |
 | [docs/gameplay/ANIMALS.md](gameplay/ANIMALS.md) | Hand-authored contract, evidence or operating guide |
 | [docs/gameplay/ANIMAL_FARM_DESIGN.md](gameplay/ANIMAL_FARM_DESIGN.md) | Hand-authored contract, evidence or operating guide |
