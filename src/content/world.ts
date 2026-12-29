@@ -242,6 +242,68 @@ export function district(
       site('oak:' + x + ':' + y, 'Oak', { x, y, w: 1, h: 1 }, { x: x + 1, y }, 'tree');
     }
   }
+  if (family && id === 'farm_home') {
+    // Copse boundaries leave the north court, glade, west walk and towpath open.
+    const groves: [number, number][] = [];
+    for (let x = 0; x < 58; x += 2)
+      if (x !== 48 && x !== 52 && (x < 8 || x > 12))
+        groves.push([x, 3 + (x % 4 === 0 && (x < 7 || (x > 12 && x < 28)) ? 1 : 0)]);
+    for (let y = 6; y < 55; y += 2) {
+      if (y < 17 || y >= 54) groves.push([1, y]);
+      if (![8, 18, 50].includes(y) && Math.abs(y - 27) > 4) groves.push([57, y]);
+      if (Math.abs(y - 27) > 3) groves.push([63, y]);
+    }
+    for (let x = 2; x <= 54; x += 2) if (x < 13 || x > 16) groves.push([x, 55 - (x % 3 === 0 ? 1 : 0)]);
+    for (const [x, y] of [
+      ...groves,
+      [4, 6],
+      [5, 8],
+      [1, 9],
+      [18, 6],
+      [20, 5],
+      [22, 6],
+      [26, 9],
+      [19, 9],
+      [21, 9],
+      [16, 8],
+      [14, 6],
+      [28, 5],
+      [28, 9],
+      [52, 51],
+      [49, 52],
+      [44, 52],
+      [45, 46],
+      [50, 45],
+      [48, 47],
+      [0, 17],
+      [3, 17],
+      [4, 16],
+      [0, 39],
+      [3, 39],
+    ] as [number, number][]) {
+      const box = { x, y, w: 1, h: 1 };
+      if (
+        [...d.blocks, ...d.glades, ...d.walks, ...d.lots].some((r) => overlap(r, box)) ||
+        d.sites.some((s) => contains(box, s.entry))
+      )
+        continue;
+      const entry = [
+        { x, y: y + 1 },
+        { x: x - 1, y },
+        { x: x + 1, y },
+        { x, y: y - 1 },
+      ].find(
+        (p) =>
+          p.x >= 0 &&
+          p.x < width &&
+          p.y >= 0 &&
+          p.y < height &&
+          !d.blocks.some((r) => contains(r, p)) &&
+          !contains(d.river!, p),
+      );
+      if (entry) site('grove:' + x + ':' + y, 'Oak', box, entry, 'tree');
+    }
+  }
   return d;
 }
 export const familyMap = district('family', 'farm_home', 'willow');

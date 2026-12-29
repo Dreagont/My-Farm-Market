@@ -18,10 +18,12 @@ export function hud(
   map: District,
   profile: () => Farm,
   act: (action: HudAction, value?: string) => void,
-  enabled: () => boolean,
+  preset: string,
+  sky: string,
+  persist: () => void,
   write: () => boolean,
   stock: (qty: string) => void,
-  options: { limit: 0 | 8 | 16; effects: boolean },
+  options: { limit: 0 | 8 | 16; effects: boolean; muted: boolean },
 ) {
   const header = document.createElement('header'),
     bar = document.createElement('nav');
@@ -51,7 +53,7 @@ export function hud(
         ' · ' +
         {
           empty: 'Plant carrots · Free',
-          growing: 'Carrots growing',
+          growing: p.watered ? 'Carrots growing · Watered' : 'Water carrots · +10%',
           ripe: 'Harvest carrots',
           output_blocked: 'Collect pending goods',
         }[p.kind]
@@ -81,7 +83,7 @@ export function hud(
   const interact = button('Interact · E', 'interact', 'Walk to the selected site and recheck it');
   function select(s?: Site, message?: string) {
     current = s;
-    const text = message ?? (s ? description(s) : 'Click to walk · WASD to move · Middle drag to pan');
+    const text = message ?? (s ? description(s) : 'WASD  Move    ·    Click  Walk    ·    Wheel  Zoom');
     if (prompt.textContent !== text) prompt.textContent = text;
     interact.disabled = !s;
   }
@@ -118,18 +120,31 @@ export function hud(
     /* optional */
   }
   const settings = control('Settings', '', () => {
-    const toggle = control('Graphics · ' + (enabled() ? 'Medium' : 'Low'), '', () => {
+    const presets = ['Low', 'Medium', 'High', 'Ultra'];
+    const skies = ['Day', 'Dusk', 'Night', 'Dawn', 'Rain'];
+    const toggle = control('Graphics · ' + preset, '', () => {
       dialog.modal.close();
-      act('quality');
+      act('quality', presets[(presets.indexOf(preset) + 1) % presets.length]);
     });
     dialog.open('Settings', [
       toggle,
+      control('Light · ' + sky, '', () => {
+        dialog.modal.close();
+        act('quality', 'sky:' + skies[(skies.indexOf(sky) + 1) % skies.length]);
+      }),
+      control('Sound · ' + (options.muted ? 'Off' : 'On'), '', () => {
+        options.muted = !options.muted;
+        persist();
+        dialog.modal.close();
+      }),
       control('Customers · ' + (options.limit || 'Off'), '', () => {
         options.limit = options.limit === 16 ? 8 : options.limit === 8 ? 0 : 16;
+        persist();
         dialog.modal.close();
       }),
       control('Effects · ' + (options.effects ? 'On' : 'Off'), '', () => {
         options.effects = !options.effects;
+        persist();
         dialog.modal.close();
       }),
       control(hideHints ? 'Show tutorial' : 'Skip tutorial', '', () => {
@@ -146,6 +161,9 @@ export function hud(
       ),
       line(
         'Wheel to zoom. Drag the middle button to pan. Fit Map shows all land. Detail returns to your selection. Follow tracks your steps.',
+      ),
+      line(
+        'High and Ultra preview the slice lighting and river. Advanced weather and reflections are still in development.',
       ),
       line('Keyboard shortcut 1 returns to Family Farm. Reduced motion follows your system settings.'),
     ]);
@@ -165,7 +183,7 @@ export function hud(
     const p = profile();
     if (dialog.modal.open) refreshInventory?.();
     const goal = hideHints ? 'Wallet' : p.tutorial.goal;
-    const text = goal + '  ·  ' + (p.coins.length < 15 ? p.coins + ' coins' : 'See inventory for balance');
+    const text = goal;
     if (objective.textContent !== text) objective.textContent = text;
     const zoom = Math.round(z * 100) + '%';
     if (scale.textContent !== zoom) scale.textContent = zoom;

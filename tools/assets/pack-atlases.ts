@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { PNG } from 'pngjs';
 import { validateManifest } from './validate-manifest.mjs';
-import { sheets } from '../../art/source/river.mjs';
+import { sheets } from '../../art/source/family.mjs';
 import source from '../../references/assets/manifest.v3.json';
 
 const check = process.argv.includes('--check');

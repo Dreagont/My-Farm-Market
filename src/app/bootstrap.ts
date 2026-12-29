@@ -51,12 +51,14 @@ export async function bootstrap(
   const settings = (): Study => ({
     walk: select('pose').value === 'Walk',
     sky: select('sky').value as Study['sky'],
-    medium: select('quality').value === 'Medium',
+    medium: select('quality').value !== 'Low',
+    preset: select('quality').value as NonNullable<Study['preset']>,
     surface: select('surface').value as Study['surface'],
     post: select('bloom').value === 'On',
   });
   try {
-    if (localStorage.getItem(preferencePrefix + 'quality') === 'Low') select('quality').value = 'Low';
+    const saved = localStorage.getItem(preferencePrefix + 'quality');
+    if (saved && ['Low', 'Medium', 'High', 'Ultra'].includes(saved)) select('quality').value = saved;
   } catch {
     /* Storage unavailable. */
   }
@@ -64,10 +66,11 @@ export async function bootstrap(
     play: Play | undefined,
     activeMap: MapId = 'farm_home';
   const shell = root.querySelector<HTMLElement>('.boot-shell')!;
-  function change(id: MapId, toggle = false) {
+  function change(id: MapId, toggle?: string) {
     if (!play || !mapsAt(play.farm.stage).some((m) => m.id === id)) return;
     if (toggle) {
-      select('quality').value = select('quality').value === 'Medium' ? 'Low' : 'Medium';
+      if (toggle.startsWith('sky:')) select('sky').value = toggle.slice(4);
+      else select('quality').value = toggle;
       try {
         localStorage.setItem(preferencePrefix + 'quality', select('quality').value);
       } catch {
@@ -86,7 +89,7 @@ export async function bootstrap(
     if (current)
       options.surface = ({ farm_home: 'map.home', market: 'map.market', ranch: 'map.ranch' } as const)[id];
     const session = current
-      ? mapSession(shell, () => play ?? current, id, change, options.medium)
+      ? mapSession(shell, () => play ?? current, id, change, options.preset!, options.sky)
       : undefined;
     status('Loading scene…', false);
     try {

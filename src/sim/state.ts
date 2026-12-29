@@ -1,3 +1,4 @@
+import type { Press } from './factory';
 import type { Variant } from '../content/world';
 import type { MapId, BusinessStage } from '../core/identity';
 import type { Wallet } from '../core/numeric';
@@ -36,12 +37,16 @@ export interface Field {
         cropId: string;
         seedSource: 'book' | 'grant' | 'seed' | 'coins';
         snapshot?: { seedLevel: number; fieldLevel: bigint } | undefined;
+        watered?: boolean | undefined;
         yieldSnapshot: bigint;
         requiredQ: bigint;
       } & ({ kind: 'growing'; progressQ: bigint } | { kind: 'ripe'; lootTableSnapshotId: 'clear' }));
 }
 export const commandTypes = [
   'Plant',
+  'WaterField',
+  'ReserveJuicer',
+  'StartJuicer',
   'Harvest',
   'StockShelf',
   'PurchasePlot',
@@ -72,6 +77,7 @@ export interface Receipt {
   events: Event[];
 }
 export interface GameState {
+  press?: Press | undefined;
   header: {
     saveId: string;
     farmName: string;

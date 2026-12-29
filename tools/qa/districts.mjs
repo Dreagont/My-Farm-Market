@@ -43,6 +43,7 @@ async function mount({
   id = 'farm_home',
   medium = true,
   full = true,
+  preset = medium ? 'Medium' : 'Low',
   sky = 'Day',
   stage = 'empire',
   tier = 6,
@@ -55,7 +56,10 @@ async function mount({
     .slice(0, full ? 36 : 1)
     .map((p) => p.id);
   const crops = Object.fromEntries(owned.map((key) => [key, 'ripe']));
-  const next = buildScene(app, lease, pool, { sky, medium, post: true, surface, walk: false }, map, {
+  const next = buildScene(app, lease, pool, { sky, medium, preset, post: true, surface, walk: false }, map, {
+    retail: stage === 'family' ? { shelf: 0, limit: 16, serviceMs: 5000, effects: true } : undefined,
+    occupiedBays:
+      full && stage === 'family' ? map.sites.filter((s) => s.id.includes('.proc.')).map((s) => s.id) : [],
     owned,
     crops,
   });
@@ -73,6 +77,10 @@ function detail(point = { x: 438, y: 880 }) {
   render(1);
 }
 async function trace(ms) {
+  const family = current.map.kind === 'family';
+  const renderMs = [],
+    intervals = [];
+  let priorStamp = 0;
   const times = [],
     calls = [],
     checks = [];
@@ -83,19 +91,27 @@ async function trace(ms) {
     step = -1;
   const next = () => new Promise((resolve) => requestAnimationFrame(resolve));
   while (last - start < ms) {
-    await next();
+    const stamp = await next();
+    if (priorStamp) intervals.push(Math.round((stamp - priorStamp) * 10) / 10);
+    priorStamp = stamp;
     const now = performance.now(),
       elapsed = now - start;
     const mode = Math.min(3, Math.floor((4 * elapsed) / ms));
     if (step !== mode) {
       if (mode % 2 === 0) current.camera.fit();
-      else current.camera.restoreDetail({ x: mode === 1 ? 430 : 1050, y: 710 });
-      current.player.go(mode % 2 ? { x: 15, y: 14 } : { x: 66, y: 27 });
+      else
+        current.camera.restoreDetail(
+          family
+            ? { x: mode === 1 ? 210 : 960, y: mode === 1 ? 220 : 430 }
+            : { x: mode === 1 ? 430 : 1050, y: 710 },
+        );
+      current.player.go(mode % 2 ? { x: 15, y: 14 } : { x: family ? 63 : 66, y: 27 });
       step = mode;
     }
     current.player.step((now - last) / 1000, null);
     advanceTo(s, Math.min(ms, Math.floor(elapsed)), 'online');
     const count = render(elapsed / 1000);
+    renderMs.push(Math.round((performance.now() - now) * 100) / 100);
     times.push(Math.round((now - last) * 10) / 10);
     calls.push(count);
     if (!checks[mode]) checks[mode] = { mode, ...info() };
@@ -106,6 +122,29 @@ async function trace(ms) {
     JSON.stringify([control], (_, v) => (typeof v === 'bigint' ? String(v) : v)) ===
     JSON.stringify([s], (_, v) => (typeof v === 'bigint' ? String(v) : v));
   const p95 = (a) => [...a].sort((x, y) => x - y)[Math.ceil(a.length * 0.95) - 1];
-  return { times, calls, checks, p95: p95(times), maxCalls: Math.max(...calls), elapsed: last - start, same };
+  return {
+    times,
+    calls,
+    checks,
+    intervals,
+    renderMs,
+    p95Submit: p95(renderMs),
+    p95Raf: p95(intervals),
+    p95: p95(times),
+    maxCalls: Math.max(...calls),
+    elapsed: last - start,
+    same,
+  };
 }
-window.harness = { mount, detail, info, render, trace };
+function inspect(pass) {
+  const hidden = ['shadow', 'light', 'glow', 'bloom', 'sun'];
+  for (const child of current.root.children) {
+    // Pixi still needs the map's clipping mask for every isolated layer.
+    if (child === current.root.mask || child === current.root.children[0]) continue;
+    child.visible =
+      pass === 'final' || (pass === 'base' ? !hidden.includes(child.label) : child.label === pass);
+    if (child.label === 'light') child.blendMode = pass === 'light' ? 'normal' : 'multiply';
+  }
+  app.render();
+}
+window.harness = { mount, detail, info, render, trace, inspect };

@@ -1,3 +1,4 @@
+import { pressView } from './factory';
 import { tutorial } from './tutorial';
 import { serviceUnit } from './retail';
 import { growthStage } from './farming';
@@ -47,6 +48,8 @@ export function farm(s: GameState) {
     fieldPlot: Object.keys(home.placements).find((k) => home.placements[k] === f.id)!,
     fieldId: f.id,
     storeId: s.store.id,
+    press: pressView(s),
+    watered: 'watered' in crop && !!crop.watered,
     kind: crop.kind,
     stageIndex: growthStage(crop),
     cycleLevel: 'snapshot' in crop ? crop.snapshot?.seedLevel : undefined,

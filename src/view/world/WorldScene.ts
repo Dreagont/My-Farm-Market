@@ -24,6 +24,9 @@ export function buildScene(
 ) {
   const { texture, animation } = bundle,
     { sky, medium, post } = settings;
+  const high = medium && (settings.preset === 'High' || settings.preset === 'Ultra');
+  const ultra = high && settings.preset === 'Ultra';
+  const nearby = ultra ? 6 : high ? 5 : medium ? 4 : 3;
   const camera = new CameraController(map.width * 16, map.height * 16);
   const grid = walkGrid(map),
     player = new Player(grid, map.spawn);
@@ -32,7 +35,9 @@ export function buildScene(
   const clip = root.addChild(new Graphics().rect(0, 0, map.width * 16, map.height * 16).fill(0xffffff));
   root.mask = clip;
   const ground = root.addChild(new Container());
-  const water = map.river ? new WaterRenderer(texture, medium, sky === 'Rain', map.height) : null;
+  const water = map.river
+    ? new WaterRenderer(texture, medium, sky === 'Rain', map.height, high ? 1 : 0)
+    : null;
   const stream = water ? pool.take(64, map.height * 16) : null;
   const waterView = stream ? root.addChild(new Sprite(stream)) : null;
   if (water && map.river && waterView) {
@@ -43,6 +48,7 @@ export function buildScene(
   const shadows = new ShadowSystem(texture, direction);
   root.addChild(shadows.layer);
   const deck = root.addChild(new Container()),
+    selection = root.addChild(new Graphics()),
     bodies = root.addChild(new Container()),
     crowns = root.addChild(new Container());
   bodies.sortableChildren = true;
@@ -72,49 +78,129 @@ export function buildScene(
     lamps.push([x, y - 20]);
   };
   const beds = plots(map, grid, initial.owned);
+  const soil: { sprite: Sprite; frame: number }[] = [];
+  const machines: { sprite: Sprite; bay: string }[] = [];
   const planted = new Map<string, Sprite[]>();
   const dirt = map.id === 'ranch' ? 'terrain.pasture_grass' : 'terrain.soil_dry';
   const store = map.sites.find((s) => s.id === 'store');
-  // Native terrain is batched by 16×16 tile chunks. Paths never replace production beds.
+  const first = beds[0]?.site;
+  const family = map.kind === 'family';
+  // A mask for the continuous walk surface, independent of the collision grid.
+  function paving(x: number, y: number) {
+    const p = { x, y };
+    if (map.glades.some((r) => contains(r, p)) || beds.some((b) => contains(b.site.box, p))) return false;
+    if (store && contains(store.box, p)) return true;
+    return (
+      (map.id === 'farm_home' &&
+        ((family && x >= 9 && x <= 10 && y >= 7 && y < 13) ||
+          (((x >= 16 && x <= 17) || (x >= 42 && x <= 43)) && y >= 15 && y < 42) ||
+          (family && x >= 28 && x <= 29 && y >= 7 && y < 13) ||
+          (!family && y > 43 && (x === 17 || x === 18)))) ||
+      map.walks.some(
+        (r) => contains(r, p) && !(family && r.y === 12 && r.h === 4 && (y === 12 || y === 15)),
+      ) ||
+      beds.some(
+        (b) =>
+          b.status !== 'locked' &&
+          y >= b.site.entry.y &&
+          y < b.site.entry.y + 2 &&
+          x >= b.site.box.x &&
+          x < b.site.box.x + 6,
+      )
+    );
+  }
+  // Extend each approach to the nearest spine. Leave the central glade as open grass.
+  const approaches = beds
+    .filter((b) => b.status !== 'locked')
+    .map(({ site }) => {
+      const { x, y } = site.box;
+      const spine = x < 18 ? 16 : x < 27 ? 18 : x < 44 ? 42 : 44;
+      return { x: Math.min(x, spine), y: y + 6, w: Math.max(x + 6, spine) - Math.min(x, spine), h: 2 };
+    });
+  const roads = Array.from({ length: map.height }, (_, y) =>
+    Array.from(
+      { length: map.width },
+      (_, x) =>
+        paving(x, y) ||
+        (family &&
+          !map.glades.some((r) => contains(r, { x, y })) &&
+          !beds.some((b) => contains(b.site.box, { x, y })) &&
+          approaches.some((r) => contains(r, { x, y }))),
+    ),
+  );
+  const noiseAt = (x: number, y: number) => {
+    const k = Math.imul(x * 7169 + y * 337, 0x5bd1e995);
+    return ((k ^ (k >>> 13)) >>> 0) % 997;
+  };
   for (let top = 0; top < map.height; top += 16)
     for (let left = 0; left < map.width; left += 16) {
       const chunk = ground.addChild(new Container());
       for (let y = top; y < Math.min(top + 16, map.height); y++)
         for (let x = left; x < Math.min(left + 16, map.width); x++) {
-          const p = { x, y };
+          const p = { x, y },
+            X = x * 16,
+            Y = y * 16;
           if (map.river && contains(map.river, p)) continue;
           const bed = beds.find((b) => contains(b.site.box, p));
-          const walk =
-            !map.glades.some((r) => contains(r, p)) &&
-            ((map.id === 'farm_home' &&
-              ((x >= 9 && x <= 10 && y >= 7 && y < 12 && map.kind === 'family') ||
-                (((x >= 16 && x <= 17) || (x >= 42 && x <= 43)) && y >= 16 && y < 42) ||
-                (map.kind !== 'family' && y > 43 && (x === 17 || x === 18)))) ||
-              map.walks.some((r) => contains(r, p)) ||
-              beds.some(
-                (b) =>
-                  y >= b.site.entry.y && y < b.site.entry.y + 2 && x >= b.site.box.x && x < b.site.box.x + 6,
-              ));
+          const noise = noiseAt(x, y);
+          const road = roads[y]![x];
           const shop = store && contains(store.box, p);
-          const noise = ((x + 7) * 241 + y * 413 + x * y * 79) % 997;
-          const base =
-            bed?.status === 'owned'
-              ? texture(dirt)
-              : !bed && (walk || shop)
-                ? texture(shop && map.id === 'market' ? 'terrain.retail_floor' : 'terrain.stone_path')
-                : texture('terrain.grass_base', noise % 3);
-          const grass = make(chunk, base, x * 16, y * 16);
-          if (bed?.status === 'available') grass.tint = 0xffec99;
-          if (bed?.status === 'locked') grass.tint = 0xbee5bb;
-          if (!walk && !shop && !bed) {
-            if (noise % 21 === 0) make(chunk, texture('environment.flowers_white'), x * 16, y * 16);
-            if (map.id === 'farm_home' && ((x < 5 && y < 12) || (y > 4 && y < 11 && x >= 17 && x < 23)))
-              make(chunk, materials.get('wheat'), x * 16, y * 16);
+          const verge = !!(roads[y - 1]?.[x] || roads[y + 1]?.[x] || roads[y]?.[x - 1] || roads[y]?.[x + 1]);
+          const edge = x < 5 || x > map.width - 9 || y < 5 || y > map.height - 4;
+          const grove = family && (edge || (y < 12 && (x < 7 || (x >= 17 && x < 29))) || (y > 44 && x > 42));
+          const glade = map.glades.some((r) => contains(r, p));
+          if (bed?.status === 'owned') {
+            const tile = make(chunk, texture(dirt, map.id === 'farm_home' ? noise % 5 : 0), X, Y);
+            if (bed.site === first && map.id === 'farm_home') soil.push({ sprite: tile, frame: noise % 5 });
+          } else if (road) {
+            if (shop || !family)
+              make(
+                chunk,
+                texture(shop && map.id === 'market' ? 'terrain.retail_floor' : 'terrain.stone_path'),
+                X,
+                Y,
+              );
+            else {
+              make(chunk, texture('terrain.dirt_path', noise % 6), X, Y);
+              const mask =
+                Number(!roads[y - 1]?.[x]) +
+                2 * Number(!roads[y]?.[x + 1]) +
+                4 * Number(!roads[y + 1]?.[x]) +
+                8 * Number(!roads[y]?.[x - 1]);
+              if (mask) make(chunk, texture('terrain.dirt_edge', mask), X, Y);
+            }
+          } else {
+            make(chunk, texture('terrain.grass_base', noise % 4), X, Y);
+            if (family && ((x >= 17 && x < 23 && y === 10) || (x >= 2 && x <= 4 && y === 11))) {
+              make(chunk, materials.get('wheat'), X, Y + (noise % 4));
+              continue;
+            }
+            if (glade || bed?.status === 'available') continue;
+            if (bed) {
+              const dx = x - bed.site.box.x,
+                dy = y - bed.site.box.y;
+              if ((dx === 2 || dx === 3) && (dy === 2 || dy === 3)) continue;
+              if ((dx === 0 || dx === 5) && (dy === 0 || dy === 5)) continue;
+            }
             if (
-              map.id === 'farm_home' &&
-              ((y === 11 && x >= 18 && x < 27) || (x === 57 && y % 10 < 5 && Math.abs(y - 27) > 3))
-            )
-              make(chunk, materials.get('hedge'), x * 16, y * 16);
+              bed &&
+              (x === bed.site.box.x ||
+                y === bed.site.box.y ||
+                x === bed.site.box.x + 5 ||
+                y === bed.site.box.y + 5)
+            ) {
+              if (noise % 4 === 0) make(chunk, texture('environment.flowers_white', (noise >> 3) % 4), X, Y);
+              continue;
+            }
+            if ((grove || bed) && (noise >> 3) % 5 === 0)
+              make(chunk, texture('environment.bush', noise % 4), X - 4, Y);
+            else if (noise % (grove ? 3 : verge ? 5 : 11) === 0)
+              make(
+                chunk,
+                texture(noise % 5 < 2 ? 'environment.flowers_pink' : 'environment.flowers_white', noise % 4),
+                X,
+                Y,
+              );
           }
         }
       watch(chunk, { x: left * 16, y: top * 16, w: 256, h: 256 }, chunk.children.length);
@@ -141,34 +227,42 @@ export function buildScene(
     const mark = materials.get('stake');
     if (status === 'owned') {
       for (let i = 0; i < 6; i++) {
-        make(lot, materials.get('plank'), x + 16 * i, y - 4).height = 6;
-        if (i !== 2 && i !== 3) make(lot, materials.get('plank'), x + 16 * i, y + 92).height = 6;
-        for (const j of [0, 92]) make(lot, materials.get('plank'), x + j, y + 16 * i).width = 4;
+        const rail = texture('environment.fence_straight', i % 2);
+        make(lot, rail, x + 16 * i, y - 18);
+        if (i !== 2 && i !== 3) make(lot, rail, x + 16 * i, y + 75);
+        for (const j of [0, 92]) {
+          const edge = make(lot, texture('terrain.bridge_deck'), x + j, y + 16 * i);
+          edge.width = 4;
+        }
       }
       if (map.id === 'farm_home') {
         const crops = [];
-        for (let i = 0; i < (medium ? 16 : 9); i++)
+        for (let i = 0; i < nearby * nearby; i++)
           crops.push(actor(texture('crop.carrot.growth'), x, y, y + 96, site.id));
         planted.set(site.id, crops);
       }
     } else {
       for (const xx of [x, x + 80])
-        for (const yy of [y, y + 80]) {
+        for (const yy of [y + 2, y + 78]) {
           const stake = make(lot, mark, xx, yy);
-          if (!trail) stake.tint = 0x8cb797;
+          if (!trail) {
+            stake.tint = 0x94be70;
+            stake.alpha = 0.65;
+          }
         }
       if (trail) {
         for (const p of trail) {
           const dot = make(ground, materials.get('dot'), p.x * 16, p.y * 16);
+          const n = noiseAt(p.x, p.y);
+          dot.position.set(dot.x + (n % 5) - 2, dot.y + ((n >> 4) % 5) - 2);
+          dot.alpha = 0.78;
           watch(dot, { x: dot.x, y: dot.y, w: 16, h: 16 });
         }
-        const outline = lot.addChild(new Graphics());
-        outline.rect(x + 4, y + 5, 88, 86).stroke({ width: 2, color: 0xfff09a });
       }
-      const icon = make(lot, texture(trail ? 'ui.coin' : 'ui.lock'), x + 36, y + 36);
+      const icon = make(lot, texture(trail ? 'ui.coin' : 'ui.lock'), x + 36, y + 35);
       if (!trail) {
-        icon.tint = 0xc5d7bf;
-        icon.alpha = 0.8;
+        icon.alpha = 0.68;
+        icon.tint = 0xb6dbac;
       }
     }
     watch(lot, { x, y, w: 96, h: 96 }, lot.children.length);
@@ -182,8 +276,11 @@ export function buildScene(
     if (s.type === 'tree') {
       const cx = x + 8,
         cy = y + 12;
-      const trunk = actor(texture('environment.tree_oak'), cx - 24, cy - 63, cy, id);
-      const crown = make(crowns, texture('environment.tree_oak', 1), trunk.x, trunk.y);
+      const variant = 2 * ((b.x + b.y * 7) % 3);
+      const trunk = actor(texture('environment.tree_oak', variant), cx - 24, cy - 63, cy, id);
+      const crown = make(crowns, texture('environment.tree_oak', variant + 1), trunk.x, trunk.y);
+      crown.zIndex = cy;
+      crowns.sortableChildren = true;
       shadows.contact(cx, cy, 26);
       shadows.cast(trunk.texture, cx, cy);
       shadows.cast(crown.texture, cx, cy);
@@ -199,6 +296,46 @@ export function buildScene(
     if (id === 'pond') {
       for (let j = 0; j < h; j += 16)
         for (let i = 0; i < w; i += 16) make(ground, materials.get('water'), x + i, y + j);
+      continue;
+    }
+    if (family && s.type === 'fixture') {
+      if (id.startsWith('home.proc.')) {
+        const active = initial.press?.bay === id || initial.occupiedBays?.includes(id);
+        const module = actor(
+          active ? texture('machine.juicer.body') : texture('fixture.warehouse_module', (b.x + b.y) % 3),
+          x - 8,
+          y - 32,
+          y + 32,
+          id,
+        );
+        shadows.contact(x + 24, y + 32, 52);
+        shadows.cast(module.texture, x + 24, y + 32);
+        if (active) machines.push({ sprite: module, bay: id });
+      }
+      continue;
+    }
+    if (family) {
+      if (id === 'store') {
+        const front = actor(texture('building.store_t1.front'), x, y - 48, y + 16, id);
+        occluder(front);
+        shadows.contact(x + 32, y + 16, w);
+        shadows.cast(front.texture, x + 32, y + 16);
+        lamps.push([x + 8, y - 5], [x + 55, y - 5]);
+      } else {
+        const key = 'building.family_' + id;
+        const body = actor(texture(key), x, y, y + h, id);
+        const roof = make(crowns, texture(key, 1), x, y);
+        roof.zIndex = y + h;
+        occluder(roof);
+        shadows.contact(x + w / 2, y + h, w);
+        shadows.cast(body.texture, x + w / 2, y + h);
+        shadows.cast(roof.texture, x + w / 2, y + h);
+        lamps.push([x + w / 2 - 22, y + h - 36], [x + w / 2 + 21, y + h - 36]);
+        for (let k = 0; k < w; k += 16) {
+          make(ground, texture('environment.bush', (k / 16) % 4), x + k - 3, y + 12);
+          make(ground, texture('environment.fence_straight', (k / 16) % 2), x + k, y - 4);
+        }
+      }
       continue;
     }
     if (s.type === 'fixture') {
@@ -240,6 +377,7 @@ export function buildScene(
   let lastAction = initial.action?.eventId,
     started = -Infinity;
   const burst = Array.from({ length: 6 }, () => make(bodies, materials.get('carrot'), 0, 0));
+  const pending = make(bodies, texture('ui.lock'), 0, 0);
   const avatar = actor(texture('character.avatar'), 0, 0, 0, 'avatar', 1);
   const feet = shadows.contact(0, 0),
     cast = shadows.cast(avatar.texture, 0, 0);
@@ -251,11 +389,16 @@ export function buildScene(
     if (waterView) waterView.tint = ambient;
   }
   const clearLight = illuminate(root, texture, sky, medium, post, {
-    width: map.width * 4,
-    height: map.height * 4,
+    width: map.width * (high ? 8 : 4),
+    height: map.height * (high ? 8 : 4),
+    high,
+    ultra,
     lamps,
   });
-  const selection = root.addChild(new Graphics());
+  ground.label = 'terrain';
+  shadows.layer.label = 'shadow';
+  if (waterView) waterView.label = 'river';
+  const glows = root.children.filter((child) => child.label === 'glow');
   let selected: Site | undefined,
     lastSelection = '',
     lastWater = -1;
@@ -269,9 +412,27 @@ export function buildScene(
     selection.clear();
     if (!site) return;
     const { x, y, w, h } = site.box;
-    selection.rect(x * 16, y * 16, w * 16, h * 16).stroke({ color: 0x14424d, width: 5 });
-    selection.rect(x * 16, y * 16, w * 16, h * 16).stroke({ color: 0x77dfeb, width: 3 });
-    selection.circle(site.entry.x * 16 + 8, site.entry.y * 16 + 8, 6).stroke({ color: 0x77dfeb, width: 3 });
+    // The entry ring sits below actors. Corner brackets keep the harvest pose clear.
+    const l = x * 16,
+      r = l + w * 16,
+      top = y * 16,
+      bottom = top + h * 16;
+    for (const [color, width] of [
+      [0x14424d, 4],
+      [0x77dfeb, 2],
+    ] as const) {
+      for (const xx of [l, r])
+        for (const yy of [top, bottom]) {
+          selection
+            .moveTo(xx + (xx === l ? 9 : -9), yy)
+            .lineTo(xx, yy)
+            .lineTo(xx, yy + (yy === top ? 9 : -9));
+        }
+      selection.stroke({ color, width });
+    }
+    selection
+      .ellipse(site.entry.x * 16 + 8, site.entry.y * 16 + 8, 7, 3)
+      .stroke({ color: 0x77dfeb, width: 2 });
   }
   const bounds = () => ({
     x: -camera.x / camera.scale - 64,
@@ -288,6 +449,16 @@ export function buildScene(
       else culled += g.size;
     }
     const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const radius = sky === 'Night' ? 64 : 40;
+    for (const glow of glows)
+      glow.visible =
+        !cull || overlap(visible, { x: glow.x - radius, y: glow.y - radius, w: radius * 2, h: radius * 2 });
+    for (const tile of soil)
+      tile.sprite.texture = texture(projection.watered ? 'terrain.soil_wet' : 'terrain.soil_dry', tile.frame);
+    for (const { sprite, bay } of machines) {
+      const state = projection.press?.bay === bay ? projection.press.state : 'idle';
+      sprite.texture = animation('machine.juicer.body', state, motion ? Math.floor(t * 8) : 0);
+    }
     if (projection.retail) stall?.draw(projection.retail, t, motion);
     if (lastAction !== projection.action?.eventId) {
       lastAction = projection.action?.eventId;
@@ -299,6 +470,12 @@ export function buildScene(
     const harvest = fx && action === 'Harvest' && age < 0.3;
     const sow = fx && action === 'Plant' && age < 0.4;
     const origin = beds.find((b) => b.site.id in projection.crops);
+    pending.visible = !!origin && projection.crops[origin.site.id] === 'output_blocked';
+    if (pending.visible && origin) {
+      const a = anchor(origin.site);
+      pending.position.set(a.x - 12, a.y - 12);
+      pending.zIndex = (a.y + 55) * 10000;
+    }
     burst.forEach((s, i) => {
       s.visible = !!harvest && !!origin;
       if (!s.visible || !origin) return;
@@ -311,7 +488,7 @@ export function buildScene(
       s.zIndex = (a.y + 60) * 10000 + i;
       s.alpha = 1 - u * u;
     });
-    const side = camera.scale < 1 ? (medium ? 2 : 1) : medium ? 4 : 3;
+    const side = camera.scale < 1 ? (high ? 3 : medium ? 2 : 1) : nearby;
     for (const { site } of beds) {
       const crop = projection.crops[site.id];
       const list = planted.get(site.id);
@@ -330,8 +507,8 @@ export function buildScene(
         }
         live++;
         s.position.set(
-          a.x - 56 + (((k % side) + 0.5) * 96) / side,
-          a.y - 63 + ((Math.floor(k / side) + 0.5) * 96) / side,
+          Math.round(a.x - 52 + (((k % side) + 0.5) * 88) / side),
+          Math.round(a.y - 58 + ((Math.floor(k / side) + 0.5) * 84) / side),
         );
         s.zIndex = (s.y + 23) * 10000 + order.indexOf(site.id);
         if (sow) s.y -= Math.round((1 - age / 0.4) * 9);
@@ -347,13 +524,21 @@ export function buildScene(
     cast.position.set(x, y);
     avatar.texture = cast.texture = animation(
       'character.avatar',
-      (player.walking ? 'walk_' : 'idle_') + player.facing,
+      (projection.carrying ? 'carry_' : player.walking ? 'walk_' : 'idle_') + player.facing,
       player.walking ? Math.floor(t / 0.12) : Number(t % 4 > 3.75),
     );
-    if (!player.walking && (sow || (fx && action === 'Harvest' && age < 0.6)))
+    const work =
+      action === 'Harvest'
+        ? 'harvest'
+        : action === 'WaterField'
+          ? 'water'
+          : action === 'Plant'
+            ? 'plant'
+            : '';
+    if (!player.walking && fx && work && age < (work === 'plant' ? 0.4 : 0.6))
       avatar.texture = cast.texture = animation(
         'character.avatar',
-        (sow ? 'plant_' : 'harvest_') + player.facing,
+        work + '_' + player.facing,
         Math.floor(age * 10),
       );
     for (const mask of masks)
@@ -408,7 +593,12 @@ export function buildScene(
         bounds: bounds(),
         atlasBytes: bundle.bytes,
         materials: materials.bytes,
-        lights: medium ? map.width * map.height * 64 * (1 + Number(sky === 'Day') + Number(post)) : 0,
+        lights: medium
+          ? map.width *
+            map.height *
+            64 *
+            ((high ? 4 : 1) * (1 + Number(sky === 'Day')) + Number(post) * (ultra ? 4 : 1))
+          : 0,
         water: stream ? stream.width * stream.height * 4 : 0,
         opacity: masks.filter((m) => m.sprite.alpha < 1).length,
         foot: player.foot,
@@ -416,6 +606,9 @@ export function buildScene(
         walking: player.walking,
         retail: stall?.stats,
         stageIndex: projection.stageIndex,
+        machine: projection.press?.state,
+        facing: player.facing,
+        carrying: projection.carrying,
       };
     },
   };

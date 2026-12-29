@@ -112,13 +112,17 @@ export async function createPreviewRenderer(
         scene.player.walking,
         cosmetic,
         projection.stageIndex,
+        projection.watered,
+        projection.carrying,
+        projection.press?.state,
+        projection.press?.state === 'running' && !reduce.matches ? Math.floor(time / 125) : 0,
         projection.action?.eventId,
         projection.retail?.limit,
         projection.retail?.effects,
         projection.retail?.shelf,
         projection.retail?.sale?.eventId,
         projection.retail && !reduce.matches && (projection.retail.shelf || scene.animating(time / 1000))
-          ? Math.floor(time / 100)
+          ? Math.floor(time / 33)
           : 0,
         ...Object.values(projection.crops),
       ].join('/');
@@ -187,14 +191,16 @@ export async function createPreviewRenderer(
       active?.dispose();
       active = undefined;
       leave();
-      const resolution = useMedium ? 1.25 : 1;
+      const preset = useMedium ? (options.preset ?? 'Medium') : 'Low';
+      const resolution = { Low: 1, Medium: 1.25, High: 1.5, Ultra: 2 }[preset];
       resize(scene, resolution);
       app.stage.addChild(scene.root);
       canvas.removeAttribute('aria-hidden');
       canvas.setAttribute('aria-label', session.map.name + ' · Walk with WASD, interact with E');
       canvas.tabIndex = 0;
       playing = { scene, session, input: session.attach(scene, canvas), resolution };
-      canvas.dataset.preset = useMedium ? 'Medium' : 'Low';
+      canvas.dataset.preset = preset;
+      canvas.dataset.sky = options.sky;
       canvas.dataset.resources = JSON.stringify({
         leases: manager.counters,
         targets: pool.count,

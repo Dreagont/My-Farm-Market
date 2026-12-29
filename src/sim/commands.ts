@@ -1,3 +1,4 @@
+import { operate, routeJuice } from './factory';
 import { familyMap, frontier } from '../content/world';
 import { balance } from '../content/catalog';
 import { starter } from '../content/foundation';
@@ -10,6 +11,9 @@ import { advanceTo } from './scheduler';
 import type { GameState, Receipt } from './state';
 
 type Intent =
+  | { type: 'StartJuicer'; payload: { recipe: 'apple_juice' } }
+  | { type: 'ReserveJuicer'; payload: { recipe: 'apple_juice' } }
+  | { type: 'WaterField'; payload: { cycleId: string } }
   | { type: 'CancelCrop'; payload: { cycleId: string; confirmed: boolean } }
   | { type: 'Plant'; payload: { cropId: string } }
   | { type: 'Harvest' | 'CollectPending'; payload: { cycleId: string } }
@@ -34,6 +38,10 @@ export function spend(wallet: Wallet, price: bigint) {
 }
 function reduce(s: GameState, c: Command) {
   const l = s.inventory;
+  if (c.type === 'ReserveJuicer' || c.type === 'StartJuicer') {
+    if (c.payload.recipe !== 'apple_juice') throw Error('INVALID_RECIPE');
+    return operate(s, c.targetId, c.commandId, c.type === 'ReserveJuicer');
+  }
   if (c.type === 'PurchasePlot') {
     const home = s.world.maps.farm_home!;
     const { id } = parsePlotId(c.targetId);
@@ -65,6 +73,17 @@ function reduce(s: GameState, c: Command) {
   if (!field) throw Error('INVALID_TARGET');
   if (c.type === 'Plant') return plant(s, field, c.payload.cropId);
   if (field.crop.kind === 'empty' || field.crop.cycleId !== c.payload.cycleId) throw Error('STALE_STATE');
+  if (c.type === 'WaterField') {
+    const crop = field.crop;
+    if (crop.kind !== 'growing' || crop.watered) throw Error('STALE_STATE');
+    crop.watered = true;
+    crop.progressQ += crop.requiredQ / 10n;
+    if (crop.progressQ >= crop.requiredQ) {
+      const { progressQ: _progress, ...snapshot } = crop;
+      field.crop = { ...snapshot, kind: 'ripe', lootTableSnapshotId: 'clear' };
+    }
+    return 1n;
+  }
   if (c.type === 'CancelCrop') return cancelCrop(field, c.payload.confirmed);
   if (c.type === 'Harvest') return harvest(s, field);
   if (c.type !== 'CollectPending' || field.crop.kind !== 'output_blocked') throw Error('INVALID_COMMAND');
@@ -102,6 +121,7 @@ export function prepare(s: GameState, c: Command, utc: number, writer: boolean):
     const state = structuredClone(s);
     advanceTo(state, utc, 'online');
     const qty = reduce(state, c);
+    routeJuice(state);
     const receipt: Receipt = {
       commandId: id,
       receiptId: 'receipt:' + id,

@@ -1,3 +1,4 @@
+import { workPress, routeJuice } from './factory';
 import { ceilDiv } from '../core/numeric';
 import { efficiencyBps, elapsedWorkQ, utcMs } from '../core/time';
 import { count } from './inventory';
@@ -23,6 +24,7 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
     };
     for (const { crop } of fields)
       if (crop.kind === 'growing') deadline(crop.requiredQ - crop.progressQ, BigInt(rate));
+    if (s.press?.batch) deadline(s.press.batch.requiredQ - s.press.batch.progressQ, BigInt(rate));
     const onShelf = count(s.inventory, 'store.shelf');
     if (onShelf)
       deadline(service.unit * (s.stats.sold === 0n ? 1n : onShelf) - s.store.serviceQ, service.speed);
@@ -45,6 +47,8 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
         qty: snapshot.yieldSnapshot,
       });
     }
+    workPress(s, work);
+    routeJuice(s);
     settle(s, start, end, service, events);
   }
   return events;

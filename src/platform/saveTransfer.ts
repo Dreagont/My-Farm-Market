@@ -1,3 +1,5 @@
+import { familyBays, pressId } from '../content/slices/familySlice';
+import { juice } from '../content/recipes';
 import { familyMap, frontier, variantFor } from '../content/world';
 import { z } from 'zod';
 import { balance } from '../content/catalog';
@@ -47,6 +49,7 @@ const base = {
   cropId: sku,
   seedSource: z.enum(['book', 'grant', 'seed', 'coins']),
   snapshot: record({ seedLevel: uint.min(1).max(6), fieldLevel: positive }).optional(),
+  watered: z.boolean().optional(),
   yieldSnapshot: positive,
   requiredQ: positive,
 };
@@ -91,7 +94,7 @@ const home = record({
   variant: z.enum(['willow', 'orchard']).optional(),
   ownedPlotIds: z.array(id).min(1).max(family.productionCapacity),
   placements: record({ [firstPlot]: z.literal(fieldId) }),
-  serviceBayAssignments: record({ storeServiceLot: z.literal(storeId) }),
+  serviceBayAssignments: z.record(z.string(), id),
 });
 const schema = record({
   format: z.literal(format),
@@ -132,7 +135,7 @@ const schema = record({
       stacks: z
         .array(
           record({
-            sku,
+            sku: z.union([sku, z.literal('apple'), z.literal('apple_juice')]),
             qty: positive,
             place: z.enum(locations),
             owner: z.string().max(128),
@@ -141,6 +144,20 @@ const schema = record({
         )
         .max(4096),
     }),
+    press: record({
+      id: z.literal(pressId),
+      supplied: big,
+      batches: big,
+      batch: record({
+        recipe: z.literal('apple_juice'),
+        apples: positive,
+        output: positive,
+        requiredQ: positive,
+        progressQ: big,
+        operation: id,
+      }).optional(),
+      pending: id.optional(),
+    }).optional(),
     fields: z.array(record({ id: z.literal(fieldId), level: positive, rng: stream, crop })).length(1),
     store: record({
       id: z.literal(storeId),
@@ -154,7 +171,7 @@ const schema = record({
             type: z.literal('RetailSaleRecorded'),
             occurredAtUtc: utc,
             targetId: z.literal(storeId),
-            sku,
+            sku: z.union([sku, z.literal('apple'), z.literal('apple_juice')]),
             qty: positive,
             unitPrice: positive,
             multiplier: uint.positive(),
@@ -224,6 +241,7 @@ function validate(s: GameState) {
     const level = c.seedSource === 'book' ? seedLevel(s.seedBook.carrotDuplicates) : 1;
     // Earlier previews never awarded a duplicate during growth. Paid work is always level one.
     c.snapshot ??= { seedLevel: level, fieldLevel: field.level };
+    if (c.kind === 'growing' && c.watered) invariant(c.progressQ >= c.requiredQ / 10n);
     invariant(c.snapshot.fieldLevel === field.level && c.snapshot.seedLevel <= level);
     invariant(
       c.requiredQ === workAtLevel(c.snapshot.seedLevel) &&
@@ -237,13 +255,43 @@ function validate(s: GameState) {
       l.shelfCapacity === BigInt(stand.shelfCapacity),
   );
   invariant(warehouseUsed(l) <= l.capacity && count(l, 'store.shelf') <= l.shelfCapacity);
-  invariant(count(l) + s.stats.sold === s.stats.harvested);
+  invariant(count(l, undefined, starter.id) + s.stats.sold === s.stats.harvested);
+  const p = s.press,
+    bays = map.serviceBayAssignments;
+  invariant(bays.storeServiceLot === storeId && Object.keys(bays).length === (p ? 2 : 1));
+  if (p) {
+    invariant(familyBays.some((k) => bays[k] === p.id));
+    invariant(p.supplied <= 3n && count(l, undefined, 'apple') + juice.apples * p.batches === p.supplied);
+    invariant(count(l, undefined, 'apple_juice') + BigInt(!!p.batch) === p.batches);
+    invariant(count(l, 'machine.pendingOutput') === BigInt(!!p.pending));
+    const held = count(l, 'warehouse.reserved', 'apple');
+    invariant(held === 0n || (held === juice.apples && !p.batch && !p.pending));
+    const b = p.batch;
+    if (b)
+      invariant(
+        !p.pending &&
+          b.apples === juice.apples &&
+          b.output === juice.output &&
+          b.requiredQ === juice.requiredQ &&
+          b.progressQ < b.requiredQ,
+      );
+  } else invariant(count(l) === count(l, undefined, starter.id));
   const pending = count(l, 'field.pendingOutput');
   invariant((c.kind === 'output_blocked') === pending > 0n && pending <= BigInt(starter.baseYield + 1));
   invariant(new Set(s.orders.map((o) => o.id)).size === s.orders.length);
   const samples = new Set<string>();
   for (const item of l.stacks) {
     const { sample, place, owner } = item;
+    if (item.sku !== starter.id) {
+      invariant(
+        !!p &&
+          !sample &&
+          ((place === 'warehouse.free' && !owner) ||
+            (item.sku === 'apple' && place === 'warehouse.reserved' && owner === p?.id) ||
+            (item.sku === 'apple_juice' && place === 'machine.pendingOutput' && owner === p?.pending)),
+      );
+      continue;
+    }
     if (sample) {
       invariant(
         item.qty === 1n &&
@@ -326,7 +374,9 @@ function validate(s: GameState) {
         e.occurredAtUtc === r.appliedAtUtc &&
         (e.type === 'PurchasePlot'
           ? owned.includes(e.targetId)
-          : e.targetId === (e.type === 'StockShelf' ? storeId : fieldId)),
+          : e.type === 'ReserveJuicer' || e.type === 'StartJuicer'
+            ? e.targetId === p?.id && e.qty === juice.apples
+            : e.targetId === (e.type === 'StockShelf' ? storeId : fieldId)),
     );
     prev = r.revision;
   }
@@ -358,7 +408,12 @@ export function importSave(text: string): GameState {
   invariant(s.grants['grant.initial_carrot_seed'] === (s.header.sequence === 0n));
   const active = s.fields[0]!.crop;
   invariant(!('seedSource' in active) || (active.seedSource !== 'book' && !active.snapshot));
-  invariant(!s.receipts.some((r) => r.events[0]?.type === 'CancelCrop'));
+  invariant(!s.press && !('watered' in active));
+  invariant(
+    !s.receipts.some((r) =>
+      ['CancelCrop', 'WaterField', 'ReserveJuicer', 'StartJuicer'].includes(r.events[0]!.type),
+    ),
+  );
   const { carrotSeeds, galaxySeeds, ...stats } = s.stats;
   return validate({
     ...s,

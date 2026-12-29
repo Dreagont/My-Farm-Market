@@ -29,8 +29,8 @@ function rejectsLayout(name, mutate, pattern) {
 
 test('planned metadata is structurally valid without pretending assets are produced', () => {
   assert.deepEqual(validateManifest(manifest, root), []);
-  assert.equal(manifest.assets.filter(asset => asset.approvalStatus === 'approved').length, 22);
-  assert.equal(manifest.assets.filter(asset => asset.approvalStatus === 'planned').length, 226);
+  assert.equal(manifest.assets.filter(asset => asset.approvalStatus === 'approved').length, 39);
+  assert.equal(manifest.assets.filter(asset => asset.approvalStatus === 'planned').length, 215);
 });
 test('release mode rejects required assets still planned', () => {
   const errors = validateManifest(manifest, root, { release: true });

@@ -72,7 +72,9 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
             ? 'Retry saving first.'
             : m.incompatible
               ? 'Open this save in a newer version.'
-              : 'Earn more coins at the stall.';
+              : action === 'reserve'
+                ? 'Needs 3 free apples.'
+                : 'Earn more coins at the stall.';
         const hint = node('p', reason, 'reason');
         hint.id = 'why-' + action;
         b.setAttribute('aria-describedby', hint.id);
@@ -163,6 +165,28 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
         );
       if (feedback?.type === 'CancelCrop') node('p', 'Crop cleared. Replant for free.', 'feedback');
       if (p.protected) node('p', 'Protected samples: ' + number(p.protected));
+      if (feedback?.type === 'StockShelf')
+        node('p', 'Moved ' + units(feedback.qty, 'carrot') + ' to the shelf.', 'feedback');
+      if (p.press) {
+        const m = p.press;
+        node(
+          'p',
+          'Juicer · ' +
+            m.state +
+            ' · ' +
+            number(m.apples) +
+            ' apples · ' +
+            number(m.reserved) +
+            ' held · ' +
+            number(m.juice) +
+            ' juice',
+          'book',
+        );
+        if (m.state === 'running') node('p', units(m.remaining, 'second') + ' left');
+        else if (m.state === 'blocked') node('p', 'Make room for 1 juice by stocking carrots.');
+        else if (m.reserved) button('Start Juicer', 'start', write);
+        else button('Reserve 3 apples', 'reserve', write && m.apples >= 3n);
+      }
       if (p.kind === 'empty')
         button(
           'Plant carrots · ' + (p.price ? units(p.price, 'coin') : 'Free'),
@@ -181,6 +205,8 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
         meter.max = 5;
         meter.value = p.stageIndex + 1;
         panel.append(meter);
+        if (!p.watered) button('Water · +10%', 'water', write, true);
+        else node('p', 'Watered this cycle', 'feedback');
       }
       if (p.kind === 'ripe') node('p', 'Ready to harvest', 'feedback').setAttribute('role', 'status');
       if (p.kind === 'ripe') button('Harvest', 'harvest', write, true);

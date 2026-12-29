@@ -44,7 +44,7 @@ export function createBootScreen(root: HTMLElement, buildId: string, onRetry: ()
           <details><summary>River study · Display settings</summary>
             <div class="study-controls">
               <label>Light<select id="sky"><option>Day</option><option>Dusk</option><option>Night</option><option>Dawn</option><option>Rain</option></select></label>
-              <label>Graphics<select id="quality"><option>Medium</option><option>Low</option></select></label>
+              <label>Graphics<select id="quality"><option>Medium</option><option>Low</option><option>High</option><option>Ultra</option></select></label>
               <label>Material sample<select id="surface"><option value="map.home">Garden</option><option value="map.market">Shop floor</option><option value="map.ranch">Pasture</option></select></label>
               <label>Bloom<select id="bloom"><option>On</option><option>Off</option></select></label>
               <label>Zoom<select id="zoom"><option>0.5</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
@@ -84,8 +84,12 @@ export function createBootScreen(root: HTMLElement, buildId: string, onRetry: ()
 
   return {
     canvasHost,
-    setLoading(message) { setPhase('loading', 'Getting ready…', message); },
-    setReady() { setPhase('ready', 'Ready', 'Graphics loaded.'); },
+    setLoading(message) {
+      setPhase('loading', 'Getting ready…', message);
+    },
+    setReady() {
+      setPhase('ready', 'Ready', 'Graphics loaded.');
+    },
     setError(message) {
       setPhase('error', releaseEntry ? 'Could not open game' : 'Could not open preview', message);
       retry.focus({ preventScroll: true });

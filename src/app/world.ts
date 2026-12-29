@@ -1,3 +1,5 @@
+import { FeedbackAudio } from '../platform/audio/FeedbackAudio';
+import { feedback } from '../view/feedback/receipts';
 import { preferencePrefix } from '../ui/profileScope';
 import { district, frontier, mapsAt, type Site } from '../content/world';
 import type { MapId } from '../core/identity';
@@ -14,11 +16,30 @@ export function mapSession(
   shell: HTMLElement,
   profile: () => Play,
   id: MapId,
-  change: (id: MapId, quality?: boolean) => void,
-  medium: boolean,
+  change: (id: MapId, quality?: string) => void,
+  preset: string,
+  sky: string,
 ): Session {
   const p = profile().farm;
-  const presentation = { limit: (medium ? 16 : 8) as 0 | 8 | 16, effects: true };
+  const presentation = { limit: (preset === 'Low' ? 8 : 16) as 0 | 8 | 16, effects: true, muted: true };
+  const prefs = preferencePrefix + 'feedback';
+  try {
+    const saved = JSON.parse(localStorage.getItem(prefs) ?? 'null');
+    if (saved) {
+      if ([0, 8, 16].includes(saved.limit)) presentation.limit = saved.limit;
+      presentation.effects = saved.effects !== false;
+      presentation.muted = saved.muted !== false;
+    }
+  } catch {
+    /* session defaults */
+  }
+  const persist = () => {
+    try {
+      localStorage.setItem(prefs, JSON.stringify(presentation));
+    } catch {
+      /* session only */
+    }
+  };
   const map = district(p.stage, id, p.variant, p.tier);
   const key = preferencePrefix + 'mapViews.' + p.saveId + '.' + id;
   return {
@@ -33,6 +54,9 @@ export function mapSession(
           sale: latest.sale,
         },
         action: latest.lastAction,
+        press: latest.press,
+        watered: latest.watered,
+        carrying: latest.available > 0n,
         stageIndex: latest.stageIndex,
         owned: latest.owned,
         crops: { [latest.fieldPlot]: latest.kind },
@@ -40,18 +64,30 @@ export function mapSession(
     },
     attach(scene, canvas) {
       const { camera, player } = scene;
+      const audio = new FeedbackAudio();
+      const rewards = feedback(shell, scene, p, (type) => {
+        if (!presentation.muted) audio.play(type);
+      });
       const ui = hud(
         shell,
         map,
         () => profile().farm,
         act,
-        () => medium,
+        preset,
+        sky,
+        persist,
         () => profile().write,
         (quantity) => profile().send('quantity', quantity),
         presentation,
       );
       const events = new AbortController(),
         options = { signal: events.signal };
+      const gesture = () => {
+        if (!presentation.muted) audio.unlock();
+        else audio.stop();
+      };
+      shell.addEventListener('click', gesture, options);
+      shell.addEventListener('keydown', gesture, options);
       let active = true,
         lastSaved = '',
         saveTime = 0;
@@ -89,7 +125,7 @@ export function mapSession(
         }
       }
       function restore() {
-        camera.restoreDetail(player.foot, true);
+        camera.restoreDetail({ x: player.foot.x, y: 195 });
         try {
           const data = JSON.parse(localStorage.getItem(key) ?? 'null') as
             (Snapshot & { position?: { x: number; y: number } }) | null;
@@ -107,9 +143,12 @@ export function mapSession(
         const { farm: f, write } = profile();
         if (!write || f.saveId !== p.saveId) return;
         if (siteId === f.fieldPlot) {
-          const action = { empty: 'plant', ripe: 'harvest', growing: 'inspect', output_blocked: 'pending' }[
-            f.kind
-          ];
+          const action = {
+            empty: 'plant',
+            ripe: 'harvest',
+            growing: f.watered ? 'inspect' : 'water',
+            output_blocked: 'pending',
+          }[f.kind];
           return { entity: f.fieldId, cycle: f.cycleId, quantity: '1', action };
         }
         if (siteId === 'store' && f.stock)
@@ -148,6 +187,7 @@ export function mapSession(
           resolve,
           (intent) => {
             if (!active) return;
+            player.facing = 'up';
             if (intent.action === 'inventory') ui.inventory();
             else if (intent.action !== 'inspect') profile().send(intent.action, JSON.stringify(intent));
             ui.select(site);
@@ -158,7 +198,7 @@ export function mapSession(
       function act(action: HudAction, value?: string) {
         if (!active) return;
         if (action === 'quality') {
-          change(id, true);
+          change(id, value);
           return;
         }
         if (action === 'map') {
@@ -257,7 +297,8 @@ export function mapSession(
         step(ms) {
           if (!active) return;
           const f = profile().farm;
-          const state = [f.kind, f.stock, f.plots, f.shelf].join('/');
+          rewards.update(f, presentation.effects);
+          const state = [f.kind, f.watered, f.stock, f.plots, f.shelf].join('/');
           if (previous !== state) {
             select(scene.selection);
             previous = state;
@@ -278,6 +319,8 @@ export function mapSession(
           active = false;
           cancel();
           events.abort();
+          audio.dispose();
+          rewards.dispose();
           keys.dispose();
           mouse.dispose();
           ui.dispose();

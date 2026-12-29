@@ -121,15 +121,22 @@ export class Materials {
       paint('ffe374', 3, 2, 10, 6);
       paint('fffaac', 4, 2, 8, 2);
     } else if (name === 'dot') {
-      paint('845632', 4, 5, 8, 7);
-      paint('fff195', 5, 4, 6, 6);
-      paint('ffffff', 6, 5, 3, 2);
+      paint('ad7549', 4, 8, 8, 3);
+      paint('c49566', 3, 6, 10, 3);
+      paint('edd09a', 4, 5, 8, 4);
+      paint('fff0bd', 5, 5, 5, 1);
+      paint('dab67e', 9, 8, 3, 1);
     } else if (name === 'wheat') {
-      for (let x = 1; x < 15; x += 3) {
-        const y = (x * 7) % 5;
-        paint('855c22', x, y + 3, 2, 12 - y);
-        paint('ffc241', x - 1, y + 1, 3, 7);
-        paint('ffed8c', x, y, 1, 12);
+      for (const x of [2, 8, 13]) {
+        const y = (x * 7) % 4;
+        paint('94612e', x, y + 2, 2, 14 - y);
+        paint('ffd059', x, y, 1, 15 - y);
+        for (let k = 0; k < 4; k++) {
+          const dx = x + (k % 2 ? 1 : -2);
+          paint('ba7425', dx, y + k * 2 + 2, 2, 3);
+          paint('ffbf34', dx, y + k * 2 + 1, 2, 2);
+          paint('fff095', dx, y + k * 2, 1, 2);
+        }
       }
     } else if (name === 'water') {
       paint('218ca7', 0, 0, width, 16);

@@ -130,7 +130,11 @@ export class SaveCoordinator {
     if (now > s.header.simulatedThroughUtc) {
       const draft = structuredClone(s);
       advanceTo(draft, now, mode);
-      if (draft.stats.sold !== sold) {
+      if (
+        draft.stats.sold !== sold ||
+        (s.press?.batch && !draft.press?.batch) ||
+        (s.press?.pending && !draft.press?.pending)
+      ) {
         draft.header.revision++;
         await this.persist(draft);
         return;

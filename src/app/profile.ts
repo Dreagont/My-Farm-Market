@@ -2,6 +2,7 @@ import { releaseEntry } from '../ui/profileScope';
 import { units } from '../ui/components/controls';
 import { anchor } from '../core/clock';
 import type { Words } from '../core/rng';
+import { pressId } from '../content/slices/familySlice';
 import type { Play } from './world';
 import type { Intent } from '../view/world/InteractionController';
 import { starter } from '../content/foundation';
@@ -51,7 +52,7 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
       preview: preview ? summary(importSave(preview)) : undefined,
       screen,
       compact: disk.compact,
-      message: host.dirty ? 'Saving…' : message,
+      message: host.dirty ? 'Autosave active' : message,
       warning: warning || loaded.current.error || '',
     });
     project(screen === 'play' && p ? { farm: p, write: host.writer && !host.blocked, send } : undefined);
@@ -130,6 +131,18 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
     switch (action) {
       case 'plant':
         c = { ...common, type: 'Plant', payload: { cropId: starter.id } };
+        break;
+      case 'reserve':
+      case 'start':
+        c = {
+          ...common,
+          targetId: pressId,
+          type: action === 'reserve' ? 'ReserveJuicer' : 'StartJuicer',
+          payload: { recipe: 'apple_juice' },
+        };
+        break;
+      case 'water':
+        c = { ...common, type: 'WaterField', payload: { cycleId: p.cycleId } };
         break;
       case 'harvest':
       case 'pending':

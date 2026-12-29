@@ -1,3 +1,4 @@
+import type { pressView } from '../../sim/factory';
 import type { Demand } from '../customers/queue';
 import { frontier, type District, type Site } from '../../content/world';
 import { route, type Grid } from '../navigation/route';
@@ -6,6 +7,10 @@ import type { Crop } from '../renderer/WorldPipeline';
 export interface Projection {
   retail?: Demand;
   stageIndex?: number;
+  press?: ReturnType<typeof pressView>;
+  watered?: boolean;
+  carrying?: boolean;
+  occupiedBays?: readonly string[];
   action?: { eventId: string; type: string } | undefined;
   owned: readonly string[];
   crops: Readonly<Record<string, Crop>>;

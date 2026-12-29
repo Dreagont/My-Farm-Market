@@ -1,0 +1,105 @@
+{
+  "buildId": "0.1.0-6b46c3077d57",
+  "seed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "fx": "per case",
+  "results": [
+    {
+      "preset": "Low",
+      "muted": true,
+      "reduced": true,
+      "effects": false,
+      "harvest": "4",
+      "matchedHeadless": true,
+      "limit": 0,
+      "observed": {
+        "phase": "idle",
+        "basket": "",
+        "paid": "",
+        "visible": 0,
+        "limit": 0
+      },
+      "coins": "160",
+      "sold": "4",
+      "receipts": [
+        "retail:1",
+        "retail:2",
+        "retail:3",
+        "retail:4"
+      ],
+      "stockUtc": 1798554002423,
+      "paidUtc": [
+        1798554005863,
+        1798554010863,
+        1798554015863,
+        1798554020863
+      ]
+    },
+    {
+      "preset": "Medium",
+      "muted": false,
+      "reduced": false,
+      "effects": true,
+      "harvest": "4",
+      "matchedHeadless": true,
+      "limit": 8,
+      "observed": {
+        "phase": "enter",
+        "basket": "",
+        "paid": "",
+        "visible": 4,
+        "limit": 8
+      },
+      "coins": "160",
+      "sold": "4",
+      "receipts": [
+        "retail:1",
+        "retail:2",
+        "retail:3",
+        "retail:4"
+      ],
+      "stockUtc": 1798554022388,
+      "paidUtc": [
+        1798554027019,
+        1798554032019,
+        1798554037019,
+        1798554042019
+      ]
+    },
+    {
+      "preset": "Ultra",
+      "muted": false,
+      "reduced": false,
+      "effects": true,
+      "harvest": "4",
+      "matchedHeadless": true,
+      "limit": 16,
+      "observed": {
+        "phase": "enter",
+        "basket": "",
+        "paid": "",
+        "visible": 4,
+        "limit": 16
+      },
+      "coins": "160",
+      "sold": "4",
+      "receipts": [
+        "retail:1",
+        "retail:2",
+        "retail:3",
+        "retail:4"
+      ],
+      "stockUtc": 1798554043680,
+      "paidUtc": [
+        1798554048300,
+        1798554053300,
+        1798554058300,
+        1798554063300
+      ]
+    }
+  ]
+}

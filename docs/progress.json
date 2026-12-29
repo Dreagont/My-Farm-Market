@@ -1,44 +1,45 @@
 {
   "checkpoint": {
-    "phase": "P03",
-    "task": "P03.13",
-    "identity": "P03 published preview on main. One writer, self-review.",
-    "build": "0.1.0-199fe0742c63",
+    "phase": "P16",
+    "task": "P16.11",
+    "identity": "Local PC development candidate, one writer. Independent visual decision pending.",
+    "build": "0.1.0-6b46c3077d57",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
-    "schema": "Preview schema 1, layout v2. Legacy data binds on read and persists on write.",
+    "schema": "Preview schema 1 and layout v2. Optional press and watered state. Root unchanged.",
     "changed": [
+      "art/",
+      "references/assets/",
+      "public/assets/",
       "src/",
       "tests/",
+      "tools/assets/",
       "tools/qa/",
       "docs/",
-      "README.md",
-      "CHANGELOG.md",
-      ".github/workflows/deploy.yml"
+      "package.json"
     ],
     "decisions": [
-      "D311-A permanent rights, free replant. Preserve paid work and stable v2 layouts.",
-      "P03-A/B/C freeze level, project paid receipts and rehearse promotion in isolation."
+      "P16-A Keep the 16 px world and existing simulation. Native detail follows committed outcomes.",
+      "P16-B Only an isolated import supplies an installed machine and apples. Preserve zero-cost permanent Carrot.",
+      "P16-C Hold root, release promotion and further content until independent acceptance."
     ],
     "results": [
-      "39.725 s New Farm to one 40-coin receipt including Inventory and resize. Three stocked, two remain.",
-      "CF-P03.13 empty release, cancel, import, backup, demo and rollback passed.",
-      "CI 52526281508 and Pages 52527441238 passed for 0.1.0-199fe0742c63.",
-      "Published e2cf827db340522dbd6aaab5b15b3130168e36b6 via CI 52532668449, web artifact 18148574079, Pages 52533841341. Profile, world, checkout and reload passed on 0.1.0-199fe0742c63."
+      "Fresh save harvested four at zero and sold four for 160. A 150-coin plot left 10.",
+      "90 runtime, 37 browser and 79 documentation tests passed. Production build, lint, content, atlas repack and negative checks passed.",
+      "RTX 5070 Ti Laptop gameplay p95 7.5 ms over 60.5 seconds, corrected High and Ultra density traces 7.1 and 7.3 ms."
     ],
     "defects": [
-      "SwiftShader frame times above target. Independent visual and device review due at P16."
+      "One 97.4 ms gameplay interval. Repeated bench silhouettes, small press cues, coin scale and wide-to-compact camera framing need review."
     ],
-    "remaining": "Hardware and independent visual acceptance at P16. Root remains the legacy demo.",
-    "next": "P16 per graph. Stop after P03. No cutover before P16.12.",
+    "remaining": "Review both references, full captures and CF-P16.11. No independent approval, root change or live verification for this candidate.",
+    "next": "P16.11 independent visual review. Correct any findings here. P16.12 requires acceptance and a full root CI, Pages and live save-isolation check.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
-      "docs/evidence/OWNER_311.md",
-      "docs/gameplay/SEED_CHESTS.md",
-      "docs/economy/ECONOMY_MODEL_REPORT.md",
-      "docs/design/WORLD_DESIGN.md",
-      "docs/phases/P03/OVERVIEW.md",
-      "docs/evidence/P03_LOOP.md"
+      "docs/design/VISUAL_VERTICAL_SLICE.md",
+      "docs/phases/P16/OVERVIEW.md",
+      "docs/phases/P16/TEST_PLAN.md",
+      "docs/evidence/P16/REVIEW.md",
+      "docs/release.md"
     ]
   },
   "phases": {
@@ -273,7 +274,7 @@
       }
     },
     "P16": {
-      "status": "PLANNED"
+      "status": "IN_PROGRESS"
     },
     "P17": {
       "status": "PLANNED"
@@ -2155,37 +2156,247 @@
       }
     },
     "P16.01": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-6b46c3077d57",
+        "utc": "2026-12-29T14:28:59.244Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P16/REVIEW.md",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/orchard-wide-fit.png",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/manifest.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/play.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/parity.json"
+        ],
+        "intent": "Keep the Family slice on real entities and authored land.",
+        "result": "Both layouts, a real fresh loop and separate legal machine fixture use one registry.",
+        "checks": "CF-P16.01 Headless save construction, P16 factory and F57 access tests keep entities without graphics.",
+        "counterfactual": "Headless save construction, P16 factory and F57 access tests keep entities without graphics.",
+        "regression": "90 runtime tests, 37 browser tests including English, legacy imports, zoom, recovery and ownership. See Family review for coverage.",
+        "save": "Preview schema 1, layout v2. Optional machine state and watering metadata. Existing inventories, receipts and starter rights retained.",
+        "visual": "inspected",
+        "observations": "At 1920x1080 Fit the west pumpkin, stall, bridge and empty central glade are distinct."
+      }
     },
     "P16.02": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-6b46c3077d57",
+        "utc": "2026-12-29T14:28:59.245Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P16/REVIEW.md",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/steps.png",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/manifest.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/play.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/parity.json"
+        ],
+        "intent": "Drive four directions and work poses from input and accepted actions.",
+        "result": "Click, keyboard and endpoint interaction drove planting, watering, harvesting and carry.",
+        "checks": "CF-P16.02 The parity replay interrupts work with movement. The carried goods persist with effects disabled.",
+        "counterfactual": "The parity replay interrupts work with movement. The carried goods persist with effects disabled.",
+        "regression": "90 runtime tests, 37 browser tests including English, legacy imports, zoom, recovery and ownership. See Family review for coverage.",
+        "save": "Preview schema 1, layout v2. Optional machine state and watering metadata. Existing inventories, receipts and starter rights retained.",
+        "visual": "inspected",
+        "observations": "At 1366x768 the field brackets leave the farmer visible. The left-facing carry frame contains the crate."
+      }
     },
     "P16.03": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-6b46c3077d57",
+        "utc": "2026-12-29T14:28:59.245Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P16/REVIEW.md",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/market-motion.png",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/manifest.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/play.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/parity.json"
+        ],
+        "intent": "Show only committed retail payment.",
+        "result": "One unit left the shelf for 40 coins, with a visible departure. Four sales netted 160.",
+        "checks": "CF-P16.03 Empty service periods yield no sales. Browser pools of 0, 8 and 16 match headless replay.",
+        "counterfactual": "Empty service periods yield no sales. Browser pools of 0, 8 and 16 match headless replay.",
+        "regression": "90 runtime tests, 37 browser tests including English, legacy imports, zoom, recovery and ownership. See Family review for coverage.",
+        "save": "Preview schema 1, layout v2. Optional machine state and watering metadata. Existing inventories, receipts and starter rights retained.",
+        "visual": "inspected",
+        "observations": "At 1024x768 the red-hatted shopper walks to the till, earns a receipt for the farm and leaves carrying a basket."
+      }
     },
     "P16.04": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-6b46c3077d57",
+        "utc": "2026-12-29T14:28:59.245Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P16/REVIEW.md",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/field-cycle.png",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/manifest.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/play.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/parity.json"
+        ],
+        "intent": "Distinguish carrot stages using real cycle progress.",
+        "result": "Unwatered work completes at 15000 ms. Optional watering adds 10 percent once. Replant remains free.",
+        "checks": "CF-P16.04 Effects off and on each harvested four from the same cycle in separate imports. Tests cover late and duplicate requests.",
+        "counterfactual": "Effects off and on each harvested four from the same cycle in separate imports. Tests cover late and duplicate requests.",
+        "regression": "90 runtime tests, 37 browser tests including English, legacy imports, zoom, recovery and ownership. See Family review for coverage.",
+        "save": "Preview schema 1, layout v2. Optional machine state and watering metadata. Existing inventories, receipts and starter rights retained.",
+        "visual": "inspected",
+        "observations": "At 1366x768 the mounds, wet furrows, early greens, emerging roots and ready orange roots differ before clearing."
+      }
     },
     "P16.05": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-6b46c3077d57",
+        "utc": "2026-12-29T14:28:59.245Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P16/REVIEW.md",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/bridge-motion.png",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/manifest.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/play.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/parity.json"
+        ],
+        "intent": "Keep the shore, paths and foliage aligned to navigation.",
+        "result": "Real route to the opposite bank and unchanged oak occlusion test passed.",
+        "checks": "CF-P16.05 Sealing the deck makes 62,28 unreachable in both variants.",
+        "counterfactual": "Sealing the deck makes 62,28 unreachable in both variants.",
+        "regression": "90 runtime tests, 37 browser tests including English, legacy imports, zoom, recovery and ownership. See Family review for coverage.",
+        "save": "Preview schema 1, layout v2. Optional machine state and watering metadata. Existing inventories, receipts and starter rights retained.",
+        "visual": "inspected",
+        "observations": "In 1920x1080 frames the farmer reaches the deck between lanterns. Glints move within blue banks and the bridge leaves a dark downstream edge."
+      }
     },
     "P16.06": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-6b46c3077d57",
+        "utc": "2026-12-29T14:28:59.245Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P16/REVIEW.md",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/press-motion.png",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/manifest.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/play.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/parity.json"
+        ],
+        "intent": "Conserve real inputs and output through one Juicer cycle.",
+        "result": "Three reserved apples consumed once at start. Running state resumes. The frozen recipe gives one juice.",
+        "checks": "CF-P16.06 Two reloads with full storage preserve one pending output. A single freed slot accepts it once.",
+        "counterfactual": "Two reloads with full storage preserve one pending output. A single freed slot accepts it once.",
+        "regression": "90 runtime tests, 37 browser tests including English, legacy imports, zoom, recovery and ownership. See Family review for coverage.",
+        "save": "Preview schema 1, layout v2. Optional machine state and watering metadata. Existing inventories, receipts and starter rights retained.",
+        "visual": "inspected",
+        "observations": "At 1366x768 the machine changes between running lights, juice jar and blocked marker. The panel identifies available and held amounts."
+      }
     },
     "P16.07": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-6b46c3077d57",
+        "utc": "2026-12-29T14:28:59.245Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P16/REVIEW.md",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/compact.png",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/manifest.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/play.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/parity.json"
+        ],
+        "intent": "Make the opening loop usable with mouse and keyboard in English.",
+        "result": "Fit, E, inventory, stock, expansion, reload, resizing, error and keyboard cases passed.",
+        "checks": "CF-P16.07 The 149-coin fixture disabled the 150-coin action. The handler returned NOT_ENOUGH_MONEY without mutation.",
+        "counterfactual": "The 149-coin fixture disabled the 150-coin action. The handler returned NOT_ENOUGH_MONEY without mutation.",
+        "regression": "90 runtime tests, 37 browser tests including English, legacy imports, zoom, recovery and ownership. See Family review for coverage.",
+        "save": "Preview schema 1, layout v2. Optional machine state and watering metadata. Existing inventories, receipts and starter rights retained.",
+        "visual": "inspected",
+        "observations": "At 1024x768 inventory shows the amount, exact stock, gold transfer button and a separate Close button."
+      }
     },
     "P16.08": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-6b46c3077d57",
+        "utc": "2026-12-29T14:28:59.245Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P16/REVIEW.md",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/checkout.png",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/manifest.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/play.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/parity.json"
+        ],
+        "intent": "Tie sound and effects to durable outcomes.",
+        "result": "The same ripe cycle through four sales yielded 160 coins with and without feedback.",
+        "checks": "CF-P16.08 Muted reduced motion and zero customers matched full motion and audio enabled browser saves against headless replay.",
+        "counterfactual": "Muted reduced motion and zero customers matched full motion and audio enabled browser saves against headless replay.",
+        "regression": "90 runtime tests, 37 browser tests including English, legacy imports, zoom, recovery and ownership. See Family review for coverage.",
+        "save": "Preview schema 1, layout v2. Optional machine state and watering metadata. Existing inventories, receipts and starter rights retained.",
+        "visual": "inspected",
+        "observations": "At 1024x768 checkout the floating 40 and first receipt agree. Three highlighted shelf slots remain."
+      }
     },
     "P16.09": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-6b46c3077d57",
+        "utc": "2026-12-29T14:28:59.245Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P16/REVIEW.md",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/device/layer-final.png",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/manifest.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/play.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/parity.json"
+        ],
+        "intent": "Keep local light, shadow, water and bloom independent of gameplay.",
+        "result": "Real WebGL rendering used physical NVIDIA hardware. The corrected High and Ultra density projections measured p95 7.1 and 7.3 ms.",
+        "checks": "CF-P16.09 Low and Ultra compared to the same headless schedule. Separate masks and the High culling equality check passed.",
+        "counterfactual": "Low and Ultra compared to the same headless schedule. Separate masks and the High culling equality check passed.",
+        "regression": "90 runtime tests, 37 browser tests including English, legacy imports, zoom, recovery and ownership. See Family review for coverage.",
+        "save": "Preview schema 1, layout v2. Optional machine state and watering metadata. Existing inventories, receipts and starter rights retained.",
+        "visual": "inspected",
+        "observations": "At 1366x768 High the amber lamp and canopy silhouettes remain localized, with crisp carrot rows and a cool verge."
+      }
     },
     "P16.10": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-6b46c3077d57",
+        "utc": "2026-12-29T14:28:59.245Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P16/REVIEW.md",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/blocked.png",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/manifest.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/play.json",
+          "docs/evidence/P16/0.1.0-6b46c3077d57/parity.json"
+        ],
+        "intent": "Preserve authoritative work and receipts across interrupted saves.",
+        "result": "Production IDB retained growth, sales, imports, backup identity and pending output.",
+        "checks": "CF-P16.10 A forced abort before sale and lease loss after commit reopen to whole states. Two browser reloads preserve exactly one pending juice while storage is full.",
+        "counterfactual": "A forced abort before sale and lease loss after commit reopen to whole states. Two browser reloads preserve exactly one pending juice while storage is full.",
+        "regression": "90 runtime tests, 37 browser tests including English, legacy imports, zoom, recovery and ownership. See Family review for coverage.",
+        "save": "Preview schema 1, layout v2. Optional machine state and watering metadata. Existing inventories, receipts and starter rights retained.",
+        "visual": "inspected",
+        "observations": "The 1366x768 blocked view shows 400 of 400 with the stock action available. The ready view shows one juice."
+      }
     },
     "P16.11": {
-      "status": "PLANNED"
+      "status": "IN_REVIEW"
     },
     "P16.12": {
       "status": "PLANNED"

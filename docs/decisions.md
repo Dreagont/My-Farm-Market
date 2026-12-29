@@ -106,3 +106,9 @@ Schema 1 uses a separate my-farm-market-preview database. The release name remai
 ## Publication evidence · 2026-12-29
 
 - **QA-A** Keep the full runtime and live gate on every uncertain or build-affecting change. Reuse its verified artifact only for a [bounded publication receipt](release.md#evidence-only-publication-closure). Preserve the original build, prior evidence and tag history. No gameplay task credit for tooling.
+
+## P16 · Family Farm review candidate · 2026-12-29
+
+- **P16-A** Keep the existing 16 px layout, endpoint routes and preview save owner. Author original sheets and terrain edges in art/source/family.mjs. Atlas frames, visual density, sound and animation project the same authoritative state. Watering adds a single tenth of frozen crop work.
+- **P16-B** A fixture import supplies an installed Juicer and a finite apple allocation. Reserve a whole batch and consume only on start. The scheduler processes its frozen recipe and retries one pending output when space returns. New Farm keeps the permanent starter and receives no machine or apples.
+- **P16-C** Hold promotion for [independent review](evidence/P16/REVIEW.md). Keep full CI, Pages, root and preview smoke, explicit import and database isolation for any accepted root change.

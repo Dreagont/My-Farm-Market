@@ -11,6 +11,7 @@ export interface Study {
   sky: Sky;
   surface: Surface;
   medium: boolean;
+  preset?: 'Low' | 'Medium' | 'High' | 'Ultra';
   post: boolean;
 }
 export type Crop = 'empty' | 'growing' | 'ripe' | 'output_blocked' | 'study';

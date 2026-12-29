@@ -24,7 +24,7 @@
     "test:e2e": "playwright test",
     "test:negative": "node tools/qa/negative-gates.mjs",
     "verify": "npm run typecheck && npm run lint && npm test && npm run test:content && npm run docs:check && npm run build && npm run test:e2e",
-    "art:export": "node --import tsx tools/assets/export.mjs",
+    "art:export": "node --import tsx tools/assets/export-family.mjs",
     "art:pack": "node --import tsx tools/assets/pack-atlases.ts",
     "art:check": "npm run art:pack -- --check && npm run art:pack -- --test-repack",
     "prebuild": "node --import tsx tools/validate-content.ts && npm run art:check"

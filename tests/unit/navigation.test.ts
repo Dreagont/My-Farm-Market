@@ -163,3 +163,28 @@ it('CF-P02.11 hit stays on the stall with roof solid or faded', () => {
     expect(hit(d, p)?.id).toBe('store');
   }
 });
+
+it('CF-P16.05 sealing the deck severs the only east crossing in both Family variants', () => {
+  for (const variant of ['willow', 'orchard'] as const) {
+    const d = district('family', 'farm_home', variant);
+    const east = { x: 62, y: 28 };
+    expect(route(walkGrid(d), d.spawn, east)?.at(-1)).toEqual(east);
+    d.blocks.push(d.bridge!);
+    expect(route(walkGrid(d), d.spawn, east)).toBeNull();
+  }
+});
+
+it('CF-P16.07 the first plot quote rejects a one coin shortfall without granting the plot', () => {
+  const s = F00_NEW();
+  s.wallet.coins = s.wallet.lifetimeGiftCoins = 149n;
+  const before = structuredClone(s);
+  const result = prepare(s, {
+    type: 'PurchasePlot',
+    targetId: 'plot:farm_home:0:1',
+    expectedRevision: '0',
+    commandId: 'too-soon',
+    payload: { price: '150' },
+  }, 0, true);
+  expect(result).toMatchObject({ ok: false, code: 'NOT_ENOUGH_MONEY' });
+  expect(s).toEqual(before);
+});
