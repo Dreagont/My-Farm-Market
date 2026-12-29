@@ -303,10 +303,10 @@ test('UI-03 · focused text and number fields own repeated keys in the active wo
   const c = canvas(p);
   const before = await state(p);
   await button(p, 'Inventory').click();
-  // The starter inventory has no quantity editor. Inject only the two native controls
-  // into its real modal to test keyboard isolation before later quantity UI exists.
+  // Exercise the real quantity editor. Only the text box needs a fixture.
   for (const type of ['text', 'number']) {
-    await p.locator('.panel-body').evaluate((node, t) => {
+    if (type === 'number') await p.getByRole('spinbutton').focus();
+    else await p.locator('.panel-body').evaluate((node, t) => {
       const input = document.createElement('input');
       input.type = t;
       node.append(input);

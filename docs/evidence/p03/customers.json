@@ -1,0 +1,87 @@
+{
+  "buildId": "0.1.0-199fe0742c63",
+  "seed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "fx": false,
+  "results": [
+    {
+      "limit": 0,
+      "observed": {
+        "phase": "idle",
+        "basket": "",
+        "paid": "",
+        "visible": 0,
+        "limit": 0
+      },
+      "coins": "160",
+      "sold": "4",
+      "receipts": [
+        "retail:1",
+        "retail:2",
+        "retail:3",
+        "retail:4"
+      ],
+      "stockUtc": 1798548875815,
+      "paidUtc": [
+        1798548879790,
+        1798548884790,
+        1798548889790,
+        1798548894790
+      ]
+    },
+    {
+      "limit": 8,
+      "observed": {
+        "phase": "walk",
+        "basket": "",
+        "paid": "",
+        "visible": 4,
+        "limit": 8
+      },
+      "coins": "160",
+      "sold": "4",
+      "receipts": [
+        "retail:1",
+        "retail:2",
+        "retail:3",
+        "retail:4"
+      ],
+      "stockUtc": 1798548916703,
+      "paidUtc": [
+        1798548917669,
+        1798548922669,
+        1798548927669,
+        1798548932669
+      ]
+    },
+    {
+      "limit": 16,
+      "observed": {
+        "phase": "wait",
+        "basket": "",
+        "paid": "",
+        "visible": 4,
+        "limit": 16
+      },
+      "coins": "160",
+      "sold": "4",
+      "receipts": [
+        "retail:1",
+        "retail:2",
+        "retail:3",
+        "retail:4"
+      ],
+      "stockUtc": 1798548948227,
+      "paidUtc": [
+        1798548948344,
+        1798548953344,
+        1798548958344,
+        1798548963344
+      ]
+    }
+  ]
+}
