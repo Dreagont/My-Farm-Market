@@ -1,9 +1,9 @@
 {
   "checkpoint": {
     "phase": "P15",
-    "task": "P15.01",
-    "identity": "P15 on codex/p15-render-foundation from 98af418. Technical study and profile flows under integrated review.",
-    "build": "0.1.0-e51ad94b19e1",
+    "task": "P15.11",
+    "identity": "P15 on codex/p15-render-foundation from 98af418. Runtime f0f82bb. Lifecycle and technical scene review in progress.",
+    "build": "0.1.0-dbff9d9eb6ed",
     "content": "3.0.0 / WEB_BALANCE_V3",
     "schema": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
     "changed": [
@@ -20,23 +20,25 @@
       "playwright.config.ts"
     ],
     "decisions": [
-      "One committed crop projection from the P01 coordinator. Material samples only. WebGL Medium and Low, device-local quality selection."
+      "Editable native sprites with digest-bound review. Low and Medium render a river study at the preview entry.",
+      "Existing save coordinator owns all economic changes. English uses en-US for both browser preferences."
     ],
     "results": [
-      "Native review and six bundles. Inspected 1920 and 1024 captures on 0.1.0-029b0a973482. Existing P01 suite and new context, locale, zoom and blur cases exercised."
+      "22 native samples, six atlases and preserved reference hashes. Corrected north oak, density limits and canopy turnaround.",
+      "Desktop browser captures and presubmit checks complete. Profiling the production build."
     ],
     "defects": [
-      "Move the north oak off the corner of the bed, then repeat integrated review. No gameplay map, release or device benchmark certification."
+      "P15 is a Low/Medium technical study. No world, independent slice signoff, three-map economy, physical GPU matrix, long-session or full asset release claim."
     ],
-    "remaining": "P15 acceptance on corrected production build.",
-    "next": "Finish P15 evidence and verify gates before main.",
+    "remaining": "Complete P15 lifecycle and technical review.",
+    "next": "Verify trace and settled counters for P15.11 and P15.12 before acceptance.",
     "docs": [
       "AGENTS.md",
-      "docs/phases/P01/TASKS.md",
-      "docs/evidence/P01_FOUNDATION.md",
       "docs/KNOWN_ISSUES.md",
       "docs/decisions.md",
       "docs/design/UI_DESIGN_SYSTEM.md",
+      "docs/evidence/P01_FOUNDATION.md",
+      "docs/evidence/P15_FOUNDATION.md",
       "docs/phases/P15/OVERVIEW.md"
     ]
   },
@@ -1285,37 +1287,224 @@
       "status": "PLANNED"
     },
     "P15.01": {
-      "status": "IN_REVIEW"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-dbff9d9eb6ed",
+        "utc": "2026-12-29T10:39:51.959Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P15_FOUNDATION.md",
+          "docs/evidence/p15/wide.png"
+        ],
+        "result": "Both original digests match. Measurements and the new layout are documented.",
+        "intent": "Preserve and measure the two supplied originals.",
+        "checks": "CF-P15.01 Both original digests match. Measurements and the new layout are documented.",
+        "counterfactual": "ENOENT named the missing master in the isolated fixture. The crossing changes the concept layout without copying it.",
+        "regression": "Production Chromium through the repository base, P01 profile regression, typecheck, lint, unit, content, layout, asset and documentation checks.",
+        "save": "Schema 1 preview and canonical IDs preserved. Global wallet and inventory remain with P01. Verified explicit import, reload, handoff, quota, abort and recovery.",
+        "visual": "inspected",
+        "observations": "Worker-to-building heights about 1 to 6.6 and 1 to 5.8. Broad brim and short boots persist."
+      }
     },
     "P15.02": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-dbff9d9eb6ed",
+        "utc": "2026-12-29T10:39:51.959Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P15_FOUNDATION.md",
+          "docs/evidence/p15/native.png"
+        ],
+        "result": "16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors.",
+        "intent": "Use the native rectangular grid and ramps.",
+        "checks": "CF-P15.02 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors.",
+        "counterfactual": "A 32×48 substitution was rejected by name as character.avatar.",
+        "regression": "Production Chromium through the repository base, P01 profile regression, typecheck, lint, unit, content, layout, asset and documentation checks.",
+        "save": "Schema 1 preview and canonical IDs preserved. Global wallet and inventory remain with P01. Verified explicit import, reload, handoff, quota, abort and recovery.",
+        "visual": "inspected",
+        "observations": "Dark boots align with the paving and the brim remains readable."
+      }
     },
     "P15.03": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-dbff9d9eb6ed",
+        "utc": "2026-12-29T10:39:51.959Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P15_FOUNDATION.md",
+          "docs/evidence/p15/native.png"
+        ],
+        "result": "22 native reviews and 226 planned entries. Full release remains gated.",
+        "intent": "Validate the produced states and evidence before packing.",
+        "checks": "CF-P15.03 22 native reviews and 226 planned entries. Full release remains gated.",
+        "counterfactual": "Missing ready state, dimension and stale digest fixtures rejected.",
+        "regression": "Production Chromium through the repository base, P01 profile regression, typecheck, lint, unit, content, layout, asset and documentation checks.",
+        "save": "Schema 1 preview and canonical IDs preserved. Global wallet and inventory remain with P01. Verified explicit import, reload, handoff, quota, abort and recovery.",
+        "visual": "inspected",
+        "observations": "Native frames have distinct carrot outlines through the orange taper."
+      }
     },
     "P15.04": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-dbff9d9eb6ed",
+        "utc": "2026-12-29T10:39:51.959Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P15_FOUNDATION.md",
+          "docs/evidence/p15/native.png",
+          "docs/evidence/p15/walk.png"
+        ],
+        "result": "Native sheet review covers the first terrain, actor, effects and carrots.",
+        "intent": "Produce editable original sprites and transparent exports.",
+        "checks": "CF-P15.04 Native sheet review covers the first terrain, actor, effects and carrots.",
+        "counterfactual": "The approved master as runtime source was rejected.",
+        "regression": "Production Chromium through the repository base, P01 profile regression, typecheck, lint, unit, content, layout, asset and documentation checks.",
+        "save": "Schema 1 preview and canonical IDs preserved. Global wallet and inventory remain with P01. Verified explicit import, reload, handoff, quota, abort and recovery.",
+        "visual": "inspected",
+        "observations": "Revised rear hair and collar separate from the hat. Tree crown and trunk are independent."
+      }
     },
     "P15.05": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-dbff9d9eb6ed",
+        "utc": "2026-12-29T10:39:51.959Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P15_FOUNDATION.md",
+          "docs/evidence/p15/dpr-2-4.png"
+        ],
+        "result": "Six nearest RGBA atlases, 2 px extrusion, no mips and deterministic outputs.",
+        "intent": "Preserve ID, bundle and edge sampling through repacking.",
+        "checks": "CF-P15.05 Six nearest RGBA atlases, 2 px extrusion, no mips and deterministic outputs.",
+        "counterfactual": "Reverse packing moved multi-entry frames while preserving all bytes at the new coordinates.",
+        "regression": "Production Chromium through the repository base, P01 profile regression, typecheck, lint, unit, content, layout, asset and documentation checks.",
+        "save": "Schema 1 preview and canonical IDs preserved. Global wallet and inventory remain with P01. Verified explicit import, reload, handoff, quota, abort and recovery.",
+        "visual": "inspected",
+        "observations": "Stepped banks and grass corners show no borrowed atlas colors."
+      }
     },
     "P15.06": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-dbff9d9eb6ed",
+        "utc": "2026-12-29T10:39:51.959Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P15_FOUNDATION.md",
+          "docs/evidence/p15/low.png"
+        ],
+        "result": "WebGL2 rendered the packed scene and recovered once from a forced boot error.",
+        "intent": "Probe PixiJS 8.24 WebGL before enabling the filter.",
+        "checks": "CF-P15.06 WebGL2 rendered the packed scene and recovered once from a forced boot error.",
+        "counterfactual": "Missing fragment precision visibly selected Low with a reason. Export remained available during graphics loss.",
+        "regression": "Production Chromium through the repository base, P01 profile regression, typecheck, lint, unit, content, layout, asset and documentation checks.",
+        "save": "Schema 1 preview and canonical IDs preserved. Global wallet and inventory remain with P01. Verified explicit import, reload, handoff, quota, abort and recovery.",
+        "visual": "inspected",
+        "observations": "Low retained foam, glints, separated depth colors and cast silhouettes."
+      }
     },
     "P15.07": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-dbff9d9eb6ed",
+        "utc": "2026-12-29T10:39:51.959Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P15_FOUNDATION.md",
+          "docs/evidence/p15/canopy-clear.png",
+          "docs/evidence/p15/canopy-on.png",
+          "docs/evidence/p15/canopy-off.png"
+        ],
+        "result": "World post changes the lantern region and leaves controls alone.",
+        "intent": "Order world passes by material and foot, with separate DOM.",
+        "checks": "CF-P15.07 World post changes the lantern region and leaves controls alone.",
+        "counterfactual": "Disabling bloom preserved the covered 60×48 region and UI text and bounds.",
+        "regression": "Production Chromium through the repository base, P01 profile regression, typecheck, lint, unit, content, layout, asset and documentation checks.",
+        "save": "Schema 1 preview and canonical IDs preserved. Global wallet and inventory remain with P01. Verified explicit import, reload, handoff, quota, abort and recovery.",
+        "visual": "inspected",
+        "observations": "The north crown fades over a readable hat. Rail posts sit above the deck."
+      }
     },
     "P15.08": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-dbff9d9eb6ed",
+        "utc": "2026-12-29T10:39:51.959Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P15_FOUNDATION.md",
+          "docs/evidence/p15/sun-Day.png",
+          "docs/evidence/p15/sun-Dusk.png"
+        ],
+        "result": "Directional cast masks reverse while contact stays anchored.",
+        "intent": "Keep light and shadow cosmetic.",
+        "checks": "CF-P15.08 Directional cast masks reverse while contact stays anchored.",
+        "counterfactual": "Day to dusk left DOM bounds and the stored profile equal. Shadow passes have no hit or collision owner.",
+        "regression": "Production Chromium through the repository base, P01 profile regression, typecheck, lint, unit, content, layout, asset and documentation checks.",
+        "save": "Schema 1 preview and canonical IDs preserved. Global wallet and inventory remain with P01. Verified explicit import, reload, handoff, quota, abort and recovery.",
+        "visual": "inspected",
+        "observations": "The lantern shadow falls right at noon and left at dusk."
+      }
     },
     "P15.09": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-dbff9d9eb6ed",
+        "utc": "2026-12-29T10:39:51.959Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P15_FOUNDATION.md",
+          "docs/evidence/p15/rain.png",
+          "docs/evidence/p15/bridge.png"
+        ],
+        "result": "Medium flow, strips and ripples plus Low tile animation and foam.",
+        "intent": "Separate the animated channel from fixed banks.",
+        "checks": "CF-P15.09 Medium flow, strips and ripples plus Low tile animation and foam.",
+        "counterfactual": "Across five zooms, pan and quality changes, the shore stays on the same land edge.",
+        "regression": "Production Chromium through the repository base, P01 profile regression, typecheck, lint, unit, content, layout, asset and documentation checks.",
+        "save": "Schema 1 preview and canonical IDs preserved. Global wallet and inventory remain with P01. Verified explicit import, reload, handoff, quota, abort and recovery.",
+        "visual": "inspected",
+        "observations": "Dark central channel and pale stepped fringe meet the bridge without gaps."
+      }
     },
     "P15.10": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-dbff9d9eb6ed",
+        "utc": "2026-12-29T10:39:51.959Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P15_FOUNDATION.md",
+          "docs/evidence/p15/compact.png",
+          "docs/evidence/p15/recovery.png",
+          "docs/evidence/p15/sampling.json"
+        ],
+        "result": "English title, profile, recovery, save transfer and live selectors with explicit en-US.",
+        "intent": "Convert the preview and its browser callers together.",
+        "checks": "CF-P15.10 English title, profile, recovery, save transfer and live selectors with explicit en-US.",
+        "counterfactual": "Under vi-VN the dialog captured WE, retained focus and reloaded Đồi xanh. Disabled purchase named the other tab and exact grouping read 12,345 coins.",
+        "regression": "Production Chromium through the repository base, P01 profile regression, typecheck, lint, unit, content, layout, asset and documentation checks.",
+        "save": "Schema 1 preview and canonical IDs preserved. Global wallet and inventory remain with P01. Verified explicit import, reload, handoff, quota, abort and recovery.",
+        "visual": "inspected",
+        "observations": "Focus ring and warning text remain visible at 1024."
+      }
     },
     "P15.11": {
-      "status": "PLANNED"
+      "status": "IN_REVIEW"
     },
     "P15.12": {
       "status": "PLANNED"

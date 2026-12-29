@@ -4,19 +4,19 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**26/268 VERIFIED hoặc DEPLOYED. Tiếp theo P15.01**
+**36/268 VERIFIED hoặc DEPLOYED. Tiếp theo P15.11**
 
-Checkpoint P15 / [P15.01](phases/P15/TASKS.md#task-p15-01) · P15 on codex/p15-render-foundation from 98af418. Technical study and profile flows under integrated review.
+Checkpoint P15 / [P15.11](phases/P15/TASKS.md#task-p15-11) · P15 on codex/p15-render-foundation from 98af418. Runtime f0f82bb. Lifecycle and technical scene review in progress.
 
-- Build — 0.1.0-e51ad94b19e1
+- Build — 0.1.0-dbff9d9eb6ed
 - Content — 3.0.0 / WEB_BALANCE_V3
 - Schema — Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.
 
 ## Next action
 
-Finish P15 evidence and verify gates before main.
+Verify trace and settled counters for P15.11 and P15.12 before acceptance.
 
-Remaining — P15 acceptance on corrected production build.
+Remaining — Complete P15 lifecycle and technical review.
 
 ## Changed
 
@@ -34,19 +34,20 @@ Remaining — P15 acceptance on corrected production build.
 
 ## Decisions
 
-One committed crop projection from the P01 coordinator. Material samples only. WebGL Medium and Low, device-local quality selection. · [Decision log](decisions.md)
+Editable native sprites with digest-bound review. Low and Medium render a river study at the preview entry. · Existing save coordinator owns all economic changes. English uses en-US for both browser preferences. · [Decision log](decisions.md)
 
 ## Observed results
 
-- Native review and six bundles. Inspected 1920 and 1024 captures on 0.1.0-029b0a973482. Existing P01 suite and new context, locale, zoom and blur cases exercised.
+- 22 native samples, six atlases and preserved reference hashes. Corrected north oak, density limits and canopy turnaround.
+- Desktop browser captures and presubmit checks complete. Profiling the production build.
 
 ## Defects and limits
 
-- Move the north oak off the corner of the bed, then repeat integrated review. No gameplay map, release or device benchmark certification.
+- P15 is a Low/Medium technical study. No world, independent slice signoff, three-map economy, physical GPU matrix, long-session or full asset release claim.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [TASKS](phases/P01/TASKS.md) · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md) · [decisions](decisions.md) · [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) · [OVERVIEW](phases/P15/OVERVIEW.md)
+[AGENTS](../AGENTS.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md) · [decisions](decisions.md) · [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [OVERVIEW](phases/P15/OVERVIEW.md)
 
 ## Blocked
 
@@ -80,3 +81,13 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P01.12](phases/P01/TASKS.md#task-p01-12) — Injected quota exception prevented success and left retry and the committed export available. · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [title.png](evidence/p01/title.png) · [sale.png](evidence/p01/sale.png) · [import.png](evidence/p01/import.png) · [reader.png](evidence/p01/reader.png) · [quota.png](evidence/p01/quota.png) · [abort.png](evidence/p01/abort.png) · [recovery.png](evidence/p01/recovery.png) · [damaged.png](evidence/p01/damaged.png)
 - [P01.13](phases/P01/TASKS.md#task-p01-13) — Replays matched across clock jitter and the actual browser command timeline. · [P01_FOUNDATION](evidence/P01_FOUNDATION.md)
 - [P01.14](phases/P01/TASKS.md#task-p01-14) — Read-only title prevented reset/import and disabled the purchase until handoff. · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [title.png](evidence/p01/title.png) · [sale.png](evidence/p01/sale.png) · [import.png](evidence/p01/import.png) · [reader.png](evidence/p01/reader.png) · [quota.png](evidence/p01/quota.png) · [abort.png](evidence/p01/abort.png) · [recovery.png](evidence/p01/recovery.png) · [damaged.png](evidence/p01/damaged.png)
+- [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
+- [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
+- [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
+- [P15.04](phases/P15/TASKS.md#task-p15-04) — Native sheet review covers the first terrain, actor, effects and carrots. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png) · [walk.png](evidence/p15/walk.png)
+- [P15.05](phases/P15/TASKS.md#task-p15-05) — Six nearest RGBA atlases, 2 px extrusion, no mips and deterministic outputs. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [dpr-2-4.png](evidence/p15/dpr-2-4.png)
+- [P15.06](phases/P15/TASKS.md#task-p15-06) — WebGL2 rendered the packed scene and recovered once from a forced boot error. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [low.png](evidence/p15/low.png)
+- [P15.07](phases/P15/TASKS.md#task-p15-07) — World post changes the lantern region and leaves controls alone. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [canopy-clear.png](evidence/p15/canopy-clear.png) · [canopy-on.png](evidence/p15/canopy-on.png) · [canopy-off.png](evidence/p15/canopy-off.png)
+- [P15.08](phases/P15/TASKS.md#task-p15-08) — Directional cast masks reverse while contact stays anchored. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [sun-Day.png](evidence/p15/sun-Day.png) · [sun-Dusk.png](evidence/p15/sun-Dusk.png)
+- [P15.09](phases/P15/TASKS.md#task-p15-09) — Medium flow, strips and ripples plus Low tile animation and foam. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [rain.png](evidence/p15/rain.png) · [bridge.png](evidence/p15/bridge.png)
+- [P15.10](phases/P15/TASKS.md#task-p15-10) — English title, profile, recovery, save transfer and live selectors with explicit en-US. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [compact.png](evidence/p15/compact.png) · [recovery.png](evidence/p15/recovery.png) · [sampling.json](evidence/p15/sampling.json)

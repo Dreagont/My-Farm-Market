@@ -98,6 +98,7 @@
 | [docs/evidence/P00_VISUAL_REVIEW.md](evidence/P00_VISUAL_REVIEW.md) | Hand-authored contract, evidence or operating guide |
 | [docs/evidence/P01_01_WIP.md](evidence/P01_01_WIP.md) | Hand-authored contract, evidence or operating guide |
 | [docs/evidence/P01_FOUNDATION.md](evidence/P01_FOUNDATION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/evidence/P15_FOUNDATION.md](evidence/P15_FOUNDATION.md) | Hand-authored contract, evidence or operating guide |
 | [docs/evidence/V3_REVISION_VALIDATION.md](evidence/V3_REVISION_VALIDATION.md) | Hand-authored contract, evidence or operating guide |
 | [docs/evidence/p15/art.md](evidence/p15/art.md) | Hand-authored contract, evidence or operating guide |
 | [docs/gameplay/ANIMALS.md](gameplay/ANIMALS.md) | Hand-authored contract, evidence or operating guide |

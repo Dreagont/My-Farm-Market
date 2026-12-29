@@ -38,7 +38,7 @@ node tools/assets/validate-layout.mjs
 node --test tools/assets/asset-validation.test.mjs
 ~~~
 
-`validate-manifest` kiểm ID/schema/path/frames/pivot/bounds/status và kích thước PNG của draft/approved exports có thật. `--release` yêu cầu tất cả required entries approved, source/export tồn tại, review/provenance đầy đủ. Vì chưa sản xuất asset, lệnh release hiện **phải fail**; đó là gate đúng, không lỗi cần giảm tiêu chí. Layout validator kiểm caps/dimensions/placements/queues của cả chín tier, route T1–T3 và two-tile aisle topology ở T4–T9. Bộ negative test cố ý phá metadata, file PNG, capacity, overlap và route để kiểm validator từ chối. Các check này không chứng minh browser renderer hoặc chất lượng hình ảnh.
+`validate-manifest` kiểm ID/schema/path/frames/pivot/bounds/status và kích thước PNG của draft/approved exports có thật. `--release` yêu cầu tất cả required entries approved, source/export tồn tại, review/provenance đầy đủ. Vì còn 226 asset planned, lệnh release hiện **phải fail**; đó là gate đúng, không lỗi cần giảm tiêu chí. Layout validator kiểm caps/dimensions/placements/queues của cả chín tier, route T1–T3 và two-tile aisle topology ở T4–T9. Bộ negative test cố ý phá metadata, file PNG, capacity, overlap và route để kiểm validator từ chối. Các check này không chứng minh browser renderer hoặc chất lượng hình ảnh.
 
 P15 nối validator vào content/build pipeline thật; dữ liệu enabled nhưng thiếu sprite state phải fail cả trong CI. Test sửa path/missing frame/dimension/pivot và duplicate ID phải bị từ chối. Không coi metadata validator là visual QA: PNG đúng size vẫn có thể xấu hoặc sai hình.
 

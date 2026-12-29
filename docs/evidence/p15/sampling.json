@@ -1,0 +1,57 @@
+{
+  "build": "0.1.0-dbff9d9eb6ed",
+  "browser": "156.0.8078.79",
+  "colors": [
+    {
+      "selector": ".farm-panel p",
+      "bg": "rgba(26, 37, 53, 0.96)",
+      "ink": "rgb(214, 206, 187)",
+      "text": 9.86,
+      "controlAgainstPanel": 9.86,
+      "focus": null
+    },
+    {
+      "selector": ".farm-panel button:not(.primary)",
+      "bg": "rgb(41, 55, 75)",
+      "ink": "rgb(255, 245, 219)",
+      "text": 11.1,
+      "controlAgainstPanel": 5.25,
+      "focus": null
+    },
+    {
+      "selector": ".farm-panel .primary",
+      "bg": "rgb(233, 184, 67)",
+      "ink": "rgb(17, 24, 35)",
+      "text": 9.67,
+      "controlAgainstPanel": 12.39,
+      "focus": 9.96
+    }
+  ],
+  "frames": [
+    [
+      1579,
+      2285
+    ],
+    [
+      2417,
+      2650
+    ],
+    [
+      2784,
+      3045
+    ],
+    [
+      3178,
+      3431
+    ],
+    [
+      3565,
+      3799
+    ],
+    [
+      3938,
+      4168
+    ]
+  ],
+  "repeat": "wwee "
+}
