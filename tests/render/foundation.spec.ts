@@ -342,3 +342,36 @@ test('graphics boot failure keeps save controls and recovers once', async ({ pag
   await expect(p.locator('canvas')).toHaveCount(1, { timeout: 20000 });
   expect(await save(p)).toBe(data);
 });
+
+test('CF-P15.07 the canopy fades at the turnaround with or without bloom', async ({ page: p }) => {
+  // Keep real timers and the GPU, pin only the presentation clock at the north end of the walk.
+  await p.addInitScript(() => {
+    const frame = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (callback) => frame(() => callback(3375));
+  });
+  const errors = await open(p);
+  await ready(p);
+  await p.addStyleTag({ content: '.boot-canvas-host{width:640px!important;height:384px!important}' });
+  await p.evaluate(() => {
+    performance.now = () => 3375;
+  });
+  const read = async (name: string) => {
+    const data = await p.locator('canvas').screenshot();
+    if (process.env.P15_CAPTURE) writeFileSync(shots + name + '.png', data);
+    const png = PNG.sync.read(data);
+    const patch = Buffer.alloc(60 * 48 * 4);
+    for (let y = 0; y < 48; y++) {
+      const offset = (y * png.width + 286) * 4;
+      png.data.copy(patch, y * 60 * 4, offset, offset + 60 * 4);
+    }
+    return patch;
+  };
+  const clear = await read('canopy-clear');
+  await setting(p, 'pose', 'Walk');
+  const covered = await read('canopy-on');
+  // The leftmost ten columns belong to the crown and never touch the avatar.
+  expect(covered.subarray(0, 10 * 4).equals(clear.subarray(0, 10 * 4))).toBe(false);
+  await setting(p, 'bloom', 'Off');
+  expect((await read('canopy-off')).equals(covered)).toBe(true);
+  expect(errors).toEqual([]);
+});

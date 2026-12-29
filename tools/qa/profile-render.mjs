@@ -73,6 +73,7 @@ try {
     performance.getEntriesByType('resource').reduce((s, r) => s + r.encodedBodySize, 0),
   );
   await page.selectOption('#pose', 'Walk');
+  await page.selectOption('#zoom', '2');
   for (const [quality, width, height] of [
     ['Medium', 1366, 768],
     ['Low', 1366, 768],

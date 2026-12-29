@@ -138,11 +138,11 @@ export function buildWorld(app: Application, bundle: Bundle, pool: RenderTexture
       lastSide = side;
     }
     const walk = settings.walk && t > 0;
-    const path = Math.round(t * 32) % 160;
-    actor.y = walk ? 114 - Math.min(path, 160 - path) : 114;
+    const path = Math.round(t * 32) % 216;
+    actor.y = walk ? 114 - Math.min(path, 216 - path) : 114;
     actor.zIndex = actor.y + 23;
     feet.y = silhouette.y = actor.zIndex;
-    const pose = walk ? (path < 80 ? 'walk_up' : 'walk_down') : 'idle_down';
+    const pose = walk ? (path < 108 ? 'walk_up' : 'walk_down') : 'idle_down';
     silhouette.texture = actor.texture = animation(
       'character.avatar',
       pose,
