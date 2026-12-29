@@ -7,7 +7,7 @@
 | Phase | State | Verified tasks | Gate | Live |
 |---|---|---|---|---|
 | [P00](phases/P00/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P00/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
-| [P01](phases/P01/OVERVIEW.md) | PLANNED | 0/14 | [ACCEPTANCE](phases/P01/ACCEPTANCE.md) | Not verified live |
+| [P01](phases/P01/OVERVIEW.md) | IN_PROGRESS | 0/14 | [ACCEPTANCE](phases/P01/ACCEPTANCE.md) | Not verified live |
 | [P15](phases/P15/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P15/ACCEPTANCE.md) | Not verified live |
 | [P02](phases/P02/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P02/ACCEPTANCE.md) | Not verified live |
 | [P03](phases/P03/OVERVIEW.md) | PLANNED | 0/13 | [ACCEPTANCE](phases/P03/ACCEPTANCE.md) | Not verified live |

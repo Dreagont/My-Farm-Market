@@ -6,55 +6,39 @@
 
 **12/268 VERIFIED hoặc DEPLOYED. Tiếp theo P01.01**
 
-Checkpoint P01 / [P01.01](phases/P01/TASKS.md#task-p01-01) · P00 accepted on main at 7f95bda. Paused before P01.
+Checkpoint P01 / [P01.01](phases/P01/TASKS.md#task-p01-01) · Recovered c41b346 on codex/p01-core-foundation
 
-- Build — 0.1.0-e61820297646
-- Content — 3.0.0 / WEB_BALANCE_V3 unchanged canonical numeric values
-- Schema — Foundation metadata schema 0; production save implementation begins P01
+- Build — c41b346
+- Content — 3.0.0 / WEB_BALANCE_V3
+- Schema — 1 planned, no earlier public profile
 
 ## Next action
 
-Resume P01.01 from main only after the owner starts a new session.
+Connect core types to NewGame and verify full save round trip.
 
-Remaining — P01 onward in V3 dependency order. No P01 implementation started.
+Remaining — P01 integration, save and title gates.
 
 ## Changed
 
-- src/
-- preview/
-- public/boot/
-- package.json
-- package-lock.json
-- .github/workflows/
-- tests/
-- tools/qa/
-- tools/check-boundaries.mjs
-- tools/tag-completed-phases.mjs
-- docs/evidence/
-- docs/release.md
-- docs/baseline.md
+- src/core/
+- tests/unit/
+- docs/evidence/P01_01_WIP.md
 
 ## Decisions
 
-User authorized automatic main commits/pushes and completed-phase tags without force or history deletion. · User separately authorized Pages Source change to GitHub Actions; Main applied and observed success. · Use connected GitHub Git-object/ref API because workspace Git CLI has no write credential; all ref updates require expected parent and fast-forward. · Browser functional readiness is separate from performance measurement; local serverless context instability is recorded without claiming a fully passing combined run. · [Decision log](decisions.md)
+P01.01–06,13: Preserve exact assets across clock chunks and presentation changes via one deterministic ledger. Repeated or stale commands must have no second effect. · P01.07–12,14: Restore and transfer only on confirmation, publish receipts only after lease and revision guarded IDB complete. Abort, stale epoch and lost quota must leave the earlier farm exportable. · [Decision log](decisions.md)
 
 ## Observed results
 
-- Initial and corrected native GitHub CI runs passed clean install, strict checks, 18 unit tests, 60 existing validator tests and 7 original browser cases.
-- Real isolated draft PR negative test rejected TS2307 with no web artifact and passed after corrective commit; PR closed without merge.
-- Current source has 9 browser cases; all scenarios passed locally across combined and one isolated rerun, with browser setup limitation disclosed.
-- Opened current-build desktop/mobile captures; fixed mobile emblem clipping and unsupported arrow glyph.
-- Boundary bypasses and content-blind build identity repaired and independently retested.
-- Phase-tag real local remote test passed without moving prior tags.
-- Current nine-case suite passed CI 52483270101. Pages 52483500531 and live smoke confirmed 0.1.0-e61820297646. Previous artifact recovery verified.
+- Recovered branch passed 41 Vitest cases. CI 52485583234 had stale generated document index.
 
 ## Defects and limits
 
-- No V3 farming loop, durable save, world rendering or final artwork is implemented by P00.
+- No end-to-end verification yet.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [TASKS](phases/P00/TASKS.md) · [P00_IMPLEMENTATION](evidence/P00_IMPLEMENTATION.md) · [P00_QA](evidence/P00_QA.md) · [P00_TOOLING_REVIEW](evidence/P00_TOOLING_REVIEW.md) · [P00_VISUAL_REVIEW](evidence/P00_VISUAL_REVIEW.md) · [release](release.md) · [README](../tools/validation/README.md) · [TASKS](phases/P01/TASKS.md)
+[AGENTS](../AGENTS.md) · [TASKS](phases/P01/TASKS.md) · [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md)
 
 ## Blocked
 
