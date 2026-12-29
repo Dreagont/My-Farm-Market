@@ -62,29 +62,52 @@ test('CF-P05.04/05 · late real restock, distinct demand, no report bonus', asyn
   await p.clock.install();
   await p.setViewportSize({ width: 1920, height: 1080 });
   await open(p, 'ready');
-  // Keep the writer lease stable across the first wide software-rendered pan.
-  // Start the timed portion only when the booking control owns focus.
+  // A slow software-rendered pan or resize must not count as offline time.
+  // Step the online clock through the actual saves and panel transitions.
+  const until = async (ready: () => Promise<boolean>) => {
+    while (!(await ready())) {
+      await p.clock.fastForward(250);
+      await disk(p);
+    }
+  };
+  const elapse = async (steps: number) => {
+    for (let i = 0; i < steps; i++) {
+      await p.clock.fastForward(4000);
+      await disk(p);
+    }
+  };
   await p.clock.pauseAt(new Date((await p.evaluate(() => Date.now())) + 4000));
   await button(p, 'Watch stall').click();
   await button(p, /^Shopping Rush/).click();
   const call = button(p, 'Call bus · Use ticket');
   await expect(call).toBeEnabled();
   await expect(call).toBeFocused();
-  await p.clock.resume();
   await call.press('Enter');
+  await until(
+    async () => (await disk(p)).rush?.phase === 'Warning' && (await modal(p).innerText()).includes('Bus in'),
+  );
   await expect(modal(p)).toContainText('Bus in');
   await shot(p, 'warning');
   await button(p, 'Close').click();
-  await advance(p, 8);
+  await elapse(8);
+  await until(
+    async () =>
+      (await disk(p)).rush.phase === 'Active' &&
+      (await button(p, /^Shopping Rush/).innerText()).includes('Restock!'),
+  );
   await expect(button(p, /^Shopping Rush/)).toContainText('Restock!');
   await shot(p, 'arrivals');
-  await advance(p, 8);
+  await p.setViewportSize({ width: 1024, height: 768 });
+  await elapse(8);
   await button(p, /^Shopping Rush/).click();
   await expect(modal(p)).toContainText('0 sold');
   await expect(modal(p)).toContainText('potential sales');
-  await p.setViewportSize({ width: 1024, height: 768 });
+  await expect(button(p, /^Restock [0-9]/)).toBeEnabled();
   await shot(p, 'restock');
   await button(p, /^Restock [0-9]/).click();
+  await until(
+    async () => BigInt((await disk(p)).rush.units) > 0n && /[1-9]\d* sold/.test(await modal(p).innerText()),
+  );
   await expect(modal(p)).toContainText(/[1-9]\d* sold/);
   await button(p, 'Close').click();
   await button(p, 'Watch stall').click();
@@ -92,7 +115,9 @@ test('CF-P05.04/05 · late real restock, distinct demand, no report bonus', asyn
     .poll(() => world(p).evaluate((el) => JSON.parse(el.getAttribute('data-world')!).retail.group))
     .toBeGreaterThan(0);
   await shot(p, 'checkout');
-  await advance(p, 8);
+  await elapse(8);
+  await until(async () => (await disk(p)).rush.phase === 'Summary' && button(p, 'Done').isVisible());
+  await p.clock.resume();
   await expect(button(p, 'Done')).toBeFocused();
   const before = await disk(p);
   expect(BigInt(before.rush.potential)).toBeGreaterThan(BigInt(before.rush.units));
