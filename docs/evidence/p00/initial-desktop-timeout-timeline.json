@@ -1,0 +1,148 @@
+[
+  {
+    "method": "newPage",
+    "params": {},
+    "durationMs": 201.933,
+    "error": false
+  },
+  {
+    "method": "setViewportSize",
+    "params": {
+      "viewportSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "durationMs": 22.482,
+    "error": false
+  },
+  {
+    "method": "goto",
+    "params": {
+      "url": "./",
+      "waitUntil": "load"
+    },
+    "durationMs": 153.723,
+    "error": false
+  },
+  {
+    "method": "expect",
+    "params": {
+      "expression": "to.have.title",
+      "isNot": false,
+      "expectedText": [
+        {
+          "regexSource": "My Farm Market",
+          "regexFlags": "",
+          "normalizeWhiteSpace": true
+        }
+      ],
+      "expectedValue": {
+        "value": {
+          "v": "undefined"
+        },
+        "handles": []
+      },
+      "timeout": 5000
+    },
+    "durationMs": 91.284,
+    "error": false
+  },
+  {
+    "method": "expect",
+    "params": {
+      "expression": "to.be.visible",
+      "isNot": false,
+      "selector": "#game",
+      "expectedValue": {
+        "value": {
+          "v": "undefined"
+        },
+        "handles": []
+      },
+      "timeout": 5000
+    },
+    "durationMs": 9.321,
+    "error": false
+  },
+  {
+    "method": "expect",
+    "params": {
+      "expression": "to.have.text",
+      "isNot": false,
+      "selector": "#cash",
+      "expectedText": [
+        {
+          "string": "1,250",
+          "normalizeWhiteSpace": true
+        }
+      ],
+      "expectedValue": {
+        "value": {
+          "v": "undefined"
+        },
+        "handles": []
+      },
+      "timeout": 5000
+    },
+    "durationMs": 11.387,
+    "error": false
+  },
+  {
+    "method": "reload",
+    "params": {
+      "waitUntil": "load"
+    },
+    "durationMs": 118.013,
+    "error": false
+  },
+  {
+    "method": "expect",
+    "params": {
+      "expression": "to.be.visible",
+      "isNot": false,
+      "selector": "#game",
+      "expectedValue": {
+        "value": {
+          "v": "undefined"
+        },
+        "handles": []
+      },
+      "timeout": 5000
+    },
+    "durationMs": 122.389,
+    "error": false
+  },
+  {
+    "method": "goto",
+    "params": {
+      "url": "preview/",
+      "waitUntil": "load"
+    },
+    "durationMs": 147.846,
+    "error": false
+  },
+  {
+    "method": "expect",
+    "params": {
+      "expression": "to.have.attribute.value",
+      "isNot": false,
+      "selector": "internal:testid=[data-testid=\"boot-status\"s]",
+      "expressionArg": "data-state",
+      "expectedText": [
+        {
+          "string": "ready"
+        }
+      ],
+      "expectedValue": {
+        "value": {
+          "v": "undefined"
+        },
+        "handles": []
+      },
+      "timeout": 5000
+    },
+    "durationMs": 13357.308,
+    "error": true
+  }
+]

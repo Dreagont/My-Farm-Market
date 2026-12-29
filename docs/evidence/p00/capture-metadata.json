@@ -1,0 +1,94 @@
+{
+  "utc": "2026-12-29T08:25:20.501943Z",
+  "build": {
+    "buildId": "0.1.0-e61820297646",
+    "schema": 0,
+    "content": "WEB_BALANCE_V3",
+    "stage": "foundation"
+  },
+  "headAtCapture": "4d521e345c730ca0b04304630ffdc084b129f364",
+  "artifactSha256": "73c03a357f5f80de6a590105bbfced262f1b94bec116b6a81ade8f128c94ffb3",
+  "environment": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "node": "v24.24.0",
+    "chromiumPackage": "@sparticuz/chromium 158.0.1, external QA-only installation",
+    "browser": "HeadlessChrome 158.0.8127.0",
+    "webgl": "SwiftShader software WebGL2",
+    "playwright": "1.66.1",
+    "viewportMode": "Desktop Chromium with 1440x900 and390x844 viewport sizes, DPR1; no physical-phone or touch-device certification"
+  },
+  "fixture": "P00 boot scaffold; no GameState/save/profile",
+  "mapCameraZoom": "Not applicable; static boot emblem",
+  "timings": [
+    {
+      "buildId": "0.1.0-e61820297646",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "158.0.8127.0",
+      "initialReadyMs": 678.2116059999971,
+      "reloadReadyMs": 260.4670330000008,
+      "measurement": "Navigation to observed Ready in a fresh context; browser process may already be warm. No gameplay/FPS performance approval."
+    },
+    {
+      "buildId": "0.1.0-e61820297646",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 1,
+      "browser": "158.0.8127.0",
+      "initialReadyMs": 913.4798500000002,
+      "reloadReadyMs": 210.30838600000016,
+      "measurement": "Navigation to observed Ready in a fresh context; browser process may already be warm. No gameplay/FPS performance approval."
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/p00/desktop-error.png",
+      "sha256": "a4d05b1a722ad9d4f151dfa3c7feb034ad801c1e8fa4ffdbd9bda6e5b001cf0c"
+    },
+    {
+      "path": "docs/evidence/p00/desktop-loading-frame2.png",
+      "sha256": "4fe0e3ba497840ec8b2c47a83f5daeae66032cfcbf8ea80cbbd5883a12101b6e"
+    },
+    {
+      "path": "docs/evidence/p00/desktop-loading.png",
+      "sha256": "896976c58768a0ecf2f8de6f274d8500df503379f878889597f73faa35e59bfc"
+    },
+    {
+      "path": "docs/evidence/p00/desktop-ready.png",
+      "sha256": "9e47a9cc1254d8c36063ef29e438ce6331ee71aff96abb7aa655f0af6f49ff03"
+    },
+    {
+      "path": "docs/evidence/p00/desktop-recovered.png",
+      "sha256": "9e47a9cc1254d8c36063ef29e438ce6331ee71aff96abb7aa655f0af6f49ff03"
+    },
+    {
+      "path": "docs/evidence/p00/mobile-error.png",
+      "sha256": "2ac0c73c48f4a5cc10eb15d43568e043e9b17042fb38be45ec4bfad4ca5c81c7"
+    },
+    {
+      "path": "docs/evidence/p00/mobile-loading-frame2.png",
+      "sha256": "7c10e19ac9db6d7e8ac440d60f12f6a02ac831bfe33698768496114c852b73cb"
+    },
+    {
+      "path": "docs/evidence/p00/mobile-loading.png",
+      "sha256": "1f8d03b48249ed2d1bc8487c0b06f6c72d98a8250167b74b562c35b7a964684c"
+    },
+    {
+      "path": "docs/evidence/p00/mobile-ready.png",
+      "sha256": "f431d27ec08503c72c4792c691e8c8c919a6af8410929c519ed5efc83bff9d7e"
+    },
+    {
+      "path": "docs/evidence/p00/mobile-recovered.png",
+      "sha256": "f431d27ec08503c72c4792c691e8c8c919a6af8410929c519ed5efc83bff9d7e"
+    }
+  ],
+  "suiteResult": "Combined final-build run8/9; the mobile preview failed during browser-context setup before navigation. That unchanged case passed in a fresh process. These are local functional evidence, not an all-green combined-suite claim."
+}

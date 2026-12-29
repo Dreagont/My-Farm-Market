@@ -1,0 +1,178 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/scratch/1981255ad677/My-Farm-Market/node_modules/.bin/playwright",
+      "test",
+      "--grep",
+      "preview assets.*mobile",
+      "--reporter=list,json"
+    ],
+    "configFile": "/workspace/scratch/1981255ad677/My-Farm-Market/playwright.config.ts",
+    "rootDir": "/workspace/scratch/1981255ad677/My-Farm-Market/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/scratch/1981255ad677/My-Farm-Market/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/scratch/1981255ad677/My-Farm-Market/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/scratch/1981255ad677/My-Farm-Market/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/scratch/1981255ad677/My-Farm-Market/tests/e2e",
+        "snapshotDir": "/workspace/scratch/1981255ad677/My-Farm-Market/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173/My-Farm-Market/",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "launchOptions": {
+            "executablePath": "/tmp/chromium",
+            "args": [
+              "--no-sandbox",
+              "--use-gl=angle",
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader"
+            ]
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview",
+      "url": "http://127.0.0.1:4173/My-Farm-Market/",
+      "reuseExistingServer": true,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "boot.spec.ts",
+      "file": "boot.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "WEB-01 preview assets and reload use the repository base (mobile)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1743,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T08:24:54.030Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "readiness-timing",
+                      "contentType": "application/json",
+                      "body": "ewogICJidWlsZElkIjogIjAuMS4wLWU2MTgyMDI5NzY0NiIsCiAgInZpZXdwb3J0IjogewogICAgIm5hbWUiOiAibW9iaWxlIiwKICAgICJ3aWR0aCI6IDM5MCwKICAgICJoZWlnaHQiOiA4NDQKICB9LAogICJkZXZpY2VTY2FsZUZhY3RvciI6IDEsCiAgImJyb3dzZXIiOiAiMTU4LjAuODEyNy4wIiwKICAiaW5pdGlhbFJlYWR5TXMiOiA5MTMuNDc5ODUwMDAwMDAwMiwKICAicmVsb2FkUmVhZHlNcyI6IDIxMC4zMDgzODYwMDAwMDAxNiwKICAibWVhc3VyZW1lbnQiOiAiTmF2aWdhdGlvbiB0byBvYnNlcnZlZCBSZWFkeSBpbiBhIGZyZXNoIGNvbnRleHQ7IGJyb3dzZXIgcHJvY2VzcyBtYXkgYWxyZWFkeSBiZSB3YXJtLiBObyBnYW1lcGxheS9GUFMgcGVyZm9ybWFuY2UgYXBwcm92YWwuIgp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3be9e5b40a014dc58fa3-1063ce628dd1dbc62580",
+          "file": "boot.spec.ts",
+          "line": 47,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T08:24:52.218Z",
+    "duration": 3824.351,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

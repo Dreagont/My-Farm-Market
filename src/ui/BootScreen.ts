@@ -35,7 +35,7 @@ export function createBootScreen(root: HTMLElement, buildId: string, onRetry: ()
           <button class="boot-retry" data-testid="boot-retry" type="button" hidden>Thử lại</button>
           <p class="boot-scope" hidden>Đây là bản kiểm tra nền tảng V3. Vòng chơi nông trại sẽ được nối ở các phase tiếp theo.</p>
         </div>
-        <a class="demo-link" href="${import.meta.env.BASE_URL}">Mở bản demo tham khảo <span aria-hidden="true">↗</span></a>
+        <a class="demo-link" href="${import.meta.env.BASE_URL}">Mở bản demo tham khảo <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" /></svg></a>
       </div>
       <aside class="boot-art" aria-label="Biểu tượng hạt giống của My Farm Market">
         <div class="boot-canvas-host"></div>

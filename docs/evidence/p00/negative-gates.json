@@ -1,0 +1,98 @@
+{
+  "scope": "Local disposable-copy checks only; does not certify GitHub Actions or a live deployment.",
+  "utc": "2026-12-29T08:26:34.567Z",
+  "node": "v24.24.0",
+  "cases": [
+    "CF-P00.04-boundaries",
+    "CF-P00.05",
+    "CF-P00.08",
+    "CF-P00.09-local"
+  ],
+  "verdict": "PASS",
+  "records": [
+    {
+      "script": "typecheck",
+      "expected": "PASS",
+      "exitCode": 0,
+      "output": "> my-farm-market@0.1.0 typecheck\n> tsc --noEmit\n\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+    },
+    {
+      "script": "build",
+      "expected": "PASS",
+      "exitCode": 0,
+      "output": "> my-farm-market@0.1.0 build\n> npm run typecheck && vite build\n\n\n> my-farm-market@0.1.0 typecheck\n> tsc --noEmit\n\nvite v8.4.6 building client environment for production...\ntransforming...\n✓ 759 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/.nojekyll                                0.00 kB\ndist/build-meta.json                          0.09 kB │ gzip:  0.10 kB\ndist/preview/index.html                       0.94 kB │ gzip:  0.58 kB\ndist/index.html                              19.47 kB │ gzip:  8.32 kB\ndist/assets/preview-C58-HkP4.css              5.43 kB │ gzip:  1.87 kB\ndist/assets/webworkerAll-CbNUj-RP.js          0.05 kB │ gzip:  0.06 kB\ndist/assets/CanvasPool-D70akYwI.js            2.68 kB │ gzip:  1.17 kB\ndist/assets/canvasUtils-BwcywRas.js           5.84 kB │ gzip:  1.94 kB\ndist/assets/getTexelRangeBoxes-DdvVZcwU.js   11.45 kB │ gzip:  2.99 kB\ndist/assets/init-BWN0obi3.js                 15.88 kB │ gzip:  4.89 kB\ndist/assets/CanvasRenderer-BfzvDXNT.js       17.30 kB │ gzip:  5.69 kB\ndist/assets/browserAll-PzlRWcBC.js           43.62 kB │ gzip: 11.28 kB\ndist/assets/RenderTargetSystem-G8sZfbQz.js   54.08 kB │ gzip: 14.80 kB\ndist/assets/WebGPURenderer-BFzw-g-r.js       61.25 kB │ gzip: 17.57 kB\ndist/assets/WebGLRenderer-C_aGNWzW.js        76.61 kB │ gzip: 20.94 kB\ndist/assets/preview-Bu4Nv3rv.js             250.43 kB │ gzip: 78.34 kB\n\n✓ built in 364ms\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+    },
+    {
+      "script": "typecheck",
+      "expected": "REJECT",
+      "exitCode": 2,
+      "output": "> my-farm-market@0.1.0 typecheck\n> tsc --noEmit\n\nsrc/qa-type-failure.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+    },
+    {
+      "script": "typecheck",
+      "expected": "PASS",
+      "exitCode": 0,
+      "output": "> my-farm-market@0.1.0 typecheck\n> tsc --noEmit\n\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+    },
+    {
+      "script": "build",
+      "expected": "REJECT",
+      "exitCode": 2,
+      "output": "> my-farm-market@0.1.0 build\n> npm run typecheck && vite build\n\n\n> my-farm-market@0.1.0 typecheck\n> tsc --noEmit\n\nsrc/app/bootstrap.ts(1,8): error TS2882: Cannot find module or type declarations for side-effect import of './qa-deliberately-missing-module'.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+    },
+    {
+      "script": "build",
+      "expected": "PASS",
+      "exitCode": 0,
+      "output": "> my-farm-market@0.1.0 build\n> npm run typecheck && vite build\n\n\n> my-farm-market@0.1.0 typecheck\n> tsc --noEmit\n\nvite v8.4.6 building client environment for production...\ntransforming...\n✓ 759 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/.nojekyll                                0.00 kB\ndist/build-meta.json                          0.09 kB │ gzip:  0.10 kB\ndist/preview/index.html                       0.94 kB │ gzip:  0.58 kB\ndist/index.html                              19.47 kB │ gzip:  8.32 kB\ndist/assets/preview-C58-HkP4.css              5.43 kB │ gzip:  1.87 kB\ndist/assets/webworkerAll-CbNUj-RP.js          0.05 kB │ gzip:  0.06 kB\ndist/assets/CanvasPool-D70akYwI.js            2.68 kB │ gzip:  1.17 kB\ndist/assets/canvasUtils-BwcywRas.js           5.84 kB │ gzip:  1.94 kB\ndist/assets/getTexelRangeBoxes-DdvVZcwU.js   11.45 kB │ gzip:  2.99 kB\ndist/assets/init-BWN0obi3.js                 15.88 kB │ gzip:  4.89 kB\ndist/assets/CanvasRenderer-BfzvDXNT.js       17.30 kB │ gzip:  5.69 kB\ndist/assets/browserAll-PzlRWcBC.js           43.62 kB │ gzip: 11.28 kB\ndist/assets/RenderTargetSystem-G8sZfbQz.js   54.08 kB │ gzip: 14.80 kB\ndist/assets/WebGPURenderer-BFzw-g-r.js       61.25 kB │ gzip: 17.57 kB\ndist/assets/WebGLRenderer-C_aGNWzW.js        76.61 kB │ gzip: 20.94 kB\ndist/assets/preview-Bu4Nv3rv.js             250.43 kB │ gzip: 78.34 kB\n\n✓ built in 287ms\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+    },
+    {
+      "script": "lint",
+      "expected": "PASS",
+      "exitCode": 0,
+      "output": "> my-farm-market@0.1.0 lint\n> eslint src tests tools/validate-content.ts vite.config.ts vitest.config.ts playwright.config.ts && node tools/check-boundaries.mjs\n\nModule boundaries: PASS\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+    },
+    {
+      "script": "lint",
+      "expected": "REJECT",
+      "exitCode": 1,
+      "output": "> my-farm-market@0.1.0 lint\n> eslint src tests tools/validate-content.ts vite.config.ts vitest.config.ts playwright.config.ts && node tools/check-boundaries.mjs\n\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nsrc/sim/qa-invalid-boundary.ts: sim cannot import ../platform/qa-platform (resolved: src/platform/qa-platform.ts)"
+    },
+    {
+      "script": "lint",
+      "expected": "REJECT",
+      "exitCode": 1,
+      "output": "> my-farm-market@0.1.0 lint\n> eslint src tests tools/validate-content.ts vite.config.ts vitest.config.ts playwright.config.ts && node tools/check-boundaries.mjs\n\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nsrc/content/qa-invalid-boundary.ts: content cannot import ../sim/index (resolved: src/sim/index.ts)"
+    },
+    {
+      "script": "lint",
+      "expected": "PASS",
+      "exitCode": 0,
+      "output": "> my-farm-market@0.1.0 lint\n> eslint src tests tools/validate-content.ts vite.config.ts vitest.config.ts playwright.config.ts && node tools/check-boundaries.mjs\n\nModule boundaries: PASS\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+    },
+    {
+      "script": "test:content",
+      "expected": "PASS",
+      "exitCode": 0,
+      "output": "> my-farm-market@0.1.0 test:content\n> node --import tsx tools/validate-content.ts && node tools/economy/run.mjs check && node tools/assets/validate-manifest.mjs && node tools/assets/validate-layout.mjs\n\nRuntime content valid: 3.0.0/WEB_BALANCE_V3; 17 crops, 7 species, 6 recipes, 51 asset bindings. Asset bytes/approval are a separate release gate.\nEconomy check PASS:17crops,7species+variant,6recipes,9tiers,2expansions;6deterministic90-minute scenarios reconcile, including legal early Store-Level paths.\nAsset metadata valid: 248 entries; 0 approved. Runtime visual quality is not verified.\nV3 layout valid: stage capacities, bounds, service bays, retail fixture/queue separation and template reachability. Runtime navigation not yet verified.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+    },
+    {
+      "script": "test:content",
+      "expected": "REJECT",
+      "exitCode": 1,
+      "output": "> my-farm-market@0.1.0 test:content\n> node --import tsx tools/validate-content.ts && node tools/economy/run.mjs check && node tools/assets/validate-manifest.mjs && node tools/assets/validate-layout.mjs\n\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\ndocs/economy/web-balance-v3.json/carrot/crops[0].baseYield: expected a nonnegative safe integer; use a decimal string for large amounts\ndocs/economy/web-balance-v3.json/carrot/baseYield: expected a nonnegative exact integer or decimal whole string"
+    },
+    {
+      "script": "test:content",
+      "expected": "REJECT",
+      "exitCode": 1,
+      "output": "> my-farm-market@0.1.0 test:content\n> node --import tsx tools/validate-content.ts && node tools/economy/run.mjs check && node tools/assets/validate-manifest.mjs && node tools/assets/validate-layout.mjs\n\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nsrc/content/catalog.ts/carrot/assets.growth: unknown asset key crop.carrot.missing\nsrc/content/catalog.ts/potato/assets.growth: unknown asset key crop.potato.missing\nsrc/content/catalog.ts/tomato/assets.growth: unknown asset key crop.tomato.missing\nsrc/content/catalog.ts/corn/assets.growth: unknown asset key crop.corn.missing\nsrc/content/catalog.ts/strawberry/assets.growth: unknown asset key crop.strawberry.missing\nsrc/content/catalog.ts/wheat/assets.growth: unknown asset key crop.wheat.missing\nsrc/content/catalog.ts/watermelon/assets.growth: unknown asset key crop.watermelon.missing\nsrc/content/catalog.ts/pumpkin/assets.growth: unknown asset key crop.pumpkin.missing\nsrc/content/catalog.ts/apple/assets.growth: unknown asset key crop.apple.missing\nsrc/content/catalog.ts/pineapple/assets.growth: unknown asset key crop.pineapple.missing\nsrc/content/catalog.ts/grape/assets.growth: unknown asset key crop.grape.missing\nsrc/content/catalog.ts/mango/assets.growth: unknown asset key crop.mango.missing\nsrc/content/catalog.ts/dragon_fruit/assets.growth: unknown asset key crop.dragon_fruit.missing\nsrc/content/catalog.ts/star_fruit/assets.growth: unknown asset key crop.star_fruit.missing\nsrc/content/catalog.ts/moon_melon/assets.growth: unknown asset key crop.moon_melon.missing\nsrc/content/catalog.ts/sunflower_king/assets.growth: unknown asset key crop.sunflower_king.missing\nsrc/content/catalog.ts/galaxy_fruit/assets.growth: unknown asset key crop.galaxy_fruit.missing"
+    },
+    {
+      "script": "test:content",
+      "expected": "PASS",
+      "exitCode": 0,
+      "output": "> my-farm-market@0.1.0 test:content\n> node --import tsx tools/validate-content.ts && node tools/economy/run.mjs check && node tools/assets/validate-manifest.mjs && node tools/assets/validate-layout.mjs\n\nRuntime content valid: 3.0.0/WEB_BALANCE_V3; 17 crops, 7 species, 6 recipes, 51 asset bindings. Asset bytes/approval are a separate release gate.\nEconomy check PASS:17crops,7species+variant,6recipes,9tiers,2expansions;6deterministic90-minute scenarios reconcile, including legal early Store-Level paths.\nAsset metadata valid: 248 entries; 0 approved. Runtime visual quality is not verified.\nV3 layout valid: stage capacities, bounds, service bays, retail fixture/queue separation and template reachability. Runtime navigation not yet verified.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+    }
+  ]
+}

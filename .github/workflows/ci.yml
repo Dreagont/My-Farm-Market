@@ -28,10 +28,6 @@ jobs:
           cache: npm
       - name: Pin npm
         run: npm install --global npm@11.21.3
-      - name: Inspect existing Pages publisher without changing it
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type, status, html_url}'
       - name: Install locked dependencies
         run: npm ci
       - name: Types and module boundaries
@@ -39,18 +35,27 @@ jobs:
       - name: Unit and content checks
         run: npm test && npm run test:content
       - name: Specification and validator regression
-        run: npm run docs:check && npm run test:docs
+        run: npm run docs:check && npm run test:docs && node --test tools/qa/tag-completed-phases.test.mjs
       - name: Build both entries
         run: npm run build
       - name: Install browser
         run: npx playwright install --with-deps chromium
       - name: Browser acceptance under repository base
         run: npm run test:e2e
-      - name: Upload diagnostics
-        if: failure()
+      - name: Record existing Pages publisher without changing it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type, status, html_url}'; then
+            echo 'Pages metadata observed; deployment still requires its own publication gate.'
+          else
+            echo '::warning::Pages metadata is unavailable. This is not publication evidence; the deployment gate remains closed until its own check succeeds.'
+          fi
+      - name: Upload browser evidence and diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: diagnostics-${{ github.sha }}
+          name: browser-evidence-${{ github.sha }}
           path: |
             playwright-report
             test-results
@@ -63,3 +68,19 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
+
+  phase-tags:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Tag newly verified phases without moving existing tags
+        run: node tools/tag-completed-phases.mjs

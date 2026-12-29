@@ -2,11 +2,11 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-0/268 VERIFIED hoặc DEPLOYED. Tiếp theo P00.01
+3/268 VERIFIED hoặc DEPLOYED. Tiếp theo P00.03
 
 | Phase | State | Verified tasks | Gate | Live |
 |---|---|---|---|---|
-| [P00](phases/P00/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P00/ACCEPTANCE.md) | Not verified live |
+| [P00](phases/P00/OVERVIEW.md) | IN_PROGRESS | 3/12 | [ACCEPTANCE](phases/P00/ACCEPTANCE.md) | Not verified live |
 | [P01](phases/P01/OVERVIEW.md) | PLANNED | 0/14 | [ACCEPTANCE](phases/P01/ACCEPTANCE.md) | Not verified live |
 | [P15](phases/P15/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P15/ACCEPTANCE.md) | Not verified live |
 | [P02](phases/P02/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P02/ACCEPTANCE.md) | Not verified live |

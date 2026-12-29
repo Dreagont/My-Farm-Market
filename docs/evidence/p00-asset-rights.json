@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-29T08:25:13.804280Z",
+  "case": "CF-P00.11",
+  "verdict": "PASS",
+  "rightsRemoval": {
+    "exitCode": 1,
+    "diagnostic": "terrain.grass_base: licenseOrigin missing type\nterrain.grass_base: licenseOrigin missing owner\nterrain.grass_base: licenseOrigin missing license"
+  },
+  "plannedAssetsRelease": {
+    "exitCode": 1,
+    "sample": [
+      "terrain.grass_base: release requires approved asset",
+      "terrain.grass_patch_a: release requires approved asset",
+      "terrain.grass_patch_b: release requires approved asset",
+      "terrain.soil_dry: release requires approved asset",
+      "terrain.soil_wet: release requires approved asset"
+    ]
+  },
+  "scope": "Negative validation only; no runtime asset approval or file generation."
+}

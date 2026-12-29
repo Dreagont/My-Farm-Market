@@ -1,0 +1,85 @@
+{
+  "utc": "2026-12-29T08:31:54.600Z",
+  "reviewer": "C · QA",
+  "case": "CF-P00.12",
+  "verdict": "PASS",
+  "scope": "Actual earlier artifact served on an isolated local server. No production deployment or source rollback.",
+  "artifact": {
+    "expectedBuildId": "0.1.0-7ee874200056",
+    "observedMetadata": {
+      "buildId": "0.1.0-7ee874200056",
+      "schema": 0,
+      "content": "WEB_BALANCE_V3",
+      "stage": "foundation"
+    },
+    "sourceDirectory": "/workspace/scratch/1981255ad677/p00-rollback/site",
+    "runId": "52480294149",
+    "artifactId": "18126798897",
+    "zipSha256": "349271ca5215738996b84c7a518d9a23940d34930968efbde9cca974f688440b",
+    "provenance": "Main downloaded the actual GitHub Actions artifact. QA independently hashed the provided ZIP and verified the served build, both entries, refresh behavior and capture contents."
+  },
+  "environment": {
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "deviceScaleFactor": 1,
+    "rendering": "SwiftShader software WebGL",
+    "url": "http://127.0.0.1:4175/My-Farm-Market/"
+  },
+  "steps": [
+    {
+      "action": "Read earlier artifact build-meta.json",
+      "status": 200,
+      "buildId": "0.1.0-7ee874200056"
+    },
+    {
+      "action": "Open earlier root",
+      "title": "My Farm Market · Meadow Creek",
+      "demoCash": "1,250"
+    },
+    {
+      "action": "Refresh earlier root",
+      "canvasCount": 1,
+      "demoCash": "1,250"
+    },
+    {
+      "action": "Open earlier preview",
+      "buildId": "0.1.0-7ee874200056",
+      "canvasCount": 1
+    },
+    {
+      "action": "Refresh earlier preview",
+      "buildId": "0.1.0-7ee874200056",
+      "canvasCount": 1
+    }
+  ],
+  "pageErrors": [],
+  "failedResponses": [],
+  "captures": [
+    {
+      "path": "docs/evidence/p00-rollback/root-after-refresh.png",
+      "sha256": "0ed3a88d77939541c5d280cb367cd2bdeec3e6ac10eb0b672dd89729f3c6bdc1"
+    },
+    {
+      "path": "docs/evidence/p00-rollback/preview-after-refresh.png",
+      "sha256": "2a7910f445a45a4bb466b1c7a042c7e2b584407156388e7bf9536529ec1aae85"
+    }
+  ],
+  "visual": {
+    "status": "inspected",
+    "reviewer": "C · QA",
+    "utc": "2026-12-29T08:32:27.364218Z",
+    "observations": [
+      "Opened root-after-refresh.png: preserved Canvas demo renders farm, market, river, toolbar and wallet1,250; no blank scene.",
+      "Opened preview-after-refresh.png: Ready screen, exactly one Pixi canvas and legible footer build0.1.0-7ee874200056.",
+      "The old preview contains the earlier missing-arrow glyph; this matches the older artifact before the SVG fix, and is not a regression in the current build.",
+      "Both URLs and reloads completed without uncaught page errors or HTTP400+ asset responses."
+    ]
+  },
+  "limitations": [
+    "P00 has no production save; this does not certify future schema rollback compatibility.",
+    "Local smoke only; no Pages publication changed by QA."
+  ]
+}

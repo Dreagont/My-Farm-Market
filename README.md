@@ -44,6 +44,8 @@ Open `http://127.0.0.1:4173/My-Farm-Market/preview/`. `dist/build-meta.json` and
 
 ## CI and publication
 
+See [build, publication and recovery](docs/release.md) for the current Pages prerequisite and exact artifact/rollback procedure.
+
 `CI` runs locked installation, types, lint, unit/content/document checks, production build and browser acceptance for pushes to `main`, work branches under `codex/`, and pull requests. A failed check prevents the verified web artifact from being uploaded. Failure diagnostics are separate from release artifacts.
 
 The publication workflow accepts only a successful CI run triggered by a `main` push. It downloads that run's exact artifact, verifies the approved commit is still `main`, and publishes it through GitHub Pages. It does not enable Pages or change its configured source. Existing repository Pages settings must support the artifact workflow; if they do not, report that blocker instead of silently changing settings or adding another publishing mechanism.

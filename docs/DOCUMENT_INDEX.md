@@ -91,6 +91,10 @@
 | [docs/economy/FIRST_30_MINUTES.md](economy/FIRST_30_MINUTES.md) | Hand-authored contract, evidence or operating guide |
 | [docs/economy/WEB_BALANCE_V3.md](economy/WEB_BALANCE_V3.md) | Hand-authored contract, evidence or operating guide |
 | [docs/evidence/P00_GAMEPLAY.md](evidence/P00_GAMEPLAY.md) | Hand-authored contract, evidence or operating guide |
+| [docs/evidence/P00_IMPLEMENTATION.md](evidence/P00_IMPLEMENTATION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/evidence/P00_QA.md](evidence/P00_QA.md) | Hand-authored contract, evidence or operating guide |
+| [docs/evidence/P00_TOOLING_REVIEW.md](evidence/P00_TOOLING_REVIEW.md) | Hand-authored contract, evidence or operating guide |
+| [docs/evidence/P00_VISUAL_REVIEW.md](evidence/P00_VISUAL_REVIEW.md) | Hand-authored contract, evidence or operating guide |
 | [docs/evidence/V3_REVISION_VALIDATION.md](evidence/V3_REVISION_VALIDATION.md) | Hand-authored contract, evidence or operating guide |
 | [docs/gameplay/ANIMALS.md](gameplay/ANIMALS.md) | Hand-authored contract, evidence or operating guide |
 | [docs/gameplay/ANIMAL_FARM_DESIGN.md](gameplay/ANIMAL_FARM_DESIGN.md) | Hand-authored contract, evidence or operating guide |
@@ -217,6 +221,7 @@
 | [docs/phases/P19/TEST_PLAN.md](phases/P19/TEST_PLAN.md) | Generated; edit its source and sync |
 | [docs/phases/PHASE_INDEX.md](phases/PHASE_INDEX.md) | Generated; edit its source and sync |
 | [docs/progress.md](progress.md) | Generated; edit its source and sync |
+| [docs/release.md](release.md) | Hand-authored contract, evidence or operating guide |
 | [docs/rules/AUTONOMOUS_EXECUTION.md](rules/AUTONOMOUS_EXECUTION.md) | Hand-authored contract, evidence or operating guide |
 | [docs/rules/CONTEXT_MANAGEMENT.md](rules/CONTEXT_MANAGEMENT.md) | Hand-authored contract, evidence or operating guide |
 | [docs/rules/DEFINITION_OF_DONE.md](rules/DEFINITION_OF_DONE.md) | Hand-authored contract, evidence or operating guide |

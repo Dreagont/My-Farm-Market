@@ -18,7 +18,9 @@ function observeFailures(page: Page) {
 }
 
 async function expectReady(page: Page) {
-  await expect(page.getByTestId('boot-status')).toHaveAttribute('data-state', 'ready');
+  // P00 verifies recoverable loading, not a five-second cold-start budget.
+  // Software-rendered CI startup is measured separately from functional readiness.
+  await expect(page.getByTestId('boot-status')).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
   await expect(page.getByTestId('preview-canvas')).toHaveCount(1);
   await expect(page.getByTestId('preview-canvas')).toBeVisible();
   const buildId = (await page.getByTestId('build-id').innerText()).trim();
@@ -28,7 +30,7 @@ async function expectReady(page: Page) {
 }
 
 for (const viewport of VIEWPORTS) {
-  test(`WEB-01 legacy demo and preview reload under the repository base (${viewport.name})`, async ({ page }, testInfo) => {
+  test(`WEB-01 preserved legacy demo reloads under the repository base (${viewport.name})`, async ({ page }) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     const failures = observeFailures(page);
 
@@ -38,9 +40,18 @@ for (const viewport of VIEWPORTS) {
     await expect(page.locator('#cash')).toHaveText('1,250');
     await page.reload();
     await expect(page.locator('#game')).toBeVisible();
+    expect(failures.pageErrors).toEqual([]);
+    expect(failures.failedResponses).toEqual([]);
+  });
 
+  test(`WEB-01 preview assets and reload use the repository base (${viewport.name})`, async ({ page }, testInfo) => {
+    test.setTimeout(40_000);
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    const failures = observeFailures(page);
+    const initialStart = performance.now();
     await page.goto('preview/');
     const buildId = await expectReady(page);
+    const initialReadyMs = performance.now() - initialStart;
     const width = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
@@ -52,8 +63,19 @@ for (const viewport of VIEWPORTS) {
     expect(previewAssetPaths.filter((path) => !path.startsWith('/My-Farm-Market/'))).toEqual([]);
 
     await page.screenshot({ path: testInfo.outputPath(`${viewport.name}-ready.png`), fullPage: true });
+    const reloadStart = performance.now();
     await page.reload();
     expect(await expectReady(page)).toBe(buildId);
+    const reloadReadyMs = performance.now() - reloadStart;
+    await testInfo.attach('readiness-timing', {
+      body: JSON.stringify({
+        buildId, viewport, deviceScaleFactor: await page.evaluate(() => devicePixelRatio),
+        browser: page.context().browser()?.version(),
+        initialReadyMs, reloadReadyMs,
+        measurement: 'Navigation to observed Ready in a fresh context; browser process may already be warm. No gameplay/FPS performance approval.',
+      }, null, 2),
+      contentType: 'application/json',
+    });
     expect(failures.pageErrors).toEqual([]);
     expect(failures.failedResponses).toEqual([]);
   });
@@ -98,6 +120,12 @@ for (const viewport of VIEWPORTS) {
       await expect(page.getByTestId('boot-retry')).toBeHidden();
       await expect(page.getByTestId('preview-canvas')).toHaveCount(0);
       await page.screenshot({ path: testInfo.outputPath(`${viewport.name}-loading.png`), fullPage: true });
+      const firstTransform = await page.locator('.boot-progress span').evaluate((element) => getComputedStyle(element).transform);
+      await page.waitForFunction((previous: string) => {
+        const element = document.querySelector('.boot-progress span');
+        return element !== null && getComputedStyle(element).transform !== previous;
+      }, firstTransform);
+      await page.screenshot({ path: testInfo.outputPath(`${viewport.name}-loading-frame2.png`), fullPage: true });
     } finally {
       releaseManifest();
     }
