@@ -32,7 +32,7 @@ export default defineConfig({
   plugins: [{
     name: 'build-identity',
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'build-meta.json', source: JSON.stringify({ buildId, schema: 0, content: 'WEB_BALANCE_V3', stage: 'foundation' }) });
+      this.emitFile({ type: 'asset', fileName: 'build-meta.json', source: JSON.stringify({ buildId, schema: 1, content: 'WEB_BALANCE_V3', stage: 'foundation' }) });
       this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' });
     },
   }],

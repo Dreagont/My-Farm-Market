@@ -14,7 +14,7 @@ Checkpoint P01 / [P01.01](phases/P01/TASKS.md#task-p01-01) · Development branch
 
 ## Next action
 
-Verify full codec and IDB transaction boundaries before accepting any task.
+Exercise real IndexedDB from the preview title screen and confirm recovery on desktop and mobile.
 
 Remaining — Finish P01 runtime, review and evidence.
 
@@ -24,6 +24,9 @@ Remaining — Finish P01 runtime, review and evidence.
 - tests/
 - docs/
 - vitest.config.ts
+- package.json
+- package-lock.json
+- vite.config.ts
 
 ## Decisions
 
@@ -33,6 +36,7 @@ P01.01–06,13: Preserve exact assets across clock chunks and presentation chang
 
 - Recovered branch passed 41 Vitest cases. CI 52485583234 had stale generated document index.
 - 47 headless cases passed, including deadline and FPS replay on the starting map.
+- 53 headless tests passed including schema 1, transactional fault injection and stale writers. Browser verification remains.
 
 ## Defects and limits
 

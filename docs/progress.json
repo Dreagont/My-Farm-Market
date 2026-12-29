@@ -10,7 +10,10 @@
       "src/",
       "tests/",
       "docs/",
-      "vitest.config.ts"
+      "vitest.config.ts",
+      "package.json",
+      "package-lock.json",
+      "vite.config.ts"
     ],
     "decisions": [
       "P01.01–06,13: Preserve exact assets across clock chunks and presentation changes via one deterministic ledger. Repeated or stale commands must have no second effect.",
@@ -18,13 +21,14 @@
     ],
     "results": [
       "Recovered branch passed 41 Vitest cases. CI 52485583234 had stale generated document index.",
-      "47 headless cases passed, including deadline and FPS replay on the starting map."
+      "47 headless cases passed, including deadline and FPS replay on the starting map.",
+      "53 headless tests passed including schema 1, transactional fault injection and stale writers. Browser verification remains."
     ],
     "defects": [
       "No end-to-end verification yet."
     ],
     "remaining": "Finish P01 runtime, review and evidence.",
-    "next": "Verify full codec and IDB transaction boundaries before accepting any task.",
+    "next": "Exercise real IndexedDB from the preview title screen and confirm recovery on desktop and mobile.",
     "docs": [
       "AGENTS.md",
       "docs/phases/P01/TASKS.md",

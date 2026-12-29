@@ -1,0 +1,311 @@
+import { z } from 'zod';
+import { balance } from '../content/catalog';
+import { family, sizes, stand, starter, storeLot } from '../content/foundation';
+import { CONTENT_VERSION, BALANCE_VERSION } from '../core/identity';
+import { cycleId, parsePlotId } from '../core/ids';
+import { decodeInteger, encodeInteger } from '../core/numeric';
+import { RNG_VERSION } from '../core/rng';
+import { workForDuration } from '../core/time';
+import { count, locations, warehouseUsed } from '../sim/inventory';
+import { fieldId, firstPlot, storeId } from '../sim/newGame';
+import { serviceUnit } from '../sim/scheduler';
+import { commandTypes, type GameState } from '../sim/state';
+
+export const maxBytes = 16 * 1024 * 1024;
+export const schemaVersion = 1;
+const format = 'my-farm-market-save';
+const record = z.strictObject;
+const uint = z.int().nonnegative();
+const big = z
+  .string()
+  .max(4096)
+  .regex(/^(0|[1-9][0-9]*)$/)
+  .transform((v, ctx) => {
+    try {
+      return decodeInteger(v);
+    } catch {
+      ctx.addIssue({ code: 'custom', message: 'decimal' });
+      return z.NEVER;
+    }
+  });
+const positive = big.refine((n) => n > 0n);
+const word = uint.max(0xffffffff);
+const words = z.tuple([word, word, word, word]);
+const stream = record({ words, draws: big });
+const id = z
+  .string()
+  .min(1)
+  .max(128)
+  .regex(/^[a-zA-Z0-9:_-]+$/);
+const utc = uint.max(8640000000000000);
+const sku = z.literal(starter.id);
+const base = {
+  cycleId: id,
+  cropId: sku,
+  seedSource: z.enum(['grant', 'seed', 'coins']),
+  yieldSnapshot: positive,
+  requiredQ: positive,
+};
+const crop = z.discriminatedUnion('kind', [
+  record({ kind: z.literal('empty') }),
+  record({ kind: z.literal('growing'), ...base, progressQ: big }),
+  record({ kind: z.literal('ripe'), ...base, lootTableSnapshotId: z.literal('clear') }),
+  record({ kind: z.literal('output_blocked'), cycleId: id }),
+]);
+const sample = record({
+  id,
+  size: z.enum(sizes.map((r) => r[0])),
+  grams: uint.min(1).max(25000),
+  golden: z.boolean(),
+  double: z.boolean(),
+});
+const event = record({
+  eventId: z.string().max(150),
+  sourceOperationId: id,
+  occurredAtUtc: utc,
+  type: z.enum(commandTypes),
+  targetId: id,
+  qty: positive,
+});
+const receipt = record({
+  commandId: id,
+  receiptId: z.string().max(150),
+  revision: positive,
+  appliedAtUtc: utc,
+  events: z.array(event).length(1),
+});
+const same = (expected: readonly number[]) =>
+  z
+    .array(uint)
+    .length(expected.length)
+    .refine((a) => a.every((n, i) => n === expected[i]));
+const home = record({
+  kind: z.literal('family'),
+  bounds: same(family.maps[0]!.size),
+  layoutRevision: big,
+  layoutVersion: z.literal(1),
+  ownedPlotIds: z.array(id).min(1).max(family.productionCapacity),
+  placements: record({ [firstPlot]: z.literal(fieldId) }),
+  serviceBayAssignments: record({ storeServiceLot: z.literal(storeId) }),
+});
+const schema = record({
+  format: z.literal(format),
+  schemaVersion: z.literal(schemaVersion),
+  contentVersion: z.literal(CONTENT_VERSION),
+  balanceVersion: z.literal(BALANCE_VERSION),
+  rngVersion: z.literal(RNG_VERSION),
+  exportedAtUtc: utc,
+  save: record({
+    header: record({
+      saveId: id,
+      farmName: z
+        .string()
+        .max(64)
+        .refine((n) => !!n.trim() && n === n.trim()),
+      revision: big,
+      sequence: big,
+      simulatedThroughUtc: utc,
+      workQ: big,
+    }),
+    world: record({
+      businessStage: z.literal('family'),
+      layoutRevision: big,
+      completedExpansions: record({}),
+      maps: record({ farm_home: home }),
+    }),
+    wallet: record({
+      coins: big,
+      researchPoints: big,
+      lifetimeRetailRevenue: big,
+      lifetimeExportRevenue: big,
+      lifetimeGiftCoins: big,
+      lifetimeSpending: big,
+    }),
+    inventory: record({
+      capacity: big,
+      shelfCapacity: big,
+      stacks: z
+        .array(
+          record({
+            sku,
+            qty: positive,
+            place: z.enum(locations),
+            owner: z.string().max(128),
+            sample: sample.nullable(),
+          }),
+        )
+        .max(4096),
+    }),
+    fields: z.array(record({ id: z.literal(fieldId), level: positive, rng: stream, crop })).length(1),
+    store: record({
+      id: z.literal(storeId),
+      tier: z.literal(stand.tier),
+      serviceQ: big,
+      lot: same(storeLot),
+      footprint: same(stand.footprint),
+    }),
+    employees: z.array(z.never()).max(0),
+    automation: record({ autoBuySeeds: z.literal(false), autoBuyFeed: z.literal(false) }),
+    grants: record({ 'grant.initial_carrot_seed': z.boolean(), golden: z.boolean() }),
+    stats: record({
+      harvested: big,
+      sold: big,
+      carrotSeeds: big,
+      galaxySeeds: big,
+      maxGrams: uint.max(25000),
+      masteryXp: big,
+    }),
+    orders: z.array(record({ id, sku, quota: positive })).max(32),
+    rng: record({ seed: words, allocator: stream }),
+    receipts: z.array(receipt).max(512),
+  }),
+});
+
+function invariant(valid: boolean) {
+  if (!valid) throw Error('Dữ liệu sở hữu hoặc số lượng không nhất quán.');
+}
+function validate(s: GameState) {
+  const h = s.header,
+    map = s.world.maps.farm_home!,
+    l = s.inventory;
+  const owned = map.ownedPlotIds;
+  invariant(
+    map.layoutRevision === s.world.layoutRevision && s.world.layoutRevision === BigInt(owned.length - 1),
+  );
+  invariant(owned[0] === firstPlot && new Set(owned).size === owned.length);
+  const plots = owned.map(parsePlotId);
+  for (const [i, p] of plots.entries())
+    invariant(
+      p.mapId === 'farm_home' &&
+        family.eligibleRows!.includes(p.row) &&
+        family.eligibleColumns!.includes(p.col) &&
+        (!i || plots.slice(0, i).some((q) => Math.abs(q.col - p.col) + Math.abs(q.row - p.row) === 1)),
+    );
+  const field = s.fields[0]!,
+    c = field.crop;
+  invariant(field.level === 1n && s.rng.allocator.draws === 16n && field.rng.draws >= 12n);
+  invariant(
+    s.grants['grant.initial_carrot_seed'] === (h.sequence === 0n) && (!s.grants.golden || owned.length >= 2),
+  );
+  if (c.kind !== 'empty') invariant(h.sequence > 0n && c.cycleId === cycleId(h.sequence));
+  if (c.kind === 'growing' || c.kind === 'ripe')
+    invariant(
+      c.requiredQ === workForDuration(starter.cycleSeconds * 1000) &&
+        c.yieldSnapshot === BigInt(starter.baseYield) &&
+        (c.kind === 'ripe' || c.progressQ < c.requiredQ),
+    );
+  invariant(
+    s.store.serviceQ < serviceUnit &&
+      l.capacity === BigInt(balance.starting.storageCapacity) &&
+      l.shelfCapacity === BigInt(stand.shelfCapacity),
+  );
+  invariant(warehouseUsed(l) <= l.capacity && count(l, 'store.shelf') <= l.shelfCapacity);
+  invariant(count(l) + s.stats.sold === s.stats.harvested);
+  const pending = count(l, 'field.pendingOutput');
+  invariant((c.kind === 'output_blocked') === pending > 0n && pending <= BigInt(starter.baseYield + 1));
+  invariant(new Set(s.orders.map((o) => o.id)).size === s.orders.length);
+  const samples = new Set<string>();
+  for (const item of l.stacks) {
+    const { sample, place, owner } = item;
+    if (sample) {
+      invariant(
+        item.qty === 1n &&
+          !samples.has(sample.id) &&
+          (sample.size !== 'normal' || sample.double || sample.golden),
+      );
+      samples.add(sample.id);
+    }
+    switch (place) {
+      case 'warehouse.free':
+        invariant(owner === '');
+        break;
+      case 'warehouse.locked':
+        invariant(owner === 'player');
+        break;
+      case 'warehouse.reserved':
+        invariant(owner === 'quest:tut.juice_1' && item.sku === 'apple');
+        break;
+      case 'collection.protected':
+        invariant(!!sample && owner === sample.id);
+        break;
+      case 'store.shelf':
+        invariant(owner === storeId);
+        break;
+      case 'field.pendingOutput':
+        invariant(c.kind === 'output_blocked' && owner === c.cycleId);
+        break;
+      case 'order.escrow':
+        invariant(s.orders.some((o) => o.id === owner && o.sku === item.sku));
+        break;
+      default:
+        invariant(false);
+    }
+  }
+  for (const order of s.orders)
+    invariant(
+      l.stacks.reduce((n, i) => n + (i.place === 'order.escrow' && i.owner === order.id ? i.qty : 0n), 0n) <=
+        order.quota,
+    );
+  const w = s.wallet;
+  invariant(
+    w.coins + w.lifetimeSpending === w.lifetimeRetailRevenue + w.lifetimeGiftCoins + w.lifetimeExportRevenue,
+  );
+  invariant(new Set(s.receipts.map((r) => r.commandId)).size === s.receipts.length);
+  let prev = 0n;
+  for (const r of s.receipts) {
+    const e = r.events[0]!;
+    invariant(
+      r.revision > prev &&
+        r.revision <= h.revision &&
+        r.appliedAtUtc <= h.simulatedThroughUtc &&
+        r.receiptId === 'receipt:' + r.commandId &&
+        e.sourceOperationId === r.commandId &&
+        e.eventId === 'command:' + r.commandId &&
+        e.occurredAtUtc === r.appliedAtUtc &&
+        (e.type === 'PurchasePlot'
+          ? owned.includes(e.targetId)
+          : e.targetId === (e.type === 'StockShelf' ? storeId : fieldId)),
+    );
+    prev = r.revision;
+  }
+  return s;
+}
+
+export function importSave(text: string): GameState {
+  if (typeof text !== 'string' || new TextEncoder().encode(text).length > maxBytes)
+    throw Error('Tệp vượt 16 MiB.');
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw Error('Tệp JSON không hợp lệ.');
+  }
+  if (
+    typeof parsed === 'object' &&
+    parsed &&
+    'schemaVersion' in parsed &&
+    typeof parsed.schemaVersion === 'number' &&
+    parsed.schemaVersion > schemaVersion
+  )
+    throw Error('Cần phiên bản mới hơn. Hãy giữ tệp gốc.');
+  const result = schema.safeParse(parsed);
+  if (!result.success)
+    throw Error('Sai phiên bản hoặc dữ liệu tại ' + result.error.issues[0]?.path.join('.'));
+  return validate(result.data.save);
+}
+export function exportSave(save: GameState, exportedAtUtc: number) {
+  const text = JSON.stringify(
+    {
+      format,
+      schemaVersion,
+      contentVersion: CONTENT_VERSION,
+      balanceVersion: BALANCE_VERSION,
+      rngVersion: RNG_VERSION,
+      exportedAtUtc,
+      save,
+    },
+    (_, v: unknown) => (typeof v === 'bigint' ? encodeInteger(v) : v),
+  );
+  importSave(text);
+  return text;
+}
