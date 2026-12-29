@@ -235,6 +235,7 @@ test('CF-P02.02/11 move from behind oak to front, keep stall hit and cross at th
   await screen(p, 'oak-front');
   await focus(9, 3);
   await walk(9, 3);
+  await screen(p, 'awning');
   expect((await state(p)).opacity).toBeGreaterThan(0);
   await clickTile(p, 9, 4.15);
   await expect.poll(async () => (await state(p)).selection).toBe('store');

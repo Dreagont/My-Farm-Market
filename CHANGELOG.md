@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.1 · P02 · Family Farm · 2026-12-29
+
+- Play the saved Family Farm in the desktop preview. Walk with WASD or click a destination. Select a garden or the stall and press E to walk there and interact.
+- Use Fit Map, Detail, Follow, wheel zoom and middle drag. Inspect prices, access paths and locks in Build & land. Camera preferences stay on the device.
+- Preserve existing profiles and growing crops when binding authored parcels. The 12 Family plots share the same IDs through future expansion. Only unlocked districts appear.
+- [P02 evidence](docs/evidence/P02_WORLD.md) covers pathfinding, English menus, focus, save recovery and browser tests. Hardware performance and later district gameplay remain open.
+
 ## 3.1.1 · Before P02
 
 [Owner amendment](docs/decisions.md#scope-311) introduces permanent crop rights, chest economy and authored districts. The preview now imports earlier saves and replants free. No new phase credit.

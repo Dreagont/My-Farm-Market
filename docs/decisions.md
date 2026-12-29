@@ -90,3 +90,9 @@ Schema 1 uses a separate my-farm-market-preview database. The release name remai
 - **D311-A** replaces SPEC-01, seed stock, auto-buy and rescue sowing with [earned-coin chests](gameplay/SEED_CHESTS.md). Content 3.1.1 keeps WEB_BALANCE_V3 as the family identifier. No change to base yield, prices of produce, harvest odds, land, tiers, expansion gates or field anchors. [Model](economy/ECONOMY_MODEL_REPORT.md) replaces prior timing estimates for the revised rules.
 - **D311-B** replaces compact pitch geometry with [parcels v2](design/WORLD_DESIGN.md). Preserve IDs and grants. Author two home variants and a separate ranch, with independent walks and purchase links. P15 remains a technical study.
 - **D311-C** retains all 38 historical results at the accepted baseline 2dadf30. [Impact and verification](evidence/OWNER_311.md) govern retests. No runtime signoff for either amendment requirement. No phase started or closed.
+
+## P02 · playable Family Farm · 2026-12-29
+
+- **P02-A** Keep preview schema 1. Materialize the parcels v2 variant from the immutable seed on first read of a version-one map, then persist on the next successful write. Keep the same address, field, crop, pending output and ledger. Reject unknown versions or incompatible variants.
+- **P02-B** Resolve ownership through the authored graph. Share it across purchase validation, save reconstruction and the visible frontier. Store camera, selection and avatar cell as optional device preferences by save and map. A cancelled route has no economic effect. Only the simulation host commits.
+- **P02-C** Only Family is reachable in the current profile. Later district layouts use the actual registry and renderer in an unpublished test entry. Leave multi-map transactions, the remaining artwork, paid seed chests and hardware approval to their scheduled gates. [Review and measurements](evidence/P02_WORLD.md).

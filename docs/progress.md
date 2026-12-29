@@ -4,34 +4,37 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**39/268 VERIFIED hoặc DEPLOYED. Tiếp theo P02.02**
+**50/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.01**
 
-Checkpoint P02 / [P02.02](phases/P02/TASKS.md#task-p02-02) · P02 integration on registry 76cc670. Solo review under way.
+Checkpoint P02 / [P02.12](phases/P02/TASKS.md#task-p02-12) · P02 verified on runtime 79ceeeb. Waiting for main publisher.
 
-- Build — 0.1.0-ea8891581575
+- Build — 0.1.0-cb3e94105857
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
 - Schema — Preview schema 1, layout v2. Legacy data binds on read and persists on write.
 
 ## Next action
 
-Complete scene, navigation, input and camera counterfactuals, then publish only after the phase gate.
+Record the live artifact and end this session at P02.
 
-Remaining — Run the browser matrix, inspect final images and finish scene lifecycle review.
+Remaining — Main CI, automatic tag, verified Pages publication and exact-build smoke.
 
 ## Changed
 
 - src/
 - tests/
+- tools/qa/
 - docs/
+- CHANGELOG.md
+- vite.config.ts
 
 ## Decisions
 
-D311-A permanent crop rights, discovery and earned-coin chests. · D311-B authored parcels with independent links. D311-C preserve accepted history. · [Decision log](decisions.md)
+D311-A permanent crop rights, discovery and earned-coin chests. · D311-B authored parcels with independent links. D311-C preserve accepted history. · P02-A/B/C bind layout 2 on read, separate camera from ownership and isolate later-stage fixtures. · [Decision log](decisions.md)
 
 ## Observed results
 
-- Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72.
-- 69 Vitest tests, type check, lint and build. Production Family DPR 1 anchored selection passed. Expanded F57 captures are fixture-only.
+- Strict types, lint, boundary, 73 runtime, content and art checks, 79 tooling tests, phase tag regression, isolated negative gates, build and 34 Chromium cases. Twelve 60 s traces with elapsed-time parity.
+- Reviewed all twelve P02 contracts against the playable preview and the full-occupancy district harness.
 
 ## Defects and limits
 
@@ -73,7 +76,18 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P01.12](phases/P01/TASKS.md#task-p01-12) — Injected quota exception prevented success and left retry and the committed export available. · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [title.png](evidence/p01/title.png) · [sale.png](evidence/p01/sale.png) · [import.png](evidence/p01/import.png) · [reader.png](evidence/p01/reader.png) · [quota.png](evidence/p01/quota.png) · [abort.png](evidence/p01/abort.png) · [recovery.png](evidence/p01/recovery.png) · [damaged.png](evidence/p01/damaged.png)
 - [P01.13](phases/P01/TASKS.md#task-p01-13) — Replays matched across clock jitter and the actual browser command timeline. · [P01_FOUNDATION](evidence/P01_FOUNDATION.md)
 - [P01.14](phases/P01/TASKS.md#task-p01-14) — Read-only title prevented reset/import and disabled the purchase until handoff. · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [title.png](evidence/p01/title.png) · [sale.png](evidence/p01/sale.png) · [import.png](evidence/p01/import.png) · [reader.png](evidence/p01/reader.png) · [quota.png](evidence/p01/quota.png) · [abort.png](evidence/p01/abort.png) · [recovery.png](evidence/p01/recovery.png) · [damaged.png](evidence/p01/damaged.png)
-- [P02.01](phases/P02/TASKS.md#task-p02-01) — Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72. · [P02_WORLD](evidence/P02_WORLD.md)
+- [P02.01](phases/P02/TASKS.md#task-p02-01) — All nine tiers and both layouts have reachable approaches, stable capacities and graph-driven neighbors. · [P02_WORLD](evidence/P02_WORLD.md) · [family.png](evidence/p02/family.png) · [willow-fit.png](evidence/p02/willow-fit.png) · [orchard-fit.png](evidence/p02/orchard-fit.png) · [market.png](evidence/p02/market.png) · [ranch.png](evidence/p02/ranch.png)
+- [P02.02](phases/P02/TASKS.md#task-p02-02) — The avatar changes draw order across the oak while the HUD remains outside the world pass. · [P02_WORLD](evidence/P02_WORLD.md) · [start.png](evidence/p02/start.png) · [oak-back.png](evidence/p02/oak-back.png) · [oak-front.png](evidence/p02/oak-front.png)
+- [P02.03](phases/P02/TASKS.md#task-p02-03) — Two initial choices, eleven real purchases to capacity and exact re-import at each step. · [P02_WORLD](evidence/P02_WORLD.md) · [family.png](evidence/p02/family.png) · [start.png](evidence/p02/start.png) · [legacy.png](evidence/p02/legacy.png) · [willow-detail.png](evidence/p02/willow-detail.png) · [orchard-detail.png](evidence/p02/orchard-detail.png)
+- [P02.04](phases/P02/TASKS.md#task-p02-04) — Five tiles per second, a real arrival at the field and identical authoritative state over 600 seconds. · [P02_WORLD](evidence/P02_WORLD.md) · [start.png](evidence/p02/start.png) · [walk.png](evidence/p02/walk.png) · [oak-front.png](evidence/p02/oak-front.png)
+- [P02.05](phases/P02/TASKS.md#task-p02-05) — All entries reachable across both authored plans. The river accepts crossing only on the deck. · [P02_WORLD](evidence/P02_WORLD.md) · [family.png](evidence/p02/family.png) · [bridge.png](evidence/p02/bridge.png)
+- [P02.06](phases/P02/TASKS.md#task-p02-06) — WASD, E, Escape, shortcut 1 and locked shortcut 2 work. Focus returns on dialog close. · [P02_WORLD](evidence/P02_WORLD.md) · [start.png](evidence/p02/start.png) · [modal.png](evidence/p02/modal.png)
+- [P02.07](phases/P02/TASKS.md#task-p02-07) — Middle drag pans. A fresh press after cancellation selects the intended plot at all four DPRs. · [P02_WORLD](evidence/P02_WORLD.md) · [family.png](evidence/p02/family.png) · [compact.png](evidence/p02/compact.png)
+- [P02.08](phases/P02/TASKS.md#task-p02-08) — Four DPRs, 0.5, 1, 2 and 4 times scale, Fit and resize all select the same saved plot. · [P02_WORLD](evidence/P02_WORLD.md) · [family.png](evidence/p02/family.png) · [compact.png](evidence/p02/compact.png) · [walk.png](evidence/p02/walk.png) · [frames.json](evidence/p02/frames.json)
+- [P02.09](phases/P02/TASKS.md#task-p02-09) — One matching arrival commits once. The real field action creates one Plant receipt. · [P02_WORLD](evidence/P02_WORLD.md) · [walk.png](evidence/p02/walk.png) · [stall.png](evidence/p02/stall.png) · [start.png](evidence/p02/start.png)
+- [P02.10](phases/P02/TASKS.md#task-p02-10) — Scrolled a real land dialog and restored focus. The alternate purchase costs exactly 150 from a 10^21 wallet. · [P02_WORLD](evidence/P02_WORLD.md) · [start.png](evidence/p02/start.png) · [modal.png](evidence/p02/modal.png) · [legacy.png](evidence/p02/legacy.png)
+- [P02.11](phases/P02/TASKS.md#task-p02-11) — A covered player changes the mask to 45 percent and walking forward restores it. · [P02_WORLD](evidence/P02_WORLD.md) · [start.png](evidence/p02/start.png) · [oak-back.png](evidence/p02/oak-back.png) · [oak-front.png](evidence/p02/oak-front.png) · [awning.png](evidence/p02/awning.png) · [stall.png](evidence/p02/stall.png)
+- [P02.12](phases/P02/TASKS.md#task-p02-12) — One active view through 100 scene switches and 20 play mounts. All twelve stress traces preserve the elapsed-time control. Hardware latency remains open. · [P02_WORLD](evidence/P02_WORLD.md) · [compact.png](evidence/p02/compact.png) · [family.png](evidence/p02/family.png) · [willow-detail.png](evidence/p02/willow-detail.png) · [orchard-detail.png](evidence/p02/orchard-detail.png) · [frames.json](evidence/p02/frames.json) · [mounts.json](evidence/p02/mounts.json)
 - [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
 - [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
 - [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)

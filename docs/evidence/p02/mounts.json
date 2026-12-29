@@ -1,0 +1,93 @@
+{
+  "buildId": "0.1.0-cb3e94105857",
+  "browser": "156.0.8078.79",
+  "snapshots": [
+    {
+      "i": 0,
+      "resources": {
+        "leases": {
+          "shared.core": 1,
+          "fx.river": 1,
+          "content.crops": 1,
+          "map.home": 1
+        },
+        "targets": 2,
+        "views": 1
+      },
+      "documents": 1,
+      "nodes": 463,
+      "jsEventListeners": 85,
+      "heap": 11407964
+    },
+    {
+      "i": 5,
+      "resources": {
+        "leases": {
+          "shared.core": 1,
+          "fx.river": 1,
+          "content.crops": 1,
+          "map.home": 1
+        },
+        "targets": 2,
+        "views": 1
+      },
+      "documents": 1,
+      "nodes": 477,
+      "jsEventListeners": 85,
+      "heap": 12570164
+    },
+    {
+      "i": 10,
+      "resources": {
+        "leases": {
+          "shared.core": 1,
+          "fx.river": 1,
+          "content.crops": 1,
+          "map.home": 1
+        },
+        "targets": 2,
+        "views": 1
+      },
+      "documents": 1,
+      "nodes": 477,
+      "jsEventListeners": 85,
+      "heap": 13027708
+    },
+    {
+      "i": 15,
+      "resources": {
+        "leases": {
+          "shared.core": 1,
+          "fx.river": 1,
+          "content.crops": 1,
+          "map.home": 1
+        },
+        "targets": 2,
+        "views": 1
+      },
+      "documents": 1,
+      "nodes": 477,
+      "jsEventListeners": 85,
+      "heap": 13034668
+    },
+    {
+      "i": 19,
+      "resources": {
+        "leases": {
+          "shared.core": 1,
+          "fx.river": 1,
+          "content.crops": 1,
+          "map.home": 1
+        },
+        "targets": 2,
+        "views": 1
+      },
+      "documents": 1,
+      "nodes": 477,
+      "jsEventListeners": 85,
+      "heap": 13313156
+    }
+  ],
+  "errors": [],
+  "actions": 1
+}

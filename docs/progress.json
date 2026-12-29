@@ -1,29 +1,33 @@
 {
   "checkpoint": {
     "phase": "P02",
-    "task": "P02.02",
-    "identity": "P02 integration on registry 76cc670. Solo review under way.",
-    "build": "0.1.0-ea8891581575",
+    "task": "P02.12",
+    "identity": "P02 verified on runtime 79ceeeb. Waiting for main publisher.",
+    "build": "0.1.0-cb3e94105857",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Preview schema 1, layout v2. Legacy data binds on read and persists on write.",
     "changed": [
       "src/",
       "tests/",
-      "docs/"
+      "tools/qa/",
+      "docs/",
+      "CHANGELOG.md",
+      "vite.config.ts"
     ],
     "decisions": [
       "D311-A permanent crop rights, discovery and earned-coin chests.",
-      "D311-B authored parcels with independent links. D311-C preserve accepted history."
+      "D311-B authored parcels with independent links. D311-C preserve accepted history.",
+      "P02-A/B/C bind layout 2 on read, separate camera from ownership and isolate later-stage fixtures."
     ],
     "results": [
-      "Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72.",
-      "69 Vitest tests, type check, lint and build. Production Family DPR 1 anchored selection passed. Expanded F57 captures are fixture-only."
+      "Strict types, lint, boundary, 73 runtime, content and art checks, 79 tooling tests, phase tag regression, isolated negative gates, build and 34 Chromium cases. Twelve 60 s traces with elapsed-time parity.",
+      "Reviewed all twelve P02 contracts against the playable preview and the full-occupancy district harness."
     ],
     "defects": [
       "Full occupancy SwiftShader timings exceed the desktop hardware target. Keep P16 device measurements open."
     ],
-    "remaining": "Run the browser matrix, inspect final images and finish scene lifecycle review.",
-    "next": "Complete scene, navigation, input and camera counterfactuals, then publish only after the phase gate.",
+    "remaining": "Main CI, automatic tag, verified Pages publication and exact-build smoke.",
+    "next": "Record the live artifact and end this session at P02.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
@@ -106,7 +110,52 @@
       }
     },
     "P02": {
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.992Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/start.png",
+          "docs/evidence/p02/family.png",
+          "docs/evidence/p02/compact.png",
+          "docs/evidence/p02/walk.png",
+          "docs/evidence/p02/modal.png",
+          "docs/evidence/p02/bridge.png",
+          "docs/evidence/p02/legacy.png",
+          "docs/evidence/p02/stall.png",
+          "docs/evidence/p02/awning.png",
+          "docs/evidence/p02/oak-back.png",
+          "docs/evidence/p02/oak-front.png",
+          "docs/evidence/p02/willow-fit.png",
+          "docs/evidence/p02/willow-detail.png",
+          "docs/evidence/p02/orchard-fit.png",
+          "docs/evidence/p02/orchard-detail.png",
+          "docs/evidence/p02/market.png",
+          "docs/evidence/p02/ranch.png",
+          "docs/evidence/p02/frames.json",
+          "docs/evidence/p02/mounts.json"
+        ],
+        "result": "Reviewed all twelve P02 contracts against the playable preview and the full-occupancy district harness.",
+        "scope": "Authoritative parcel registry, one mounted world, desktop controls, A* travel, interaction rechecks, camera, HUD and graphics lifetime.",
+        "automated": "Strict types, lint, boundary, 73 runtime, content and art checks, 79 tooling tests, phase tag regression, isolated negative gates, build and 34 Chromium cases. Twelve 60 s traces with elapsed-time parity.",
+        "manual": "Inspected the Family overview, compact UI, in-motion field approach, canopy sequence, stall, bridge, huge balance, both expanded plans at Fit and detail, market and ranch.",
+        "save": "Schema 1 preview only. Bound legacy layouts by seed, re-imported in-flight crops, checked IDB, quota, abort, tab handoff, recovery and permanent starter. Release storage separate.",
+        "balance": "WEB_BALANCE_V3 3.1.1 unchanged. All eleven additional Family plots bought at canonical prices through commands. Camera and navigation issue no rewards.",
+        "gaps": "Shared-CPU SwiftShader p95 exceeded 16.7 ms. Hardware and independent vertical slice approval remain open at P16. Expanded maps tested as geometry and render projections. Expansion transactions and multi-map operation still belong to P17–P19.",
+        "next": "Stop at P02. P03.01 is eligible in a separate session.",
+        "smoke": [
+          "Refresh the preserved demo and compare preview build and locale.",
+          "Create a Unicode farm and verify the single Family tab and two linked lots.",
+          "Fit, zoom around the field, drag, resize and reselect the same address.",
+          "Walk to the field, interact once, harvest, stock and replant.",
+          "Inspect a land choice, scroll, return focus and check the exact balance after purchase.",
+          "Cross the bridge, interrupt a route and restore graphics during a pan.",
+          "Export, reload, continue and compare ownership, cycle, selection and receipts."
+        ]
+      }
     },
     "P03": {
       "status": "PLANNED"
@@ -771,54 +820,285 @@
     "P02.01": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-f639fc40392e",
-        "utc": "2026-12-29T11:35:11.472Z",
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.386Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
-          "docs/evidence/P02_WORLD.md"
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/family.png",
+          "docs/evidence/p02/willow-fit.png",
+          "docs/evidence/p02/orchard-fit.png",
+          "docs/evidence/p02/market.png",
+          "docs/evidence/p02/ranch.png"
         ],
-        "intent": "Separate plot identity, ownership and authored geometry.",
-        "result": "Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72.",
-        "checks": "CF-P02.01 Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72.",
-        "counterfactual": "Family denied market. Out-of-bounds, service and glade collisions, isolated pen and bridge obstruction detected.",
+        "intent": "Keep authored addresses and permissions independent of position.",
+        "result": "All nine tiers and both layouts have reachable approaches, stable capacities and graph-driven neighbors.",
+        "checks": "CF-P02.01 All nine tiers and both layouts have reachable approaches, stable capacities and graph-driven neighbors.",
+        "counterfactual": "Family refuses market, the growing stage refuses ranch, and overlap, broken bridge, missing link and invalid layout versions are rejected.",
         "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
         "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
-        "visual": "na: Data registry and strict save codec only at this checkpoint."
+        "visual": "inspected",
+        "observations": "The 1366 overview shows the open green and separate service lots. The expanded versions retain the original northern gardens."
       }
     },
     "P02.02": {
-      "status": "IN_REVIEW"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.386Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/start.png",
+          "docs/evidence/p02/oak-back.png",
+          "docs/evidence/p02/oak-front.png"
+        ],
+        "intent": "Mount one layered projection of saved state with a separate HTML HUD.",
+        "result": "The avatar changes draw order across the oak while the HUD remains outside the world pass.",
+        "checks": "CF-P02.02 The avatar changes draw order across the oak while the HUD remains outside the world pass.",
+        "counterfactual": "Moving from tile 3,8 to 3,11 crosses the tree foot at y172 and changes occlusion without moving the HUD.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "inspected",
+        "observations": "The 1366 opening shows the planted-area border and court. In the compact oak sequence the hat remains legible behind the fading crown and in front."
+      }
     },
     "P02.03": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.514Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/family.png",
+          "docs/evidence/p02/start.png",
+          "docs/evidence/p02/legacy.png",
+          "docs/evidence/p02/willow-detail.png",
+          "docs/evidence/p02/orchard-detail.png"
+        ],
+        "intent": "Show only the current graph frontier and keep the glades clear.",
+        "result": "Two initial choices, eleven real purchases to capacity and exact re-import at each step.",
+        "checks": "CF-P02.03 Two initial choices, eleven real purchases to capacity and exact re-import at each step.",
+        "counterfactual": "Removing only the 0:0 to 0:1 edge removes the predecessor and trail and locks the unchanged box.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "inspected",
+        "observations": "At Fit the coins stand apart from quieter locks. At detail the dotted walk reaches the open edge. Garden 5 is individually addressable in the panel."
+      }
     },
     "P02.04": {
-      "status": "IN_REVIEW"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.386Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/start.png",
+          "docs/evidence/p02/walk.png",
+          "docs/evidence/p02/oak-front.png"
+        ],
+        "intent": "Keep walking and facing independent of gameplay time.",
+        "result": "Five tiles per second, a real arrival at the field and identical authoritative state over 600 seconds.",
+        "checks": "CF-P02.04 Five tiles per second, a real arrival at the field and identical authoritative state over 600 seconds.",
+        "counterfactual": "Walking with jitter at 30, 60 and 120 Hz matches a single idle advance including the planted cycle, ledger and RNG.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "inspected",
+        "observations": "The wide spawn is on the north court. In the compact sequence the avatar moves to the garden approach and changes relative order at the oak."
+      }
     },
     "P02.05": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.514Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/family.png",
+          "docs/evidence/p02/bridge.png"
+        ],
+        "intent": "Reach interaction points using cardinal A* on the occupied grid.",
+        "result": "All entries reachable across both authored plans. The river accepts crossing only on the deck.",
+        "checks": "CF-P02.05 All entries reachable across both authored plans. The river accepts crossing only on the deck.",
+        "counterfactual": "Redirecting a half-step cancels the old callback. An open-water target has no path. The replacement reaches the bridge bank.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "inspected",
+        "observations": "The wide Fit capture shows the only connection over the river. The compact endpoint is on the eastern deck near the rail."
+      }
     },
     "P02.06": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.514Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/start.png",
+          "docs/evidence/p02/modal.png"
+        ],
+        "intent": "Keep movement and interaction scoped to keyboard focus.",
+        "result": "WASD, E, Escape, shortcut 1 and locked shortcut 2 work. Focus returns on dialog close.",
+        "checks": "CF-P02.06 WASD, E, Escape, shortcut 1 and locked shortcut 2 work. Focus returns on dialog close.",
+        "counterfactual": "Repeated W, E and Space in native text and number controls leave the same foot and no receipt.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "inspected",
+        "observations": "The wide tool row gives an E hint and the compact dialog keeps focus separate from the farm."
+      }
     },
     "P02.07": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.514Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/family.png",
+          "docs/evidence/p02/compact.png"
+        ],
+        "intent": "Separate a fresh click from drag and cancel captured input.",
+        "result": "Middle drag pans. A fresh press after cancellation selects the intended plot at all four DPRs.",
+        "checks": "CF-P02.07 Middle drag pans. A fresh press after cancellation selects the intended plot at all four DPRs.",
+        "counterfactual": "Resize, lost capture, blur and returning a dragged mouse to its origin do not interact or spend.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "inspected",
+        "observations": "Fit centers the district inside the wide canvas. The compact panel stays clear of the map hit area."
+      }
     },
     "P02.08": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.514Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/family.png",
+          "docs/evidence/p02/compact.png",
+          "docs/evidence/p02/walk.png",
+          "docs/evidence/p02/frames.json"
+        ],
+        "intent": "Restore device views by ID with a single snapped CSS inverse.",
+        "result": "Four DPRs, 0.5, 1, 2 and 4 times scale, Fit and resize all select the same saved plot.",
+        "checks": "CF-P02.08 Four DPRs, 0.5, 1, 2 and 4 times scale, Fit and resize all select the same saved plot.",
+        "counterfactual": "Three map snapshots restore independently after resizing. A fractional wheel sample stays anchored through all eight eased steps.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "inspected",
+        "observations": "Fit leaves a letterbox inside the HUD and panel. The compact detail view restores a clear selection and interaction gate."
+      }
     },
     "P02.09": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.869Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/walk.png",
+          "docs/evidence/p02/stall.png",
+          "docs/evidence/p02/start.png"
+        ],
+        "intent": "Check a selected entity again at arrival before sending a command.",
+        "result": "One matching arrival commits once. The real field action creates one Plant receipt.",
+        "checks": "CF-P02.09 One matching arrival commits once. The real field action creates one Plant receipt.",
+        "counterfactual": "Removing the target, swapping identity, emptying stock or replacing the cycle sends no stale intent.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "inspected",
+        "observations": "In the narrow walkthrough the outline and approach ring distinguish the field. The wider view shows the court leading to it."
+      }
     },
     "P02.10": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.870Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/start.png",
+          "docs/evidence/p02/modal.png",
+          "docs/evidence/p02/legacy.png"
+        ],
+        "intent": "Keep English controls, objective, inventory and focus usable outside the canvas.",
+        "result": "Scrolled a real land dialog and restored focus. The alternate purchase costs exactly 150 from a 10^21 wallet.",
+        "checks": "CF-P02.10 Scrolled a real land dialog and restored focus. The alternate purchase costs exactly 150 from a 10^21 wallet.",
+        "counterfactual": "The wheel over the list leaves the camera fixed. Removing an English service key breaks the expected dictionary.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "inspected",
+        "observations": "The scrolled menu contains readable lot names and a separate Close control. The wide header separates objective and zoom. The long Unicode name wraps."
+      }
     },
     "P02.11": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.514Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/start.png",
+          "docs/evidence/p02/oak-back.png",
+          "docs/evidence/p02/oak-front.png",
+          "docs/evidence/p02/awning.png",
+          "docs/evidence/p02/stall.png"
+        ],
+        "intent": "Fade the relevant canopy or roof while preserving its hit geometry.",
+        "result": "A covered player changes the mask to 45 percent and walking forward restores it.",
+        "checks": "CF-P02.11 A covered player changes the mask to 45 percent and walking forward restores it.",
+        "counterfactual": "The same point within the stall returns store at opacity 1 and 0.45.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "inspected",
+        "observations": "The hat can be located through the tree, then below it. The stall keeps its selection outline when faded."
+      }
     },
     "P02.12": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-cb3e94105857",
+        "utc": "2026-12-29T12:09:27.870Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P02_WORLD.md",
+          "docs/evidence/p02/compact.png",
+          "docs/evidence/p02/family.png",
+          "docs/evidence/p02/willow-detail.png",
+          "docs/evidence/p02/orchard-detail.png",
+          "docs/evidence/p02/frames.json",
+          "docs/evidence/p02/mounts.json"
+        ],
+        "intent": "Release scene work and recover graphics without resetting gameplay.",
+        "result": "One active view through 100 scene switches and 20 play mounts. All twelve stress traces preserve the elapsed-time control. Hardware latency remains open.",
+        "checks": "CF-P02.12 One active view through 100 scene switches and 20 play mounts. All twelve stress traces preserve the elapsed-time control. Hardware latency remains open.",
+        "counterfactual": "Context loss during middle drag restores camera, selection, save identity and the single previous receipt.",
+        "regression": "Production build, strict types, module boundaries, runtime tests and P01 save regressions. See P02_WORLD for the test matrix.",
+        "save": "Preview schema 1, parcels v2, stable IDs and legacy reader. No change to release storage or economic rates.",
+        "visual": "inspected",
+        "observations": "The compact active scene and full district are both framed inside their safe views. Expanded detail matched culling disabled pixel for pixel."
+      }
     },
     "P03.01": {
       "status": "PLANNED"
