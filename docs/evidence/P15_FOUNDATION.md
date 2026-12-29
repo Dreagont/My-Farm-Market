@@ -100,3 +100,9 @@ PERF-V3-10 is the P15 ownership check. Its counters remain bounded through the r
 The local browser matrix ran the 14 boot and profile cases plus 11 render cases before the cosmetic route correction. The local rerun on the accepted build covered all 12 render cases, the profile smoke, motion sampling and the traces above. CI repeated the complete suite on the corrected build. The local controlled negative suite exercised invalid boundaries and content. The expected refusal of a full-catalog release remains separate from these foundation checks.
 
 Self-review accepts P15.01–P15.12 for the technical scene. P02.01 is eligible. No P02 implementation, Family gameplay slice, production art approval, frame-rate certification, or change to the publisher is included.
+
+## Publication
+
+The annotated v3-p15 tag resolves to `bceb2147202a2ba12668df3e82e5421b4b637775`. [Development CI](https://github.com/Dreagont/My-Farm-Market/actions/runs/52504388622) and [main CI](https://github.com/Dreagont/My-Farm-Market/actions/runs/52504437923) passed for that commit. Main reported 56 runtime, 65 validator, one tag and 26 Chromium cases.
+
+The existing [Pages workflow](https://github.com/Dreagont/My-Farm-Market/actions/runs/52505181018) published the verified artifact. The [live browser job](https://github.com/Dreagont/My-Farm-Market/actions/runs/52505181018/job/162437072462) checked out that SHA and downloaded web artifact 18138840172. It reported Profile smoke PASS on 2026-12-29 at 10:54:54 UTC for `0.1.0-dbff9d9eb6ed`. In a clean vi-VN context the job checked the public metadata and original root, matched the [preview](https://dreagont.github.io/My-Farm-Market/preview/) footer, checked English language and buttons, created Đồi xanh and found the farm after reload. Recovery and injected faults stayed in isolated local and CI fixtures. No publisher settings changed.

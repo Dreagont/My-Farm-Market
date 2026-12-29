@@ -6,7 +6,7 @@
 
 **38/268 VERIFIED hoặc DEPLOYED. Tiếp theo P02.01**
 
-Checkpoint P02 / [P02.01](phases/P02/TASKS.md#task-p02-01) · P15 on codex/p15-render-foundation from 98af418. Runtime f0f82bb. Accepted by self-review.
+Checkpoint P02 / [P02.01](phases/P02/TASKS.md#task-p02-01) · P15 deployed, tag v3-p15 at bceb214. Technical asset and rendering foundation, English preview and profile regression checked by self-review.
 
 - Build — 0.1.0-dbff9d9eb6ed
 - Content — 3.0.0 / WEB_BALANCE_V3
@@ -40,6 +40,7 @@ Editable native sprites with digest-bound review. Low and Medium render a river 
 
 - 22 native samples, six atlases and preserved reference hashes. Corrected north oak, density limits and canopy turnaround.
 - Twelve contracts verified. See the P15 report for actual desktop timing and limitations.
+- Main CI 52504437923 and Pages 52505181018 passed on bceb214. Live smoke matched 0.1.0-dbff9d9eb6ed.
 
 ## Defects and limits
 

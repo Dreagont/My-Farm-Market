@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | [P00](phases/P00/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P00/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P01](phases/P01/OVERVIEW.md) | DEPLOYED | 14/14 | [ACCEPTANCE](phases/P01/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
-| [P15](phases/P15/OVERVIEW.md) | VERIFIED | 12/12 | [ACCEPTANCE](phases/P15/ACCEPTANCE.md) | Not verified live |
+| [P15](phases/P15/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P15/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P02](phases/P02/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P02/ACCEPTANCE.md) | Not verified live |
 | [P03](phases/P03/OVERVIEW.md) | PLANNED | 0/13 | [ACCEPTANCE](phases/P03/ACCEPTANCE.md) | Not verified live |
 | [P16](phases/P16/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P16/ACCEPTANCE.md) | Not verified live |
@@ -70,10 +70,10 @@
 ## P15
 
 - build — 0.1.0-dbff9d9eb6ed
-- utc — 2026-12-29T10:47:25.645Z
+- utc — 2026-12-29T10:55:27.884Z
 - review — self-review
 - verdict — PASS
-- result — All twelve P15 contracts reviewed on the integrated preview.
+- result — All twelve P15 contracts reviewed. Pages published the tagged artifact and a fresh browser confirmed the exact build and Unicode profile reload.
 - scope — Original assets, packing, rendering, English desktop profile and lifecycle.
 - automated — 56 runtime tests, 65 validator cases, tag regression, negative gates, 26 Chromium cases and isolated render traces.
 - manual — Inspected both concepts, native sheets, all twenty zoom samples, motion, two sun directions, panel captures and resource snapshots.
@@ -83,3 +83,6 @@
 - next — Stop at P15. P02.01 is next eligible in its own phase.
 - smoke — Refresh legacy root and open production preview. · Open the river controls and exercise sky, quality, zoom and avatar motion. · Use keyboard and mouse to create Đồi xanh, resize, plant, reload and continue. · Harvest, stock, sell and compare explicit export/import. · Exercise second-tab handoff, recovery and context restore. · Delay and reject sample loads, retry and check leases after repeated swaps.
 - files — docs/evidence/P15_FOUNDATION.md · docs/evidence/p15/art.md · docs/evidence/p15/wide.png · docs/evidence/p15/compact.png · docs/evidence/p15/profile.json · docs/evidence/p15/sampling.json · docs/evidence/p15/repeat-1366.json · docs/evidence/p15/compositor-1920.json
+- url — https://dreagont.github.io/My-Farm-Market/preview/
+- workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52505181018/job/162437072462
+- liveBuild — 0.1.0-dbff9d9eb6ed
