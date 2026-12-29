@@ -214,7 +214,7 @@ export function merchant(ctx: Actions) {
       note('Wallet · ' + cash(p.cash), 'key-figure'),
       element('time'),
       note(
-        'One of each supply per rotation. Supplies are held for future systems and do not unlock crops. They do not use warehouse space.',
+        'One of each supply per rotation. Use Mega inputs and basic fertilizer at the Mega pedestal. Supplies do not unlock crops. They do not use warehouse space.',
       ),
     ];
     for (const item of p.offers) {

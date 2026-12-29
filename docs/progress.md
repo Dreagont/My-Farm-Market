@@ -4,53 +4,45 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**87/268 VERIFIED hoặc DEPLOYED. Tiếp theo P05.01**
+**99/268 VERIFIED hoặc DEPLOYED. Tiếp theo P05 (review và đóng phase)**
 
-Checkpoint P04 / [P04.12](phases/P04/TASKS.md#task-p04-12) · P04 Family Farm root release on main at 2b6d366c140f8e0019053f685cc9752ac92b2dc1. CI 52571689493 and Pages 52573755546 verified with the full publication workflow.
+Checkpoint P05 / [P05.12](phases/P05/TASKS.md#task-p05-12) · Local P05 review on main after 3289f4c. Three implementation workers, one integration and release owner.
 
-- Build — 0.1.0-742f6105f373
-- Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
-- Schema — Schema 1, layout v2, separate my-farm-market and my-farm-market-preview. Explicit transfer only.
+- Build — 0.1.0-7debb02448f7
+- Content — 3.1.1 / WEB_BALANCE_V3
+- Schema — Schema 2 reads schema 1. Separate databases, layout v2.
 
 ## Next action
 
-P05 is next after publication verification. No P05 work included.
+Verify main, CI, Pages and public play before recording P05 deployment and checking the annotated phase tag.
 
-Remaining — No open P04 implementation gates. Verify the acceptance commit, immutable phase tag and repeated full root publication.
+Remaining — Full publication and public profile, checkout, transfer and event verification remain at P05.
 
 ## Changed
 
 - src/
 - tests/
-- art/
-- public/assets/
-- references/assets/manifest.v3.json
-- tools/assets/
-- docs/progress.json
-- tools/qa/family-smoke.mjs
-- docs/evidence/p04/
-- docs/KNOWN_ISSUES.md
+- tools/qa/events-smoke.mjs
+- vite.config.ts
+- docs/
 
 ## Decisions
 
-P04-A Keep base prices on the opening garden. Snapshot up to two eligible promotions on the next UTC rotation after the second plot. · P04-B One unit per displayed supply per rotation. Production inputs remain separate from the permanent book. · P04-C Reuse same-type packed buildings. Archive order and acknowledgement independently of the receipt ring. · [Decision log](decisions.md)
+Use the same work clock with UTC Rush boundaries, applying the active multiplier only to checkout service. · Protect one pending harvest before presenting the deferred report. Derive unused entitlements from durable sale, plot and cycle history. · [Decision log](decisions.md)
 
 ## Observed results
 
-- 128 runtime tests and 42 Chromium tests passed with actual root and preview browser storage.
-- Eight release regressions and six negative controls passed. Hardware p95 7.1 ms for the full-farm drag sample.
-- All 22 new screenshots inspected. Demand and spending checks, legacy settlement, duplicate chime and quantity labeling corrected and reviewed.
-- Web artifact 18165663981 sha256:7fdfc2afe651873370fc0b519e83723214825d293650c2d2adaf68aa8cf2c502. Publication receipt live-42bc67c7e87f047b9ccbb199cdd4358f045d2c0d1821b7cf202c6d6ef3b2a93c.
-- Three public browser walkthroughs passed. Root and preview kept independent checkouts and transferred a farm by explicit import. The interrupted reveal resumed without a second charge.
+- 154 runtime tests, 47 Chromium cases, 79 validator tests, 8 QA tests, 6 rejection controls, types, lint, content, assets and production build passed.
+- Tier 3 paid 200 of 200, 12,000 coins, p95 browser frame interval 7 ms on the single RTX host. Pending choice survived reload and transfer.
 
 ## Defects and limits
 
-- Long lists scroll. Sound was toggled without listening.
-- The first CI run pressed Enter while the prior acknowledgement still had the dialog marked busy. The corrected keyboard test checks readiness, focus and visible confirmation. A second run exposed delayed frames in software rendering. Both reveals now assert real CSS completion, duration and focus. Repeated checks and the full browser gate passed.
+- Initial alignment fixture had a 1 second service carry. Sowing two seconds later aligned the final checkout and lift threshold.
+- Fixed unrelated sale accounting, retained receipt validation, crane scale, leaf layering, active rate hint and choice priority.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [OVERVIEW](phases/P04/OVERVIEW.md) · [TEST_PLAN](phases/P04/TEST_PLAN.md) · [SEED_CHESTS](gameplay/SEED_CHESTS.md) · [release](release.md) · [REVIEW](evidence/p04/REVIEW.md) · [LIVE](evidence/p04/LIVE.md)
+[AGENTS](../AGENTS.md) · [TASKS](phases/P05/TASKS.md) · [TEST_PLAN](phases/P05/TEST_PLAN.md) · [MEGA_CROP](gameplay/MEGA_CROP.md) · [RETAIL](gameplay/RETAIL.md) · [release](release.md) · [REVIEW](evidence/p05/REVIEW.md)
 
 ## Blocked
 
@@ -121,6 +113,18 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P04.10](phases/P04/TASKS.md#task-p04-10) — An upgrade raised storage from 400 to 800 for 500 coins. · [REVIEW](evidence/p04/REVIEW.md) · [full-storage.png](evidence/p04/742f6105f373/full-storage.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
 - [P04.11](phases/P04/TASKS.md#task-p04-11) — The HUD and query updated after spending. The first purchase choice explicitly names the alternative. · [REVIEW](evidence/p04/REVIEW.md) · [store.png](evidence/p04/742f6105f373/store.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
 - [P04.12](phases/P04/TASKS.md#task-p04-12) — The three-item P03 shelf yielded one payment and two remaining. Migration retained the prior backup and farm identity. · [REVIEW](evidence/p04/REVIEW.md) · [rare.png](evidence/p04/742f6105f373/rare.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt) · [LIVE](evidence/p04/LIVE.md) · [live.json](evidence/p04/742f6105f373/live.json) · [public.txt](evidence/p04/742f6105f373/public.txt)
+- [P05.01](phases/P05/TASKS.md#task-p05-01) — A confirmed booking consumes one tutorial ticket. Reload and repeated calls do not issue another. · [REVIEW](evidence/p05/REVIEW.md) · [warning.png](evidence/p05/7debb02448f7/warning.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P05.02](phases/P05/TASKS.md#task-p05-02) — 30 s warning followed by 60 s active. Offline tier 3 used 140 opportunities and the original deadline. · [REVIEW](evidence/p05/REVIEW.md) · [arrivals.png](evidence/p05/7debb02448f7/arrivals.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P05.03](phases/P05/TASKS.md#task-p05-03) — The full hardware run reached all fifteen groups and 200 checkouts with ten visible customers at peak. · [REVIEW](evidence/p05/REVIEW.md) · [checkout.png](evidence/p05/7debb02448f7/checkout.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P05.04](phases/P05/TASKS.md#task-p05-04) — StockShelf during Rush paid only on later checkout. The compact panel distinguished demand, sales and shelf space. · [REVIEW](evidence/p05/REVIEW.md) · [restock.png](evidence/p05/7debb02448f7/restock.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P05.05](phases/P05/TASKS.md#task-p05-05) — 200 plain carrots yielded 8,000 in receipts while one purchase left a 7,880 wallet delta. · [REVIEW](evidence/p05/REVIEW.md) · [report.png](evidence/p05/7debb02448f7/report.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P05.06](phases/P05/TASKS.md#task-p05-06) — A stable mega:farm_home identity followed both a growing cycle and a pending choice across home-kind projections. · [REVIEW](evidence/p05/REVIEW.md) · [giant.png](evidence/p05/7debb02448f7/giant.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P05.07](phases/P05/TASKS.md#task-p05-07) — One sale history and the second plot unlocked the free first seed. At 420,000 ms online the crop reached 100 kg. · [REVIEW](evidence/p05/REVIEW.md) · [liftable.png](evidence/p05/7debb02448f7/liftable.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P05.08](phases/P05/TASKS.md#task-p05-08) — Four carrots previewed 0.800 kg and the current foregone retail price. Water and paid fertilizer obeyed cooldown and per-cycle limits. · [REVIEW](evidence/p05/REVIEW.md) · [feed.png](evidence/p05/7debb02448f7/feed.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P05.09](phases/P05/TASKS.md#task-p05-09) — The renderer stopped at 80 native pixels wide. The five kg thresholds and display history persisted. · [REVIEW](evidence/p05/REVIEW.md) · [giant.png](evidence/p05/7debb02448f7/giant.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P05.10](phases/P05/TASKS.md#task-p05-10) — IndexedDB preserved the decision and roll. Retrying an identical command returned its receipt. The standard 100 kg sale paid 2,000 once. · [REVIEW](evidence/p05/REVIEW.md) · [restored-choice.png](evidence/p05/7debb02448f7/restored-choice.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P05.11](phases/P05/TASKS.md#task-p05-11) — The 4.6 s animation completed, cleaned up debris and restored focus. Display preserved one specimen and the pedestal became reusable. · [REVIEW](evidence/p05/REVIEW.md) · [choice.png](evidence/p05/7debb02448f7/choice.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P05.12](phases/P05/TASKS.md#task-p05-12) — A simultaneous checkout, lift threshold and Rush expiry settled once before manual input. The deferred report appeared after resolution. · [REVIEW](evidence/p05/REVIEW.md) · [priority.png](evidence/p05/7debb02448f7/priority.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
 - [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
 - [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
 - [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)

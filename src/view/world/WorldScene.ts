@@ -85,6 +85,7 @@ export function buildScene(
   const planted = new Map<string, Sprite[]>();
   const dirt = map.id === 'ranch' ? 'terrain.pasture_grass' : 'terrain.soil_dry';
   const store = map.sites.find((s) => s.id === 'store');
+  let giant: Sprite | undefined;
   const family = map.kind === 'family';
   // A mask for the continuous walk surface, independent of the collision grid.
   function paving(x: number, y: number) {
@@ -399,6 +400,15 @@ export function buildScene(
         roof.zIndex = y + h;
         occluder(roof);
         shadows.contact(x + w / 2, y + h, w);
+        // Cover the decorative pumpkin painted on the service building.
+        // This separate layer follows the real crop and never covers the path.
+        if (id === 'mega' && initial.mega) {
+          const base = make(crowns, materials.event('pedestal'), x + 8, y + 82);
+          base.zIndex = y + h + 1;
+          giant = make(crowns, materials.event('giant'), x + w / 2, y + 94);
+          giant.anchor.set(0.5, 1);
+          giant.zIndex = map.height * 16 + 1;
+        }
         shadows.cast(body.texture, x + w / 2, y + h);
         shadows.cast(roof.texture, x + w / 2, y + h);
         lamps.push([x + w / 2 - 22, y + h - 36], [x + w / 2 + 21, y + h - 36]);
@@ -554,7 +564,14 @@ export function buildScene(
       const state = projection.press?.bay === bay ? projection.press.state : 'idle';
       sprite.texture = animation('machine.juicer.body', state, motion ? Math.floor(t * 8) : 0);
     }
-    if (projection.retail) stall?.draw(projection.retail, t, motion);
+    if (giant && projection.mega) {
+      const { phase, scale } = projection.mega;
+      giant.visible = phase === 'Growing' || phase === 'Liftable';
+      const width = 16 + Math.round(32 * scale) * 2;
+      giant.width = width;
+      giant.height = Math.round((width * 56) / 48);
+    }
+    if (projection.retail) stall?.draw(projection.retail, t, motion, projection.rush);
     if (lastAction !== projection.action?.eventId) {
       lastAction = projection.action?.eventId;
       started = t;
@@ -709,6 +726,7 @@ export function buildScene(
         order: avatar.zIndex,
         walking: player.walking,
         retail: stall?.stats,
+        megaWidth: giant?.visible ? giant.width : 0,
         stageIndex: projection.stageIndex,
         machine: projection.press?.state,
         facing: player.facing,

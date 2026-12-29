@@ -5,7 +5,9 @@ import { efficiencyBps, elapsedWorkQ, utcMs } from '../core/time';
 import { count } from './inventory';
 import type { GameState, Event, Sale } from './state';
 
-import { serviceRate, serviceUnit, settle } from './retail';
+import { rushBoundary, rushFactor, settleRush } from './events/rush';
+import { workMega } from './mega';
+import { serviceRate, serviceUnit } from './retail';
 export { serviceUnit };
 export type Mode = 'online' | 'offline';
 // Operates only on a caller-owned draft. Integrate [start,end), then resolve
@@ -18,10 +20,11 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
   const legacy = !s.family && s.world.maps.farm_home!.ownedPlotIds.length >= 2;
   if (legacy && mode === 'online') discover(s);
   const rate = efficiencyBps(mode, 0);
-  const service = serviceRate(s.store.tier, rate);
+  const baseService = serviceRate(s.store.tier, rate);
   const fields = [...s.fields].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   while (h.simulatedThroughUtc < utcMs(target)) {
-    let end = target;
+    let end = Math.min(target, rushBoundary(s));
+    const service = { unit: baseService.unit, speed: baseService.speed * rushFactor(s) };
     const deadline = (remaining: bigint, speed: bigint) => {
       const dt = ceilDiv(remaining, speed);
       if (dt === 0n) throw Error('Non-progressing deadline');
@@ -52,9 +55,10 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
         qty: snapshot.yieldSnapshot,
       });
     }
+    workMega(s, work);
     workPress(s, work);
     routeJuice(s);
-    settle(s, start, end, service, events);
+    settleRush(s, start, end, service, events);
   }
   if (legacy && mode === 'offline') discover(s);
   return events;

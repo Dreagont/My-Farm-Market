@@ -11,15 +11,7 @@ import { frontier } from '../content/world';
 
 export type Farm = ReturnType<typeof farm>;
 export type HudAction =
-  | 'fit'
-  | 'detail'
-  | 'follow'
-  | 'interact'
-  | 'quality'
-  | 'watch'
-  | 'focus'
-  | 'map'
-  | 'command';
+  'fit' | 'detail' | 'follow' | 'interact' | 'quality' | 'watch' | 'focus' | 'map' | 'command';
 const line = (text: string) => {
   const p = document.createElement('p');
   p.textContent = text;
@@ -103,6 +95,7 @@ export function hud(
             ' first')
       );
     }
+    if (s.id === 'mega' || s.id === 'crane') return 'Mega Crop · Inspect the pedestal';
     if (s.id === 'seed') return 'Seed kiosk · Chests & discovery';
     if (s.id === 'equipment' || s.id === 'animal') return s.name + ' · Supply shop';
     if (s.id === 'store')
@@ -233,7 +226,7 @@ export function hud(
     'panel',
   ] as const;
   Array.from(bar.children).forEach((b, k) => b.prepend(toolIcon(symbols[k]!)));
-  shell.append(header, bar, prompt);
+  shell.append(header, panels.dock, bar, prompt);
   let previousMinute = -1;
   function update(z: number) {
     const p = profile();
@@ -270,6 +263,7 @@ export function hud(
       dialog.dispose();
       shell.classList.remove('folded');
       header.remove();
+      panels.dock.remove();
       bar.remove();
       prompt.remove();
     },

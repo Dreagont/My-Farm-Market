@@ -6,6 +6,7 @@ import type { Command } from '../sim/commands';
 import type { Farm } from './Hud';
 import type { panelManager } from './PanelManager';
 import { seedCounter } from './SeedCounter';
+import { eventPanels } from './EventPanels';
 import { merchant } from './Merchant';
 import './family.css';
 
@@ -103,6 +104,10 @@ export function familyPanels(
   };
   const seed = seedCounter(ctx, d, options, low, chime);
   const market = merchant(ctx);
+  const events = eventPanels(ctx, d, options, chime, market.supplies, (site) => {
+    d.modal.close();
+    focus(site);
+  });
   d.modal.addEventListener('close', () => {
     if (d.modal.open) return;
     active = false;
@@ -131,6 +136,7 @@ export function familyPanels(
         } else return;
       }
     }
+    if (events.update()) return;
     if (seed.check()) return;
     if (!active || !d.modal.open || !d.modal.classList.contains('family-manager')) return;
     const timer = d.body.querySelector('time');
@@ -250,6 +256,7 @@ export function familyPanels(
     open('Placement preview', [panel], () => preview(s, building, f));
   }
   function manage(s: Site) {
+    if (s.id === 'mega' || s.id === 'crane') return events.mega();
     if (s.id === 'seed') return seed.open();
     if (s.id === 'store') return market.shop();
     if (s.id === 'warehouse') return market.storage();
@@ -403,5 +410,14 @@ export function familyPanels(
     }
     open(s.name, content, () => manage(s));
   }
-  return { build, manage, update, seeds: seed.open, shop: market.shop, storage: market.storage, submit };
+  return {
+    build,
+    manage,
+    update,
+    dock: events.dock,
+    seeds: seed.open,
+    shop: market.shop,
+    storage: market.storage,
+    submit,
+  };
 }

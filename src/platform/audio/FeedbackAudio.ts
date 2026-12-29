@@ -18,25 +18,30 @@ export class FeedbackAudio {
     if (!ctx || ctx.state !== 'running' || this.voices.size >= 2 || document.hidden) return;
     const t = ctx.currentTime;
     if (t - this.last < 0.08) return;
-    const coin = kind === 'RetailSaleRecorded' || kind === 'chime';
-    const pitch = coin
-      ? kind === 'chime'
-        ? 2130
-        : 1570
-      : kind === 'Harvest'
-        ? 354
-        : kind === 'StockShelf'
-          ? 172
-          : kind === 'Juice'
-            ? 710
-            : 240;
-    const duration = kind === 'chime' ? 0.36 : coin ? 0.18 : 0.12;
+    const crane = kind === 'HarvestMega';
+    const coin = kind === 'RetailSaleRecorded' || kind === 'chime' || kind === 'ResolveMega';
+    const pitch = crane
+      ? 92
+      : kind === 'CallRush'
+        ? 328
+        : coin
+          ? kind === 'chime'
+            ? 2130
+            : 1570
+          : kind === 'Harvest'
+            ? 354
+            : kind === 'StockShelf'
+              ? 172
+              : kind === 'Juice'
+                ? 710
+                : 240;
+    const duration = crane ? 0.72 : kind === 'chime' ? 0.36 : coin ? 0.18 : 0.12;
     const voice = ctx.createOscillator(),
       env = ctx.createGain();
     this.last = t;
     voice.type = coin ? 'sine' : 'triangle';
     voice.frequency.setValueAtTime(pitch, t);
-    voice.frequency.exponentialRampToValueAtTime(coin ? 1740 : pitch * 0.38, t + duration);
+    voice.frequency.exponentialRampToValueAtTime(crane ? 226 : coin ? 1740 : pitch * 0.38, t + duration);
     env.gain.setValueAtTime(0.0001, t);
     env.gain.exponentialRampToValueAtTime(0.048, t + 0.008);
     env.gain.exponentialRampToValueAtTime(0.0001, t + duration);

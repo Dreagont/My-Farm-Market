@@ -1,3 +1,6 @@
+import { eventPriority } from './events/coordinator';
+import { rushFactor, rushView } from './events/rush';
+import { megaView } from './mega';
 import { pressView } from './factory';
 import { tutorial } from './tutorial';
 import { serviceRate } from './retail';
@@ -80,6 +83,13 @@ export function farm(s: GameState, epoch = '0') {
     fields = fieldViews(s),
     pool = poolFor(s);
   const service = serviceRate(s.store.tier, 10000);
+  service.speed *= rushFactor(s);
+  const priority = eventPriority(s);
+  const rush = { ...rushView(s) };
+  if (priority === 'mega' && rush.canCall) {
+    rush.canCall = false;
+    rush.reason = 'Choose what to do with your Mega crop first.';
+  }
   const level = family?.warehouse ?? 0;
   let placementError = '';
   try {
@@ -89,6 +99,9 @@ export function farm(s: GameState, epoch = '0') {
   }
   return Object.freeze({
     ...summary(s),
+    priority,
+    rush,
+    mega: megaView(s),
     fields,
     placementError,
     cash: s.wallet.coins,

@@ -121,11 +121,17 @@ export async function createPreviewRenderer(
         projection.press?.state,
         projection.press?.state === 'running' && !reduce.matches ? Math.floor(time / 125) : 0,
         projection.action?.eventId,
+        projection.mega?.phase,
+        Math.round((projection.mega?.scale ?? 0) * 32),
+        projection.rush?.phase,
+        projection.rush?.groups,
         projection.retail?.limit,
         projection.retail?.effects,
         projection.retail?.shelf,
         projection.retail?.sale?.eventId,
-        projection.retail && !reduce.matches && (projection.retail.shelf || scene.animating(time / 1000))
+        projection.retail &&
+        !reduce.matches &&
+        (projection.rush?.phase === 'Active' || projection.retail.shelf || scene.animating(time / 1000))
           ? Math.floor(time / 33)
           : 0,
         ...Object.values(projection.crops),

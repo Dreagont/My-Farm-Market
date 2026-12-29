@@ -1,49 +1,40 @@
 {
   "checkpoint": {
-    "phase": "P04",
-    "task": "P04.12",
-    "identity": "P04 Family Farm root release on main at 2b6d366c140f8e0019053f685cc9752ac92b2dc1. CI 52571689493 and Pages 52573755546 verified with the full publication workflow.",
-    "build": "0.1.0-742f6105f373",
-    "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
-    "schema": "Schema 1, layout v2, separate my-farm-market and my-farm-market-preview. Explicit transfer only.",
+    "phase": "P05",
+    "task": "P05.12",
+    "identity": "Local P05 review on main after 3289f4c. Three implementation workers, one integration and release owner.",
+    "build": "0.1.0-7debb02448f7",
+    "content": "3.1.1 / WEB_BALANCE_V3",
+    "schema": "Schema 2 reads schema 1. Separate databases, layout v2.",
     "changed": [
       "src/",
       "tests/",
-      "art/",
-      "public/assets/",
-      "references/assets/manifest.v3.json",
-      "tools/assets/",
-      "docs/progress.json",
-      "tools/qa/family-smoke.mjs",
-      "docs/evidence/p04/",
-      "docs/KNOWN_ISSUES.md"
+      "tools/qa/events-smoke.mjs",
+      "vite.config.ts",
+      "docs/"
     ],
     "decisions": [
-      "P04-A Keep base prices on the opening garden. Snapshot up to two eligible promotions on the next UTC rotation after the second plot.",
-      "P04-B One unit per displayed supply per rotation. Production inputs remain separate from the permanent book.",
-      "P04-C Reuse same-type packed buildings. Archive order and acknowledgement independently of the receipt ring."
+      "Use the same work clock with UTC Rush boundaries, applying the active multiplier only to checkout service.",
+      "Protect one pending harvest before presenting the deferred report. Derive unused entitlements from durable sale, plot and cycle history."
     ],
     "results": [
-      "128 runtime tests and 42 Chromium tests passed with actual root and preview browser storage.",
-      "Eight release regressions and six negative controls passed. Hardware p95 7.1 ms for the full-farm drag sample.",
-      "All 22 new screenshots inspected. Demand and spending checks, legacy settlement, duplicate chime and quantity labeling corrected and reviewed.",
-      "Web artifact 18165663981 sha256:7fdfc2afe651873370fc0b519e83723214825d293650c2d2adaf68aa8cf2c502. Publication receipt live-42bc67c7e87f047b9ccbb199cdd4358f045d2c0d1821b7cf202c6d6ef3b2a93c.",
-      "Three public browser walkthroughs passed. Root and preview kept independent checkouts and transferred a farm by explicit import. The interrupted reveal resumed without a second charge."
+      "154 runtime tests, 47 Chromium cases, 79 validator tests, 8 QA tests, 6 rejection controls, types, lint, content, assets and production build passed.",
+      "Tier 3 paid 200 of 200, 12,000 coins, p95 browser frame interval 7 ms on the single RTX host. Pending choice survived reload and transfer."
     ],
     "defects": [
-      "Long lists scroll. Sound was toggled without listening.",
-      "The first CI run pressed Enter while the prior acknowledgement still had the dialog marked busy. The corrected keyboard test checks readiness, focus and visible confirmation. A second run exposed delayed frames in software rendering. Both reveals now assert real CSS completion, duration and focus. Repeated checks and the full browser gate passed."
+      "Initial alignment fixture had a 1 second service carry. Sowing two seconds later aligned the final checkout and lift threshold.",
+      "Fixed unrelated sale accounting, retained receipt validation, crane scale, leaf layering, active rate hint and choice priority."
     ],
-    "remaining": "No open P04 implementation gates. Verify the acceptance commit, immutable phase tag and repeated full root publication.",
-    "next": "P05 is next after publication verification. No P05 work included.",
+    "remaining": "Full publication and public profile, checkout, transfer and event verification remain at P05.",
+    "next": "Verify main, CI, Pages and public play before recording P05 deployment and checking the annotated phase tag.",
     "docs": [
       "AGENTS.md",
-      "docs/phases/P04/OVERVIEW.md",
-      "docs/phases/P04/TEST_PLAN.md",
-      "docs/gameplay/SEED_CHESTS.md",
+      "docs/phases/P05/TASKS.md",
+      "docs/phases/P05/TEST_PLAN.md",
+      "docs/gameplay/MEGA_CROP.md",
+      "docs/gameplay/RETAIL.md",
       "docs/release.md",
-      "docs/evidence/p04/REVIEW.md",
-      "docs/evidence/p04/LIVE.md"
+      "docs/evidence/p05/REVIEW.md"
     ]
   },
   "phases": {
@@ -254,7 +245,40 @@
       }
     },
     "P05": {
-      "status": "PLANNED"
+      "status": "IN_REVIEW",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "scope": "Family Shopping Rush, real checkout reports, Mega Crop, crane, protected harvest and event coordination.",
+        "result": "Twelve tasks verified on the same build. Pending public acceptance.",
+        "verdict": "PENDING_LIVE",
+        "automated": "154 runtime tests, 47 Chromium cases, 79 validator tests, 8 QA tests, 6 rejection controls, types, lint, content, assets and production build passed.",
+        "manual": "Lead AI inspected fourteen desktop captures plus the hardware report and restored choice, focus transitions and 4.6 s animation timing. Domain workers cross-reviewed Rush and Mega.",
+        "balance": "WEB_BALANCE_V3. 30 s warning, 60 s active, 15 groups. Full tier 3 workload paid 200 receipts at 60. Basic growth reached 100 kg in 420 seconds without care.",
+        "gaps": "One RTX 5070 Ti Laptop host. No human playtest or listening test. Stage changes and competing truck focus used fixtures. Live expansions and truck scheduling remain future gates.",
+        "next": "Await full root CI, publication, both live profiles and a public Rush and Mega run.",
+        "smoke": [
+          "Verify both entry points and their independent saves.",
+          "Book the bus after a paid checkout. Run out, restock and compare potential with actual receipts.",
+          "Sow free on a farm with a sale and two plots. Preview a feed and compare price and gain.",
+          "Lift, replay, reload and recover the pending choice before the deferred Rush report.",
+          "Export, display in release and sell the same imported choice in preview. Check each wallet after reload."
+        ],
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/negative.json",
+          "docs/evidence/p05/7debb02448f7/events.json",
+          "docs/evidence/p05/7debb02448f7/full-rush-report.png",
+          "docs/evidence/p05/7debb02448f7/restored-choice.png",
+          "docs/evidence/p05/7debb02448f7/checkout.png",
+          "docs/evidence/p05/7debb02448f7/choice.png",
+          "docs/evidence/p05/7debb02448f7/priority.png"
+        ]
+      }
     },
     "P06": {
       "status": "PLANNED"
@@ -1782,40 +1806,292 @@
       }
     },
     "P05.01": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Retain the first-sale ticket until a useful booking.",
+        "result": "A confirmed booking consumes one tutorial ticket. Reload and repeated calls do not issue another.",
+        "counterfactual": "Losing the last item before confirmation kept WaitingForStock and the ticket across reload.",
+        "regression": "SHOP-01 and LOG-04 kept an empty interval unpaid.",
+        "checks": "CF-P05.01 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1920×1080 the booked bus shows 0:30 and an empty shelf with an immediate Restock 10 option.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/warning.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P05.02": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Gate the bus on actual sales and stock, then use real time.",
+        "result": "30 s warning followed by 60 s active. Offline tier 3 used 140 opportunities and the original deadline.",
+        "counterfactual": "Waiting ten minutes without selling did not earn a ticket. A confirmed sellout still ran.",
+        "regression": "SHOP-01, SIM-02 and MAP-05 compared split settlement, a reload and presentation resets.",
+        "checks": "CF-P05.02 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1920×1080 the bus parks below the stall. The yellow countdown calls for stock as customers walk in.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/arrivals.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P05.03": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Connect fifteen customer groups to accelerated checkout.",
+        "result": "The full hardware run reached all fifteen groups and 200 checkouts with ten visible customers at peak.",
+        "counterfactual": "One item sold once for 40 with zero, eight or sixteen customer slots. Combo never changed the payout.",
+        "regression": "SHOP-01 and SHOP-03 compare wallet, inventory, service credit and sale IDs.",
+        "checks": "CF-P05.03 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1024×768 a coin rises above the stocked counter. The checkout badge shows receipt #62 and 8 items remain.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/checkout.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P05.04": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Give the player an immediate way to restock and see missed demand.",
+        "result": "StockShelf during Rush paid only on later checkout. The compact panel distinguished demand, sales and shelf space.",
+        "counterfactual": "Supplying three halfway through produced 3/200, 120 coins and 59.100 s empty.",
+        "regression": "UI-08 checked a concrete empty-shelf diagnosis, direct transfer and resumed sale.",
+        "checks": "CF-P05.04 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1024×768 the shelf shows 0/10 with 400 free carrots. Restock 10 sits on the same row.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/restock.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P05.05": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Reconcile the report against receipts independently of spending.",
+        "result": "200 plain carrots yielded 8,000 in receipts while one purchase left a 7,880 wallet delta.",
+        "counterfactual": "Two report reads, repeated dismissal and subsequent sales left the settled report and prior rewards intact.",
+        "regression": "SHOP-01 and SHOP-02 cover zero-income sellout, saved summary and receipt recovery.",
+        "checks": "CF-P05.05 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1024×768 the report shows 10 sold, 1,200 coins and 120 opportunities. Done receives focus.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/report.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P05.06": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Keep one home pedestal outside production land.",
+        "result": "A stable mega:farm_home identity followed both a growing cycle and a pending choice across home-kind projections.",
+        "counterfactual": "Family, Mixed and Crop geometry retained one pedestal and the original 12/36/36 land capacity.",
+        "regression": "MEGA-01 reloaded frozen ownership. Live expansion gates remain in P17 and P18.",
+        "checks": "CF-P05.06 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1920×1080 the selected orange root and leaves sit above the standalone base to the left of both plots.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/giant.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P05.07": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Make the first seven-minute cycle achievable without optional inputs.",
+        "result": "One sale history and the second plot unlocked the free first seed. At 420,000 ms online the crop reached 100 kg.",
+        "counterfactual": "No care, payments for care or social actions were used. At 419,999 ms the crane was still unavailable.",
+        "regression": "SIM-02 checked fractional work, 70% offline productivity, chunking and reload.",
+        "checks": "CF-P05.07 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1920×1080 the crane is available at 100.642 kg and three milestones are highlighted.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/liftable.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P05.08": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Show the cost of optional care before consuming inputs.",
+        "result": "Four carrots previewed 0.800 kg and the current foregone retail price. Water and paid fertilizer obeyed cooldown and per-cycle limits.",
+        "counterfactual": "With only protected, locked, reserved, shelf or escrow items, a feed attempt left weight and inventory unchanged.",
+        "regression": "MEGA-03 checked mutated samples, stale unit price, oversized quantity, 60 s cooldown and the sixth dose.",
+        "checks": "CF-P05.08 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1024×768 the focused quantity of 4 shows 0.800 kg and 160 coins given up.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/feed.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P05.09": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Separate exact weight progression from the capped map sprite.",
+        "result": "The renderer stopped at 80 native pixels wide. The five kg thresholds and display history persisted.",
+        "counterfactual": "At 10,100 kg the stored grams kept growing after visible scale had already reached one.",
+        "regression": "Master §11.11 reviewed play-scale bounds and the five threshold transitions at exact times.",
+        "checks": "CF-P05.09 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1920×1080 the 80-native-pixel crop stays inside the highlighted pedestal footprint, clear of the path.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/giant.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P05.10": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Latch harvest and ownership before lifting.",
+        "result": "IndexedDB preserved the decision and roll. Retrying an identical command returned its receipt. The standard 100 kg sale paid 2,000 once.",
+        "counterfactual": "Aborting after put restored the pending choice. A competing display with the sale ID conflicted.",
+        "regression": "MEGA-01/02 and SAVE-01/02 exercise recovery, handoff, stale writers and protected display ownership.",
+        "checks": "CF-P05.10 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1366×768 the recovered decision still shows 130.781 kg and a 2,615-coin offer under the hook.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/restored-choice.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P05.11": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Make a skippable crane lift preserve the same record and choice.",
+        "result": "The 4.6 s animation completed, cleaned up debris and restored focus. Display preserved one specimen and the pedestal became reusable.",
+        "counterfactual": "Replay, reload, two skips and Display produced no payment and no new mutation draw.",
+        "regression": "UI-07 and MEGA-02 covered reduced motion, keyboard focus, unchanged wallet and repeated choice.",
+        "checks": "CF-P05.11 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1920×1080 the hanging crop clears the platform. The record compares 100.768 kg with 0.000 kg. Close has focus.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/choice.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P05.12": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7debb02448f7",
+        "utc": "2026-12-29T18:10:47.203Z",
+        "review": "self-review",
+        "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
+        "intent": "Defer lower-priority event presentation until the player resolves a harvest.",
+        "result": "A simultaneous checkout, lift threshold and Rush expiry settled once before manual input. The deferred report appeared after resolution.",
+        "counterfactual": "An injected truck camera request during the choice kept the controller snapshot identical. Another Rush could not start.",
+        "regression": "SIM-03 used the actual controller, simultaneous integrated deadlines and browser overlap. The scheduled truck system remains outside P05.",
+        "checks": "CF-P05.12 passed with the recorded regression and review.",
+        "visual": "inspected",
+        "observations": "At 1280×720 the pending choice occupies the only dialog. The Rush report remains on the dimmed HUD.",
+        "files": [
+          "docs/evidence/p05/REVIEW.md",
+          "docs/evidence/p05/7debb02448f7/priority.png",
+          "docs/evidence/p05/7debb02448f7/gates.txt",
+          "docs/evidence/p05/7debb02448f7/browser.txt",
+          "docs/evidence/p05/7debb02448f7/events.json"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.01": {
       "status": "PLANNED"

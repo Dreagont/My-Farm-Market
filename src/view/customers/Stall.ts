@@ -1,3 +1,4 @@
+import type { Projection } from '../world/PlotLayer';
 import { balance } from '../../content/catalog';
 import type { Site } from '../../content/world';
 import { Container, Sprite } from 'pixi.js';
@@ -68,15 +69,33 @@ export function stallView(
   const coin = parent.addChild(new Sprite(texture('ui.coin')));
   coin.scale.set(0.5);
   coin.zIndex = (aisle + 28) * 10000;
-  let stats = { phase: 'idle', basket: '', paid: '', visible: 0, limit: initial.limit };
-  function draw(d: Demand, t: number, motion: boolean) {
+  const bus = parent.addChild(new Sprite(materials.event('coach')));
+  bus.visible = false;
+  let stats = {
+    group: 0,
+    coin: false,
+    phase: 'idle',
+    basket: '',
+    paid: '',
+    visible: 0,
+    limit: initial.limit,
+  };
+  function draw(d: Demand, t: number, motion: boolean, rush?: Projection['rush']) {
+    const active = rush?.phase === 'Active';
+    const arrival = active ? ((60000 - rush.remainingMs) % 4000) / 4000 : 0;
+    bus.visible = active && !!d.limit;
+    bus.position.set(
+      x - 52 - Math.round(motion && active ? 48 * Math.max(0, 1 - (60000 - rush.remainingMs) / 700) : 0),
+      aisle + 45,
+    );
+    bus.zIndex = (bus.y + 34) * 10000;
     if (lastService !== d.serviceMs || !syncedAt) {
       lastService = d.serviceMs;
       syncedAt = t;
     }
     const projected = {
       ...d,
-      serviceDuration: stand.rateDen * 1000,
+      serviceDuration: (stand.rateDen * 1000) / stand.rateNum / (active ? 10 : 1),
       serviceMs: Math.max(0, d.serviceMs - Math.min(0.3, t - syncedAt) * 1000),
     };
     const { buyer, progress, demand, coin: pop, age } = queue.sample(projected, t, motion);
@@ -91,11 +110,32 @@ export function stallView(
     const frame = motion ? Math.floor(t * 8) : 0;
     resize(d.limit);
     const leaving = line.at(-1);
-    const visible = Math.min(demand, 4);
+    // Four places at the till, a bounded group walking from the coach
+    // and one dedicated actor for the most recent paid receipt.
+    const places = Math.min(demand, 4);
+    const wave = active ? Math.min(5, Math.max(0, d.limit - places - 1)) : 0;
+    const visible = places + wave;
     line.forEach(({ body, sprite, bag }, i) => {
       bag.visible = false;
       body.visible = i < visible;
       if (!body.visible) return;
+      if (i >= places) {
+        const index = i - places;
+        const u = motion ? Math.max(0, Math.min(1, (arrival - index * 0.075) * 1.55)) : 1;
+        body.position.set(
+          x + Math.round(3 + u * (36 + (index % 2) * 15)),
+          aisle + Math.round(66 - u * (60 - Math.floor(index / 2) * 18)),
+        );
+        body.zIndex = body.y * 10000 + 500 + i;
+        sprite.y = -23;
+        sprite.texture = animation(
+          i % 2 ? 'character.customer_jacket' : 'character.customer_hat',
+          motion && u < 1 ? 'walk_up' : 'idle_up',
+          frame + index,
+        );
+        body.visible = !motion || (arrival >= index * 0.075 && arrival < 0.91 + index * 0.02);
+        return;
+      }
       const head = i === 0;
       const dx = Math.round((tillX - x - 8) * Math.min(1, Math.max(0, (progress - 0.58) / 0.28)));
       const dy = Math.round(62 * Math.max(0, 1 - progress / 0.38));
@@ -129,10 +169,12 @@ export function stallView(
       if (pop) coin.position.set(tillX + 8, tillY - 22 - Math.round(13 * (1 - (1 - age * 2) ** 3)));
     }
     stats = {
+      group: active ? rush.groups : 0,
+      coin: coin.visible,
       phase: buyer ? (age < 0.55 ? 'checkout' : 'leave') : visible ? phase : 'idle',
       basket: buyer?.sku ?? '',
       paid: buyer?.eventId ?? '',
-      visible: visible + Number(!!buyer),
+      visible: line.reduce((n, a) => n + Number(a.body.visible), 0),
       limit: line.length as Demand['limit'],
     };
     return stats;

@@ -55,7 +55,7 @@ it('SAVE-04/05 negative, unknown, future, truncated, oversized and orphaned inpu
     text.replace('"coins":"0"', '"coins":"-1"'),
     text.replace('farm_home', 'market'),
     text.replace('plot:farm_home:0:0', 'plot:ranch:0:0'),
-    text.replace('"schemaVersion":1', '"schemaVersion":2'),
+    text.replace('"schemaVersion":2', '"schemaVersion":3'),
     text.replace('"sequence":"0"', '"sequence":"' + '1'.repeat(4097) + '"'),
     ' '.repeat(16 * 1024 * 1024 + 1),
   ])
@@ -120,6 +120,7 @@ it('SAVE-07 validate and restore only after confirmation, preserve broken bytes'
 
 it('imports strict 3.0.0 profiles without replay, refund, reroll or in-flight speed changes', () => {
   const prior = JSON.parse(exportSave(F00_NEW(), 0));
+  prior.schemaVersion = 1;
   prior.contentVersion = '3.0.0';
   const s = prior.save;
   delete s.seedBook;

@@ -37,7 +37,12 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
   let source = 'new';
   function draw(m: TitleModel) {
     const signature = JSON.stringify(
-      m.screen === 'play' ? { ...m, profile: { ...m.profile, utc: 0, serviceMs: 0 } } : m,
+      m.screen === 'play'
+        ? {
+            ...m,
+            profile: { ...m.profile, utc: 0, serviceMs: 0, mega: undefined, rush: m.profile?.rush.phase },
+          }
+        : m,
       (_, v: unknown) => (typeof v === 'bigint' ? String(v) : v),
     );
     if (signature === last) return;
@@ -284,7 +289,9 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
       }
       const hint = document.createElement('span');
       hint.textContent = p.shelf
-        ? 'Serving · 1 every ' + stand.rateDen + ' s · ' + number(p.revenue) + ' coins earned'
+        ? (p.rush.phase === 'Active' ? 'Rush ×10 · ' : 'Serving · 1 every ' + stand.rateDen + ' s · ') +
+          number(p.revenue) +
+          ' coins earned'
         : p.tutorial.action;
       shelf.append(title, slots, hint);
       if (p.storeUpgrade?.ready)

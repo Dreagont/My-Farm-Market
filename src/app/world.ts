@@ -1,3 +1,4 @@
+import { requestFocus } from './eventFocus';
 import { FeedbackAudio } from '../platform/audio/FeedbackAudio';
 import { feedback } from '../view/feedback/receipts';
 import { preferencePrefix } from '../ui/profileScope';
@@ -47,6 +48,8 @@ export function mapSession(
     snapshot() {
       const latest = profile().farm;
       return {
+        rush: latest.rush,
+        mega: latest.mega,
         retail: {
           ...presentation,
           goods: latest.goods,
@@ -217,6 +220,7 @@ export function mapSession(
           profile().send(action, value);
           return;
         }
+        if (ui.modal.open && profile().farm.priority === 'mega') return;
         if (action === 'quality') {
           change(id, value);
           return;
@@ -226,10 +230,12 @@ export function mapSession(
         }
         if (action === 'focus' || action === 'watch') {
           const site = map.sites.find((s) => s.id === value);
-          if (site) {
+          if (
+            site &&
+            requestFocus(camera, ui.modal.open ? profile().farm.priority : 'none', 'player', anchor(site))
+          ) {
             player.cancel();
             select(action === 'watch' ? undefined : site);
-            camera.restoreDetail(anchor(site));
           }
         }
         if (action === 'interact') interact();

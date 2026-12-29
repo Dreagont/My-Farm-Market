@@ -2,7 +2,7 @@ import { prepare, failure, type Command } from '../../sim/commands';
 import { advanceTo, type Mode } from '../../sim/scheduler';
 import type { GameState } from '../../sim/state';
 import { acquire, owns, release, type Lease } from '../ownership';
-import { exportSave, importSave } from '../saveTransfer';
+import { exportSave, importSave, schemaVersion } from '../saveTransfer';
 import { read, snapshot, transact } from './database';
 
 export class SaveCoordinator {
@@ -10,6 +10,7 @@ export class SaveCoordinator {
   private base: string | undefined;
   private committed: GameState | undefined;
   private lastFlush = 0;
+  private legacySchema = false;
   private queue: Promise<unknown> = Promise.resolve();
   state: GameState | undefined;
   blocked = false;
@@ -42,8 +43,10 @@ export class SaveCoordinator {
     this.base = disk.main;
     try {
       this.committed = this.base === undefined ? undefined : importSave(this.base);
+      this.legacySchema = !!this.base && JSON.parse(this.base).schemaVersion < schemaVersion;
     } catch {
       this.committed = undefined;
+      this.legacySchema = false;
     }
     this.state = structuredClone(this.committed);
     this.dirty = false;
@@ -69,6 +72,7 @@ export class SaveCoordinator {
     let text: string;
     const expected = this.base;
     const revision = this.committed?.header.revision;
+    const migrate = !replacing && (this.legacySchema || (!this.committed?.family && draft.family));
     try {
       text = exportSave(draft, this.wall());
       this.token = await transact(
@@ -90,8 +94,7 @@ export class SaveCoordinator {
           if (current !== undefined) {
             if (this.committed) {
               const backups = tx.objectStore('backups');
-              if (!this.committed.family && draft.family && !replacing)
-                backups.put(current, 'before_migration');
+              if (migrate) backups.put(current, 'before_migration');
               backups.put(current, replacing ? 'before_import' : 'last_good');
             } else tx.objectStore('diagnostics').put(current, 'damaged');
           }
@@ -115,6 +118,7 @@ export class SaveCoordinator {
       throw error;
     }
     this.base = text;
+    this.legacySchema = false;
     this.committed = draft;
     this.state = structuredClone(draft);
     this.lastFlush = this.wall();
@@ -138,6 +142,7 @@ export class SaveCoordinator {
       advanceTo(draft, now, mode);
       if (
         draft.stats.sold !== sold ||
+        draft.rush?.phase !== s.rush?.phase ||
         (s.press?.batch && !draft.press?.batch) ||
         (s.press?.pending && !draft.press?.pending)
       ) {

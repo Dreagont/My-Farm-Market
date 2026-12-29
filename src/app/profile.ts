@@ -184,6 +184,11 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
     if (!r.ok) {
       if (r.code === 'SAVE_FAILED') throw Error(r.code);
       const reasons: Record<string, string> = {
+        MEGA_PENDING: 'Choose Sell or Display before continuing.',
+        LOCKED: 'Check your sale history, land and event requirements.',
+        LIMIT_REACHED: 'This crop has already received five doses.',
+        COOLDOWN: 'Wait for the watering timer to finish.',
+        NOT_READY: 'Check the remaining time and try again.',
         CAPACITY_FULL: 'Storage is full. Stock the shelf first.',
         STALE_STATE: 'Your farm changed. Review the updated values and try again.',
         NOT_ENOUGH_MONEY: 'Earn more coins at the stall first.',

@@ -1,3 +1,6 @@
+import { megaCommand, type MegaIntent } from './mega';
+import { rushCommand, type RushIntent } from './events/rush';
+import { eventPriority, eventKey, isEventCommand } from './events/coordinator';
 import { operate, routeJuice } from './factory';
 import { quotePlot, placement, type BuildingIntent } from './building/land';
 import { discover, quoteChest, rollBatch, type Order } from './chests';
@@ -10,6 +13,8 @@ import { advanceTo } from './scheduler';
 import type { GameState, Receipt } from './state';
 
 type Intent =
+  | RushIntent
+  | MegaIntent
   | BuildingIntent
   | MarketIntent
   | { type: 'OpenSeedChest'; payload: Order }
@@ -55,6 +60,18 @@ function reduce(s: GameState, c: Command) {
     return 1n;
   }
   switch (c.type) {
+    case 'CallRush':
+    case 'CloseRush':
+      if (eventPriority(s) === 'mega') throw Error('MEGA_PENDING');
+      return rushCommand(s, c);
+    case 'SowMega':
+    case 'WaterMega':
+    case 'FertilizeMega':
+    case 'FeedMega':
+    case 'HarvestMega':
+    case 'ResolveMega':
+    case 'SellDisplayedMega':
+      return megaCommand(s, c);
     case 'PlaceBuilding':
     case 'MoveBuilding':
     case 'PackBuilding':
@@ -170,9 +187,14 @@ export function prepare(
         return fail('COMMAND_CONFLICT');
       return { ok: true, state: s, receipt: acknowledged.acknowledgement!, replayed: true };
     }
+    // Both choices target the same pedestal. Match the actual intent on
+    // retry, even if a competing command reused the same operation ID.
+    const intentKey = isEventCommand(c.type) ? eventKey(c.type, c.payload) : undefined;
     const cached = s.receipts.find((r) => r.commandId === id);
     if (cached)
-      return cached.events[0]?.type === c.type && cached.events[0]?.targetId === c.targetId
+      return cached.events[0]?.type === c.type &&
+        cached.events[0]?.targetId === c.targetId &&
+        cached.intentKey === intentKey
         ? { ok: true, state: s, receipt: cached, replayed: true }
         : fail('COMMAND_CONFLICT');
     if (c.type === 'OpenSeedChest' && c.payload.epoch !== epoch) return fail('READ_ONLY_TAB');
@@ -181,7 +203,7 @@ export function prepare(
     advanceTo(state, utc, 'online');
     const before = state.fields.find((f) => f.id === c.targetId)?.crop;
     const sku =
-      c.type === 'StockShelf'
+      c.type === 'StockShelf' || c.type === 'FeedMega'
         ? c.payload.sku
         : c.type === 'Harvest' && before?.kind === 'ripe'
           ? before.cropId
@@ -190,6 +212,7 @@ export function prepare(
     routeJuice(state);
     const receipt: Receipt = {
       commandId: id,
+      ...(intentKey ? { intentKey } : {}),
       receiptId: 'receipt:' + id,
       revision: ++state.header.revision,
       appliedAtUtc: state.header.simulatedThroughUtc,

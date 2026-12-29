@@ -93,7 +93,7 @@ for (const [entry, database] of [
         await button('Confirm').click();
         await expect(button('Plant carrots · Free')).toBeVisible();
         const data = await save(p, database);
-        expect(JSON.parse(data).schemaVersion).toBe(1);
+        expect(JSON.parse(data).schemaVersion).toBe(2);
         await p.reload();
         await expect(button('Continue')).toBeVisible({ timeout: 30000 });
         await expect(p.locator('.amount')).toContainText(
@@ -113,7 +113,7 @@ for (const [entry, database] of [
         await p.locator('input[type=file]').setInputFiles({
           name: 'bad.json',
           mimeType: 'application/json',
-          buffer: Buffer.from('{"schemaVersion":2}'),
+          buffer: Buffer.from('{"schemaVersion":3}'),
         });
         await expect(p.getByRole('alert')).toHaveText(
           'This save requires a newer version. Keep the original file.',

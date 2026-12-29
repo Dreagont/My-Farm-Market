@@ -1,0 +1,61 @@
+# P05 · Shopping Rush and Mega Crop
+
+The root and isolated preview share build **0.1.0-7debb02448f7**. Save schema 2, layout 2, content 3.1.1, WEB_BALANCE_V3 and mfm-sfc32-v1. Runtime scope is Family Farm on PC. Work began at the peeled P04 commit `3289f4c`. Three implementation workers owned the Rush domain, Mega domain and presentation respectively. The lead integrated the app, scheduler, commands, save and release. The two domain workers cross-reviewed their implementations and tests. The lead reviewed the integration and inspected the visual evidence. This is AI review, with no human playtest or listening verdict.
+
+## Reproduce the decisions
+
+1. Import the test farm through the file picker. The Rush control needs an actual prior checkout. Exhaust its last item before booking and try again after stocking. Enter confirms the booking.
+2. Watch the warning, leave the shelf empty until the second half, then restock directly from the panel. Compare sold units, unused capacity and elapsed empty time. Dismiss and reopen the report.
+3. On a farm with a sale and two plots, sow the free seed and water once. Enter an excessive donation, then preview and confirm four ordinary carrots.
+4. Find a mature plant on the map. Call the crane, wait for completion, replay, reload during the lift, skip twice and display the specimen. Check its frozen record and unchanged wallet.
+5. With the harvest unresolved and a Rush still active, dismiss the lift and reopen the stock panel. Let the report become due. Resolve the crop first and check the queued report.
+6. For the real-time run, complete two restocks at tier 3. Reload during the crane, export the pending choice and display it. Import those bytes into the independent preview, sell and reload. Compare the two ledgers, including ordinary checkouts after Rush.
+
+## Domain, counterfactuals and regressions
+
+The tests use deterministic seed `[92,7,13,2026]`. [Rush](../../../tests/sim/rush.test.ts) constructs F02 from 60 prior paid carrots and 400 on hand, then pays 200 and 800 for the two tiers. [Mega](../../../tests/sim/mega.test.ts) constructs F03 from the same historical inputs, buying plot two at 150 and sowing at 900,000 UTC ms. The [browser fixture](../../../tests/fixtures/p05.ts) uses elapsed time relative to import. Test builders are isolated from shipped commands.
+
+| Task | Input changed and observed consequence | Regression |
+|---|---|---|
+| P05.01 | The last checkout won the race against confirmation. No schedule was committed and the unused ticket remained available through save and reload. | SHOP-01 |
+| P05.02 | Ten minutes without a sale yielded no ticket. After confirmation the last shelf item could sell during the 30 s warning. The subsequent real 60 s still ran, with 120 opportunities, zero income and 60 s empty. | SHOP-01, LOG-04 |
+| P05.03 | With one item at tier 3, customer limits 0, 8 and 16 produced identical state, one paid unit, 40 coins and 59.7 s empty. Fifteen groups are a presentation schedule. | SHOP-01/03 |
+| P05.04 | Adding three only halfway through the active interval produced 3/200, 120 coins and 59,100 ms empty. Earlier unserved capacity stayed spent. | UI-08 |
+| P05.05 | Two lots of 100 and one 120-coin chest produced 8,000 gross, a 7,880 wallet increase and combo 50. Report reopening, repeated dismissal and later sales preserved the original report. | SHOP-01/02 |
+| P05.06 | A 12-plot fixture retained the same pedestal and growing or pending cycle across Family, Mixed and Crop home-kind projections with 12/36/36 production capacity. No slot was occupied or granted by sowing. | MEGA-01 |
+| P05.07 | Without care the plant weighed 99,999 g at 419,999 ms and 100,000 g at 420,000 ms. It remained liftable at 200 kg. Offline 600 s produced 420 s of work. | SIM-02 |
+| P05.08 | Locked, reserved, shelf, escrow and sample stock could not be fed. A 400-carrot donation at 90 s reached 102,214 g with 330 s still required. Water added 15 s with a 60 s cooldown. Five paid fertilizer doses raised Clear Golden from 100 to 1,100 bps. A sixth was retained. | MEGA-03 |
+| P05.09 | Each 1/10/100/1,000/10,000 kg threshold was checked, including the preceding ms for thresholds above 1. At 10,100 kg the display scale was still one. | Master §11.11 |
+| P05.10 | The pending record and roll froze before the crane. Sell used the 2,000-coin standard 100 kg snapshot exactly once. Retry, competing Display and reusing the command ID for a changed choice were checked. A later sale consumed the exact showcased specimen. | MEGA-01/02 |
+| P05.11 | Completion, replay, reload and two skips led to one displayed specimen, no new money and a reusable pedestal. A subsequent seed was paid from rotating supplies. | UI-07, MEGA-02 |
+| P05.12 | At the same tick, work reached liftability, the third apple checked out and the Rush ended before the manual lift. A truck focus request, another event and a second confirmation did not displace the pending choice. Resolving released the report. | SIM-03 |
+
+The 70% offline Rush retained its UTC end and offered 140 tier-three services. MAP-05 coverage compares full state against five-second customer-view resets with a reload at 45 s. Mixed and Crop layouts are projection fixtures. Live district switches, business transactions and scheduled truck visits remain future integration checks. SIM-03 injects a competing focus request into a real camera controller. It does not implement an order or Mystery Truck system.
+
+## Ownership and failure recovery
+
+[Integration](../../../tests/integration/events.test.ts) imports schema 1, backs up the exact previous bytes, verifies schema 2 rejects downgrading an in-flight event, aborts an IndexedDB write after put success and transfers the writer lease. The next writer recovered the same pending snapshot. Identical retries replayed, changed intent conflicted, stale revision and new competing choice were rejected. The integration fault uses fake-indexeddb. Browser reloads and transfer use real IndexedDB. Validation reconciles cumulative donations, consumed supplies, protected ownership, recognized revenue and retained receipt identities. An unrelated Mega sale during empty Rush earned no Rush revenue. [Decisions](../../decisions.md) describe the timestamp and migration policy.
+
+The independent domain review identified a possible miscount if a Mega sale and a long Rush shared a lifetime revenue baseline. Report validation now subtracts Mega proceeds. The reciprocal review tightened single-sale and retained receipt checks. The lead aligned fractional service credit in the simultaneous-event fixture, preserving the exact checkout timestamp.
+
+## Hardware run
+
+[Raw frame intervals and save observations](7debb02448f7/events.json) come from `node --import tsx tools/qa/events-smoke.mjs http://127.0.0.1:4173/My-Farm-Market/ --device` against the built root. Chrome 159, Windows 10.0.26300, Core Ultra 7 255HX, RTX 5070 Ti Laptop GPU via ANGLE D3D11, Medium, 1366×768, DPR 1. The harness used normal browser time, read checkout IDs from durable snapshots and restocked through buttons twice.
+
+The [report](7debb02448f7/full-rush-report.png) shows 200 of 200 checkouts, 12,000 coins at 60 each, 0.000 s empty and all 15 groups. A maximum of ten customers was visible from a pool of 16, with up to three simultaneous coin flights. The 8,640 requestAnimationFrame intervals over 59.999 s had p95 7.0 ms. No Long Task entries were observed. This measures browser scheduling on one host, not distinct Pixi draws or endgame performance. The [restored decision](7debb02448f7/restored-choice.png) shows a centered orange root under the hook, 130.781 kg, the prior 0.000 kg and 2,615-coin offer. The root displayed this sample. Preview sold the exported copy and kept that result through reload. No page or HTTP errors were recorded.
+
+## Visual and motion review
+
+All fourteen [browser case](../../../tests/e2e/p05.spec.ts) captures have matching JSON files with the current build, viewport, focus and world state. These use the Medium preset at DPR 1. Reproduce by setting `P05_EVIDENCE` to an empty output directory and running `npm run test:e2e`. Browser time advances in steps for the late stock case. Hardware observations above use real time.
+
+- At 1920×1080 the [warning](7debb02448f7/warning.png) pairs a teal bus and 30-second countdown with the empty shelf, available stock and direct restock button. The same bus in [arrivals](7debb02448f7/arrivals.png) leads to a queue beside the path. The timer changes to an amber restock alert. The player can keep moving.
+- At 1024×768 [restock](7debb02448f7/restock.png) separates zero paid sales from 97 opportunities. [Checkout](7debb02448f7/checkout.png) shows carrots on the counter, a coin above the register, a ten-person queue and receipt #62 for 120. The shelf hint retains the standing cumulative revenue counter. Use the event panel for the event subtotal. The [report](7debb02448f7/report.png) shows 10/120 and 55.108 seconds empty. The already-paid explanation and Done fit without covering the numbers.
+- At 1920×1080 [Find pedestal](7debb02448f7/giant.png) keeps the entire 80-native-pixel-wide carrot visible at the left map boundary. The leaves sit in front of the fence. [Crane ready](7debb02448f7/liftable.png) highlights three earned steps out of five and offers continued growth. At 1024×768 [feed](7debb02448f7/feed.png) outlines the typed four and discloses the 160-coin opportunity cost. [Care](7debb02448f7/care.png) records four units and distinguishes growth time from extra weight.
+- The [gantry](7debb02448f7/hook.png) starts above the carrot with Skip focused. CSS animationstart and animationend for crane-carry measured 0 and 4.6 seconds. The [result](7debb02448f7/choice.png) leaves the carrot suspended above the empty platform, removes debris and Skip, and focuses Close. The [showcase](7debb02448f7/display.png) retains one protected 100.768 kg sample at 2,015 coins.
+- At 1024×768 [reduced motion](7debb02448f7/still.png) presents weight, prior best, Sell and Display immediately. At 1280×720 [priority](7debb02448f7/priority.png) shows a due report on the dimmed HUD and only one active choice. Its buttons fit above the bottom command strip.
+
+Review corrections enlarged the crane crop, moved leaves in front of the fence, framed the pedestal at the map edge, removed a normal-speed hint during Rush and deferred the summary when the stock panel was already open. The focused tests wait for actual animation events, focus and cleanup.
+
+## Local gates
+
+154 runtime tests, 47 Chromium cases, 79 validator tests, 8 QA tests, 6 rejection controls, types, lint, content, assets and production build passed. See the [build and test record](7debb02448f7/gates.txt), [browser run](7debb02448f7/browser.txt) and [isolated fault controls](7debb02448f7/negative.json). Node 24.22.1 and npm 11.19.1 ran on the Windows checkout. The additional browser overlap fixture and assertion received a separate type and lint check before the full Chromium run. They do not enter the production build.

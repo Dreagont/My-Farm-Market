@@ -1,3 +1,5 @@
+import type { MegaState } from './mega';
+import type { RushState } from './events/rush';
 import type { Press } from './factory';
 import type { Variant } from '../content/world';
 import type { MapId, BusinessStage } from '../core/identity';
@@ -43,7 +45,19 @@ export interface Field {
         requiredQ: bigint;
       } & ({ kind: 'growing'; progressQ: bigint } | { kind: 'ripe'; lootTableSnapshotId: 'clear' }));
 }
+export const eventCommands = [
+  'CallRush',
+  'CloseRush',
+  'SowMega',
+  'WaterMega',
+  'FertilizeMega',
+  'FeedMega',
+  'HarvestMega',
+  'ResolveMega',
+  'SellDisplayedMega',
+] as const;
 export const commandTypes = [
+  ...eventCommands,
   'PlaceBuilding',
   'MoveBuilding',
   'PackBuilding',
@@ -84,6 +98,7 @@ export interface Sale extends Event {
   demandBps?: number | undefined;
 }
 export interface Receipt {
+  intentKey?: string | undefined;
   commandId: string;
   receiptId: string;
   revision: bigint;
@@ -134,6 +149,8 @@ export interface Family {
   fraction: bigint;
 }
 export interface GameState {
+  mega?: MegaState | undefined;
+  rush?: RushState | undefined;
   family?: Family | undefined;
   press?: Press | undefined;
   header: {

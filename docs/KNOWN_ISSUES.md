@@ -22,3 +22,9 @@ SPEC-02/03 đã chốt và được giữ trong [decisions](decisions.md), [cata
 Khi có lỗi runtime mới, ghi severity, task/build, setup, steps, expected/actual, log/capture, save/economy impact, retry và status. BLOCKED phải có lý do cụ thể; các tasks độc lập đã đủ dependency vẫn tiếp tục. Những giới hạn do chưa có runtime không chặn hoàn tất revision tài liệu được giao, nhưng chặn tuyên bố game đã triển khai hoặc đạt chất lượng.
 
 [P04](evidence/p04/REVIEW.md) covers paid Family chests, receipt eviction, reduced motion and profile transfer. Keep long-term archive size and the export limit under review. Still captures now wait for resize and icon decoding. [P02](evidence/P02_WORLD.md) covers loaded Family navigation and isolated expanded-map projections. Retest culling, graphics, zoom and migrations with committed expanded saves in P17–P19. See [amendment scope](evidence/OWNER_311.md).
+
+## P05 coverage limits
+
+- The [event review](evidence/p05/REVIEW.md) covers one Windows laptop, a 60-second hardware Rush and desktop Chromium. Broader hardware, subjective animation pacing and listening still need people and devices.
+- Stage changes exercise the real 12/36-slot geometry with projected home kinds. No live business expansion is claimed. Repeat MAP-05 and pedestal conservation with actual P17/P18 transactions. P05 injects competing camera requests. Repeat with scheduled Mystery Truck visits when that system ships.
+- Schema 2 profiles require a compatible build. The first migration keeps the original save in the existing backup store.

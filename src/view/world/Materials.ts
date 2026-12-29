@@ -1,3 +1,4 @@
+import { eventArt, eventSizes } from '../../content/eventArt';
 import { Rectangle, Texture } from 'pixi.js';
 // Native repeating trim for variable-sized service pads, signs and survey stakes.
 // Each generated surface is shared for one scene and released with it.
@@ -259,6 +260,21 @@ export class Materials {
     t.source.scaleMode = 'nearest';
     this.cache.set(key, t);
     return t;
+  }
+  event(name: Parameters<typeof eventArt>[0]) {
+    const prior = this.cache.get(name);
+    if (prior) return prior;
+    const surface = document.createElement('canvas');
+    [surface.width, surface.height] = eventSizes[name];
+    const c = surface.getContext('2d')!;
+    eventArt(name, (color, x, y, w, h) => {
+      c.fillStyle = color;
+      c.fillRect(x, y, w, h);
+    });
+    const texture = Texture.from(surface, true);
+    texture.source.scaleMode = 'nearest';
+    this.cache.set(name, texture);
+    return texture;
   }
   get bytes() {
     return [...this.cache.values()].reduce((sum, t) => sum + t.width * t.height * 4, 0);

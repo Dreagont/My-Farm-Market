@@ -1,3 +1,4 @@
+import type { MegaSnapshot } from '../mega';
 import type { sizes } from '../../content/foundation';
 export const locations = [
   'warehouse.free',
@@ -26,6 +27,7 @@ export interface Stack {
   } | null;
 }
 export interface Ledger {
+  megaShowcase?: MegaSnapshot[] | undefined;
   stacks: Stack[];
   capacity: bigint;
   shelfCapacity: bigint;

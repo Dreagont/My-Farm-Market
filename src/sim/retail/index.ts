@@ -145,4 +145,5 @@ export function settle(
   }
   if (served) s.inventory.stacks = s.inventory.stacks.filter((i) => i.qty > 0n);
   rotate(s, end);
+  return capacity;
 }

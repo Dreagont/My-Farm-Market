@@ -4,7 +4,11 @@ import { frontier, type District, type Site } from '../../content/world';
 import { route, type Grid } from '../navigation/route';
 import type { Crop } from '../renderer/WorldPipeline';
 
+import type { rushView } from '../../sim/events/rush';
+import type { megaView } from '../../sim/mega';
 export interface Projection {
+  rush?: ReturnType<typeof rushView>;
+  mega?: ReturnType<typeof megaView>;
   tier?: number;
   fields?: readonly {
     plot: string;

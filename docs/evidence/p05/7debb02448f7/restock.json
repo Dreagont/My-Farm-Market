@@ -1,0 +1,52 @@
+{
+  "build": "0.1.0-7debb02448f7",
+  "size": [
+    1024,
+    768,
+    1
+  ],
+  "preset": "Medium",
+  "world": {
+    "id": "farm_home",
+    "x": -430,
+    "y": -156,
+    "z": 2,
+    "detail": 2,
+    "fit": false,
+    "follow": false,
+    "selection": "",
+    "culled": 3311,
+    "live": 4234,
+    "bounds": {
+      "x": 151,
+      "y": 14,
+      "w": 640,
+      "h": 484
+    },
+    "atlasBytes": 16777216,
+    "materials": 302464,
+    "lights": 688128,
+    "water": 229376,
+    "opacity": 0,
+    "foot": {
+      "x": 248,
+      "y": 232
+    },
+    "order": 2321001,
+    "walking": false,
+    "retail": {
+      "group": 13,
+      "coin": false,
+      "phase": "browse",
+      "basket": "",
+      "paid": "",
+      "visible": 2,
+      "limit": 16
+    },
+    "megaWidth": 0,
+    "stageIndex": -1,
+    "facing": "down",
+    "carrying": true
+  },
+  "focus": "Close"
+}

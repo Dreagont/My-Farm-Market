@@ -253,6 +253,7 @@ it('P04.12 rejects receipt divergence, lost unread flags, future layout revision
   prior.save.header.sequence = '5';
   expect(() => importSave(JSON.stringify(prior))).toThrow();
   prior.save.header.sequence = '1';
+  prior.schemaVersion = 1;
   prior.contentVersion = '3.0.0';
   delete prior.save.seedBook;
   prior.save.automation.autoBuySeeds = false;

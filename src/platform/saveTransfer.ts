@@ -14,12 +14,24 @@ import { fieldId, firstPlot, storeId } from '../sim/newGame';
 import { familyCrops } from '../content/crops';
 import { gate, fragments, rules, pick, periodAt, poolFor, createFamily } from '../sim/chests';
 import { orderKey } from '../sim/commands';
-import { demandSources, demandFor, warehouseCost, offers, supplies, policies, products, retailPrice } from '../sim/market';
+import {
+  demandSources,
+  demandFor,
+  warehouseCost,
+  offers,
+  supplies,
+  policies,
+  products,
+  retailPrice,
+} from '../sim/market';
 import { serviceRate, receiptLimit } from '../sim/retail';
-import { commandTypes, type GameState } from '../sim/state';
+import { megaTotals, validateMega } from '../sim/mega';
+import { validateRush } from '../sim/events/rush';
+import { eventKey, isEventCommand } from '../sim/events/coordinator';
+import { commandTypes, type GameState, type Receipt } from '../sim/state';
 
 export const maxBytes = 16 * 1024 * 1024;
-export const schemaVersion = 1;
+export const schemaVersion = 2;
 const format = 'my-farm-market-save';
 export class SaveInputError extends Error {}
 export class FutureSaveError extends SaveInputError {}
@@ -82,6 +94,7 @@ const event = record({
   qty: positive,
 });
 const receipt = record({
+  intentKey: z.string().min(2).max(16384).optional(),
   commandId: id,
   receiptId: z.string().max(150),
   revision: positive,
@@ -159,6 +172,58 @@ const home = record({
   placements: z.record(id, id),
   serviceBayAssignments: z.record(z.string(), id),
 });
+const rushData = record({
+  phase: z.enum(['Warning', 'Active', 'Summary', 'Idle']),
+  commandId: id,
+  startUtc: utc,
+  endUtc: utc,
+  units: big,
+  revenue: big,
+  potential: big,
+  emptyMs: uint,
+  baselineSold: positive,
+  baselineRevenue: positive,
+});
+const megaSnapshot = record({
+  megaCycleId: id,
+  weightGram: positive,
+  previousGram: big,
+  price: positive,
+  mutation: z.enum(['none', 'golden']),
+  harvestedAtUtc: utc,
+  roll: uint.max(9999),
+  fertilizerCount: uint.max(5),
+});
+const donations = z.record(
+  z.string().refine((v) => products.includes(v)),
+  positive,
+);
+const megaData = record({
+  id: z.literal('mega:farm_home'),
+  sequence: positive,
+  recordGram: big,
+  revenue: big,
+  fed: donations,
+  fertilizer: big,
+  cycle: record({
+    megaCycleId: id,
+    skin: z.literal('carrot'),
+    seedSource: z.enum(['tutorial', 'supply']),
+    plantedAtUtc: utc,
+    workQ: big,
+    weightGram: positive,
+    growthRemainder: big,
+    feedRemainder: big,
+    fertilizerCount: uint.max(5),
+    lastWaterAtUtc: utc.optional(),
+    waterCount: uint,
+    feedsBySku: donations,
+    rng: stream,
+    pending: megaSnapshot.optional(),
+  }).optional(),
+  last: megaSnapshot.optional(),
+  choice: z.enum(['sell', 'showcase']).optional(),
+});
 const schema = record({
   format: z.literal(format),
   schemaVersion: z.literal(schemaVersion),
@@ -168,6 +233,8 @@ const schema = record({
   exportedAtUtc: utc,
   save: record({
     family: familyData.optional(),
+    rush: rushData.optional(),
+    mega: megaData.optional(),
     header: record({
       saveId: id,
       farmName: z
@@ -194,6 +261,7 @@ const schema = record({
       lifetimeSpending: big,
     }),
     inventory: record({
+      megaShowcase: z.array(megaSnapshot).optional(),
       capacity: big,
       shelfCapacity: big,
       stacks: z
@@ -271,12 +339,19 @@ const schema = record({
   }),
 });
 
-// Schema 1 stays in the same preview DB. Parse the exact former envelope
+// Existing farms have no committed event, a free first sow and an unused
+// Rush entitlement derived from their actual sales. No new RNG draws. Parse the former envelope
 // before translating unspent items. A paid in-flight cycle keeps its old work.
 const prior = schema.shape.save.shape;
-const legacy = schema.extend({
+const schemaOne = schema.extend({
+  schemaVersion: z.literal(1),
+  save: schema.shape.save.omit({ mega: true, rush: true }).extend({
+    inventory: prior.inventory.omit({ megaShowcase: true }),
+  }),
+});
+const legacy = schemaOne.extend({
   contentVersion: z.literal('3.0.0'),
-  save: schema.shape.save.omit({ seedBook: true, family: true }).extend({
+  save: schemaOne.shape.save.omit({ seedBook: true, family: true }).extend({
     store: prior.store.omit({ sales: true }),
     automation: prior.automation.extend({ autoBuySeeds: z.literal(false) }),
     grants: prior.grants.extend({ 'grant.initial_carrot_seed': z.boolean() }),
@@ -287,7 +362,13 @@ const legacy = schema.extend({
 function invariant(valid: boolean) {
   if (!valid) throw new SaveInputError('The save contains inconsistent ownership or quantities.');
 }
+function purchasedQuantity(s: GameState, key: string) {
+  const used = megaTotals(s);
+  const spent = key === 'mega_seed' ? used.seeds : key === 'fertilizer_basic' ? used.fertilizer : 0n;
+  return (s.family?.supplies[key] ?? 0n) + spent;
+}
 function validateFamily(s: GameState) {
+  const { fed } = megaTotals(s);
   const f = s.family ?? createFamily(s);
   const p = s.press,
     sold = s.stats.sold;
@@ -297,7 +378,7 @@ function validateFamily(s: GameState) {
   );
   for (const id of products) {
     let sources = f.harvested[id] ?? 0n;
-    let sinks = count(s.inventory, undefined, id) + (f.sold[id] ?? 0n);
+    let sinks = count(s.inventory, undefined, id) + (f.sold[id] ?? 0n) + (fed[id] ?? 0n);
     if (id === 'apple') {
       sources += (f.appleGift ? 3n : 0n) + (p?.supplied ?? 0n);
       sinks += juice.apples * (p?.batches ?? 0n);
@@ -355,7 +436,10 @@ function validateFamily(s: GameState) {
     invariant(discovery === undefined || (discovery === finish && discovery <= sold && copies !== undefined));
   }
   invariant(f.eligible.apple === f.eligible.tomato);
-  for (const [crop, index] of [['tomato', 1], ['corn', 2]] as const) {
+  for (const [crop, index] of [
+    ['tomato', 1],
+    ['corn', 2],
+  ] as const) {
     const start = f.eligible[crop];
     if (start !== undefined) invariant(start >= BigInt(balance.storeTiers[index]!.unlock.split(' ').at(-1)!));
   }
@@ -371,7 +455,7 @@ function validateFamily(s: GameState) {
   for (const [sku, factor] of Object.entries(expected)) invariant(f.demand[sku] === factor);
   const current = offers(s);
   for (const [id, n] of Object.entries(f.purchased))
-    invariant(n === 1n && (f.supplies[id] ?? 0n) >= n && current.some((item) => item.id === id));
+    invariant(n === 1n && purchasedQuantity(s, id) >= n && current.some((item) => item.id === id));
 
   const consumed = new Set<string>();
   for (const r of s.receipts) {
@@ -379,7 +463,7 @@ function validateFamily(s: GameState) {
     if (e.type !== 'BuySupply') continue;
     const period = periodAt(r.appliedAtUtc);
     const key = period + '/' + e.targetId;
-    invariant(e.qty === 1n && !consumed.has(key) && (f.supplies[e.targetId] ?? 0n) > 0n);
+    invariant(e.qty === 1n && !consumed.has(key) && purchasedQuantity(s, e.targetId) > 0n);
     invariant(period !== f.period || f.purchased[e.targetId] === 1n);
     consumed.add(key);
   }
@@ -517,6 +601,52 @@ function validateFamily(s: GameState) {
   }
 }
 
+function validTarget(s: GameState, r: Receipt, ids: Set<string>) {
+  const e = r.events[0]!;
+  if (isEventCommand(e.type)) {
+    if (!r.intentKey) return false;
+    try {
+      const payload = Object.fromEntries(JSON.parse(r.intentKey));
+      if (eventKey(e.type, payload) !== r.intentKey) return false;
+      if (e.type === 'CallRush' || e.type === 'CloseRush')
+        return !!s.rush && e.targetId === storeId && !e.sku;
+      if (e.targetId !== 'mega:farm_home' || !s.mega) return false;
+      if (e.type === 'FeedMega')
+        return payload.confirmed === true && e.sku === payload.sku && payload.qty === String(e.qty);
+      if (e.sku) return false;
+      if (e.type === 'ResolveMega')
+        return e.qty === 1n ? payload.choice === 'showcase' : payload.choice === 'sell' && e.qty >= 2000n;
+      if (e.type === 'SellDisplayedMega') return payload.confirmed === true && e.qty >= 2000n;
+      return e.qty === 1n;
+    } catch {
+      return false;
+    }
+  }
+  if (r.intentKey) return false;
+  switch (e.type) {
+    case 'PurchasePlot':
+    case 'PlaceBuilding':
+      return s.world.maps.farm_home!.ownedPlotIds.includes(e.targetId);
+    case 'ReserveJuicer':
+    case 'StartJuicer':
+      return e.targetId === s.press?.id && e.qty === juice.apples;
+    case 'UpgradeWarehouse':
+      return e.targetId === 'warehouse';
+    case 'BuySupply':
+      return supplies.some((item) => item.id === e.targetId);
+    case 'ClaimApple':
+      return e.targetId === 'apple' && s.family?.appleGift === true;
+    case 'StockShelf':
+    case 'SetPolicy':
+    case 'UpgradeStore':
+    case 'OpenSeedChest':
+    case 'AcknowledgeChest':
+      return e.targetId === storeId;
+    default:
+      return ids.has(e.targetId);
+  }
+}
+
 function validate(s: GameState) {
   const h = s.header,
     map = s.world.maps.farm_home!,
@@ -551,7 +681,7 @@ function validate(s: GameState) {
       placements.every((v) => ids.has(v)) &&
       Object.keys(map.placements).every((k) => owned.includes(k)),
   );
-  invariant(s.rng.allocator.draws === 12n + 4n * BigInt(s.fields.length));
+  invariant(s.rng.allocator.draws === 12n + 4n * (BigInt(s.fields.length) + (s.mega?.sequence ?? 0n)));
   invariant(!s.grants.golden || owned.length >= 2);
   const cycles = new Set<string>(),
     blocked = new Map<string, string>();
@@ -609,6 +739,12 @@ function validate(s: GameState) {
       l.shelfCapacity === BigInt(tier.shelfCapacity),
   );
   invariant(warehouseUsed(l) <= l.capacity && count(l, 'store.shelf') <= l.shelfCapacity);
+  try {
+    validateRush(s);
+    validateMega(s);
+  } catch {
+    throw new SaveInputError('Check the Shopping Rush report and Mega crop history in this save.');
+  }
   validateFamily(s);
   const p = s.press,
     bays = map.serviceBayAssignments;
@@ -688,7 +824,7 @@ function validate(s: GameState) {
   let minimum = s.family?.chest.spent ?? 0n;
   for (let i = 1; i < owned.length; i++) minimum += BigInt(balance.land.homePriceByOrdinal[i]!);
   for (let i = 1; i < s.store.tier; i++) minimum += BigInt(balance.storeTiers[i]!.price);
-  for (const item of supplies) minimum += (s.family?.supplies[item.id] ?? 0n) * BigInt(item.price);
+  for (const item of supplies) minimum += purchasedQuantity(s, item.id) * BigInt(item.price);
   for (let i = 0; i < (s.family?.warehouse ?? 0); i++) {
     minimum += warehouseCost(i);
     invariant(minimum <= w.lifetimeSpending);
@@ -697,7 +833,7 @@ function validate(s: GameState) {
   const sales = s.store.sales ?? [];
   let sequence = s.stats.sold - BigInt(sales.length),
     previousTime = -1,
-    revenue = 0n;
+    revenue = megaTotals(s).revenue;
   invariant(sequence >= 0n);
   for (const sale of sales) {
     invariant(
@@ -737,21 +873,7 @@ function validate(s: GameState) {
         e.sourceOperationId === r.commandId &&
         e.eventId === 'command:' + r.commandId &&
         e.occurredAtUtc === r.appliedAtUtc &&
-        (e.type === 'PurchasePlot' || e.type === 'PlaceBuilding'
-          ? owned.includes(e.targetId)
-          : e.type === 'ReserveJuicer' || e.type === 'StartJuicer'
-            ? e.targetId === p?.id && e.qty === juice.apples
-            : e.type === 'UpgradeWarehouse'
-              ? e.targetId === 'warehouse'
-              : e.type === 'BuySupply'
-                ? supplies.some((item) => item.id === e.targetId)
-                : e.type === 'ClaimApple'
-                  ? e.targetId === 'apple' && s.family?.appleGift === true
-                  : ['StockShelf', 'SetPolicy', 'UpgradeStore', 'OpenSeedChest', 'AcknowledgeChest'].includes(
-                        e.type,
-                      )
-                    ? e.targetId === storeId
-                    : ids.has(e.targetId)),
+        validTarget(s, r, ids),
     );
     prev = r.revision;
   }
@@ -777,6 +899,8 @@ export function importSave(text: string): GameState {
     throw new FutureSaveError('This save requires a newer version. Keep the original file.');
   const result = schema.safeParse(parsed);
   if (result.success) return validate(result.data.save);
+  const v1 = schemaOne.safeParse(parsed);
+  if (v1.success) return validate(v1.data.save);
   const old = legacy.safeParse(parsed);
   if (!old.success) throw new SaveInputError('Unsupported or damaged save. Choose another export.');
   const s = old.data.save;
