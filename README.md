@@ -2,7 +2,7 @@
 
 My Farm Market targets desktop PC browsers only. It is an English-only single-player farming and supermarket game. The approved design grows one Family Farm into three persistent areas: Crop Farm, Animal Farm and Supermarket. See [START_HERE](START_HERE.md) for the task graph and [progress](docs/progress.md) for verified implementation status.
 
-The deployed P01 preview still uses Vietnamese. [Plan 3.1.0](docs/decisions.md#scope-310) assigns the English transition to future tasks. The root entry preserves the original Canvas demo; the new TypeScript/Pixi application is at `/My-Farm-Market/preview/`. A successful foundation build is not a completed game.
+The English preview includes the P15 render study and the permanent Carrot starter. [Plan 3.1.1](docs/decisions.md#scope-311) assigns paid chests and the authored world to later tasks. The root entry preserves the original Canvas demo; the new TypeScript/Pixi application is at `/My-Farm-Market/preview/`. A successful foundation build is not a completed game.
 
 ## Run locally
 

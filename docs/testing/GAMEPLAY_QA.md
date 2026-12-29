@@ -29,4 +29,4 @@ Chơi ít nhất các chiến lược: crop-heavy, animal-heavy, chế biến, �
 
 Ghi dopamine theo nguồn: first sale, mua đất, tier appearance, Lucky, Rush, Mega, mutation/collection, Mystery Truck, first contract và expansion reveal. Nếu mở quá nhiều panel cùng mốc, dời introduction/theo goal priority đã duyệt, không tự bỏ hệ thống. Supermarket thiếu hàng hoặc checkout phải có bottleneck diagnostics giúp hiểu nên nâng gì.
 
-Đo hành động lặp lại do chuyển map: remote overview phải xử lý recipe/reserve/allocation/automation/export theo quyền; không ép đi lại mỗi sản phẩm. Warm transition và camera có tác động cảm giác nhưng không được thay economics. Bài chơi mới phải bắt đầu 0 coin/một ô/quyền gieo ban đầu; fixture giàu chỉ dùng integration.
+Đo hành động lặp lại do chuyển map: remote overview phải xử lý recipe/reserve/allocation/automation/export theo quyền; không ép đi lại mỗi sản phẩm. Warm transition và camera có tác động cảm giác nhưng không được thay economics. Bài chơi mới phải bắt đầu 0 coin/một ô/permanent Carrot chest; fixture giàu chỉ dùng integration.

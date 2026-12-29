@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Đọc yêu cầu gốc, source contract, diff và artifacts thật; không dựa riêng vào tóm tắt người viết. Theo [review workflow](../../rules/REVIEW_WORKFLOW.md).
 
@@ -25,7 +25,7 @@
 - [ ] [P07.05](TASKS.md#task-p07-05) — Hai máy cùng đòi 3 táo cuối → chỉ một máy nhận đủ nguyên liệu.
 - [ ] [P07.06](TASKS.md#task-p07-06) — Kho đầy lúc máy xong, reload rồi giải phóng 1 chỗ → nhận đúng một juice.
 - [ ] [P07.07](TASKS.md#task-p07-07) — Tắt giữa vụ rồi bật lại → không hồi tố hoặc tạo duration 0.
-- [ ] [P07.08](TASKS.md#task-p07-08) — Thiếu hạt và còn tiền đúng bằng reserve → không mua hoặc đổi giống ngầm.
+- [ ] [P07.08](TASKS.md#task-p07-08) — Lock selected type or fill output. No fallback, spending, chest roll or progress. Unlock and retry.
 - [ ] [P07.09](TASKS.md#task-p07-09) — Thu tay trùng deadline auto → một cycleId chỉ ra một lần hàng.
 - [ ] [P07.10](TASKS.md#task-p07-10) — Chỉ còn 3 táo giữ cho máy và mẫu khóa → kệ trống, máy vẫn có quyền dùng phần giữ.
 - [ ] [P07.11](TASKS.md#task-p07-11) — Hai chuồng tranh feed sát mức giữ → đúng ưu tiên, không ăn vào dự trữ.

@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 ## Phase outcomes
 
@@ -22,7 +22,7 @@
 |---|---|
 | [P11.01](TASKS.md#task-p11-01) | 72 tổng là hai capacity riêng, không 72 tại một farm và không mất quyền đất cũ. |
 | [P11.02](TASKS.md#task-p11-02) | Start from legitimately reached Stage 3 / Tier 6, earn the real route-4 gate through the required route-3 deliveries and milestone, then purchase Tier 7 separately for 50m. Complete Tier 8/9 and routes 4–10 integration through normal commands. Tier 9 uses its separate supermarket footprint; stock, employee progression and policies survive every upgrade. Component/catalog fixtures cannot satisfy this campaign acceptance. |
-| [P11.03](TASKS.md#task-p11-03) | Có đường mở không bắt buộc trúng RNG hiếm Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress. |
+| [P11.03](TASKS.md#task-p11-03) | Có đường mở không bắt buộc trúng RNG hiếm Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress. Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate. |
 | [P11.04](TASKS.md#task-p11-04) | Điều kiện mở kiểm được bằng seed ép kết quả và Collection Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress. |
 | [P11.05](TASKS.md#task-p11-05) | Không dùng lại nguyên liệu đã tiêu; loại trái cây của mẻ kem được chốt Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress. |
 | [P11.06](TASKS.md#task-p11-06) | Giữ dê/sữa dê của V2; không thay SKU trong recipe nếu chưa được cho phép; loài không chỉ đổi sprite. Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress. |

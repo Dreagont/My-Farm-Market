@@ -67,7 +67,7 @@ Fixture V3 dùng version dữ liệu thử của dự án, không giả danh sav
 | `SIM-MAP-02` | Cùng timeline 600 giây và command timestamps | Render 30/60/120 FPS, thêm frame jitter | Qty/coin/RP/work/RNG/remainders bằng nhau; không dùng delta frame cho economic update | P01 P02 P18 |
 | `SIM-MAP-03` | F53, cùng commands/mode | Chạy headless và renderer đầy đủ | EconomicProjection bằng nhau; NPC không đi tới quầy cũng không hủy transaction | P01 P17 P18 |
 | `SIM-MAP-04` | Visible 0–60 s, hidden 60–600 s, visible 600–660 s | Một browser hidden thật, một headless replay; đổi map trước/sau hide | Cùng global work efficiency/economy; inactive view không áp 70% riêng; không bỏ hoặc đếm hai lần đoạn visibility | P10 P18 |
-| `SIM-MAP-05` | F53 thiếu feed/seed giữa đoạn, quota/budget, UTC rollover; vắng 1/7/30/365 ngày | Reference exact so batched; ngắt/resume checkpoint cùng target | Cùng ledger/RNG/pending/budgets/terminal; không cap ngày; report không claim coin lại; ghi CPU/memory thực | P10 P14 |
+| `SIM-MAP-05` | F53 feed exhausted and discovery threshold crossed mid-interval, quota/budget, UTC rollover; vắng 1/7/30/365 ngày | Reference exact so batched; ngắt/resume checkpoint cùng target | Cùng ledger/RNG/pending/budgets/terminal; không cap ngày; report không claim coin lại; ghi CPU/memory thực | P10 P14 |
 | `SIM-MAP-06` | Cùng input có harvest/Rush/upgrade/expansion | Bật/tắt animation, reduced motion, skip celebration | Cùng kinh tế; không reward từ animation complete; cosmetic RNG không tiêu gameplay draw | P16 P17 P18 |
 | `SIM-MAP-07` | F53, cùng timeline | Low/Medium/High/Ultra, NPC visual density khác | Cùng sales/outputs; chỉ graphics budget đổi; thiếu effect preset phải báo QA, không sửa balance | P19 P13 P14 |
 | `SIM-MAP-08` | Market/ranch state hợp lệ nhưng chưa tải bundle | Advance/query/remote manage qua command đúng quyền | Vẫn sản xuất/bán/giao; query không đợi GPU; load sau dựng view từ state hiện tại, không replay sản lượng cũ | P17 P18 |
@@ -96,3 +96,22 @@ Chạy phần đã mở tại từng mốc theo [UI contract](../design/UI_DESIG
 |---|---|---|---|---|
 | `COPY-EN-01` | Preview profile mới, tên “Đồi xanh”, bản lưu tốt và bản sao lỗi tách biệt | Mở, tạo, lưu, reload, tiếp tục, từ chối import và vào recovery. So browser suite với live smoke cùng build | lang=en, nhãn và lỗi tiếng Anh, định dạng en-US. Unicode giữ nguyên. Không đổi schema, namespace, ID, dữ liệu hợp lệ hoặc ledger | P15 P16 P13 P14 |
 | `COPY-EN-02` | Danh mục và màn chơi đã mở, tên dài, 10²¹, biến thể, tutorial và command bị từ chối | Đối chiếu key, literal, accessible name và ảnh desktop đã mở với bản tiếng Anh đã duyệt. Thử thiếu key và đổi locale trình duyệt | Chỉ có tiếng Anh cho UI, cây, vật phẩm, dialog, hướng dẫn, thông báo và lý do lỗi. Không lộ key hoặc placeholder. Thiếu bản dịch phải làm test thất bại, giữ số chính xác và state | P02 P03 P16 P08 P11 P13 P14 |
+
+## WEB 3.1.1 · planned coverage
+
+The following fixtures and cases are runtime obligations at their assigned gates. The reference controller and layout flood tests only cover model properties.
+
+| Fixture | Construction | Required comparison |
+|---|---|---|
+| `F56_SEED_BOOK` | F00_NEW plus separate old unspent/spent/growing/blocked exports, exact-price and one-coin-short orders, two writers, capped crop and gated Galaxy | Compare identity, lifetime receipts, crop snapshots, pending reveals, cursor and book, keeping synthetic funds separate from progression |
+| `F57_DISTRICTS` | Even/odd first save words, every eligible parcel full, services occupied, 0/1/36 migrating pens, all stages, oversized canopy, HUD and panel | Compare logical IDs, placements, approach paths, hit IDs, culling and untouched economic state |
+
+| Test | Setup and action | Required result | Gate |
+|---|---|---|---|
+| `CHEST-01` | F56, reload starter, skip tutorial, plant twice at zero across harvest, import both revisions | One permanent Carrot, no second award, no cash before sale, old paid work unaffected | P03/P16/P04 |
+| `CHEST-02` | F56, ten mixed and ten identical results, abort before complete, lost acknowledgement, stale epoch, conflicting ID, reload, two tabs, replay after 512 other commands | Either full old state or one debit and ten ordered results, including all levels and exact cursor. No reveal before commit | P04/P10/P17/P18 |
+| `CHEST-03` | Exhaust each interval, empty pool, gated Galaxy, missed Truck, expiration, Lucky, event, Planter at zero | One genuine copy per valid opening, no reroll or direct sale, feed budget intact, no mastery windfall | P04/P06/P07/P08/P09/P11/P12 |
+| `CHEST-04` | Rare in row 10, keyboard only, mute, reduce motion, Skip twice, reload mid-flight | One readable list, no duplicate feedback grants, visible focus and same end state | P04/P13/P14 |
+| `CHEST-05` | Zero funds, 1,000 duplicate outcomes, no favorable bonuses, no-spend control, first 1/5/10/15/30 min | Earn discovery, sell 3 then 6 distinct SKUs. Withhold last sale to block diversity. Verify all other gates separately | P07/P17/P18/P14 |
+| `MAP-BEDS-01` | F57, expand/reload, remove graph edge, obstruct bridge, collide with service, isolate last pen | Reject invalid layouts. Preserve 12→36 eligible home positions and independent ranch. Show walkable purchase frontier and quiet glades | P02/P04/P16/P17/P18 |
+| `MAP-ZOOM-01` | F57, wheel around pointer, Fit and detail to 4×, desktop DPR 1/1.25/1.5/2, drag cancellation, resize, scroll inside panel | Same ID under inverse transform, no click leakage. Trace 60 s p95, submissions, bytes and culling parity | P02/P16/P17/P18/P13/P14 |

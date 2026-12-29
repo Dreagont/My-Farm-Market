@@ -67,3 +67,7 @@ The central scheduler reuses objects and immutable frame references. Active-map 
 ## Verification
 
 P16 verifies GF01–08 through the real loop; P17/P18 add expansions, animals and retail scale; P19 verifies the full visual stack. `VIS-V3-10/11/14/15` and `PERF-V3-05/07/10` cover density, accessibility and lifecycle. Replay identical commands with all effects on, off, skipped and renderer absent; authoritative state, quantities, wallet, RNG outcomes and migration reports must match. Inspect motion recordings as well as still screenshots.
+
+## Seed reveal
+
+Use the [ordered reveal score](../gameplay/SEED_CHESTS.md) at P04.07 and polish at P13. Prioritize one crest over overlapping effects, keep the full list visible and test Skip, muted and reduced motion against the same receipt.

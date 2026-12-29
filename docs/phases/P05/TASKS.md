@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
@@ -37,7 +37,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.01:** Bán hết trước khi gọi Rush → vé chưa dùng không mất.
 
-**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2824)
+**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2812)
 
 **Evidence requirements**
 
@@ -79,7 +79,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.02:** Chờ qua mốc khi chưa có sale → không khởi chạy bằng giờ đơn thuần.
 
-**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2824)
+**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2812)
 
 **Evidence requirements**
 
@@ -121,7 +121,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.03:** Tăng NPC nhưng chỉ có một món → không trả tiền combo hoặc lượt dư.
 
-**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2824) · [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2826)
+**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2812) · [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2814)
 
 **Evidence requirements**
 
@@ -164,7 +164,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.04:** Chỉ tiếp kệ nửa sau event → tách rõ nhu cầu hụt và lượng bán thật.
 
-**Regression tests:** [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2968)
+**Regression tests:** [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2956)
 
 **Evidence requirements**
 
@@ -207,7 +207,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.05:** Đóng/mở summary hai lần → tổng receipt không đổi, không thưởng thêm.
 
-**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2824)
+**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2812)
 
 **Evidence requirements**
 
@@ -249,7 +249,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.06:** Expand Family→Mixed→Crop khi Mega đang chạy → một pedestal, cùng cycle/progress/pending choice.
 
-**Regression tests:** [MEGA-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2830)
+**Regression tests:** [MEGA-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2818)
 
 **Evidence requirements**
 
@@ -291,7 +291,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.07:** Không chăm lượt đầu → đủ cẩu theo thời gian cơ bản 7 phút.
 
-**Regression tests:** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2806)
+**Regression tests:** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2794)
 
 **Evidence requirements**
 
@@ -333,7 +333,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.08:** Feed khi chỉ có sample khóa hoặc hàng escrow → không tiêu.
 
-**Regression tests:** [MEGA-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2832)
+**Regression tests:** [MEGA-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2820)
 
 **Evidence requirements**
 
@@ -376,7 +376,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.09:** Đổi cân nặng qua 10.000 kg → số thật tăng, bounds hiển thị chịu trần.
 
-**Regression tests:** [§11.11](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2994)
+**Regression tests:** [§11.11](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2982)
 
 **Evidence requirements**
 
@@ -419,7 +419,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.10:** Reload giữa cẩu và Resolve → một PendingChoice, không tự bán.
 
-**Regression tests:** [MEGA-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2830) · [MEGA-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2831)
+**Regression tests:** [MEGA-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2818) · [MEGA-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2819)
 
 **Evidence requirements**
 
@@ -461,7 +461,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.11:** Skip hai lần rồi trưng bày → không trả tiền hay reroll.
 
-**Regression tests:** [MEGA-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2831) · [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2967)
+**Regression tests:** [MEGA-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2819) · [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2955)
 
 **Evidence requirements**
 
@@ -504,7 +504,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P05.12:** Ép xe ghé khi chọn Mega → không giật camera hoặc làm mất lựa chọn.
 
-**Regression tests:** [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2807)
+**Regression tests:** [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2795)
 
 **Evidence requirements**
 

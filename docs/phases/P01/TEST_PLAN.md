@@ -10,29 +10,29 @@ Kiểm tra bootstrap P00 và chiều import. JSON/clock/intent → validate → 
 
 Tách schema/content/revision/epoch. Làm hỏng current, backup, quota và tab cũ. Chỉ báo bền sau complete.
 
-Dùng [F00_NEW](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2782) · [F21_HUGE_NUMBERS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2789) · [F40_SAVE_VERSIONS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2794) · [F41_SAVE_FAULTS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2795); nếu chưa có fixture thực thi thì dựng qua builder hợp lệ và ghi rõ. Fixture trong đặc tả chưa phải test đã chạy.
+Dùng [F00_NEW](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2770) · [F21_HUGE_NUMBERS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2777) · [F40_SAVE_VERSIONS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2782) · [F41_SAVE_FAULTS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2783); nếu chưa có fixture thực thi thì dựng qua builder hợp lệ và ghi rõ. Fixture trong đặc tả chưa phải test đã chạy.
 
 ## Required cases
 
 | ID | Hợp đồng nguồn | Cổng nguồn |
 |---|---|---|
-| [NUM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2810) |  Ví 10²⁴, trừ 1 rồi export/import  /  Còn đúng 10²⁴−1  /  P01/P09  | P01 · P09 |
-| [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958) |  NewGame → gieo → thu → kệ → sale → reload  /  Tiếp tục cùng save, đúng qty/tiền và objective  | — |
-| [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2806) |  Advance một lần vs nhiều chunk đến cùng timestamp  /  State kinh tế giống nhau; không trả thưởng lại ở biên  /  P01/P10  | P01 · P10 |
-| [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805) |  Cùng seed/commands, render 30/60/120 FPS  /  Ví, hàng, đơn, record và RNG giống nhau  /  P01, mọi lần sửa scheduler  | P01 |
-| [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2808) |  Gửi lặp cùng commandId sau receipt  /  Không thay state lần hai; trả kết quả đã áp dụng  /  P01  | P01 |
-| [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2809) |  Hai command revision cũ cùng tiêu một số dư  /  Chỉ giao dịch hợp lệ đầu tiên thành công  /  P01  | P01 |
-| [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813) |  Mua/tạo/chuyển/bán/giao trong một log  /  Theo SKU: nguồn+số đầu=số cuối+tiêu+hàng ra; recipe có ledger input/output riêng  /  P03/P07/P08  | P03 · P07 · P08 |
-| [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2885) |  Inject fail trước/sau transaction quan trọng  /  Nhận state trước hoặc sau trọn vẹn; không ví mới+đơn cũ  /  P01/P08  | P01 · P08 |
-| [SAVE-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2883) |  Hai tab cùng mở farm  /  Một writer; tab kia chỉ xem, revision cũ không ghi đè  /  P01  | P01 |
-| [SAVE-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2884) |  Tab writer bị đóng khi tab khác chờ  /  Quyền ghi chuyển theo lease/lock; đọc state mới trước lệnh  /  P01  | P01 |
-| [SAVE-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2886) |  Import JSON lỗi/số âm/ID lạ/quá lớn  /  Save cũ giữ nguyên; lỗi nói rõ nhóm vấn đề  /  P01  | P01 |
-| [SAVE-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2887) |  Import schema mới hơn app  /  Từ chối sửa; cho xuất/giữ bản gốc; không reset  /  P01/P14  | P01 · P14 |
-| [WEB-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2959) |  Xuất save → chơi thêm → import bản trước có preview  /  Dữ liệu thay sau xác nhận; backup bản mới còn theo policy  | — |
-| [SAVE-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2889) |  Current hỏng, backup hợp lệ  /  Cho preview khôi phục và giữ bản lỗi để xuất  /  P01/P14  | P01 · P14 |
-| [SAVE-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2890) |  Quota lưu hết hoặc quyền ghi mất  /  Lỗi nhìn thấy, không báo đã lưu; có đường xuất save  /  P01  | P01 |
-| [SAVE-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2891) |  Export/import số 10²⁴+đơn+sample+RNG  /  Round-trip khớp các trường authoritative  /  P01/P14  | P01 · P14 |
-| [WEB-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2960) |  Hai tab mở, bấm mua ở tab chỉ xem  /  Không ghi; nhận quyền sau đúng quy trình rồi mua được  | — |
+| [NUM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2798) |  Ví 10²⁴, trừ 1 rồi export/import  /  Còn đúng 10²⁴−1  /  P01/P09  | P01 · P09 |
+| [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2946) |  NewGame → gieo → thu → kệ → sale → reload  /  Tiếp tục cùng save, đúng qty/tiền và objective  | — |
+| [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2794) |  Advance một lần vs nhiều chunk đến cùng timestamp  /  State kinh tế giống nhau; không trả thưởng lại ở biên  /  P01/P10  | P01 · P10 |
+| [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2793) |  Cùng seed/commands, render 30/60/120 FPS  /  Ví, hàng, đơn, record và RNG giống nhau  /  P01, mọi lần sửa scheduler  | P01 |
+| [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2796) |  Gửi lặp cùng commandId sau receipt  /  Không thay state lần hai; trả kết quả đã áp dụng  /  P01  | P01 |
+| [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2797) |  Hai command revision cũ cùng tiêu một số dư  /  Chỉ giao dịch hợp lệ đầu tiên thành công  /  P01  | P01 |
+| [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2801) |  Mua/tạo/chuyển/bán/giao trong một log  /  Theo SKU: nguồn+số đầu=số cuối+tiêu+hàng ra; recipe có ledger input/output riêng  /  P03/P07/P08  | P03 · P07 · P08 |
+| [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2873) |  Inject fail trước/sau transaction quan trọng  /  Nhận state trước hoặc sau trọn vẹn; không ví mới+đơn cũ  /  P01/P08  | P01 · P08 |
+| [SAVE-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2871) |  Hai tab cùng mở farm  /  Một writer; tab kia chỉ xem, revision cũ không ghi đè  /  P01  | P01 |
+| [SAVE-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2872) |  Tab writer bị đóng khi tab khác chờ  /  Quyền ghi chuyển theo lease/lock; đọc state mới trước lệnh  /  P01  | P01 |
+| [SAVE-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2874) |  Import JSON lỗi/số âm/ID lạ/quá lớn  /  Save cũ giữ nguyên; lỗi nói rõ nhóm vấn đề  /  P01  | P01 |
+| [SAVE-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2875) |  Import schema mới hơn app  /  Từ chối sửa; cho xuất/giữ bản gốc; không reset  /  P01/P14  | P01 · P14 |
+| [WEB-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2947) |  Xuất save → chơi thêm → import bản trước có preview  /  Dữ liệu thay sau xác nhận; backup bản mới còn theo policy  | — |
+| [SAVE-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2877) |  Current hỏng, backup hợp lệ  /  Cho preview khôi phục và giữ bản lỗi để xuất  /  P01/P14  | P01 · P14 |
+| [SAVE-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2878) |  Quota lưu hết hoặc quyền ghi mất  /  Lỗi nhìn thấy, không báo đã lưu; có đường xuất save  /  P01  | P01 |
+| [SAVE-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2879) |  Export/import số 10²⁴+đơn+sample+RNG  /  Round-trip khớp các trường authoritative  /  P01/P14  | P01 · P14 |
+| [WEB-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2948) |  Hai tab mở, bấm mua ở tab chỉ xem  /  Không ghi; nhận quyền sau đúng quy trình rồi mua được  | — |
 | [SIM-MAP-01](../../testing/V3_TEST_CASES.md#L66) |  F53, cùng seed/commands/mode trong 120 giây  /  Ba nhánh view home/market/ranch và một nhánh đổi map  /  EconomicProjection bằng tuyệt đối; event order không phụ thuộc map iteration/mount order  /  P01 P17 P18  | P01 · P17 · P18 |
 | [SIM-MAP-02](../../testing/V3_TEST_CASES.md#L67) |  Cùng timeline 600 giây và command timestamps  /  Render 30/60/120 FPS, thêm frame jitter  /  Qty/coin/RP/work/RNG/remainders bằng nhau; không dùng delta frame cho economic update  /  P01 P02 P18  | P01 · P02 · P18 |
 | [SIM-MAP-03](../../testing/V3_TEST_CASES.md#L68) |  F53, cùng commands/mode  /  Chạy headless và renderer đầy đủ  /  EconomicProjection bằng nhau; NPC không đi tới quầy cũng không hủy transaction  /  P01 P17 P18  | P01 · P17 · P18 |

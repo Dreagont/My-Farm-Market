@@ -16,3 +16,5 @@ Dùng [số nguyên và codec](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3
 ## Đối chiếu sổ theo từng SKU
 
 Theo [§3.11](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.11), tồn đầu + tạo + mua + quà bằng tồn cuối + bán + giao + mọi tiêu dùng có lý do. Kết chuyển nội bộ chỉ thay location. Khi ép nước, ghi trừ táo và tạo juice ở hai mốc riêng. Với ví, tiền đầu + bán + giao + quà + hoàn bằng tiền cuối + chi. Kiểm tra `INV-01` của §11.3 và `SAVE-09` qua một lần export/import. Giá đã rút gọn chỉ dùng để đọc trên HUD.
+
+Seed level is one plus the number of reached cumulative thresholds after first ownership. Snapshot work at planting or regrowth per [Seed Chests](../gameplay/SEED_CHESTS.md). A repeat ordinary base carrot cycle contributes 160 only when all four units sell. Track each optional batch debit separately. Compare actual incremental paid throughput, including a zero-payback case when checkout is saturated.

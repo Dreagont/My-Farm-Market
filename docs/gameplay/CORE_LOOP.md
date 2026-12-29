@@ -4,16 +4,16 @@
 
 ## Đường ngắn nhất phải chơi được
 
-Dùng `F00_NEW` ở P03.01–P03.12: 0 tiền, một ô sản xuất đã sở hữu, sạp T1 ngoài grid, một quyền gieo đầu, không buff. P03.13 chuẩn bị promotion artifact; P16.12 chỉ cutover sau khi Visual Vertical Slice đã qua review.
+Dùng `F00_NEW` ở P03.01–P03.12: 0 tiền, một ô sản xuất đã sở hữu, sạp T1 ngoài grid, a guaranteed Carrot chest, không buff. P03.13 chuẩn bị promotion artifact; P16.12 chỉ cutover sau khi Visual Vertical Slice đã qua review.
 
 | Mốc | Trạng thái quan sát được | Điều làm ca thử thất bại |
 |---|---|---|
-| Gieo miễn phí | Một cycle carrot, 0 tiền, quyền đầu đã dùng | Gửi lại command tạo vụ thứ hai |
+| Gieo miễn phí | Một cycle carrot, 0 tiền, quyền trồng vĩnh viễn | Gửi lại command tạo vụ thứ hai |
 | Chín rồi thu | 4 carrot, 0 tiền | Thu hoạch tự cộng tiền |
 | Bày 4 | Kho giảm 4, kệ tăng 4/10 | Cả kho và kệ cùng giữ bản sao |
 | Bán lần lượt đủ 4 | Mỗi giao dịch 40, tổng 160 nếu không chi | Phụ thuộc NPC chạy tới quầy mới lưu |
-| Gieo lại, bán hết lứa 2 | Chi 10, thu 160, ví 310 nếu chưa mua gì khác | Miễn phí hạt lần hai |
-| Mua ô sản xuất thứ hai | Giá 150; từ ví 310 còn160 trong trace cô lập này | Cửa hàng bị tính là một production plot hoặc double-debit |
+| Gieo lại, bán hết lứa 2 | Chi 0, thu 160, ví 320 nếu chưa mua gì khác | Any seed debit |
+| Mua ô sản xuất thứ hai | Giá 150; từ ví 320 còn170 trong trace cô lập này | Cửa hàng bị tính là một production plot hoặc double-debit |
 
 Người chơi thực có thể mua đất ngay khi đủ 150, vì vậy trace trên chỉ chứng minh ledger theo chuỗi command đã chọn, không bắt mọi người làm giống nhau. ID legacy `tut.buy_plot_3` nay ghi nhận ô sản xuất thứ hai; display text và test phải dùng nghĩa V3.
 

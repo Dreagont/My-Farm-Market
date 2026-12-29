@@ -52,3 +52,7 @@ Both supplied originals opened at 1672×941. SHA-256 matches [the original names
 | Endgame | North path (487,65)–(510,95), 23×30 | Red depot (18,373)–(317,548), 299×175 | Depot 5.8 heights. Bed (357,75)–(492,198) about 4.1 heights deep. Hat band roughly 2 px, river cross strokes about 2–3 px. |
 
 The smaller figures retain dark boots, a bright brim and compact face even as the buildings and plots change. At 1× use a 24 px canvas for a standing figure and a 96 px bed. Keep highlights clustered on the upper left, darker teal at the tree line and the path quieter than the crop. The P15 bridge study deliberately relocates the path and removes commerce to test style independently of the depicted layouts.
+
+## Composition after P15
+
+Use [authored districts](WORLD_DESIGN.md) for silhouettes and path placement. Framing trees, quiet grass, readable soil edges and river glints carry the reference style. Keep the willow green open, distinguish buyable trailheads from decorative clearings, and compare Family, full home and ranch at Fit and interaction scales. Reuse the P15 study assets where suitable.

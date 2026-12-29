@@ -68,7 +68,7 @@ Shopping Rush uses the existing30 s warning/60 s ×10 demand+checkout event. Its
 
 VIP follows preserved SPEC-02/03: from Tier4, two ordinary units of one SKU must be present in one legal source; no1+1 across storage/shelf; issue only while active/not busy; snapshot quantity/price and90 s real deadline when issued. A request never reserves stock implicitly. No automatic VIP sale offline; missed minute checks do not queue across absence. Mystery Truck sells inputs, Tourist Bus brings buyers, Export trucks remove committed cargo. Their different roles must remain readable on the commercial map.
 
-Revenue breakdown shows gross retail/VIP/export/Mega separately from seed/feed/construction/hire/research costs and cash grants/refunds. Present item/min, cash/min, stock trend and utilization over a labeled60 s window, with “estimating” for incomplete windows. A bottleneck card computes one useful next action from current supply/restock/demand/checkout/available shelf stock and offers a preview. No automatic upgrade, price change or policy change follows the suggestion.
+Revenue breakdown shows gross retail/VIP/export/Mega separately from chest/feed/construction/hire/research costs and cash grants/refunds. Present item/min, cash/min, stock trend and utilization over a labeled60 s window, with “estimating” for incomplete windows. A bottleneck card computes one useful next action from current supply/restock/demand/checkout/available shelf stock and offers a preview. No automatic upgrade, price change or policy change follows the suggestion.
 
 ## 7. Remote behavior, upgrades and acceptance
 

@@ -6,49 +6,43 @@
 
 **38/268 VERIFIED hoặc DEPLOYED. Tiếp theo P02.01**
 
-Checkpoint P02 / [P02.01](phases/P02/TASKS.md#task-p02-01) · P15 deployed, tag v3-p15 at bceb214. Technical asset and rendering foundation, English preview and profile regression checked by self-review.
+Checkpoint P02 / [P02.01](phases/P02/TASKS.md#task-p02-01) · Owner amendment 3.1.1 before P02. P15 remains deployed at v3-p15. Baseline main 2dadf30. New requirements are planned.
 
-- Build — 0.1.0-dbff9d9eb6ed
-- Content — 3.0.0 / WEB_BALANCE_V3
-- Schema — Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.
+- Build — 0.1.0-789e7ff22e71
+- Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
+- Schema — Preview schema 1, strict 3.0.0 import. No DB change. Parcels v2 remains design data.
 
 ## Next action
 
-Stop at P15. P02.01 is next eligible in its own phase.
+P02.01 eligible on separate instruction. Start with parcels v2. Do not infer geometry from logical IDs.
 
-Remaining — P02 and later phases remain planned.
+Remaining — P02 and later planned. No runtime approval for V3-30 or V3-31.
 
 ## Changed
 
-- art/
-- public/assets/
-- references/assets/
-- src/
-- preview/
-- tools/
-- tests/
+- MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md
+- MY_FARM_MARKET_GDD.md
 - docs/
-- package.json
-- package-lock.json
-- playwright.config.ts
+- src/
+- tests/
+- tools/
 
 ## Decisions
 
-Editable native sprites with digest-bound review. Low and Medium render a river study at the preview entry. · Existing save coordinator owns all economic changes. English uses en-US for both browser preferences. · [Decision log](decisions.md)
+D311-A permanent crop rights, discovery and earned-coin chests. · D311-B authored parcels with independent links. D311-C preserve accepted history. · [Decision log](decisions.md)
 
 ## Observed results
 
-- 22 native samples, six atlases and preserved reference hashes. Corrected north oak, density limits and canopy turnaround.
-- Twelve contracts verified. See the P15 report for actual desktop timing and limitations.
-- Main CI 52504437923 and Pages 52505181018 passed on bceb214. Live smoke matched 0.1.0-dbff9d9eb6ed.
+- Local production build, starter migration, 26 Chromium tests and profile smoke. See OWNER_311 for limitations.
+- Nine 90-minute reference ledgers, 64 seeded trials, 1,000 duplicate witness and static layout checks. No human playtest.
 
 ## Defects and limits
 
-- P15 is a Low/Medium technical study. Headless SwiftShader p95 was 16.8 ms at 1366 and 50 ms at 1920. Retest on hardware in P16. No world, independent slice signoff, three-map economy, physical GPU matrix, long-session or full asset release claim.
+- Paid chest transactions and presentation, loaded world routes, anchored input and desktop performance are pending. Keep P15 timing risks open.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md) · [decisions](decisions.md) · [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [OVERVIEW](phases/P02/OVERVIEW.md)
+[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [OWNER_311](evidence/OWNER_311.md) · [SEED_CHESTS](gameplay/SEED_CHESTS.md) · [ECONOMY_MODEL_REPORT](economy/ECONOMY_MODEL_REPORT.md) · [WORLD_DESIGN](design/WORLD_DESIGN.md) · [OVERVIEW](phases/P02/OVERVIEW.md)
 
 ## Blocked
 

@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 ## Phase outcomes
 
@@ -19,7 +19,7 @@
 
 | Task | Kết quả cần quan sát |
 |---|---|
-| [P09.01](TASKS.md#task-p09-01) | Mỗi giống có nguồn, đầu ra, công dụng và sprite hợp lệ |
+| [P09.01](TASKS.md#task-p09-01) | Mỗi giống có nguồn, đầu ra, công dụng và sprite hợp lệ Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate. |
 | [P09.02](TASKS.md#task-p09-02) | Crop/animal cạnh tranh diện tích thật, cửa hàng nằm riêng market. |
 | [P09.03](TASKS.md#task-p09-03) | Sản lượng tại từng mốc chính xác và tăng đơn điệu giữa các mốc |
 | [P09.04](TASKS.md#task-p09-04) | Không dùng số thực dấu phẩy động để tính tiền hoặc sản lượng lớn |

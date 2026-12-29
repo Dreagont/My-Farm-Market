@@ -1,5 +1,7 @@
 # My Farm Market V3.0 — Báo cáo revision
 
+Historical revision record. [WEB 3.1.1](decisions.md#scope-311) supersedes the seed, grid, timing and handoff assumptions below. Preserve these observations for comparison.
+
 > Báo cáo lưu mốc V3.0. [V3.1.0 sau P01](decisions.md#scope-310) thay phạm vi ngôn ngữ và nền tảng. Xem [tiến độ hiện hành](progress.md) để tiếp tục.
 
 **Ngày:** 29/12/2026. **Baseline:** `e9fab5b`, repository [Dreagont/My-Farm-Market](https://github.com/Dreagont/My-Farm-Market). **Phạm vi:** tài liệu, thiết kế, kiến trúc, workflow, skills, hệ thống reference, validator và mô hình kinh tế độc lập. Revision này không triển khai gameplay chính thức hoặc deploy.

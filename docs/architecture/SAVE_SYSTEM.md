@@ -56,3 +56,7 @@ Trong một transaction ngắn, kiểm `ownership`+`baseCommittedRevision`, ghi 
 Không đợi texture, HTTP hoặc animation trong transaction; request success chưa phải complete. Catalog preflight phải bảo đảm destination capacity trước khi thu phí. Quota/I/O failure giữ main và backup trước đó; export mặc định snapshot committed. Tính năng backup không cho phép cộng save cũ vào save mới.
 
 Camera/zoom/selection lưu ở settings theo map. Main profile vẫn chỉ có một Wallet, inventory và clock. Nếu lastActiveMapId không còn hợp lệ, chọnhome theo view preference mà không sửa world. Context lost hay map asset thiếu sau commit không được rollback stage. MIG-06..09/17 yêu cầu readback IDB sau reload/close, không chỉ mock callback.
+
+## Content 3.1.1
+
+Keep schema 1 and the isolated preview DB. Parse the strict 3.0.0 envelope first, including sequence vs original grant. Normalize both spent and unused grants to the permanent starter once. Map remaining carrot items to cumulative duplicates, Galaxy items to copies (first collected, gated until eligible). Drop the retired auto-buy flag. Preserve paid-cycle provenance, snapshots, RNG, Unicode, wallet, inventory, receipts and IDs. Never refund past sowing or rewrite lifetime revenue. Validate before publishing, then save through normal atomic rotation. Reject mixed shapes and unknown versions. P04 must preserve [unread batch receipts](../gameplay/SEED_CHESTS.md) beyond cache eviction.

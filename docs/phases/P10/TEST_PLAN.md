@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 ## Setup
 
@@ -12,29 +12,30 @@ Kiểm tra schedule, owner và reducer online. Wall interval → phân đoạn �
 
 Commit state, watermark và reportId cùng nhau. Kiểm bản config cũ, crash worker, lùi giờ và resume khi writer đổi.
 
-Dùng [F30_OFFLINE_CONTINUOUS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2791) · [F31_OFFLINE_BLOCKED](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2792) · [F32_CALENDAR_BOUNDARY](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2793) · [F41_SAVE_FAULTS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2795) · [F50_STAGE1_READY](../../testing/V3_TEST_CASES.md#L15) · [F51_STAGE2_MIXED](../../testing/V3_TEST_CASES.md#L16) · [F52_STAGE2_ALL_ANIMALS](../../testing/V3_TEST_CASES.md#L17) · [F53_STAGE3_EMPIRE](../../testing/V3_TEST_CASES.md#L18) · [F54_MIGRATION_FAULTS](../../testing/V3_TEST_CASES.md#L19) · [F55_MAP_SWITCH_RACE](../../testing/V3_TEST_CASES.md#L20); nếu chưa có fixture thực thi thì dựng qua builder hợp lệ và ghi rõ. Fixture trong đặc tả chưa phải test đã chạy.
+Dùng [F30_OFFLINE_CONTINUOUS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2779) · [F31_OFFLINE_BLOCKED](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2780) · [F32_CALENDAR_BOUNDARY](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2781) · [F41_SAVE_FAULTS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2783) · [F56_SEED_BOOK](../../testing/V3_TEST_CASES.md#L106) · [F50_STAGE1_READY](../../testing/V3_TEST_CASES.md#L15) · [F51_STAGE2_MIXED](../../testing/V3_TEST_CASES.md#L16) · [F52_STAGE2_ALL_ANIMALS](../../testing/V3_TEST_CASES.md#L17) · [F53_STAGE3_EMPIRE](../../testing/V3_TEST_CASES.md#L18) · [F54_MIGRATION_FAULTS](../../testing/V3_TEST_CASES.md#L19) · [F55_MAP_SWITCH_RACE](../../testing/V3_TEST_CASES.md#L20); nếu chưa có fixture thực thi thì dựng qua builder hợp lệ và ghi rõ. Fixture trong đặc tả chưa phải test đã chạy.
 
 ## Required cases
 
 | ID | Hợp đồng nguồn | Cổng nguồn |
 |---|---|---|
-| [OFF-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2873) |  F30, 8 giờ offline 70%, không RNG/buff  /  Bằng 5 giờ 36 phút sản xuất chuẩn 100%; không nhân 70% từng máy  /  P10  | P10 |
-| [OFF-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2874) | 8 giờ, buff chỉ sống 2 giờ thực  /  Buff không kéo dài thành 2/0.7 giờ; không áp hồi tố cả đêm  /  P10  | P10 |
-| [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2807) |  Buff hết, vụ chín, đơn đủ cùng timestamp  /  Thứ tự sự kiện đúng chương 3; kết quả ổn định  /  P05/P08/P10  | P05 · P08 · P10 |
-| [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2806) |  Advance một lần vs nhiều chunk đến cùng timestamp  /  State kinh tế giống nhau; không trả thưởng lại ở biên  /  P01/P10  | P01 · P10 |
-| [OFF-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2882) |  Mutation pile lớn sau nhiều ngày  /  Tất cả qty được bảo vệ; record exact không bịa cân từng món  /  P10/P11  | P10 · P11 |
-| [OFF-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2875) |  Không Harvester, vắng 1 ngày  /  Ruộng chín rồi dừng; không tự có nhiều vụ  /  P10  | P10 |
-| [OFF-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2876) |  Máy thiếu input rồi được nguồn khác cung cấp  /  Chạy tiếp đúng thời điểm có input/chỗ; không đợi cả kỳ offline kết thúc  /  P10  | P10 |
-| [ALLOC-BLOCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2843) |  100 món, xuất25%, kho/kệ đầy; nhận dần75pending qua nhiều tick  /  Xe luôn25, phần thường75; không chia lại pending hoặc toàn kho free  /  P08/P10  | P08 · P10 |
-| [OFF-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2880) |  Đóng tab giữa worker/chunk/commit  /  Khôi phục từ checkpoint hợp lệ, không tính trùng khoảng  /  P10  | P10 |
-| [OFF-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2881) |  Clock lùi rồi tiến lại  /  Không giảm watermark, không nhận lại grant/kỳ  /  P10/P12  | P10 · P12 |
-| [OFF-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2879) |  Reload liên tiếp sau báo cáo  /  Không cộng tiền/RP/sản lượng thêm  /  P10  | P10 |
-| [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2967) |  Tắt âm/giảm chuyển động rồi Rush/Mega/kỷ lục  /  Mọi thông tin và phần thưởng vẫn đủ; hình không nháy mạnh  | — |
-| [OFF-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2878) |  Full chain+lặp đơn, 1/7/30 ngày  /  Không cắt thời gian im lặng; báo blocked times và hàng còn hợp lệ  /  P10/P14  | P10 · P14 |
-| [OFF-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2877) |  Auto-buy có budget, vắng 7 ngày  /  Chi không vượt ngân sách đã đặt; dừng đúng khi không đủ  /  P10  | P10 |
-| [WEB-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2959) |  Xuất save → chơi thêm → import bản trước có preview  /  Dữ liệu thay sau xác nhận; backup bản mới còn theo policy  | — |
+| [OFF-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2861) |  F30, 8 giờ offline 70%, không RNG/buff  /  Bằng 5 giờ 36 phút sản xuất chuẩn 100%; không nhân 70% từng máy  /  P10  | P10 |
+| [OFF-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2862) | 8 giờ, buff chỉ sống 2 giờ thực  /  Buff không kéo dài thành 2/0.7 giờ; không áp hồi tố cả đêm  /  P10  | P10 |
+| [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2795) |  Buff hết, vụ chín, đơn đủ cùng timestamp  /  Thứ tự sự kiện đúng chương 3; kết quả ổn định  /  P05/P08/P10  | P05 · P08 · P10 |
+| [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2794) |  Advance một lần vs nhiều chunk đến cùng timestamp  /  State kinh tế giống nhau; không trả thưởng lại ở biên  /  P01/P10  | P01 · P10 |
+| [OFF-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2870) |  Mutation pile lớn sau nhiều ngày  /  Tất cả qty được bảo vệ; record exact không bịa cân từng món  /  P10/P11  | P10 · P11 |
+| [OFF-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2863) |  Không Harvester, vắng 1 ngày  /  Ruộng chín rồi dừng; không tự có nhiều vụ  /  P10  | P10 |
+| [OFF-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2864) |  Máy thiếu input rồi được nguồn khác cung cấp  /  Chạy tiếp đúng thời điểm có input/chỗ; không đợi cả kỳ offline kết thúc  /  P10  | P10 |
+| [ALLOC-BLOCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2831) |  100 món, xuất25%, kho/kệ đầy; nhận dần75pending qua nhiều tick  /  Xe luôn25, phần thường75; không chia lại pending hoặc toàn kho free  /  P08/P10  | P08 · P10 |
+| [OFF-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2868) |  Đóng tab giữa worker/chunk/commit  /  Khôi phục từ checkpoint hợp lệ, không tính trùng khoảng  /  P10  | P10 |
+| [OFF-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2869) |  Clock lùi rồi tiến lại  /  Không giảm watermark, không nhận lại grant/kỳ  /  P10/P12  | P10 · P12 |
+| [OFF-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2867) |  Reload liên tiếp sau báo cáo  /  Không cộng tiền/RP/sản lượng thêm  /  P10  | P10 |
+| [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2955) |  Tắt âm/giảm chuyển động rồi Rush/Mega/kỷ lục  /  Mọi thông tin và phần thưởng vẫn đủ; hình không nháy mạnh  | — |
+| [OFF-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2866) |  Full chain+lặp đơn, 1/7/30 ngày  /  Không cắt thời gian im lặng; báo blocked times và hàng còn hợp lệ  /  P10/P14  | P10 · P14 |
+| [OFF-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2865) |  Feed auto-buy có budget, vắng 7 ngày  /  Chi không vượt ngân sách đã đặt; dừng đúng khi không đủ  /  P10  | P10 |
+| [WEB-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2947) |  Xuất save → chơi thêm → import bản trước có preview  /  Dữ liệu thay sau xác nhận; backup bản mới còn theo policy  | — |
+| [CHEST-02](../../testing/V3_TEST_CASES.md#L112) |  F56, ten mixed and ten identical results, abort before complete, lost acknowledgement, stale epoch, conflicting ID, reload, two tabs, replay after 512 other commands  /  Either full old state or one debit and ten ordered results, including all levels and exact cursor. No reveal before commit  /  P04/P10/P17/P18  | P04 · P10 · P17 · P18 |
 | [SIM-MAP-04](../../testing/V3_TEST_CASES.md#L69) |  Visible 0–60 s, hidden 60–600 s, visible 600–660 s  /  Một browser hidden thật, một headless replay; đổi map trước/sau hide  /  Cùng global work efficiency/economy; inactive view không áp 70% riêng; không bỏ hoặc đếm hai lần đoạn visibility  /  P10 P18  | P10 · P18 |
-| [SIM-MAP-05](../../testing/V3_TEST_CASES.md#L70) |  F53 thiếu feed/seed giữa đoạn, quota/budget, UTC rollover; vắng 1/7/30/365 ngày  /  Reference exact so batched; ngắt/resume checkpoint cùng target  /  Cùng ledger/RNG/pending/budgets/terminal; không cap ngày; report không claim coin lại; ghi CPU/memory thực  /  P10 P14  | P10 · P14 |
+| [SIM-MAP-05](../../testing/V3_TEST_CASES.md#L70) |  F53 feed exhausted and discovery threshold crossed mid-interval, quota/budget, UTC rollover; vắng 1/7/30/365 ngày  /  Reference exact so batched; ngắt/resume checkpoint cùng target  /  Cùng ledger/RNG/pending/budgets/terminal; không cap ngày; report không claim coin lại; ghi CPU/memory thực  /  P10 P14  | P10 · P14 |
 
 ## Counterfactuals
 

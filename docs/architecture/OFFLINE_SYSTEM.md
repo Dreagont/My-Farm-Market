@@ -10,7 +10,7 @@ P10.01–P10.16 dựa trên [mô phỏng](SIMULATION.md), [quyền ghi](SAVE_SYS
 
 ## Vòng lặp chính xác và đường tăng tốc
 
-1. Chọn biên sớm nhất trong hạn buff/offer/event, đổi kỳ giá hoặc thời tiết, đổi giờ ngân sách, chín hoặc hoàn mẻ, kệ hết, kho đầy, thiếu seed/feed/input/budget, đủ quota, xe sẵn sàng và mốc đích. Dùng phép chia làm tròn lên, không tiến lùi hay lặp bước 0.
+1. Chọn biên sớm nhất trong hạn buff/offer/event, đổi kỳ giá hoặc thời tiết, đổi giờ ngân sách, chín hoặc hoàn mẻ, kệ hết, kho đầy, discovery payout, thiếu feed/input/budget, đủ quota, xe sẵn sàng và mốc đích. Dùng phép chia làm tròn lên, không tiến lùi hay lặp bước 0.
 2. Tích phân đoạn rate cố định bằng số nguyên và phần dư. Xử lý biến cố theo [§3.2](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.2). Khi producer nghẽn, consumer hợp lệ vẫn chạy để giải phóng hàng. Nếu không có consumer nào gỡ chặn, nhảy đến biến cố lịch còn có ảnh hưởng hoặc mốc đích.
 3. Chỉ gộp khi snapshot, recipe, nguồn, công suất, giá, policy và lịch cho phép xuyên suốt đoạn. Tách ngay khi đổi SKU ưu tiên, thiếu input, hết budget, chạm capacity, đổi đơn, hết hạn, unlock ảnh hưởng multiplier hoặc thay bảng loot. Giữ phần dư chia hàng và đã xét tỷ lệ theo từng lô.
 4. Xét RNG từng cycle hợp lệ. Khi tính trước theo block, dùng cursor tạm, đánh dấu ranh giới từng vụ. Nếu Extra Harvest làm đầy xe sớm, commit cursor đúng phần đã dùng. Bỏ phần dự tính chưa tiêu và dựng lại được sau resume. Số món trong một lô dù 10²¹ cũng không nhân số lượt Lucky.
@@ -50,6 +50,6 @@ Khi tab đang hiện, home, market và ranch cùng nhận online work clock, dù
 
 Catch-up DTO/checkpoint chứa world stage, map ownership/placements, toàn bộ global inventory, expansion markers, contracts và pending. Report có breakdown theo map/source nhưng tổng lấy từ cùng ledger; không cộng một lần ở source report rồi cộng lần nữa ở global. Bấm map tab trong report không nhận quà.
 
-Benchmark nguồn lớn dùng tối đa 36 crop+36 pen và service entities thật. Không nhân máy móc khối lượng 36 cũ lên 2 rồi gọi là số đo. Chạy 1/7/30/365 ngày với barrier feed/seed/cap/budget/UTC, checkpoint interrupt và exact-versus-batched parity. Nếu đường chính xác lâu, hiển thị tiến độ/resume; không bỏ ngày vắng hoặc thay RNG bằng kỳ vọng.
+Benchmark nguồn lớn dùng tối đa 36 crop+36 pen và service entities thật. Không nhân máy móc khối lượng 36 cũ lên 2 rồi gọi là số đo. Chạy 1/7/30/365 ngày với barrier feed/discovery/cap/budget/UTC, checkpoint interrupt và exact-versus-batched parity. Nếu đường chính xác lâu, hiển thị tiến độ/resume; không bỏ ngày vắng hoặc thay RNG bằng kỳ vọng.
 
 Expansion không tự xảy ra offline vì cần xác nhận. Worker cũ không được commit trên revision/epoch mới do expansion ở tab khác. Nếu mở lại sau migration đã commit, resume từ post-state/clock đó; không mô phỏng lại giai đoạn trước fee. SIM-MAP-04/05/08/09 cùng MIG-17 là cổng tích hợp.

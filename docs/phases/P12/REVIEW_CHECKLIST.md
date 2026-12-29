@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Đọc yêu cầu gốc, source contract, diff và artifacts thật; không dựa riêng vào tóm tắt người viết. Theo [review workflow](../../rules/REVIEW_WORKFLOW.md).
 
@@ -30,7 +30,7 @@
 - [ ] [P12.10](TASKS.md#task-p12-10) — Sang tuần sau kỷ lục → chỉ reset bảng tuần, không mất lifetime.
 - [ ] [P12.11](TASKS.md#task-p12-11) — Lùi giờ rồi claim cùng kỳ từ tab khác → không nhân quà.
 - [ ] [P12.12](TASKS.md#task-p12-12) — Tăng lịch sử qua nhiều kỳ → gộp log không xóa earned entitlement.
-- [ ] [P12.13](TASKS.md#task-p12-13) — Vắng 7 ngày, bỏ qua xe → nhận táo ở shop đúng một lần, còn nguồn hạt cơ bản.
+- [ ] [P12.13](TASKS.md#task-p12-13) — Vắng 7 ngày, bỏ qua xe → nhận táo ở shop đúng một lần, giữ quyền trồng.
 
 ## Close
 

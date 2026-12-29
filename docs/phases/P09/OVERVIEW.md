@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P08](../P08/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
@@ -20,7 +20,7 @@ Mixed Farm tăng đến 36 ô chung, siêu thị T4–6 và lựa chọn đầu 
 
 Mixed Farm tăng đến 36 ô chung, siêu thị T4–6 và lựa chọn đầu tư dài hạn có đánh đổi.
 
-Đọc [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [RETAIL](../../gameplay/RETAIL.md) · [ECONOMY_FORMULAS](../../economy/ECONOMY_FORMULAS.md) · [PROGRESSION](../../gameplay/PROGRESSION.md) · [EXPORT](../../gameplay/EXPORT.md) · [RESEARCH](../../gameplay/RESEARCH.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [WORLD_PROGRESSION](../../gameplay/WORLD_PROGRESSION.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+Đọc [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [RETAIL](../../gameplay/RETAIL.md) · [ECONOMY_FORMULAS](../../economy/ECONOMY_FORMULAS.md) · [PROGRESSION](../../gameplay/PROGRESSION.md) · [EXPORT](../../gameplay/EXPORT.md) · [RESEARCH](../../gameplay/RESEARCH.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [SEED_CHESTS](../../gameplay/SEED_CHESTS.md) · [WORLD_PROGRESSION](../../gameplay/WORLD_PROGRESSION.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
 
 ## Authoritative flow
 

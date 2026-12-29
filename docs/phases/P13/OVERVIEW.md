@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P19](../P19/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
@@ -20,7 +20,7 @@ Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn
 
 Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
-Đọc [ASSET_PIPELINE](../../design/ASSET_PIPELINE.md) · [ART_DIRECTION](../../design/ART_DIRECTION.md) · [ANIMATION](../../design/ANIMATION.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [VFX](../../design/VFX.md) · [AUDIO](../../design/AUDIO.md) · [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · [VISUAL_QA](../../testing/VISUAL_QA.md) · [PERFORMANCE](../../testing/PERFORMANCE.md) · [ASSET_MANIFEST](../../design/ASSET_MANIFEST.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+Đọc [ASSET_PIPELINE](../../design/ASSET_PIPELINE.md) · [ART_DIRECTION](../../design/ART_DIRECTION.md) · [ANIMATION](../../design/ANIMATION.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [VFX](../../design/VFX.md) · [AUDIO](../../design/AUDIO.md) · [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · [VISUAL_QA](../../testing/VISUAL_QA.md) · [PERFORMANCE](../../testing/PERFORMANCE.md) · [SEED_CHESTS](../../gameplay/SEED_CHESTS.md) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [ASSET_MANIFEST](../../design/ASSET_MANIFEST.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
 
 ## Authoritative flow
 

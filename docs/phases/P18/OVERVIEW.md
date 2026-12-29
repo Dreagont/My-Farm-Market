@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P09](../P09/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
@@ -20,7 +20,7 @@ Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng t�
 
 Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng tới 72 ô mà không bắt bán/tháo tài sản.
 
-Đọc [BUSINESS_EXPANSION](../../gameplay/BUSINESS_EXPANSION.md) · [MAP_MIGRATION](../../architecture/MAP_MIGRATION.md) · [ANIMAL_FARM_DESIGN](../../gameplay/ANIMAL_FARM_DESIGN.md) · [CROP_FARM_DESIGN](../../gameplay/CROP_FARM_DESIGN.md) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [SUPERMARKET_DESIGN](../../gameplay/SUPERMARKET_DESIGN.md) · [SHARED_ECONOMY](../../architecture/SHARED_ECONOMY.md) · [MULTI_MAP_ARCHITECTURE](../../architecture/MULTI_MAP_ARCHITECTURE.md) · [V3_TEST_CASES](../../testing/V3_TEST_CASES.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+Đọc [SEED_CHESTS](../../gameplay/SEED_CHESTS.md) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [BUSINESS_EXPANSION](../../gameplay/BUSINESS_EXPANSION.md) · [MAP_MIGRATION](../../architecture/MAP_MIGRATION.md) · [ANIMAL_FARM_DESIGN](../../gameplay/ANIMAL_FARM_DESIGN.md) · [CROP_FARM_DESIGN](../../gameplay/CROP_FARM_DESIGN.md) · [SUPERMARKET_DESIGN](../../gameplay/SUPERMARKET_DESIGN.md) · [SHARED_ECONOMY](../../architecture/SHARED_ECONOMY.md) · [MULTI_MAP_ARCHITECTURE](../../architecture/MULTI_MAP_ARCHITECTURE.md) · [V3_TEST_CASES](../../testing/V3_TEST_CASES.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
 
 ## Authoritative flow
 
@@ -28,7 +28,7 @@ Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng t�
 
 ## Save and regression
 
-Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.
+Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động. Keep crops and unlocks. Verify six distinct paid SKUs and stable ranch grant prefixes.
 
 ## Interaction and visual review
 

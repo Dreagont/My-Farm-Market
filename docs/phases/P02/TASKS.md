@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
@@ -33,16 +33,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
 - Không làm sai phép đối chứng: Chuyển fixture sang Stage 1 khi market chưa mở → switch bị từ chối; đổi footprint ra ngoài bounds → validator bắt lỗi.
 
-**Acceptance criteria:** Stage 1 chỉ có Family Farm; registry hỗ trợ 12/36/36+36 đúng stage, retail không chiếm production slot.
+**Acceptance criteria:** Stage 1 chỉ có Family Farm; registry hỗ trợ 12/36/36+36 đúng stage, retail không chiếm production slot. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.
 
 **Counterfactual tests · CF-P02.01:** Chuyển fixture sang Stage 1 khi market chưa mở → switch bị từ chối; đổi footprint ra ngoài bounds → validator bắt lỗi.
 
-**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2896)
+**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2884) · [MAP-BEDS-01](../../testing/V3_TEST_CASES.md#L116)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.01 và ca hồi quy.
+- MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -79,7 +80,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P02.02:** Đi từ sau ra trước tán → đổi thứ tự vẽ theo chân, HUD luôn trên.
 
-**Regression tests:** [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2970)
+**Regression tests:** [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958)
 
 **Evidence requirements**
 
@@ -99,13 +100,13 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Dependencies:** [P02.01](TASKS.md#task-p02-01) · [P02.02](TASKS.md#task-p02-02); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Source:** [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
+**Source:** [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · **V2→V3:** updated — D311-A/B replaces obsolete seed or layout semantics. Retain the ID and unrelated checks.
 
-**Design intent:** Thực hiện Vẽ ô đã mua, ô khóa, viền liền cạnh mua được và footprint để bảo vệ trải nghiệm của P02.
+**Design intent:** Distinguish a buyable footprint and its access walk at Fit and detail.
 
 **Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.
 
-**Required implementation:** Vẽ ô đã mua, ô khóa, viền liền cạnh mua được và footprint
+**Required implementation:** Show purchased, eligible, locked and scenic land with trail markers. Read parcels v2 links.
 
 **Hard constraints**
 
@@ -116,20 +117,21 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 **Forbidden shortcuts**
 
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
-- Không bỏ ca đối chứng: Đổi ô sát cạnh thành chỉ chạm góc → mất viền mua được.
+- Không bỏ ca đối chứng: Remove a link but keep the same coordinates. The trail and purchase option must disappear.
 
-**Acceptance criteria:** Nhìn phân biệt đất xây được và nền cảnh
+**Acceptance criteria:** Distinguish a buyable footprint and its access walk at Fit and detail. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.
 
-**Counterfactual tests · CF-P02.03:** Đổi ô sát cạnh thành chỉ chạm góc → mất viền mua được.
+**Counterfactual tests · CF-P02.03:** Remove a link but keep the same coordinates. The trail and purchase option must disappear.
 
-**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962)
+**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2950) · [MAP-BEDS-01](../../testing/V3_TEST_CASES.md#L116)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.03 và ca hồi quy.
+- MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
-**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
 **Review gate:** Record self-review or actual independent review honestly.
 
@@ -164,7 +166,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P02.04:** Đi và đứng yên cùng elapsed → kinh tế như nhau.
 
-**Regression tests:** [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805)
+**Regression tests:** [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2793)
 
 **Evidence requirements**
 
@@ -203,17 +205,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
 - Không bỏ ca đối chứng: Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu.
 
-**Acceptance criteria:** Không xuyên sông; đi tới cạnh mục tiêu thay vì tâm nhà
+**Acceptance criteria:** Không xuyên sông; đi tới cạnh mục tiêu thay vì tâm nhà Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.
 
 **Counterfactual tests · CF-P02.05:** Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu.
 
-**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962)
+**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2950) · [MAP-BEDS-01](../../testing/V3_TEST_CASES.md#L116)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.05 và ca hồi quy.
 - Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -246,17 +249,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
 - Không bỏ ca đối chứng: Gõ W/E trong textbox → player đứng yên.
 
-**Acceptance criteria:** Gõ tên farm không điều khiển nhân vật
+**Acceptance criteria:** Gõ tên farm không điều khiển nhân vật Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.
 
 **Counterfactual tests · CF-P02.06:** Gõ W/E trong textbox → player đứng yên.
 
-**Regression tests:** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963)
+**Regression tests:** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2951) · [MAP-ZOOM-01](../../testing/V3_TEST_CASES.md#L117)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.06 và ca hồi quy.
 - Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -289,17 +293,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
 - Không bỏ ca đối chứng: Resize khi kéo hoặc mất capture → thả chuột không phát lệnh, click mới chỉ thực hiện một lần.
 
-**Acceptance criteria:** Kéo map không mua đất hoặc thu nhầm
+**Acceptance criteria:** Kéo map không mua đất hoặc thu nhầm Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.
 
 **Counterfactual tests · CF-P02.07:** Resize khi kéo hoặc mất capture → thả chuột không phát lệnh, click mới chỉ thực hiện một lần.
 
-**Regression tests:** [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2961)
+**Regression tests:** [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2949) · [MAP-ZOOM-01](../../testing/V3_TEST_CASES.md#L117)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.07 và ca hồi quy.
 - Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -319,7 +324,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.
 
-**Required implementation:** Camera follow/free-pan/zoom quantization và camera snapshot theo map; screen↔world sau resize/DPR.
+**Required implementation:** Camera follow/free-pan/smooth pointer zoom and snapped inverse transform và camera snapshot theo map; screen↔world sau resize/DPR.
 
 **Hard constraints**
 
@@ -332,17 +337,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
 - Không làm sai phép đối chứng: Đổi map rồi resize → camera riêng được phục hồi và target world đúng; camera không phát giao dịch.
 
-**Acceptance criteria:** Quay lại map khôi phục camera/zoom/selection hợp lệ mà không reset simulation.
+**Acceptance criteria:** Quay lại map khôi phục camera/zoom/selection hợp lệ mà không reset simulation. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.
 
 **Counterfactual tests · CF-P02.08:** Đổi map rồi resize → camera riêng được phục hồi và target world đúng; camera không phát giao dịch.
 
-**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962)
+**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2950) · [MAP-ZOOM-01](../../testing/V3_TEST_CASES.md#L117)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.08 và ca hồi quy.
 - Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -375,16 +381,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
 - Không bỏ ca đối chứng: Xóa mục tiêu lúc đang đi → không thực hiện lệnh tới ID cũ.
 
-**Acceptance criteria:** Mục tiêu đổi/đã hết hàng trong lúc đi không giao dịch với dữ liệu cũ
+**Acceptance criteria:** Mục tiêu đổi/đã hết hàng trong lúc đi không giao dịch với dữ liệu cũ Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.
 
 **Counterfactual tests · CF-P02.09:** Xóa mục tiêu lúc đang đi → không thực hiện lệnh tới ID cũ.
 
-**Regression tests:** [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2809)
+**Regression tests:** [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2797) · [MAP-ZOOM-01](../../testing/V3_TEST_CASES.md#L117)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.09 và ca hồi quy.
+- MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -421,7 +428,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P02.10:** Cuộn modal trên vị trí ruộng → không zoom hoặc tương tác world.
 
-**Regression tests:** [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) · [UI-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2966) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98)
+**Regression tests:** [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2952) · [UI-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2954) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98)
 
 **Evidence requirements**
 
@@ -465,7 +472,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P02.11:** Mờ mái và hiện mái tại cùng điểm click → hitbox không đổi.
 
-**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962)
+**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2950)
 
 **Evidence requirements**
 
@@ -503,17 +510,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
 - Không làm sai phép đối chứng: Mất context khi pan → khôi phục camera và state, không tạo farm mới.
 
-**Acceptance criteria:** Unload map dừng animation/pathfinding/audio cosmetic; simulation vẫn tiếp tục, khôi phục không NewGame.
+**Acceptance criteria:** Unload map dừng animation/pathfinding/audio cosmetic; simulation vẫn tiếp tục, khôi phục không NewGame. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.
 
 **Counterfactual tests · CF-P02.12:** Mất context khi pan → khôi phục camera và state, không tạo farm mới.
 
-**Regression tests:** [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2970) · [SIM-MAP-03](../../testing/V3_TEST_CASES.md#L68) · [SIM-MAP-08](../../testing/V3_TEST_CASES.md#L73) · [SIM-MAP-09](../../testing/V3_TEST_CASES.md#L74)
+**Regression tests:** [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958) · [SIM-MAP-03](../../testing/V3_TEST_CASES.md#L68) · [SIM-MAP-08](../../testing/V3_TEST_CASES.md#L73) · [SIM-MAP-09](../../testing/V3_TEST_CASES.md#L74) · [MAP-ZOOM-01](../../testing/V3_TEST_CASES.md#L117)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.12 và ca hồi quy.
 - Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 

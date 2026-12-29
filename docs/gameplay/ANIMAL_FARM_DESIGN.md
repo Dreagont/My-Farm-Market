@@ -20,7 +20,7 @@ Golden Hen is a chicken variant, not an eighth species or an extra egg SKU. Ther
 
 ## 2. Pen state and material accounting
 
-`Idle → Feeding/StartCycle → Producing → OutputPending → Idle`, with `WaitingFeed`, `Disabled` and `OutputBlocked` reasons. In one StartCycle command, choose the enabled policy, compute whole parallel batches, verify feed/seed-budget rules, consume the exact feed, and snapshot species/variant, feed quality, habitat/mastery/research modifiers, output and required work. Cycle completion creates one output lot through the shared router. Pending goods block the next cycle; a full warehouse never deletes the batch.
+`Idle → Feeding/StartCycle → Producing → OutputPending → Idle`, with `WaitingFeed`, `Disabled` and `OutputBlocked` reasons. In one StartCycle command, choose the enabled policy, compute whole parallel batches, verify feed budget rules, consume the exact feed, and snapshot species/variant, feed quality, habitat/mastery/research modifiers, output and required work. Cycle completion creates one output lot through the shared router. Pending goods block the next cycle; a full warehouse never deletes the batch.
 
 The standard species table specifies base yield, cycle, feed SKU/quantity and cost. Parallel batch count comes from Animal Level using the retained Factory formula; it is not the number of animal sprites. `allowPartialBatch=true` permits only the number of whole batches supported by all feed inputs. A stalled pen never borrows feed reserved by another owner or manufactures a negative inventory.
 

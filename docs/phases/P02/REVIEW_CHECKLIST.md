@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Đọc yêu cầu gốc, source contract, diff và artifacts thật; không dựa riêng vào tóm tắt người viết. Theo [review workflow](../../rules/REVIEW_WORKFLOW.md).
 
@@ -20,7 +20,7 @@
 
 - [ ] [P02.01](TASKS.md#task-p02-01) — Chuyển fixture sang Stage 1 khi market chưa mở → switch bị từ chối; đổi footprint ra ngoài bounds → validator bắt lỗi.
 - [ ] [P02.02](TASKS.md#task-p02-02) — Đi từ sau ra trước tán → đổi thứ tự vẽ theo chân, HUD luôn trên.
-- [ ] [P02.03](TASKS.md#task-p02-03) — Đổi ô sát cạnh thành chỉ chạm góc → mất viền mua được.
+- [ ] [P02.03](TASKS.md#task-p02-03) — Remove a link but keep the same coordinates. The trail and purchase option must disappear.
 - [ ] [P02.04](TASKS.md#task-p02-04) — Đi và đứng yên cùng elapsed → kinh tế như nhau.
 - [ ] [P02.05](TASKS.md#task-p02-05) — Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu.
 - [ ] [P02.06](TASKS.md#task-p02-06) — Gõ W/E trong textbox → player đứng yên.

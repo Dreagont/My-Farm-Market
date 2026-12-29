@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 ## Phase outcomes
 
@@ -23,12 +23,12 @@
 | [P06.02](TASKS.md#task-p06-02) | Manual/harvester/reload không tạo lượt khác |
 | [P06.03](TASKS.md#task-p06-03) | Không cộng hai sample khi Lucky Golden/Giant |
 | [P06.04](TASKS.md#task-p06-04) | Tổng ordinary+sample bằng yield được phép |
-| [P06.05](TASKS.md#task-p06-05) | Chia lô không làm tăng bonus; bonus không áp export |
+| [P06.05](TASKS.md#task-p06-05) | Chia lô không làm tăng bonus; bonus không áp export Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate. |
 | [P06.06](TASKS.md#task-p06-06) | Tất cả auto consumer loại mẫu khóa |
 | [P06.07](TASKS.md#task-p06-07) | Display giữ reference, không clone item |
 | [P06.08](TASKS.md#task-p06-08) | Không xóa record hay mẫu explicit lock để giảm size |
 | [P06.09](TASKS.md#task-p06-09) | Cùng kỳ reload ra đúng hàng và số đã mua |
-| [P06.10](TASKS.md#task-p06-10) | Nhận trên xe rồi shop không nhận lại |
+| [P06.10](TASKS.md#task-p06-10) | Nhận trên xe rồi shop không nhận lại Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate. |
 | [P06.11](TASKS.md#task-p06-11) | Người chơi phân biệt mua đồ, mua hàng và giao hàng đi |
 | [P06.12](TASKS.md#task-p06-12) | Tắt FX không đổi tỷ lệ, báo cáo giữ đồ nổi bật |
 

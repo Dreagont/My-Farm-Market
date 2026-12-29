@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P13](../P13/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
@@ -20,7 +20,7 @@ Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và ph�
 
 Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.
 
-Đọc [QUALITY_STANDARDS](../../rules/QUALITY_STANDARDS.md) · [FIRST_30_MINUTES](../../economy/FIRST_30_MINUTES.md) · [BALANCE](../../economy/BALANCE.md) · [ECONOMY_FORMULAS](../../economy/ECONOMY_FORMULAS.md) · [VISUAL_QA](../../testing/VISUAL_QA.md) · [PERFORMANCE](../../testing/PERFORMANCE.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [TEST_STRATEGY](../../testing/TEST_STRATEGY.md) · [RELEASE_CHECKLIST](../../testing/RELEASE_CHECKLIST.md) · [SYSTEM_ARCHITECTURE](../../architecture/SYSTEM_ARCHITECTURE.md) · [DEFINITION_OF_DONE](../../rules/DEFINITION_OF_DONE.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+Đọc [QUALITY_STANDARDS](../../rules/QUALITY_STANDARDS.md) · [FIRST_30_MINUTES](../../economy/FIRST_30_MINUTES.md) · [BALANCE](../../economy/BALANCE.md) · [ECONOMY_FORMULAS](../../economy/ECONOMY_FORMULAS.md) · [VISUAL_QA](../../testing/VISUAL_QA.md) · [PERFORMANCE](../../testing/PERFORMANCE.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [TEST_STRATEGY](../../testing/TEST_STRATEGY.md) · [RELEASE_CHECKLIST](../../testing/RELEASE_CHECKLIST.md) · [SYSTEM_ARCHITECTURE](../../architecture/SYSTEM_ARCHITECTURE.md) · [DEFINITION_OF_DONE](../../rules/DEFINITION_OF_DONE.md) · [SEED_CHESTS](../../gameplay/SEED_CHESTS.md) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
 
 ## Authoritative flow
 

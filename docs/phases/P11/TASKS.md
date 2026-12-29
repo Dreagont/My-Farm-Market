@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
@@ -37,7 +37,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.01:** Dùng 36 animal pens trước split → grant đủ 36 ranch plots; home ownership giữ nguyên, crop slots được giải phóng.
 
-**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962)
+**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2950)
 
 **Evidence requirements**
 
@@ -80,7 +80,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.02:** At Stage 3 / Tier 6 with 50m but without earned route 4, Tier 7 purchase remains rejected. After the genuine route milestone, run 6→7→8→9 and route progression; no fixture unlock flag, scene event or expansion receipt substitutes for the required player achievements.
 
-**Regression tests:** [BUILD-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2818) · [EXP-14](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2856) · [EXP-15](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2857)
+**Regression tests:** [BUILD-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2806) · [EXP-14](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2844) · [EXP-15](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2845)
 
 **Evidence requirements**
 
@@ -100,9 +100,9 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Dependencies:** —; cần các cổng phase [P10](../P10/OVERVIEW.md).
 
-**Source:** [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · **V2→V3:** updated — Retain implementation/content scope; make component evidence explicit and assign real late-tier/route campaign integration to P11.02 and the P11 gate to avoid a semantic dependency loop.
+**Source:** [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · **V2→V3:** updated — D311-A/B replaces obsolete seed or layout semantics. Retain the ID and unrelated checks.
 
-**Design intent:** Thực hiện Thêm Sunflower King và Galaxy Fruit để đủ 17 giống để bảo vệ trải nghiệm của P11.
+**Design intent:** Có đường mở không bắt buộc trúng RNG hiếm Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress.
 
 **Expected experience:** Ba map có đủ 72 ô sản xuất, 7 loài, 17 cây, 9 tier và 10 tuyến với progression vô hạn.
 
@@ -118,19 +118,20 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 **Forbidden shortcuts**
 
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
-- Không bỏ ca đối chứng: Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn. So thêm hạn mức §5.4 cho cả 17 giống, từng giống Legendary, Mythic, Secret được chọn có 1 gói.
+- Không bỏ ca đối chứng: Withhold all random first copies. Verify guaranteed discovery for each of 17 types after its gate, including both final crops. Reject a missing rarity weight.
 
-**Acceptance criteria:** Có đường mở không bắt buộc trúng RNG hiếm Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress.
+**Acceptance criteria:** Có đường mở không bắt buộc trúng RNG hiếm Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress. Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate.
 
-**Counterfactual tests · CF-P11.03:** Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn. So thêm hạn mức §5.4 cho cả 17 giống, từng giống Legendary, Mythic, Secret được chọn có 1 gói.
+**Counterfactual tests · CF-P11.03:** Withhold all random first copies. Verify guaranteed discovery for each of 17 types after its gate, including both final crops. Reject a missing rarity weight.
 
-**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2896)
+**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2884) · [CHEST-03](../../testing/V3_TEST_CASES.md#L113)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P11.03 và ca hồi quy.
 - Label each result as component fixture, locked-preview UI or actual campaign sequence; link deferred campaign integration to P11.02/P11 and final P14.02/P14.03.
+- CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -168,7 +169,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.04:** Ép ba kết quả muộn tại biên nguồn thích hợp → đúng protection và Collection.
 
-**Regression tests:** [LUCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2822) · [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2814)
+**Regression tests:** [LUCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2810) · [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2802)
 
 **Evidence requirements**
 
@@ -213,7 +214,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.05:** Đổi trái cây sẵn có giữa mẻ kem → output không đổi theo kho mới.
 
-**Regression tests:** [MACH-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2828)
+**Regression tests:** [MACH-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2816)
 
 **Evidence requirements**
 
@@ -257,7 +258,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.06:** Recipe sữa bò chỉ có sữa dê → không chạy; pig source truffle vắng → unlock/source validator báo đúng ID.
 
-**Regression tests:** [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813)
+**Regression tests:** [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2801)
 
 **Evidence requirements**
 
@@ -300,7 +301,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.07:** Áp preset cũ khi có đơn mới và mẫu khóa → revalidate, không tiêu khóa hoặc đổi quota.
 
-**Regression tests:** [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2814) · [EXP-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2848)
+**Regression tests:** [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2802) · [EXP-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2836)
 
 **Evidence requirements**
 
@@ -344,7 +345,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.08:** Five deliveries without the route milestone must not unlock the next route. A fixture-provided Tier 9 flag must not be copied into an actual player save or count as evidence that routes 4–10 were earned.
 
-**Regression tests:** [EXP-14](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2856) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98)
+**Regression tests:** [EXP-14](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2844) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98)
 
 **Evidence requirements**
 
@@ -390,7 +391,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.09:** Tăng bậc Galaxy nhiều lần rồi về tuyến cũ → vẫn chơi được, quota cũ giữ.
 
-**Regression tests:** [EXP-15](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2857)
+**Regression tests:** [EXP-15](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2845)
 
 **Evidence requirements**
 
@@ -434,7 +435,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.10:** Mở skin ở ngưỡng mastery → không ép roll hiếm cho vụ sau.
 
-**Regression tests:** [PROG-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2834)
+**Regression tests:** [PROG-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2822)
 
 **Evidence requirements**
 
@@ -477,7 +478,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.11:** So 10²⁴−1 với 10²⁴ và ×1000 → đúng ranh giới bậc.
 
-**Regression tests:** [PROG-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2833) · [NUM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2810)
+**Regression tests:** [PROG-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2821) · [NUM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2798)
 
 **Evidence requirements**
 
@@ -519,7 +520,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.12:** Hai ví rút gọn giống nhau lệch 1 → tooltip và giao dịch vẫn phân biệt.
 
-**Regression tests:** [NUM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2811) · [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965)
+**Regression tests:** [NUM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2799) · [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2953)
 
 **Evidence requirements**
 
@@ -562,7 +563,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.13:** Đổi giữa ba preset với cùng input → thấy đánh đổi rate và nơi nghẽn.
 
-**Regression tests:** [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2968)
+**Regression tests:** [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2956)
 
 **Evidence requirements**
 
@@ -605,7 +606,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.14:** Gặp ID lạ trong save P10 → giữ bản gốc, không xóa đơn hoặc mẻ.
 
-**Regression tests:** [SAVE-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2888)
+**Regression tests:** [SAVE-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2876)
 
 **Evidence requirements**
 
@@ -647,7 +648,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P11.15:** Tăng qty 1.000→10²¹ cùng bố cục → số sprite không tăng theo qty.
 
-**Regression tests:** [OFF-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2882) · [VIEW-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2971)
+**Regression tests:** [OFF-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2870) · [VIEW-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2959)
 
 **Evidence requirements**
 

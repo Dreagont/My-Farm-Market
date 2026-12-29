@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P17](../P17/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
@@ -20,7 +20,7 @@ Sau Grand Opening, người chơi giao xuất khẩu và mua nghiên cứu đầ
 
 Sau Grand Opening, người chơi giao xuất khẩu và mua nghiên cứu đầu tiên bằng thành quả sản xuất.
 
-Đọc [EXPORT](../../gameplay/EXPORT.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [RESEARCH](../../gameplay/RESEARCH.md) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [EVENTS](../../gameplay/EVENTS.md) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [FIRST_30_MINUTES](../../economy/FIRST_30_MINUTES.md) · [WORLD_PROGRESSION](../../gameplay/WORLD_PROGRESSION.md) · [WEB_BALANCE_V3](../../economy/WEB_BALANCE_V3.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+Đọc [EXPORT](../../gameplay/EXPORT.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [RESEARCH](../../gameplay/RESEARCH.md) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [EVENTS](../../gameplay/EVENTS.md) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [FIRST_30_MINUTES](../../economy/FIRST_30_MINUTES.md) · [SEED_CHESTS](../../gameplay/SEED_CHESTS.md) · [WORLD_PROGRESSION](../../gameplay/WORLD_PROGRESSION.md) · [WEB_BALANCE_V3](../../economy/WEB_BALANCE_V3.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
 
 ## Authoritative flow
 

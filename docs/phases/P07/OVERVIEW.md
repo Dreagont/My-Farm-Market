@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P06](../P06/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
@@ -20,7 +20,7 @@ Chuỗi nông sản–chăn nuôi–chế biến tự chạy có điểm nghẽn
 
 Chuỗi nông sản–chăn nuôi–chế biến tự chạy có điểm nghẽn và cách sửa rõ ràng.
 
-Đọc [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [ANIMALS](../../gameplay/ANIMALS.md) · [PROCESSING](../../gameplay/PROCESSING.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [AUTOMATION](../../gameplay/AUTOMATION.md) · [FARMING](../../gameplay/FARMING.md) · [COMMAND_SYSTEM](../../architecture/COMMAND_SYSTEM.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [ECONOMY_FORMULAS](../../economy/ECONOMY_FORMULAS.md) · [ANIMAL_FARM_DESIGN](../../gameplay/ANIMAL_FARM_DESIGN.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+Đọc [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [ANIMALS](../../gameplay/ANIMALS.md) · [PROCESSING](../../gameplay/PROCESSING.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [AUTOMATION](../../gameplay/AUTOMATION.md) · [FARMING](../../gameplay/FARMING.md) · [COMMAND_SYSTEM](../../architecture/COMMAND_SYSTEM.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [ECONOMY_FORMULAS](../../economy/ECONOMY_FORMULAS.md) · [SEED_CHESTS](../../gameplay/SEED_CHESTS.md) · [ANIMAL_FARM_DESIGN](../../gameplay/ANIMAL_FARM_DESIGN.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
 
 ## Authoritative flow
 
@@ -28,7 +28,7 @@ Dựng chuỗi 5 ô §10/P07, chạy lại F10 ở P09. Kiểm tra reserve, pend
 
 ## Save and regression
 
-Lưu recipe snapshot, feed, ngân sách và output chờ. Ngắt lúc kho đầy, dời máy và reload hai lần.
+Lưu recipe snapshot, feed, ngân sách và output chờ. Ngắt lúc kho đầy, dời máy và reload hai lần. Planter never purchases. Preserve feed reserve and budget only.
 
 ## Interaction and visual review
 

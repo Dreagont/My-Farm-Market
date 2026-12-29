@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 ## Setup
 
@@ -12,24 +12,25 @@ Kiểm tra chu kỳ, RNG và lock trước mọi đường tiêu. Roll → tách
 
 Lưu sample và cursor trước FX. So reload trước và sau cấp, chạm biên kỳ và gộp pile có record.
 
-Dùng [F01_EARLY_STORE](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2783) · [F22_PROTECTED_PILES](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2790); nếu chưa có fixture thực thi thì dựng qua builder hợp lệ và ghi rõ. Fixture trong đặc tả chưa phải test đã chạy.
+Dùng [F01_EARLY_STORE](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2771) · [F22_PROTECTED_PILES](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2778) · [F56_SEED_BOOK](../../testing/V3_TEST_CASES.md#L106); nếu chưa có fixture thực thi thì dựng qua builder hợp lệ và ghi rõ. Fixture trong đặc tả chưa phải test đã chạy.
 
 ## Required cases
 
 | ID | Hợp đồng nguồn | Cổng nguồn |
 |---|---|---|
-| [LUCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2822) |  RNG ép vào đầu/cuối từng khoảng trọng số  /  Đúng nhánh, bảng tổng 10.000, không khoảng trống/chồng  /  P06  | P06 |
-| [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2819) |  Manual Harvest và Harvester cùng cycleId  /  Một lô, một lần Lucky, một lượt mastery  /  P03/P07  | P03 · P07 |
-| [FARM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2821) |  Golden tutorial sau ô sản xuất thứ hai, reload trước/sau claim  /  Một mẫu thay một món thường; grant chỉ một lần  /  P06  | P06 |
-| [FARM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2820) |  Chia stack/chuyển kho nhiều lần sau thu  /  Không thêm roll hoặc mẫu mới  /  P06  | P06 |
-| [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813) |  Mua/tạo/chuyển/bán/giao trong một log  /  Theo SKU: nguồn+số đầu=số cuối+tiêu+hàng ra; recipe có ledger input/output riêng  /  P03/P07/P08  | P03 · P07 · P08 |
-| [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2814) |  Khóa mẫu rồi bật mọi automation  /  Mẫu vẫn ở vị trí bảo vệ, không bán/ép/giao  /  P06/P11  | P06 · P11 |
-| [OFF-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2882) |  Mutation pile lớn sau nhiều ngày  /  Tất cả qty được bảo vệ; record exact không bịa cân từng món  /  P10/P11  | P10 · P11 |
-| [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2809) |  Hai command revision cũ cùng tiêu một số dư  /  Chỉ giao dịch hợp lệ đầu tiên thành công  /  P01  | P01 |
-| [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2808) |  Gửi lặp cùng commandId sau receipt  /  Không thay state lần hai; trả kết quả đã áp dụng  /  P01  | P01 |
-| [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962) |  Zoom 0.5/1/2/4, pan, resize rồi chọn cùng ô  /  Hit đúng ID ô; panel hiện đúng đối tượng  | — |
-| [LUCK-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2823) |  Đổi chế độ full/reduced-quality  /  Distribution và state kinh tế không đổi  /  P06/P13  | P06 · P13 |
-| [MEGA-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2831) |  Resolve bán lặp/Resolve trưng bày sau đã bán  /  Chỉ một kết quả sở hữu cuối  /  P05/P06  | P05 · P06 |
+| [LUCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2810) |  RNG ép vào đầu/cuối từng khoảng trọng số  /  Đúng nhánh, bảng tổng 10.000, không khoảng trống/chồng  /  P06  | P06 |
+| [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2807) |  Manual Harvest và Harvester cùng cycleId  /  Một lô, một lần Lucky, một lượt mastery  /  P03/P07  | P03 · P07 |
+| [FARM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2809) |  Golden tutorial sau ô sản xuất thứ hai, reload trước/sau claim  /  Một mẫu thay một món thường; grant chỉ một lần  /  P06  | P06 |
+| [FARM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2808) |  Chia stack/chuyển kho nhiều lần sau thu  /  Không thêm roll hoặc mẫu mới  /  P06  | P06 |
+| [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2801) |  Mua/tạo/chuyển/bán/giao trong một log  /  Theo SKU: nguồn+số đầu=số cuối+tiêu+hàng ra; recipe có ledger input/output riêng  /  P03/P07/P08  | P03 · P07 · P08 |
+| [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2802) |  Khóa mẫu rồi bật mọi automation  /  Mẫu vẫn ở vị trí bảo vệ, không bán/ép/giao  /  P06/P11  | P06 · P11 |
+| [OFF-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2870) |  Mutation pile lớn sau nhiều ngày  /  Tất cả qty được bảo vệ; record exact không bịa cân từng món  /  P10/P11  | P10 · P11 |
+| [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2797) |  Hai command revision cũ cùng tiêu một số dư  /  Chỉ giao dịch hợp lệ đầu tiên thành công  /  P01  | P01 |
+| [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2796) |  Gửi lặp cùng commandId sau receipt  /  Không thay state lần hai; trả kết quả đã áp dụng  /  P01  | P01 |
+| [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2950) |  Zoom 0.5/1/2/4, pan, resize rồi chọn cùng ô  /  Hit đúng ID ô; panel hiện đúng đối tượng  | — |
+| [LUCK-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2811) |  Đổi chế độ full/reduced-quality  /  Distribution và state kinh tế không đổi  /  P06/P13  | P06 · P13 |
+| [MEGA-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2819) |  Resolve bán lặp/Resolve trưng bày sau đã bán  /  Chỉ một kết quả sở hữu cuối  /  P05/P06  | P05 · P06 |
+| [CHEST-03](../../testing/V3_TEST_CASES.md#L113) |  Exhaust each interval, empty pool, gated Galaxy, missed Truck, expiration, Lucky, event, Planter at zero  /  One genuine copy per valid opening, no reroll or direct sale, feed budget intact, no mastery windfall  /  P04/P06/P07/P08/P09/P11/P12  | P04 · P06 · P07 · P08 · P09 · P11 · P12 |
 | [MAP-06](../../testing/V3_TEST_CASES.md#L33) |  Vụ chín đã snapshot mutation table; chưa Harvest  /  Nhận notification, switch, đổi weather, thu rồi quay lại  /  Cùng table/cycle/draw; deep link tới đúng source; mở panel không reroll; protected sample không tự bán  /  P06 P17 P18  | P06 · P17 · P18 |
 
 ## Counterfactuals

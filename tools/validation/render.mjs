@@ -85,7 +85,7 @@ function indexes(m,db,report,pages,add) {
     '## Explicit progression changes','Khởi đầu 1 plot; Family Farm 12 shared → Mixed Farm 36 shared → Crop 36 + Animal 36. First 30 kết thúc automation/expansion preview; Export và research chỉ sau Grand Opening mục tiêu 45–90 phút. Great Ranch giữ Tier 6; Tier 7 mua riêng theo route 4/cost. Goat được giữ, pig/truffle thêm thành 7 loài; Golden Hen là variant. Không thay thế nguồn bắt buộc bằng RNG.'])
   const trace='docs/REQUIREMENTS_TRACEABILITY.md'
   add(trace,['# Requirement traceability V3',
-    'V3-01..29 bao gồm nền tảng và ngôn ngữ theo WEB '+m.data.version+'. Task IDs V2 được giữ; dòng M/G là địa chỉ của source hiện tại, không là ID bất biến qua phiên bản. Bảng chỉ xác nhận phạm vi đặc tả và nơi kiểm, không tự chứng nhận gameplay. `audit` xuất từng dòng hai tài liệu root; `trace M:42` đọc địa chỉ hiện tại.',
+    'V3-01..31 bao gồm nền tảng và ngôn ngữ theo WEB '+m.data.version+'. Task IDs V2 được giữ; dòng M/G là địa chỉ của source hiện tại, không là ID bất biến qua phiên bản. Bảng chỉ xác nhận phạm vi đặc tả và nơi kiểm, không tự chứng nhận gameplay. `audit` xuất từng dòng hai tài liệu root; `trace M:42` đọc địa chỉ hiện tại.',
     '## Source fingerprints',table(['Source','SHA-256'],Object.entries(m.fingerprints)),
     '## V3 request coverage',table(['Requirement','Acceptance','Documents','Tasks','State'],m.data.requirements.map(r=>[r.id+' · '+r.title,r.acceptance,fmt(r.documents.map(f=>link(trace,f))),fmt(r.tasks.map(id=>taskLink(trace,id))),r.status])),
     '## Every task',table(['ID','Intent','Source','Tests and counterfactual','Status'],ts.map(t=>[taskLink(trace,t.id),t.designIntent,link(trace,t.source),fmt(t.tests)+' · CF-'+t.id,db.tasks[t.id].status])),

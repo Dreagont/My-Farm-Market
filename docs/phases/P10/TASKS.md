@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
@@ -37,7 +37,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.01:** Phát hide hai lần trước resume → chỉ tính một đoạn vắng.
 
-**Regression tests:** [OFF-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2873)
+**Regression tests:** [OFF-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2861)
 
 **Evidence requirements**
 
@@ -79,7 +79,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.02:** So F30 ở 70% và 90% trong 8 giờ → đúng 5h36 và 7h12 work.
 
-**Regression tests:** [OFF-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2873)
+**Regression tests:** [OFF-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2861)
 
 **Evidence requirements**
 
@@ -121,7 +121,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.03:** Buff hết giữa khoảng vắng → sau deadline dùng tốc độ mới, không kéo dài buff.
 
-**Regression tests:** [OFF-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2874) · [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2807)
+**Regression tests:** [OFF-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2862) · [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2795)
 
 **Evidence requirements**
 
@@ -163,7 +163,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.04:** Chia 24 giờ thành 24 đoạn offline cùng lịch/seed, giữ remainder → cùng state kinh tế.
 
-**Regression tests:** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2806)
+**Regression tests:** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2794)
 
 **Evidence requirements**
 
@@ -205,7 +205,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.05:** So batch với engine tham chiếu trước và sau ngưỡng đầy kho → ledger và cursor trùng.
 
-**Regression tests:** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2806)
+**Regression tests:** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2794)
 
 **Evidence requirements**
 
@@ -247,7 +247,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.06:** Đổi kích thước chunk → cùng record, protected qty và trạng thái RNG.
 
-**Regression tests:** [OFF-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2882)
+**Regression tests:** [OFF-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2870)
 
 **Evidence requirements**
 
@@ -289,7 +289,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.07:** Có Harvester nhưng tắt so với chưa mua → cùng dừng ở một vụ chín.
 
-**Regression tests:** [OFF-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2875)
+**Regression tests:** [OFF-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2863)
 
 **Evidence requirements**
 
@@ -331,7 +331,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.08:** Đầy kho, Auto Stocker bật và kệ đang bán → consumer giải phóng chỗ, nguồn chạy lại, không chia lặp.
 
-**Regression tests:** [OFF-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2876) · [ALLOC-BLOCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2843)
+**Regression tests:** [OFF-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2864) · [ALLOC-BLOCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2831)
 
 **Evidence requirements**
 
@@ -373,7 +373,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.09:** Tắt worker sau READY trước COMMITTED → resume từ mốc durable gần nhất.
 
-**Regression tests:** [OFF-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2880)
+**Regression tests:** [OFF-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2868)
 
 **Evidence requirements**
 
@@ -415,7 +415,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.10:** Lùi đồng hồ một ngày rồi trả lại → không giảm watermark hoặc cấp lại quà.
 
-**Regression tests:** [OFF-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2881)
+**Regression tests:** [OFF-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2869)
 
 **Evidence requirements**
 
@@ -436,11 +436,11 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Source:** [OFFLINE_SYSTEM](../../architecture/OFFLINE_SYSTEM.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Design intent:** Thực hiện Báo cáo trước/sau: tiền ròng, chi phí hạt/thức ăn, sản lượng, RP, chuyến và thời gian bị chặn để bảo vệ trải nghiệm của P10.
+**Design intent:** Thực hiện Báo cáo trước/sau: tiền ròng, chi phí rương/thức ăn, sản lượng, RP, chuyến và thời gian bị chặn để bảo vệ trải nghiệm của P10.
 
 **Expected experience:** Toàn doanh nghiệp tiếp tục mô phỏng khi vắng, báo cáo khớp tài sản thật và không giới hạn ngày.
 
-**Required implementation:** Báo cáo trước/sau: tiền ròng, chi phí hạt/thức ăn, sản lượng, RP, chuyến và thời gian bị chặn
+**Required implementation:** Báo cáo trước/sau: tiền ròng, chi phí rương/thức ăn, sản lượng, RP, chuyến và thời gian bị chặn
 
 **Hard constraints**
 
@@ -453,16 +453,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
 - Không bỏ ca đối chứng: Thêm chi phí feed trong khoảng vắng → báo net khớp ví, không nhầm gross.
 
-**Acceptance criteria:** Tổng khớp state; nút đóng chỉ đánh dấu đã xem
+**Acceptance criteria:** Tổng khớp state; nút đóng chỉ đánh dấu đã xem Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults.
 
 **Counterfactual tests · CF-P10.11:** Thêm chi phí feed trong khoảng vắng → báo net khớp ví, không nhầm gross.
 
-**Regression tests:** [OFF-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2879)
+**Regression tests:** [OFF-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2867) · [CHEST-02](../../testing/V3_TEST_CASES.md#L112)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P10.11 và ca hồi quy.
+- CHEST-02 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -499,7 +500,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.12:** Tắt FX sau 30 ngày → còn lựa chọn chờ và record thật, không phát từng chuyến.
 
-**Regression tests:** [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2967)
+**Regression tests:** [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2955)
 
 **Evidence requirements**
 
@@ -541,7 +542,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.13:** Abort commit report → không có watermark mới với state cũ hoặc nhân thưởng.
 
-**Regression tests:** [OFF-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2879) · [OFF-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2880)
+**Regression tests:** [OFF-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2867) · [OFF-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2868)
 
 **Evidence requirements**
 
@@ -583,7 +584,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.14:** So 30 ngày với 1+7+22 cùng mode → cùng kinh tế, ghi cả thời gian và bộ nhớ.
 
-**Regression tests:** [OFF-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2878) · [SIM-MAP-04](../../testing/V3_TEST_CASES.md#L69) · [SIM-MAP-05](../../testing/V3_TEST_CASES.md#L70)
+**Regression tests:** [OFF-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2866) · [SIM-MAP-04](../../testing/V3_TEST_CASES.md#L69) · [SIM-MAP-05](../../testing/V3_TEST_CASES.md#L70)
 
 **Evidence requirements**
 
@@ -625,7 +626,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.15:** Tách chunk trước/sau biên giờ → chỉ reset theo kỳ, không theo số lần mở lại.
 
-**Regression tests:** [OFF-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2877)
+**Regression tests:** [OFF-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2865)
 
 **Evidence requirements**
 
@@ -667,7 +668,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P10.16:** Mở browser khác với profile trống → thấy đường backup/import và giải thích save cục bộ.
 
-**Regression tests:** [WEB-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2959)
+**Regression tests:** [WEB-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2947)
 
 **Evidence requirements**
 

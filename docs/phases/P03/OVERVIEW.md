@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
@@ -20,7 +20,7 @@ Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có th
 
 Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-Đọc [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [FARMING](../../gameplay/FARMING.md) · [SIMULATION](../../architecture/SIMULATION.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [RETAIL](../../gameplay/RETAIL.md) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [ANIMATION](../../design/ANIMATION.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [WEB_BALANCE_V3](../../economy/WEB_BALANCE_V3.md) · [WORLD_PROGRESSION](../../gameplay/WORLD_PROGRESSION.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+Đọc [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [FARMING](../../gameplay/FARMING.md) · [SIMULATION](../../architecture/SIMULATION.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [RETAIL](../../gameplay/RETAIL.md) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [ANIMATION](../../design/ANIMATION.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [SEED_CHESTS](../../gameplay/SEED_CHESTS.md) · [WEB_BALANCE_V3](../../economy/WEB_BALANCE_V3.md) · [WORLD_PROGRESSION](../../gameplay/WORLD_PROGRESSION.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
 
 ## Authoritative flow
 
@@ -28,7 +28,7 @@ Kiểm tra quyền gieo, kho và target. Plant → cycle → Harvest → storage
 
 ## Save and regression
 
-Giữ cycleId, quyền gieo, kệ và remainder qua reload. Thử crash sau sale. Tách DB preview và release.
+Giữ cycleId, quyền gieo, kệ và remainder qua reload. Thử crash sau sale. Tách DB preview và release. Preserve permanent starter and prior paid cycles across content 3.0.0 imports.
 
 ## Interaction and visual review
 

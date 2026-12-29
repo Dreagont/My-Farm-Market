@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 ## Phase outcomes
 
@@ -19,12 +19,12 @@
 
 | Task | Kết quả cần quan sát |
 |---|---|
-| [P17.01](TASKS.md#task-p17-01) | Every unmet requirement has a reason; alternative legal farm layouts can qualify without filler purchases. |
+| [P17.01](TASKS.md#task-p17-01) | Every unmet requirement has a reason; alternative legal farm layouts can qualify without filler purchases. Reconcile retail-only variety after duplicates against the current stage. No grant counts as a paid SKU. |
 | [P17.02](TASKS.md#task-p17-02) | Preview does not mutate state; its quote records revision and content version, benefits and exact cost. |
-| [P17.03](TASKS.md#task-p17-03) | The transaction commits once or preserves the complete previous state; repeated command IDs never charge twice. |
-| [P17.04](TASKS.md#task-p17-04) | Stable entity/production IDs, stock and remaining work survive; home ownership stays and the previous retail area is freed. |
+| [P17.03](TASKS.md#task-p17-03) | The transaction commits once or preserves the complete previous state; repeated command IDs never charge twice. Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults. |
+| [P17.04](TASKS.md#task-p17-04) | Stable entity/production IDs, stock and remaining work survive; home ownership stays and the previous retail area is freed. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints. |
 | [P17.05](TASKS.md#task-p17-05) | Current and backup remain valid; a stale writer cannot overwrite the committed expansion. |
-| [P17.06](TASKS.md#task-p17-06) | Only one scene is active; the page does not reload and inactive farming and retail continue. Warm switching targets 200–400 ms. |
+| [P17.06](TASKS.md#task-p17-06) | Only one scene is active; the page does not reload and inactive farming and retail continue. Warm switching targets 200–400 ms. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets. |
 | [P17.07](TASKS.md#task-p17-07) | Every product has one real ledger location; routine logistics do not require carrying goods between maps. |
 | [P17.08](TASKS.md#task-p17-08) | Real throughput is constrained by stock, demand, restocking and checkout; visible customer actions correspond to receipt data. |
 | [P17.09](TASKS.md#task-p17-09) | Employee upgrades change a measurable capacity or rate and their progression survives save and expansion. |

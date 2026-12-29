@@ -18,7 +18,7 @@ Hand watering adds10% of required work once per cycle. Sprinkler uses that same 
 
 ## Variety, mastery and specialization
 
-Carrot/potato/tomato provide frequent active decisions; wheat and strawberries feed processors; apples/grapes/mango and late perennials trade up-front planting cost for fewer resowing interactions. Late high-value crops reduce checkout load, while older crops remain useful in recipes and fixed export templates. The seed panel compares current attainable yield, cycle, gross value, seed cost, raw net/minute and the active downstream bottleneck, with no claim that raw supply equals realized revenue.
+Carrot/potato/tomato provide frequent active decisions; wheat and strawberries feed processors; apples/grapes/mango and late perennials trade longer cycles for fewer resowing interactions. Late high-value crops reduce checkout load, while older crops remain useful in recipes and fixed export templates. The seed panel compares current attainable yield, cycle, gross value, seed level, raw net/minute and the active downstream bottleneck, with no claim that raw supply equals realized revenue.
 
 Field levels use exact F(L) and Cfield(L) in Master Plan §7.8. Crop Mastery is global per crop across every home field. A valid harvested cycle earns10+min(100,floor(log2(1+createdQty))) XP exactly once. Mastery thresholds/rewards and post5,000 specialization remain preserved; choose yield/value/weight for meaningful tradeoffs and apply changes at the next cycle. Field conversion changes crop identity but retains field level; mastery of the previous crop remains.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.1 · Before P02
+
+[Owner amendment](docs/decisions.md#scope-311) introduces permanent crop rights, chest economy and authored districts. The preview now imports earlier saves and replants free. No new phase credit.
+
 ## V3.1.0 · 2026-12-29 · Plan only
 
 [Post-P01 scope](docs/decisions.md#scope-310) sets English-only gameplay and desktop PC browsers with keyboard and mouse. Existing progress, runtime, balance, art and release pipeline are unchanged. P15 precedes P02.

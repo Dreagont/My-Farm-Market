@@ -18,6 +18,6 @@ Mỗi tác vụ dùng lệnh gốc và cùng quy tắc bảo vệ như thao tác
 
 ## Ngân sách
 
-Mặc định tự mua hạt và feed đều tắt. Bật từng loại cần giới hạn riêng theo giờ UTC và tiền tối thiểu giữ lại. Ước tính khi đổi giống hoặc thêm ruộng chỉ là đề xuất. Vượt ngân sách thì dừng giao dịch, báo số thiếu, vẫn dùng tồn đủ nguyên liệu theo policy. Giữ ID giờ và số đã tiêu qua reload, lùi đồng hồ và chia đoạn offline.
+Planter checks permanent crop rights and never spends. Only feed supports optional auto-buy, default off. Require a fixed UTC-hour cap and wallet reserve. Never restore spent budget on rollback, reload or offline chunking. Insufficient funds blocks only affected feed purchases.
 
 Chạy `FARM-01`, `INV-02` ở §11.3, `OFF-03`, `OFF-05`, `OFF-09` và `RES-03`. So dự báo 1/4/8 giờ với thời điểm ngừng thực trong `F31_OFFLINE_BLOCKED`. Bằng chứng cần ghi công cụ sở hữu, công cụ bật, ngân sách trước/sau và lệnh cuối trước khi dừng.

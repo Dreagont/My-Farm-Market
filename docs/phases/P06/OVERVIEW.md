@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P05](../P05/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
@@ -20,7 +20,7 @@ Thu được bất ngờ, giữ an toàn mẫu hiếm và hiểu nguồn/quyền
 
 Thu được bất ngờ, giữ an toàn mẫu hiếm và hiểu nguồn/quyền sở hữu của chúng.
 
-Đọc [LUCKY_HARVEST](../../gameplay/LUCKY_HARVEST.md) · [SIMULATION](../../architecture/SIMULATION.md) · [MUTATIONS](../../gameplay/MUTATIONS.md) · [COLLECTION](../../gameplay/COLLECTION.md) · [EVENTS](../../gameplay/EVENTS.md) · [GAME_FEEL](../../design/GAME_FEEL.md) · [ANIMATION](../../design/ANIMATION.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+Đọc [LUCKY_HARVEST](../../gameplay/LUCKY_HARVEST.md) · [SIMULATION](../../architecture/SIMULATION.md) · [MUTATIONS](../../gameplay/MUTATIONS.md) · [COLLECTION](../../gameplay/COLLECTION.md) · [EVENTS](../../gameplay/EVENTS.md) · [GAME_FEEL](../../design/GAME_FEEL.md) · [ANIMATION](../../design/ANIMATION.md) · [SEED_CHESTS](../../gameplay/SEED_CHESTS.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
 
 ## Authoritative flow
 

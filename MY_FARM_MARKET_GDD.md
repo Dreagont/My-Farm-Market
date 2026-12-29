@@ -1,9 +1,9 @@
-# My Farm Market — Game Design Document V3.1.0
+# My Farm Market — Game Design Document V3.1.1
 
 **Web 2D · Single-player · Desktop PC browser only · English only · Không rebirth**
 **Ngày chốt thiết kế: 29/12/2026 · Balance: WEB_BALANCE_V3 · [Tiến độ thực](docs/progress.md)**
 
-**WEB V3.1.0 sau P01** áp dụng [hợp đồng giao diện](docs/design/UI_DESIGN_SYSTEM.md#english) cho mọi task còn lại. Game chỉ dùng tiếng Anh (en-US), kể cả hướng dẫn, nhãn cây/vật phẩm, hội thoại, trợ năng và lỗi. Chỉ hỗ trợ trình duyệt desktop PC, bàn phím và chuột. Kiểm resize, menu, focus, save và hiệu năng desktop. Tài liệu có thể dùng tiếng Việt. P00/P01 đã DEPLOYED, 26/268 tại mốc sửa kế hoạch. P15.01 đủ điều kiện trước P02, luôn kiểm lại status khi tiếp tục.
+**WEB V3.1.1 sau P15** áp dụng [hợp đồng giao diện](docs/design/UI_DESIGN_SYSTEM.md#english) cho mọi task còn lại. Game chỉ dùng tiếng Anh (en-US), kể cả hướng dẫn, nhãn cây/vật phẩm, hội thoại, trợ năng và lỗi. Chỉ hỗ trợ trình duyệt desktop PC, bàn phím và chuột. Kiểm resize, menu, focus, save và hiệu năng desktop. Tài liệu có thể dùng tiếng Việt. P00/P01/P15 deployed at the amendment baseline, 38/268. Recheck status. Read [3.1.1 decisions](docs/decisions.md#scope-311), [Seed Chests](docs/gameplay/SEED_CHESTS.md) and [World Design](docs/design/WORLD_DESIGN.md) before P02.
 
 Người chơi bắt đầu với một ô cà rốt và sạp rau, phát triển thành doanh nghiệp gồm siêu thị, trang trại trồng trọt, trang trại chăn nuôi và xuất khẩu quốc tế. Mỗi lần mở rộng thay đổi không gian và cách quản lý, đồng thời giữ toàn bộ thành quả. Giới hạn diện tích tạo ra lựa chọn; nâng cấp theo chiều sâu tiếp tục sau khi đã mở hết đất.
 
@@ -46,7 +46,7 @@ Cửa hàng, máy chế biến, kho và dịch vụ **không chiếm ô sản xu
 
 ### Family Farm
 
-Map 64×56 tile; một ô ruộng r0c0, sạp T1, kho chung 400 món, 0 tiền, quyền gieo carrot đầu tiên miễn phí. Không có nhân viên và automation mua sẵn. Khu đất cho phép mua dần 12 ô ở r0..2/c0..3. Sạp, kho, seed shop, animal shop, equipment shop, máy ép, Mega Crop, đường NPC, sông và cầu cùng hiện diện trong một không gian dễ đọc. Kiosk tương lai không giả thành chức năng đã mở.
+Map 64×56 tile; một ô ruộng r0c0, sạp T1, kho chung 400 món, 0 tiền, rương miễn phí mở carrot vĩnh viễn. Không có nhân viên và automation mua sẵn. Khu đất cho phép mua dần 12 ô ở r0..2/c0..3. Sạp, kho, supply counter, animal shop, equipment shop, máy ép, Mega Crop, đường NPC, sông và cầu cùng hiện diện trong một không gian dễ đọc. Kiosk tương lai không giả thành chức năng đã mở.
 
 ### Growing Business
 
@@ -91,7 +91,7 @@ Celebration phát **sau commit**, có Skip. Xe vận chuyển, confetti, camera 
 
 ### Trồng trọt
 
-Giữ đủ 17 giống, thời gian, giá giống, sản lượng và giá cơ bản đã có; [catalog V3](docs/economy/WEB_BALANCE_V3.md) là bảng chính xác. Ruộng chốt thông số ở đầu vụ; nâng cấp giữa vụ áp dụng từ vụ kế. Cây lâu năm chỉ mua giống khi trồng mới. Tưới, sprinkler, thời tiết và work clock dùng cùng hợp đồng online/offline. Ruộng không có Auto Harvester dừng khi chín; kho đầy giữ pending tại nguồn.
+[Seed Chests](docs/gameplay/SEED_CHESTS.md) replaces direct seed purchases. The free starter chest unlocks Carrot permanently. Spend earned coins on one or ten guaranteed seed rewards, see per-type odds and replay the committed reveal. Duplicates level up that crop automatically, reducing future growth work separately from harvest mastery. All 17 crops retain base yields, sale prices and cycle times at level one. Planting is free. Discovery chests guarantee variety through paid retail activity, including the three and six SKU gates. The [catalog](docs/economy/WEB_BALANCE_V3.md) owns numeric tuning. Water, weather, offline work and blocked output still apply.
 
 Crop Farm về sau có 36 ô chuyên crop, tưới nâng cao, máy kéo, Mega Crop, mutation, collection, mastery và specialization. Mỗi ô sản xuất đại diện một nguồn với số lượng lớn; không tạo một sprite cho từng sản phẩm. [CROP_FARM_DESIGN.md](docs/gameplay/CROP_FARM_DESIGN.md) mô tả cách đọc các trạng thái và quyết định chuyên canh.
 
@@ -140,7 +140,7 @@ Từng tier phải đổi silhouette, mặt tiền, số vùng bán, xe, checkou
 - **Lucky Harvest:** một phép xét cho mỗi vụ hợp lệ, seed/counter lưu trong state, không reroll bằng reload hoặc đổi map. Một Golden hướng dẫn là entitlement đã chốt; không cộng quà lại.
 - **Shopping Rush:** có chuẩn bị 30 giây rồi 60 giây thực, demand/checkout tăng theo hợp đồng hiện hành. Thu nhập phụ thuộc hàng đã bán thật; không cộng tiền khi xem báo cáo. Grand Opening thêm một quyền gọi riêng, không phá lịch cũ.
 - **Mega Crop:** landmark ở home, tăng trọng lượng, tưới/chăm, quyết định nhổ, bán hoặc trưng bày. Animation cần cẩu không cấp thưởng. Không buộc bán để mở map.
-- **Mystery Truck:** ưu đãi vật tư công khai, lịch riêng, cùng ID quà apple với Seed Shop để bỏ qua xe vẫn phục hồi được. Xe này khác Tourist Bus và xe xuất khẩu.
+- **Mystery Truck:** ưu đãi vật tư công khai, lịch riêng, cùng ID quà apple với Seed Chests để bỏ qua xe vẫn phục hồi được. Xe này khác Tourist Bus và xe xuất khẩu.
 - **Mutation và collection:** chín mutation, size và đồ hiếm giữ luật hiện có. Mẫu khóa/archive không bị bán, chế biến hoặc xuất ngầm. Camera reveal không chặn lệnh kinh tế.
 - **Mốc tiến bộ:** đất mới, tier mới, máy, nhân viên, route, mastery và hai expansion đều có thay đổi hình ảnh cùng lý do đầu tư rõ ràng.
 
@@ -199,9 +199,9 @@ Mỗi tuyến cần năm chuyến thành công và milestone cố định để 
 
 Research có ba nhánh Agriculture, Commerce, Technology. Chuyến đầu đủ 10 RP cho một lựa chọn đầu tiên. Giá cấp tiếp, công thức cộng dồn, unlock slot/preset/queue và các trần hữu hạn giữ Master §7.11. Offline efficiency 70% nền, nâng tối đa 90%; khi tới cap UI không tiếp tục bán cấp vô dụng.
 
-Bảy công cụ tự động hóa và tractor giữ chi phí hiện có. Chúng làm việc qua simulation, kể cả map không active; tắt renderer không tắt thu hoạch/tưới/feeding đã mở. Tractor phải tác động một vùng ruộng thực qua command và cycle guard, không chỉ là xe chạy vòng. Automation không mua hạt/feed tùy ý ngoài policy người chơi xác nhận.
+Bảy công cụ tự động hóa và tractor giữ chi phí hiện có. Chúng làm việc qua simulation, kể cả map không active; tắt renderer không tắt thu hoạch/tưới/feeding đã mở. Tractor phải tác động một vùng ruộng thực qua command và cycle guard, không chỉ là xe chạy vòng. Planter never spends. Only feed may be purchased under an explicit policy.
 
-Map switcher chỉ hiện map phù hợp stage, có một-click, phím tắt và điều hướng bằng bàn phím. Camera/zoom lưu riêng từng map; notification về đúng entity dù đã di chuyển. Business Overview cho xem và sửa seed/feed/recipe/policy, gọi panel, tiếp hàng và quản lý đơn từ xa. Chuyển map cần thiết cho khám phá, bố cục và cảm nhận thế giới; không phải yêu cầu để thực hiện mọi việc lặp.
+Map switcher chỉ hiện map phù hợp stage, có một-click, phím tắt và điều hướng bằng bàn phím. [Authored beds and paths](docs/design/WORLD_DESIGN.md) leave open greens between clusters. Discover neighbors along paths and branch across the bridge or south meadow. Preserve all plot IDs. Use smooth pointer wheel zoom, Fit Map, pan and per-map detail views; notification về đúng entity dù đã di chuyển. Business Overview cho xem và sửa crop/feed/recipe/policy, gọi panel, tiếp hàng và quản lý đơn từ xa. Chuyển map cần thiết cho khám phá, bố cục và cảm nhận thế giới; không phải yêu cầu để thực hiện mọi việc lặp.
 
 <a id="gdd-10"></a>
 
@@ -235,7 +235,7 @@ UI navy/charcoal, chữ ivory, tiền gold, icon pixel nguyên bản, border s�
 
 Feedback cho harvest, collection, checkout, restock, máy, rare reveal, Mega Crop, animal output, upgrade, xây dựng, expansion, export, research, achievement và offline report đọc event đã commit. Có cap đồng thời, gộp số lượng, thời gian/easing và reduced motion; sound/motion không là điều kiện nhận thưởng. [GAME_FEEL.md](docs/design/GAME_FEEL.md) là bảng triển khai.
 
-Giữ thời tiết, lịch seed shop/truck/VIP, Shopping Rush, Black Friday, Night Market, Harvest Festival và nhiệm vụ ngày/tuần của bản web. Các hoạt động cộng đồng ở GDD Roblox cũ chuyển thành mục tiêu cá nhân; không thêm backend hoặc fake người chơi. Đổi ngày không xóa thành tựu dài hạn. SPEC-01 Legendary discount, SPEC-02 VIP hợp lệ và SPEC-03 timeline/offline vẫn có hiệu lực.
+Giữ thời tiết, lịch supply counter/truck/VIP, Shopping Rush, Black Friday, Night Market, Harvest Festival và nhiệm vụ ngày/tuần của bản web. Các hoạt động cộng đồng ở GDD Roblox cũ chuyển thành mục tiêu cá nhân; không thêm backend hoặc fake người chơi. Đổi ngày không xóa thành tựu dài hạn. SPEC-01 Legendary discount, SPEC-02 VIP hợp lệ và SPEC-03 timeline/offline vẫn có hiệu lực.
 
 <a id="gdd-13"></a>
 

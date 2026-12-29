@@ -11,7 +11,7 @@ Ghim tối đa một mục tiêu chính từ gieo → bán → đất → quầy
 ## Đường đi khác phải thử
 
 - `F00_NEW`, `WEB-02` và `FARM-03`. Bỏ hướng dẫn, mua ô sản xuất thứ hai ở vị trí khác, thu giống khác trước carrot, reload. Chỉ lần thu carrot hợp lệ đầu sau mở ô mới thay một món bằng Golden.
-- Mở tier 2 và ô sản xuất thứ hai, bỏ qua Truck. Nhận `grant.tut.apple_gift` tại Seed Shop rồi quay lại xe. Chỉ có một cây giống và ba apple dự trữ. Bỏ giữ rồi bán thì trồng lại, không nhận thêm.
+- Mở tier 2 và ô sản xuất thứ hai, bỏ qua Truck. Nhận `grant.tut.apple_gift` tại Seed Chests rồi quay lại xe. Chỉ có một rương Apple và ba apple dự trữ. Bỏ giữ rồi bán thì trồng lại, không nhận thêm.
 - Không mua tier 3 trước Rush, từ chối VIP, trưng bày Mega và không bán Golden. Dùng nguồn bán thường. Kẹt chỗ đặt chuồng thì giữ kit. Đổi hết nguồn carrot thì chỉ cách trồng lại để giao nhà hàng.
 - `EXP-09` và `RES-01`. Giao trước khi panel Research được giới thiệu, reload rồi mở lại. RP vẫn đúng một lần, có thể mua ngay khi đủ. Ghi bước và nơi khôi phục từng nhánh theo [ma trận ngoại lệ](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-11.8).
 

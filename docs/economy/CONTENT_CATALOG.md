@@ -17,15 +17,9 @@ Mỗi hàng bắt đầu từ [chuẩn content](../../MY_FARM_MARKET_WEB_2D_MAST
 
 P03.01 bắt đầu với các bảng đang dùng. P09.02 và P14.10 kiểm đồ thị mở khóa và toàn bộ [điều kiện chặn build](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-11.6). Đọc chính catalog sẽ phát hành. Báo file, ID và field khi lỗi. Thử bỏ icon một SKU enabled, nhập recipe thiếu nguồn, đưa jam vào milestone 3 hoặc pizza vào milestone 5. Trình kiểm phải phát hiện đường mở bị chặn. Tách việc sở hữu tính năng trong build khỏi điều kiện mở trong save. Nội dung P07 có gate Export chỉ kiểm component/catalog và locked preview ở P07; trải nghiệm unlock thật diễn ra từ P17/P08. P11 cũng tách component fixture khỏi campaign progression qua T7–9/route4–10; không bật cờ player giả để đóng gate.
 
-Seed Shop có danh mục chuẩn luôn bán cho giống đã mở và ba ưu đãi khác nhau mỗi kỳ 300 giây. Thiếu giống thì bổ sung vật tư. Kiểm tra `shopPeriodId`, bộ sinh theo save và kỳ, số đã mua, giới hạn, nguồn tiền và lượng preview khi mua 1/5/10/Tối đa. Lùi giờ không phục hồi stock. `grant.tut.apple_gift` chỉ có một dấu nhận giữa shop và xe.
+## Chest acquisition · D311-A
 
-## Ưu đãi Legendary · SPEC-01
-
-Áp dụng [§5.4](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-5.4) cho Seed Shop. Mỗi giống Legendary **đã mở và được chọn** có 1 gói giảm 10% cho mỗi farm trong kỳ 5 phút. Giá chuẩn của thanh long là 20.000, giá ưu đãi 18.000. Khế sao tương ứng 45.000 và 40.500. Không bảo đảm một trong hai xuất hiện. Đây là hai cây lâu năm, mua giống khi trồng mới. Danh mục chuẩn vẫn bán theo giá gốc sau khi hết ưu đãi.
-
-- P04.07 kiểm quy tắc tồn theo kỳ, kể cả lệnh cũ gửi sát lúc đổi kỳ. Khi còn 1 gói và đủ tiền, Mua 5 bị từ chối toàn bộ, Tối đa hiển thị đúng 1. Không âm thầm bán thêm bằng giá chuẩn.
-- P09.01 dùng seed đã ghi có kỳ chọn cả hai giống sau khi mở khóa. Mua ưu đãi thanh long, kiểm khế sao còn 1. Sau reload, import cùng save và lùi giờ, thanh long vẫn còn 0 trong kỳ đó. Mua thanh long ở danh mục chuẩn không làm thay đổi số ưu đãi. Sang kỳ sau chỉ cấp hạn mức mới cho giống được chọn.
-- P11.03 kiểm đủ 17 giống. Mythic và Secret vẫn 1 gói cho từng giống được chọn. Kiểm content phải báo lỗi khi thiếu hạn mức cho bất kỳ nhóm nào. Không dùng bảng này cho Mystery Truck.
+[Seed Chests](../gameplay/SEED_CHESTS.md) supersedes SPEC-01. P04.07 covers prices, per-type odds, batch atomicity, stale quotes and discovery protection. Include Potato, Tomato, Corn and Apple in the Family set and enable Wheat after the P07 restaurant. Check every weighted interval at P09 and P11, including distinct Legendary species, Secret eligibility, duplicate-only and zero-funds paths. Supply-only rotation never sells permanent rights. Preserve the shared apple gift ID.
 
 ## Canonical V3 metadata
 

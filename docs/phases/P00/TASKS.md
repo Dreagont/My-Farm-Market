@@ -35,7 +35,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.01:** Đổi HEAD trong checkout thử → biên bản lấy SHA mới và phát hiện diff cũ.
 
-**Regression tests:** [§12.2](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3055)
+**Regression tests:** [§12.2](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3043)
 
 **Evidence requirements**
 
@@ -77,7 +77,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.02:** Mở lại snapshot trước scaffold → khớp byte demo và hai nguồn.
 
-**Regression tests:** [§12.4](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3079)
+**Regression tests:** [§12.4](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3067)
 
 **Evidence requirements**
 
@@ -119,7 +119,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.03:** Xoá node_modules ở checkout thử → npm ci và build bằng lockfile.
 
-**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2896)
+**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2884)
 
 **Evidence requirements**
 
@@ -161,7 +161,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.04:** Import sim trong tiến trình thiếu window → không nạp Pixi hoặc DOM.
 
-**Regression tests:** [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805)
+**Regression tests:** [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2793)
 
 **Evidence requirements**
 
@@ -203,7 +203,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.05:** Cài lỗi kiểu trên nhánh thử → typecheck phải trả mã lỗi.
 
-**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2896)
+**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2884)
 
 **Evidence requirements**
 
@@ -245,7 +245,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.06:** Serve dưới thư mục con → hai entry tải asset không quay về origin root.
 
-**Regression tests:** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957)
+**Regression tests:** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2945)
 
 **Evidence requirements**
 
@@ -288,7 +288,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.07:** Ngắt một asset lúc boot rồi Retry → đúng build ID, chỉ một app sống.
 
-**Regression tests:** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957)
+**Regression tests:** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2945)
 
 **Evidence requirements**
 
@@ -331,7 +331,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.08:** Thay một asset key bằng ID lạ → chỉ rõ file, ID và field.
 
-**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2896)
+**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2884)
 
 **Evidence requirements**
 
@@ -373,7 +373,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.09:** Làm hỏng một import trong PR thử → check đỏ, sửa xong mới xanh.
 
-**Regression tests:** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957)
+**Regression tests:** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2945)
 
 **Evidence requirements**
 
@@ -415,7 +415,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.10:** Check thất bại → không publish artifact lỗi, kiểm build ID bản đang chạy.
 
-**Regression tests:** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957)
+**Regression tests:** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2945)
 
 **Evidence requirements**
 
@@ -457,7 +457,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.11:** Bỏ quyền dùng một sprite khỏi manifest thử → rà soát chặn đưa vào release.
 
-**Regression tests:** [§11.2](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2778)
+**Regression tests:** [§11.2](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2766)
 
 **Evidence requirements**
 
@@ -499,7 +499,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P00.12:** Mở hướng dẫn từ checkout sạch và phục hồi artifact cũ ở môi trường thử → xem đúng build.
 
-**Regression tests:** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957)
+**Regression tests:** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2945)
 
 **Evidence requirements**
 

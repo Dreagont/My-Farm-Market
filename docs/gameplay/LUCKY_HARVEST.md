@@ -13,5 +13,5 @@ Sau mua ô sản xuất thứ hai (quest legacy `tut.buy_plot_3`), lần thu **c
 Dùng `LUCK-01` với đầu và cuối từng khoảng nửa mở của bảng §6.2, gồm giá trị 0 và 9.999. Xác nhận tổng 10.000 bps, đúng một nhánh. Ép đầu vào trong fixture, giữ nguyên bảng ship. Kiểm tra song song giá trị cursor từ vector §3.9.
 
 - Base 4, Golden bảo đảm phải cho 3 thường + 1 Golden. Với Extra và mẫu Large, nhận 4 thường + 1 Large. Candidate Normal không biến thể và không cờ giá vẫn ở bulk kể cả phá kỷ lục cân.
-- Double Money theo một mẫu đến lúc bán lẻ. Chuyển lên xuống kệ không nhân cờ. Lucky Seed hoặc Secret Seed tăng vật tư độc lập. Có hạt Galaxy sớm vẫn phải mở quyền trồng.
+- Double Money theo một mẫu đến lúc bán lẻ. Chuyển lên xuống kệ không nhân cờ. Lucky Seed hoặc Secret Seed cập nhật seed book theo cycle ID. Có hạt Galaxy sớm vẫn phải mở quyền trồng.
 - `FARM-02`, `FARM-03`, `LUCK-02`. Tách gộp, reload trước và sau khi nhận, đổi chất lượng hình. So nguồn mẫu, quyền đã tiêu, tổng qty, stream và XP theo vụ. Tắt FX không được đổi kết quả. Lưu riêng xác suất nhánh và phân phối size quan sát, tránh cộng thẳng hai xác suất Giant.

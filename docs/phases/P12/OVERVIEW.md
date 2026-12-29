@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P11](../P11/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
@@ -20,7 +20,7 @@ Thời tiết, sự kiện và nhiệm vụ bổ sung nhịp chơi mà không kh
 
 Thời tiết, sự kiện và nhiệm vụ bổ sung nhịp chơi mà không khóa tiến trình chính.
 
-Đọc [EVENTS](../../gameplay/EVENTS.md) · [MUTATIONS](../../gameplay/MUTATIONS.md) · [EXPORT](../../gameplay/EXPORT.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [ONBOARDING](../../gameplay/ONBOARDING.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+Đọc [EVENTS](../../gameplay/EVENTS.md) · [MUTATIONS](../../gameplay/MUTATIONS.md) · [EXPORT](../../gameplay/EXPORT.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [SEED_CHESTS](../../gameplay/SEED_CHESTS.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
 
 ## Authoritative flow
 

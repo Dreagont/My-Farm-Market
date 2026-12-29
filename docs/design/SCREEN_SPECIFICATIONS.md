@@ -48,7 +48,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 
 ## UI-V3-05 · Inventory
 
-- **Layout:** `Manager`. Sáu tab: hàng thường/mẫu/nguyên liệu/hạt-tools/depot/chờ nhận; search/virtual list.
+- **Layout:** `Manager`. Sáu tab: hàng thường/mẫu/nguyên liệu/Seed Book-tools/depot/chờ nhận; search/virtual list.
 - **Interaction flow:** Chọn stack → exact detail → preview destination → confirm nếu cần.
 - **Data source:** InventoryLocations, available/reserved/protected partitions, records.
 - **Command:** StockShelf, DepositOrder, SetItemLock, PlaceStoredBuilding, ReceivePending.
@@ -57,16 +57,15 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Acceptance:** Một item có một location; bán tất cả thường không chọn mẫu hiếm/locked; giữ scroll sau drilldown.
 
 
-## UI-V3-06 · Seed Shop
+## UI-V3-06 · Seed Chests
 
-- **Layout:** `Manager`. Basic seeds luôn có, rotation riêng, tutorial grant, locked crop preview.
-- **Interaction flow:** Xem giống/growth/yield/price → chọn 1/5/10/Max → mua → setup field.
-- **Data source:** CropCatalog, unlocks, seed stock, period offer and quota.
-- **Command:** BuySeed, ClaimGrant; không tự mua giá chuẩn khi ưu đãi thiếu.
-- **States / recovery:** Ít giống có hướng unlock; offer expired refresh; không tiền disabled exact shortfall; loading không reroll.
-- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
-- **Acceptance:** Giữ Legendary quota theo crop/period, reload không refill; đọc tên tiếng Anh và perennial fee rõ.
-
+- **Layout:** Manager with Open 1 / Open 10, cost, balance after, odds per type, Seed Book levels, discovery and ordered history.
+- **Interaction flow:** Review eligibility and chance, confirm one quote, wait for durable result, reveal or Skip, return focus to the selected card.
+- **Data source:** Versioned catalog, eligible pool, book, progress, writer lease and committed receipt.
+- **Command:** OpenSeedChest or claim a specific earned entitlement. Never send Plant or supply purchase from a reveal.
+- **States / recovery:** Empty pool, disabled shortfall, read-only, stale quote, abort, unread batch, reload and retry by ID. No stock refill path.
+- **Responsive / accessibility:** 44 CSS px controls, English focus labels, scrollable list, keyboard skip, muted and reduced-motion outcomes.
+- **Acceptance:** [Reveal timing and persistence](../gameplay/SEED_CHESTS.md) including rare, duplicate, multi-level and exact ten rows.
 
 ## UI-V3-07 · Animal Shop
 
@@ -332,7 +331,7 @@ Ma trận này bổ sung các bullet trên và common contract; không được 
 | Business Overview | Giữ summary cuối với stale label. | Hướng dẫn tạo nguồn sản xuất. | Policy cần tool/unlock có lý do. | Refresh summary, không thay số bằng 0. |
 | Warehouse | Skeleton capacity và nhóm hàng. | Hướng thu hoạch/lấy output. | Reserved/locked không bán hoặc tiêu. | Nêu thiếu chỗ, giữ hàng tại nguồn. |
 | Inventory | Giữ tab/filter/scroll. | Clear filter hoặc hướng tới nguồn hàng. | Action không hợp item/location có lý do. | Giữ selection, hiển thị exact shortfall. |
-| Seed Shop | Giữ period cũ đến khi query xong. | Phân biệt không có offer và chưa mở crop. | Thiếu tiền/quota/unlock hiện giá trị thiếu. | Offer hết hạn refresh, không mua giá khác tự động. |
+| Seed Chests | Lock pending order | Explain missing pool | Show exact shortfall | Recover committed rows before another order |
 | Animal Shop | Tải catalogue/slot trước preview. | Chỉ cách mở pen hoặc mua đất. | Species/golden variant thiếu gate hiện điều kiện. | Revalidate slot/feed và giữ species đã chọn. |
 | Equipment Shop | Catalogue skeleton, không giả owned. | Chỉ tool đầu phù hợp nguồn hiện có. | Gate/giá hoặc target thiếu được giải thích. | Purchase lỗi giữ wallet/ownership theo receipt. |
 | Building Placement | Ghost chưa hợp lệ cho tới geometry quote. | Chỉ cách tạo slot hoặc dùng depot. | Collision/route/map kind sai không Confirm. | Quote cũ dựng lại preview, không đặt lệch ô. |

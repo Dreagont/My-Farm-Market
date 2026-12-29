@@ -16,14 +16,14 @@ Eligible capacity is not free ownership. Expansion 1 raises the home eligibility
 
 ## Spatial units and service areas
 
-Terrain tiles are 16×16 native pixels. A production plot occupies 6×6 tiles inside an 8×8 pitch, leaving two-tile public lanes. Each full farm has a 6×6 grid, top-left anchors `(8 + 8c, 16 + 8r)`. Stage 1 permits `r=0..2,c=0..3`; plot `(0,0)` is the initial owned plot. Stable plot IDs include the map ID; entity IDs do not encode their location.
+Terrain tiles are 16×16 native pixels. Use [authored parcels](../design/WORLD_DESIGN.md) with 6×6 tile footprints and explicit links, walkways and open glades. Stage 1 permits `r=0..2,c=0..3`; plot `(0,0)` is the initial owned plot. Stable plot IDs include the map ID; entity IDs do not encode their location.
 
 | Location | Tile dimensions | Native world pixels | Persistent geography and role |
 |---|---:|---:|---|
 | Family Farm | 64×56 | 1,024×896 | First 12 land locations, starter stand, river/bridge, service pads, Mega landmark |
 | Mixed Farm / Crop Farm | 96×80 | 1,536×1,280 | Same home origin, river, bridge and existing plots; world expands east/south |
 | Supermarket | 128×112 | 2,048×1,792 | Separate growing retail building, warehouse, processing wing, parking and export center |
-| Animal Farm | 96×80 | 1,536×1,280 | Six-by-six pen grid, barns, pastures, ponds, feeding and collection landmarks |
+| Animal Farm | 96×80 | 1,536×1,280 | 36 staggered paddocks, barns, pastures, ponds, feeding and collection landmarks |
 
 Only crop fields and animal pens consume production plots. The store, processing machines, warehouse support, shops, Mega bed, roads and decorative setbacks have explicit service footprints outside those plots. Family Farm has 12 processor service bays; the supermarket has 36. These are finite placement limits, independent of unlimited vertical production levels. Auxiliary warehouse service capacity is specified in the world layout, not taken from crop land.
 

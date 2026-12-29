@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Đọc yêu cầu gốc, source contract, diff và artifacts thật; không dựa riêng vào tóm tắt người viết. Theo [review workflow](../../rules/REVIEW_WORKFLOW.md).
 
@@ -24,7 +24,7 @@
 - [ ] [P04.04](TASKS.md#task-p04-04) — Chắn điểm tiếp cận cuối rồi Cancel → không mất phí hay kẹt nhân vật.
 - [ ] [P04.05](TASKS.md#task-p04-05) — Đủ tiền nhưng chưa Grand Opening → không nâng riêng tier 4; nâng tier 3 đầy kệ vẫn bảo toàn hàng.
 - [ ] [P04.06](TASKS.md#task-p04-06) — Chưa có tut.restaurant → wheat chưa mở, apple tái vụ không clone cây.
-- [ ] [P04.07](TASKS.md#task-p04-07) — Để panel mở xuyên kỳ, thử Max khi còn 1 gói rồi reload → từ chối offer cũ, không hồi stock hoặc tự bù giá chuẩn. Kiểm hai Legendary khi P09 mở.
+- [ ] [P04.07](TASKS.md#task-p04-07) — Race two tabs, reload after commit before reveal, retry and skip twice. Recover exactly one order. Reject stale supply quotes and prevent quota refill across rollback.
 - [ ] [P04.08](TASKS.md#task-p04-08) — Đổi kỳ giữa hai sale → receipt cũ giữ giá, món sau theo kỳ mới.
 - [ ] [P04.09](TASKS.md#task-p04-09) — Chỉ còn hàng reserved → restock không rút nguyên liệu.
 - [ ] [P04.10](TASKS.md#task-p04-10) — Kho 400/400 rồi giải phóng chỗ → giữ và nhận output đúng một lần.

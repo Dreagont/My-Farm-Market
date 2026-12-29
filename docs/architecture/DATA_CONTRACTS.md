@@ -12,13 +12,13 @@ Dùng cho P01.01–P01.06, P01.13 và mọi thay đổi schema, giao dịch ho�
 | ID | Catalog `snake_case`, ô `plot:<mapId>:r:c` với r và c từ 0 tới 5, entity độc lập vị trí | Phân biệt SKU, crop, recipe, building, cycle và batch. Dời building giữ cùng ID, stream và tiến độ |
 | Trạng thái | Union cho vụ và mẻ, snapshot có version, owner rõ | Mọi trường mới phải có chủ sở hữu, mặc định hoặc migration và ca reload giữa chừng |
 
-`F00_NEW` theo [§5.2](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-5.2) có một ô owned `plot:farm_home:0:0` trong 12 ô eligible Stage 1, quầy tier 1 trên service lot riêng, ruộng carrot cấp 1, kho/kệ trống, ví và RP bằng 0, quyền `grant.initial_carrot_seed` dùng một lần. Chỉ lưu state có tác động sau reload. Dựng lại đường A*, cây minh họa, ma trận camera, DTO đã format và thanh tiến độ. Preference camera/zoom/selection mỗi map nằm ở `settings.device.mapViews`, tách khỏi economy và có fallback khi viewport đổi.
+`F00_NEW` theo [§5.2](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-5.2) có một ô owned `plot:farm_home:0:0` trong 12 ô eligible Stage 1, quầy tier 1 trên service lot riêng, ruộng carrot cấp 1, kho/kệ trống, ví và RP bằng 0, rương Carrot miễn phí và quyền trồng vĩnh viễn. Chỉ lưu state có tác động sau reload. Dựng lại đường A*, cây minh họa, ma trận camera, DTO đã format và thanh tiến độ. Preference camera/zoom/selection mỗi map nằm ở `settings.device.mapViews`, tách khỏi economy và có fallback khi viewport đổi.
 
 ## Dữ liệu phải sống qua chuyển trạng thái
 
 | Ranh giới | Chốt trong state | Thử phá giả định |
 |---|---|---|
-| Plant → chín → Harvest | Seed source, cycle, required work, yield và modifier khi gieo. Lúc chín giữ bảng loot và thời tiết. Lúc thu ghi kết quả, mastery, draw cursor và pending | Nâng cấp giữa vụ rồi đổi thời tiết sau chín. Vụ cũ giữ cam kết. Xem [§6.1–2](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.1) |
+| Plant → chín → Harvest | Seed level, cycle, required work, yield và modifier khi gieo. Lúc chín giữ bảng loot và thời tiết. Lúc thu ghi kết quả, mastery, draw cursor và pending | Nâng cấp giữa vụ rồi đổi thời tiết sau chín. Vụ cũ giữ cam kết. Xem [§6.1–2](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.1) |
 | StartBatch → output | Trừ input một lần, giữ recipe, số mẻ, đầu vào đã tiêu, đầu ra dự kiến và thời lượng. Khi hoàn tất mới tạo output | Dời máy và đổi recipe, reload khi kho đầy. `MACHINE_01` phải còn đúng một nước ép chờ từ ba táo |
 | Accept → Ready → kết thúc | ID đơn, quota, giá và thưởng đã nhận, cargo, dư phân bổ, mốc xe và trạng thái cuối | Tăng năng suất, ETA có thể giảm, quota giữ nguyên. Hủy sát lúc giao chỉ được hoàn hoặc nhận thưởng. [§7.5](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-7.5) |
 | Nhổ Mega → lựa chọn | `megaCycleId` cùng kết quả và quyền chọn còn lại | Reload khi đang cẩu. Chọn bán rồi chọn trưng bày lại phải bị chặn, theo `MEGA-01` và `MEGA-02` |
@@ -54,7 +54,7 @@ Rank dùng `lifetimeRetailRevenue` (kệ, VIP, Mega, Night Market) cộng `lifet
 | `world.maps` | Stage 1 chỉ home; Stage 2 home+market; Stage 3 thêm ranch | Import map/ranch ở Stage 1 bị từ chối, không tự mở |
 | `EntityLocation` | Production plot, service bay hoặc depot; đúng một nơi | Giữ cùng pen ở home và ranch phải fail invariant |
 | `world.completedExpansions` | Hai marker terminal ổn định gồm expansionId, operationId, committedRevision, tConfirm, fee, reportId, grantedPlots và placement mapping | Retry sau 512 receipt vẫn không charge/grant lần hai |
-| Service kiosk state | ID, period/stock/offer/grant flags độc lập tọa độ | Dời Seed Shop không refresh Legendary stock |
+| Service kiosk state | ID, period/stock/offer/grant flags độc lập tọa độ | Dời Seed Chests không đổi pool, receipt hoặc cursor |
 | `settings.device.mapViews` | Preference camera/zoom/selection, map đã mở mới chọn được | Setting trỏ map khóa chỉ fallback view; không tạo map/economy |
 
 Luật đất sau Great Ranch: home giữ toàn bộ ownedPlotIds; các ô pen rời đi trở thành crop-capable empty; ranch grant prefix row-major dài max(6, N) với N là deployed pen footprint count. Packed pen không được tự đặt hoặc nhân capacity. Field Level của crop entity không tự được tặng từ Pen Level.

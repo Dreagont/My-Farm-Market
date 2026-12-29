@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
@@ -32,17 +32,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not require meaningless buildings or a particular layout merely to fill the farm.
 
-**Acceptance criteria:** Every unmet requirement has a reason; alternative legal farm layouts can qualify without filler purchases.
+**Acceptance criteria:** Every unmet requirement has a reason; alternative legal farm layouts can qualify without filler purchases. Reconcile retail-only variety after duplicates against the current stage. No grant counts as a paid SKU.
 
 **Counterfactual tests · CF-P17.01:** Wait beyond 90 minutes without meeting requirements: expansion stays locked. Meet all conditions earlier: a quote becomes available.
 
-**Regression tests:** [MIG-03](../../testing/V3_TEST_CASES.md#L45) · [MIG-04](../../testing/V3_TEST_CASES.md#L46)
+**Regression tests:** [MIG-03](../../testing/V3_TEST_CASES.md#L45) · [MIG-04](../../testing/V3_TEST_CASES.md#L46) · [CHEST-05](../../testing/V3_TEST_CASES.md#L115)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.01.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
 - Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- CHEST-05 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -116,16 +117,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not mutate live state and then save separate pieces in unrelated transactions.
 
-**Acceptance criteria:** The transaction commits once or preserves the complete previous state; repeated command IDs never charge twice.
+**Acceptance criteria:** The transaction commits once or preserves the complete previous state; repeated command IDs never charge twice. Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults.
 
 **Counterfactual tests · CF-P17.03:** Double-click and reload at each injected boundary: recovery is a valid before-state or after-state with conserved assets.
 
-**Regression tests:** [MIG-01](../../testing/V3_TEST_CASES.md#L43) · [MIG-05](../../testing/V3_TEST_CASES.md#L47) · [MIG-06](../../testing/V3_TEST_CASES.md#L48)
+**Regression tests:** [MIG-01](../../testing/V3_TEST_CASES.md#L43) · [MIG-05](../../testing/V3_TEST_CASES.md#L47) · [MIG-06](../../testing/V3_TEST_CASES.md#L48) · [CHEST-02](../../testing/V3_TEST_CASES.md#L112)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.03.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
+- CHEST-02 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -157,16 +159,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not simulate relocation by selling, destroying and repurchasing assets.
 
-**Acceptance criteria:** Stable entity/production IDs, stock and remaining work survive; home ownership stays and the previous retail area is freed.
+**Acceptance criteria:** Stable entity/production IDs, stock and remaining work survive; home ownership stays and the previous retail area is freed. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.
 
 **Counterfactual tests · CF-P17.04:** Move a machine after its 3 apples were consumed while juice is pending: it remains one batch with no reset or reminted output.
 
-**Regression tests:** [MIG-10](../../testing/V3_TEST_CASES.md#L52) · [MIG-11](../../testing/V3_TEST_CASES.md#L53) · [MIG-12](../../testing/V3_TEST_CASES.md#L54)
+**Regression tests:** [MIG-10](../../testing/V3_TEST_CASES.md#L52) · [MIG-11](../../testing/V3_TEST_CASES.md#L53) · [MIG-12](../../testing/V3_TEST_CASES.md#L54) · [MAP-BEDS-01](../../testing/V3_TEST_CASES.md#L116)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.04.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
+- MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -239,17 +242,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not suspend inactive-map simulation.
 
-**Acceptance criteria:** Only one scene is active; the page does not reload and inactive farming and retail continue. Warm switching targets 200–400 ms.
+**Acceptance criteria:** Only one scene is active; the page does not reload and inactive farming and retail continue. Warm switching targets 200–400 ms. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.
 
 **Counterfactual tests · CF-P17.06:** Switch 100 times on the same timeline: authoritative state matches a fixed-view run and counters/listeners stabilize.
 
-**Regression tests:** [MAP-01](../../testing/V3_TEST_CASES.md#L28) · [MAP-07](../../testing/V3_TEST_CASES.md#L34) · [MAP-08](../../testing/V3_TEST_CASES.md#L35) · [SIM-MAP-01](../../testing/V3_TEST_CASES.md#L66)
+**Regression tests:** [MAP-01](../../testing/V3_TEST_CASES.md#L28) · [MAP-07](../../testing/V3_TEST_CASES.md#L34) · [MAP-08](../../testing/V3_TEST_CASES.md#L35) · [SIM-MAP-01](../../testing/V3_TEST_CASES.md#L66) · [MAP-ZOOM-01](../../testing/V3_TEST_CASES.md#L117)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.06.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
 - Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -285,7 +289,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P17.07:** Prioritize a shelf whose stock is reserved or locked: the stocker cannot take it and the panel explains why.
 
-**Regression tests:** [LOG-01](../../testing/V3_TEST_CASES.md#L80) · [LOG-02](../../testing/V3_TEST_CASES.md#L81) · [SHOP-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2825)
+**Regression tests:** [LOG-01](../../testing/V3_TEST_CASES.md#L80) · [LOG-02](../../testing/V3_TEST_CASES.md#L81) · [SHOP-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813)
 
 **Evidence requirements**
 
@@ -327,7 +331,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P17.08:** Increase demand while checkout is saturated: sales cannot exceed checkout capacity; changing visual pool size preserves totals.
 
-**Regression tests:** [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2826) · [LOG-04](../../testing/V3_TEST_CASES.md#L83)
+**Regression tests:** [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2814) · [LOG-04](../../testing/V3_TEST_CASES.md#L83)
 
 **Evidence requirements**
 
@@ -453,7 +457,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P17.11:** Skip twice and reload: fees, stage and stock match the full presentation and only one opening ticket exists.
 
-**Regression tests:** [MIG-05](../../testing/V3_TEST_CASES.md#L47) · [MAP-05](../../testing/V3_TEST_CASES.md#L32) · [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2824)
+**Regression tests:** [MIG-05](../../testing/V3_TEST_CASES.md#L47) · [MAP-05](../../testing/V3_TEST_CASES.md#L32) · [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2812)
 
 **Evidence requirements**
 

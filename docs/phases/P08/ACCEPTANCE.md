@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 ## Phase outcomes
 
@@ -28,7 +28,7 @@
 | [P08.07](TASKS.md#task-p08-07) | Không chuyển nhầm recipe input hoặc đồ khóa |
 | [P08.08](TASKS.md#task-p08-08) | Spam/reload nhận đúng một lần |
 | [P08.09](TASKS.md#task-p08-09) | Không mất hàng nếu kho đầy; không RP |
-| [P08.10](TASKS.md#task-p08-10) | Hiện cần trồng/mở máy/mua hạt thay “0 phút” |
+| [P08.10](TASKS.md#task-p08-10) | Hiện cần trồng/mở máy/mở quyền trồng thay “0 phút” Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate. |
 | [P08.11](TASKS.md#task-p08-11) | Chuyến đầu đủ mua; chỉ số hiển thị thay đổi thật |
 | [P08.12](TASKS.md#task-p08-12) | Từ chối không mất hàng; accept dùng availability mới |
 | [P08.13](TASKS.md#task-p08-13) | Không bị chờ lịch 15 phút mới tiến |

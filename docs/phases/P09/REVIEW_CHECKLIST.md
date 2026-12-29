@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Đọc yêu cầu gốc, source contract, diff và artifacts thật; không dựa riêng vào tóm tắt người viết. Theo [review workflow](../../rules/REVIEW_WORKFLOW.md).
 
@@ -18,7 +18,7 @@
 
 ## Try to disprove
 
-- [ ] [P09.01](TASKS.md#task-p09-01) — Gỡ nguồn mở của một giống → validator báo đích không thể tới dù sprite đủ. Khi cả hai Legendary có ưu đãi, mua thanh long rồi reload → thanh long còn 0, khế sao còn 1. Xem §5.4.
+- [ ] [P09.01](TASKS.md#task-p09-01) — Remove a discovery path and require failure even with every sprite present. Exercise both distinct Legendary weight intervals and replay.
 - [ ] [P09.02](TASKS.md#task-p09-02) — Tạo điều kiện mở tự phụ thuộc → phát hiện vòng, không cấp free để vượt.
 - [ ] [P09.03](TASKS.md#task-p09-03) — Đo ở hai phía điểm neo 250 → không tụt yield hay sai giá trị mốc.
 - [ ] [P09.04](TASKS.md#task-p09-04) — So 1.000 và 1.100 cùng modifier → gấp đôi theo công thức số nguyên.

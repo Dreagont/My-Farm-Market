@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P03](../P03/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
@@ -20,7 +20,7 @@ Một Family Farm nhỏ chứng minh game đọc được, đẹp, chơi đượ
 
 Một Family Farm nhỏ chứng minh game đọc được, đẹp, chơi được và tiếp tục phát triển trên architecture thật.
 
-Đọc [VISUAL_VERTICAL_SLICE](../../design/VISUAL_VERTICAL_SLICE.md) · [ANIMATION](../../design/ANIMATION.md) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [ASSET_MANIFEST](../../design/ASSET_MANIFEST.md) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [PROCESSING](../../gameplay/PROCESSING.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [GAME_FEEL](../../design/GAME_FEEL.md) · [RENDERING_ARCHITECTURE](../../design/RENDERING_ARCHITECTURE.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [REVIEW_WORKFLOW](../../rules/REVIEW_WORKFLOW.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+Đọc [SEED_CHESTS](../../gameplay/SEED_CHESTS.md) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [VISUAL_VERTICAL_SLICE](../../design/VISUAL_VERTICAL_SLICE.md) · [ANIMATION](../../design/ANIMATION.md) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [ASSET_MANIFEST](../../design/ASSET_MANIFEST.md) · [PROCESSING](../../gameplay/PROCESSING.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [GAME_FEEL](../../design/GAME_FEEL.md) · [RENDERING_ARCHITECTURE](../../design/RENDERING_ARCHITECTURE.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [REVIEW_WORKFLOW](../../rules/REVIEW_WORKFLOW.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
 
 ## Authoritative flow
 

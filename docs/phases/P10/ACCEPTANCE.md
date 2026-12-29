@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 ## Phase outcomes
 
@@ -29,7 +29,7 @@
 | [P10.08](TASKS.md#task-p10-08) | Kho đầy không làm đóng băng cả quầy bán |
 | [P10.09](TASKS.md#task-p10-09) | UI không bị treo; đóng giữa chừng không nhận thưởng lặp |
 | [P10.10](TASKS.md#task-p10-10) | Không hạ watermark hoặc reset kỳ đã nhận quà |
-| [P10.11](TASKS.md#task-p10-11) | Tổng khớp state; nút đóng chỉ đánh dấu đã xem |
+| [P10.11](TASKS.md#task-p10-11) | Tổng khớp state; nút đóng chỉ đánh dấu đã xem Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults. |
 | [P10.12](TASKS.md#task-p10-12) | Không phát 1000 cutscene sau 30 ngày vắng |
 | [P10.13](TASKS.md#task-p10-13) | Reload ngay sau tính bù không tính lại khoảng vừa xử lý |
 | [P10.14](TASKS.md#task-p10-14) | Báo cáo ghi kết quả, thời gian xử lý và bộ nhớ đã đo |

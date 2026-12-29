@@ -106,3 +106,5 @@ Report gồm phí, stage, maps mới, tier thay đổi, owned/maximum plots trư
 [V3 test cases](../testing/V3_TEST_CASES.md) MIG-01..18 bao gồm cả hai stage, thiếu gate/tiền, double-click, mọi ranh giới crash, quota, full inventory, pending, contracts, locked/rare, active production,36 pen và multi-tab. Mỗi ca ghi tConfirm, before/after revision+epoch, expansionId, fee, manifest diff, backup/readback và command retry.
 
 Không đánh dấu VERIFIED vì đã có handler hoặc hoạt cảnh. P17/P18 phải chứng minh current sau fault luôn bằng pre-state hoặc post-state hợp lệ, và thành công giữ toàn bộ preservation set ngoài delta cho phép. P14 chạy lại trên IndexedDB trình duyệt thật cùng schema release.
+
+Preserve the saved parcels version, variant, unlock links, all home origins, Seed Book, discovery counts, RNG cursor and outstanding reveal IDs through both transactions. Row-major denotes logical suffix order only. Cross-check [World Design](../design/WORLD_DESIGN.md) before any placement.

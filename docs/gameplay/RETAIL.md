@@ -14,7 +14,7 @@ Mỗi lần bán giảm kệ, cộng ví, doanh thu hợp lệ và bộ SKU đã
 
 Dùng `F02_RUSH_READY`. Lượt hướng dẫn có sau lần bán đầu. Thiếu cả hàng hợp lệ trong kho và trên kệ thì chờ, giữ vé. Khi xác nhận, báo trước 30 giây rồi chạy 60 giây thực. Nếu bán hết hàng trong lúc báo trước thì lượt vẫn chạy. Chỉ một Rush đồng thời. Áp ×10 demand và checkout, giữ nguyên cách định giá. [Black Friday](EVENTS.md) không nâng hệ số sự kiện quá ×10.
 
-Trong Rush, thử mua hạt rồi bổ sung hàng. Báo cáo phải lấy số món, doanh thu từ biên lai bán trong khoảng, thời gian kệ trống và một gợi ý. Chênh ví có chứa chi phí nên không thay được doanh thu. Combo hiển thị `min(50, soldUnitsDuringRush)`. Đóng báo cáo hai lần không đổi ví.
+Trong Rush, thử mở rương rồi bổ sung hàng. Báo cáo phải lấy số món, doanh thu từ biên lai bán trong khoảng, thời gian kệ trống và một gợi ý. Chênh ví có chứa chi phí nên không thay được doanh thu. Combo hiển thị `min(50, soldUnitsDuringRush)`. Đóng báo cáo hai lần không đổi ví.
 
 Đối chiếu `SHOP-01` khi kệ trống, `SHOP-02` khi reload và `SHOP-03` khi đổi [số NPC](CUSTOMERS.md). Thử nâng tier khi kệ đầy, kiểm tra hàng, vị trí, các level và policy cũ. Rate mới chỉ tính từ lúc nâng.
 

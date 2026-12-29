@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 ## Phase outcomes
 
@@ -31,7 +31,7 @@
 | [P12.10](TASKS.md#task-p12-10) | Sang tuần không xóa thành tích trọn đời |
 | [P12.11](TASKS.md#task-p12-11) | Lùi đồng hồ không nhận lại thưởng |
 | [P12.12](TASKS.md#task-p12-12) | Save không tăng vô hạn theo số notification |
-| [P12.13](TASKS.md#task-p12-13) | Nghỉ 7 ngày không khóa một công thức cốt lõi |
+| [P12.13](TASKS.md#task-p12-13) | Nghỉ 7 ngày không khóa một công thức cốt lõi Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate. |
 
 ## Required evidence
 

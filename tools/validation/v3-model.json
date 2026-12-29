@@ -1,5 +1,5 @@
 {
-  "version": "3.1.0",
+  "version": "3.1.1",
   "baseline": {
     "commit": "e9fab5b",
     "masterVersion": "2.0.1",
@@ -150,13 +150,14 @@
         "P01",
         "P15"
       ],
-      "flow": "Authoritative map registry → activeMapId → acquire bundle → mount one scene → camera/input → command. Inactive maps remain in the one simulation; presentation leases do not own gameplay.",
+      "flow": "Authoritative map registry → activeMapId → acquire bundle → mount one scene → camera/input → command. Inactive maps remain in the one simulation; presentation leases do not own gameplay. Load parcels v2 before rendering. Resolve links independently of geometry. Fit, then pan and select by a shared inverse transform.",
       "save": "Camera và path tạm không tạo giao dịch. Mất context không reset save hoặc nhân lệnh pending.",
       "ui": "Thử click, kéo nút giữa, wheel zoom, modal, textbox, resize. So Y-sort, hitbox và điểm đứng tại cầu, shop, bến.",
       "perf": "Profile culling khi zoom, DPR, bounds và khi đổi scene. Không giảm tốc di chuyển để giả khoảng cách.",
       "spec": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "codes": [
-        "F00_NEW"
+        "F00_NEW",
+        "F57_DISTRICTS"
       ],
       "checks": [
         "11.6",
@@ -212,14 +213,15 @@
         "P02"
       ],
       "flow": "Kiểm tra quyền gieo, kho và target. Plant → cycle → Harvest → storage → StockShelf → sale → wallet → receipt → NPC.",
-      "save": "Giữ cycleId, quyền gieo, kệ và remainder qua reload. Thử crash sau sale. Tách DB preview và release.",
+      "save": "Giữ cycleId, quyền gieo, kệ và remainder qua reload. Thử crash sau sale. Tách DB preview và release. Preserve permanent starter and prior paid cycles across content 3.0.0 imports.",
       "ui": "Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Dùng phím và click thật từ F00 tới sale.",
       "perf": "So 30/60/120 FPS, NPC 0/8/16 và không FX. Đo sale đầu bằng thời gian thực. Không hạ duration để bù UI.",
       "spec": "Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.",
       "codes": [
         "F00_NEW",
         "F01_EARLY_STORE",
-        "F41_SAVE_FAULTS"
+        "F41_SAVE_FAULTS",
+        "F56_SEED_BOOK"
       ],
       "checks": [
         "11.6",
@@ -243,7 +245,8 @@
         "docs/gameplay/RETAIL.md",
         "docs/gameplay/ONBOARDING.md",
         "docs/design/ANIMATION.md",
-        "docs/architecture/SAVE_SYSTEM.md"
+        "docs/architecture/SAVE_SYSTEM.md",
+        "docs/gameplay/SEED_CHESTS.md"
       ],
       "tasks": [
         "P03.01",
@@ -283,14 +286,16 @@
       "deps": [
         "P16"
       ],
-      "flow": "Family Farm 1→12 ô dùng chung; placement và adjacency theo WORLD_DESIGN; retail có footprint riêng. Quote → revalidate → commit → observable production.",
+      "flow": "Family Farm 1→12 ô dùng chung; placement và adjacency theo WORLD_DESIGN; retail có footprint riêng. Quote → revalidate → commit → observable production. OpenSeedChest debits once and commits ordered rewards before skippable presentation. Discovery uses further paid retail units.",
       "save": "Giữ identity và vụ khi dời. Thử cất đang chạy, hủy placement, reload khi shop đổi kỳ và nâng quầy đầy.",
       "ui": "Hiện giá, số dư sau mua, ô hợp lệ, nguyên nhân từ chối. Test hẹp với kho đầy và bảng stock.",
       "perf": "Profile kéo/preview12 ô Family Farm và validator 36 ô Mixed Farm; không quét từng đơn vị inventory.",
       "spec": "Dùng lợi nhuận mở Family Farm và lựa chọn giống/công trình trong 12 ô dùng chung.",
       "codes": [
         "F01_EARLY_STORE",
-        "F40_SAVE_VERSIONS"
+        "F40_SAVE_VERSIONS",
+        "F56_SEED_BOOK",
+        "F57_DISTRICTS"
       ],
       "checks": [
         "11.6",
@@ -312,7 +317,8 @@
         "docs/gameplay/RETAIL.md",
         "docs/economy/CONTENT_CATALOG.md",
         "docs/gameplay/INVENTORY.md",
-        "docs/architecture/SAVE_SYSTEM.md"
+        "docs/architecture/SAVE_SYSTEM.md",
+        "docs/gameplay/SEED_CHESTS.md"
       ],
       "tasks": [
         "P04.01",
@@ -421,7 +427,8 @@
       "spec": "Thu được bất ngờ, giữ an toàn mẫu hiếm và hiểu nguồn/quyền sở hữu của chúng.",
       "codes": [
         "F01_EARLY_STORE",
-        "F22_PROTECTED_PILES"
+        "F22_PROTECTED_PILES",
+        "F56_SEED_BOOK"
       ],
       "checks": [
         "LUCK-01",
@@ -445,7 +452,8 @@
         "docs/gameplay/COLLECTION.md",
         "docs/gameplay/EVENTS.md",
         "docs/design/GAME_FEEL.md",
-        "docs/design/ANIMATION.md"
+        "docs/design/ANIMATION.md",
+        "docs/gameplay/SEED_CHESTS.md"
       ],
       "tasks": [
         "P06.01",
@@ -484,13 +492,14 @@
         "P06"
       ],
       "flow": "Dựng chuỗi 5 ô §10/P07, chạy lại F10 ở P09. Kiểm tra reserve, pending, order tutorial. Apple → giữ 3 → start trừ 3 → 1 juice → kệ → sale. Tranh nguồn với máy thứ hai.",
-      "save": "Lưu recipe snapshot, feed, ngân sách và output chờ. Ngắt lúc kho đầy, dời máy và reload hai lần.",
+      "save": "Lưu recipe snapshot, feed, ngân sách và output chờ. Ngắt lúc kho đầy, dời máy và reload hai lần. Planter never purchases. Preserve feed reserve and budget only.",
       "ui": "Phân biệt máy thiếu input, bị chặn và tắt. Từ cảnh báo phải tới được nơi sửa. Chơi chuỗi 5 ô.",
       "perf": "Đo throughput thực và tiềm năng tách biệt. Không polling từng món, không cấp đầu vào dự phòng giả.",
       "spec": "Chuỗi nông sản–chăn nuôi–chế biến tự chạy có điểm nghẽn và cách sửa rõ ràng.",
       "codes": [
         "F01_EARLY_STORE",
-        "F22_PROTECTED_PILES"
+        "F22_PROTECTED_PILES",
+        "F56_SEED_BOOK"
       ],
       "checks": [
         "INV-01",
@@ -516,7 +525,8 @@
         "docs/architecture/COMMAND_SYSTEM.md",
         "docs/design/SCREEN_SPECIFICATIONS.md",
         "docs/gameplay/ONBOARDING.md",
-        "docs/economy/ECONOMY_FORMULAS.md"
+        "docs/economy/ECONOMY_FORMULAS.md",
+        "docs/gameplay/SEED_CHESTS.md"
       ],
       "tasks": [
         "P07.01",
@@ -566,7 +576,8 @@
       "codes": [
         "F00_NEW",
         "F04_FIRST_EXPORT",
-        "F41_SAVE_FAULTS"
+        "F41_SAVE_FAULTS",
+        "F56_SEED_BOOK"
       ],
       "checks": [
         "INV-01",
@@ -594,7 +605,8 @@
         "docs/gameplay/CUSTOMERS.md",
         "docs/gameplay/EVENTS.md",
         "docs/gameplay/ONBOARDING.md",
-        "docs/economy/FIRST_30_MINUTES.md"
+        "docs/economy/FIRST_30_MINUTES.md",
+        "docs/gameplay/SEED_CHESTS.md"
       ],
       "tasks": [
         "P08.01",
@@ -643,7 +655,8 @@
       "spec": "Mixed Farm tăng đến 36 ô chung, siêu thị T4–6 và lựa chọn đầu tư dài hạn có đánh đổi.",
       "codes": [
         "F10_MIDGAME",
-        "F21_HUGE_NUMBERS"
+        "F21_HUGE_NUMBERS",
+        "F56_SEED_BOOK"
       ],
       "checks": [
         "11.6",
@@ -675,7 +688,8 @@
         "docs/gameplay/PROGRESSION.md",
         "docs/gameplay/EXPORT.md",
         "docs/gameplay/RESEARCH.md",
-        "docs/design/SCREEN_SPECIFICATIONS.md"
+        "docs/design/SCREEN_SPECIFICATIONS.md",
+        "docs/gameplay/SEED_CHESTS.md"
       ],
       "tasks": [
         "P09.01",
@@ -726,7 +740,8 @@
         "F30_OFFLINE_CONTINUOUS",
         "F31_OFFLINE_BLOCKED",
         "F32_CALENDAR_BOUNDARY",
-        "F41_SAVE_FAULTS"
+        "F41_SAVE_FAULTS",
+        "F56_SEED_BOOK"
       ],
       "checks": [
         "OFF-01",
@@ -751,7 +766,8 @@
         "docs/architecture/SAVE_SYSTEM.md",
         "docs/testing/FIXTURES.md",
         "docs/gameplay/AUTOMATION.md",
-        "docs/design/SCREEN_SPECIFICATIONS.md"
+        "docs/design/SCREEN_SPECIFICATIONS.md",
+        "docs/gameplay/SEED_CHESTS.md"
       ],
       "tasks": [
         "P10.01",
@@ -802,7 +818,8 @@
         "F20_FULL_FARM",
         "F21_HUGE_NUMBERS",
         "F22_PROTECTED_PILES",
-        "F40_SAVE_VERSIONS"
+        "F40_SAVE_VERSIONS",
+        "F56_SEED_BOOK"
       ],
       "checks": [
         "UI-02",
@@ -839,7 +856,8 @@
         "docs/design/UI_DESIGN_SYSTEM.md",
         "docs/design/SCREEN_SPECIFICATIONS.md",
         "docs/architecture/SAVE_SYSTEM.md",
-        "docs/design/VFX.md"
+        "docs/design/VFX.md",
+        "docs/gameplay/SEED_CHESTS.md"
       ],
       "tasks": [
         "P11.01",
@@ -888,7 +906,8 @@
       "spec": "Thời tiết, sự kiện và nhiệm vụ bổ sung nhịp chơi mà không khóa tiến trình chính.",
       "codes": [
         "F20_FULL_FARM",
-        "F32_CALENDAR_BOUNDARY"
+        "F32_CALENDAR_BOUNDARY",
+        "F56_SEED_BOOK"
       ],
       "checks": [
         "OFF-09",
@@ -908,7 +927,8 @@
         "docs/gameplay/MUTATIONS.md",
         "docs/gameplay/EXPORT.md",
         "docs/architecture/SAVE_SYSTEM.md",
-        "docs/gameplay/ONBOARDING.md"
+        "docs/gameplay/ONBOARDING.md",
+        "docs/gameplay/SEED_CHESTS.md"
       ],
       "tasks": [
         "P12.01",
@@ -958,7 +978,9 @@
         "F02_RUSH_READY",
         "F03_MEGA_PENDING",
         "F10_MIDGAME",
-        "F20_FULL_FARM"
+        "F20_FULL_FARM",
+        "F56_SEED_BOOK",
+        "F57_DISTRICTS"
       ],
       "checks": [
         "11.6",
@@ -986,7 +1008,9 @@
         "docs/design/AUDIO.md",
         "docs/design/UI_DESIGN_SYSTEM.md",
         "docs/testing/VISUAL_QA.md",
-        "docs/testing/PERFORMANCE.md"
+        "docs/testing/PERFORMANCE.md",
+        "docs/gameplay/SEED_CHESTS.md",
+        "docs/design/WORLD_DESIGN.md"
       ],
       "tasks": [
         "P13.01",
@@ -1060,7 +1084,9 @@
         "F31_OFFLINE_BLOCKED",
         "F32_CALENDAR_BOUNDARY",
         "F40_SAVE_VERSIONS",
-        "F41_SAVE_FAULTS"
+        "F41_SAVE_FAULTS",
+        "F56_SEED_BOOK",
+        "F57_DISTRICTS"
       ],
       "checks": [
         "11.13",
@@ -1168,7 +1194,9 @@
         "docs/testing/TEST_STRATEGY.md",
         "docs/testing/RELEASE_CHECKLIST.md",
         "docs/architecture/SYSTEM_ARCHITECTURE.md",
-        "docs/rules/DEFINITION_OF_DONE.md"
+        "docs/rules/DEFINITION_OF_DONE.md",
+        "docs/gameplay/SEED_CHESTS.md",
+        "docs/design/WORLD_DESIGN.md"
       ],
       "tasks": [
         "P14.01",
@@ -1252,7 +1280,10 @@
       "deps": [
         "P03"
       ],
-      "codes": [],
+      "codes": [
+        "F56_SEED_BOOK",
+        "F57_DISTRICTS"
+      ],
       "tasks": [
         "P16.01",
         "P16.02",
@@ -1287,7 +1318,11 @@
         "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
-      "source": "docs/design/VISUAL_VERTICAL_SLICE.md"
+      "source": "docs/design/VISUAL_VERTICAL_SLICE.md",
+      "guides": [
+        "docs/gameplay/SEED_CHESTS.md",
+        "docs/design/WORLD_DESIGN.md"
+      ]
     },
     {
       "id": "P17",
@@ -1295,7 +1330,10 @@
       "deps": [
         "P07"
       ],
-      "codes": [],
+      "codes": [
+        "F56_SEED_BOOK",
+        "F57_DISTRICTS"
+      ],
       "tasks": [
         "P17.01",
         "P17.02",
@@ -1313,7 +1351,7 @@
       "experience": "Mở siêu thị riêng mà toàn bộ tài sản Family Farm giữ nguyên; người chơi hiểu lợi ích của map mới.",
       "intent": "Mở siêu thị riêng mà toàn bộ tài sản Family Farm giữ nguyên; người chơi hiểu lợi ích của map mới.",
       "flow": "Đọc hợp đồng docs/gameplay/BUSINESS_EXPANSION.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
-      "save": "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
+      "save": "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động. Keep original 12 eligible positions and Seed Book when opening southern and eastern branches.",
       "ui": "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
       "perf": "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
       "spec": "Mở siêu thị riêng mà toàn bộ tài sản Family Farm giữ nguyên; người chơi hiểu lợi ích của map mới.",
@@ -1330,7 +1368,11 @@
         "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
-      "source": "docs/gameplay/BUSINESS_EXPANSION.md"
+      "source": "docs/gameplay/BUSINESS_EXPANSION.md",
+      "guides": [
+        "docs/gameplay/SEED_CHESTS.md",
+        "docs/design/WORLD_DESIGN.md"
+      ]
     },
     {
       "id": "P18",
@@ -1338,7 +1380,10 @@
       "deps": [
         "P09"
       ],
-      "codes": [],
+      "codes": [
+        "F56_SEED_BOOK",
+        "F57_DISTRICTS"
+      ],
       "tasks": [
         "P18.01",
         "P18.02",
@@ -1356,7 +1401,7 @@
       "experience": "Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng tới 72 ô mà không bắt bán/tháo tài sản.",
       "intent": "Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng tới 72 ô mà không bắt bán/tháo tài sản.",
       "flow": "Đọc hợp đồng docs/architecture/MAP_MIGRATION.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
-      "save": "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
+      "save": "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động. Keep crops and unlocks. Verify six distinct paid SKUs and stable ranch grant prefixes.",
       "ui": "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
       "perf": "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
       "spec": "Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng tới 72 ô mà không bắt bán/tháo tài sản.",
@@ -1373,7 +1418,11 @@
         "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
-      "source": "docs/architecture/MAP_MIGRATION.md"
+      "source": "docs/architecture/MAP_MIGRATION.md",
+      "guides": [
+        "docs/gameplay/SEED_CHESTS.md",
+        "docs/design/WORLD_DESIGN.md"
+      ]
     },
     {
       "id": "P19",
@@ -2444,9 +2493,10 @@
       "legacyStatus": "updated",
       "mappingReason": "Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.",
       "implementation": "Định nghĩa farm_home(family/mixed/crop), market, ranch theo WORLD_DESIGN; footprint/collision/routes/camera bounds cho từng map.",
-      "acceptance": "Stage 1 chỉ có Family Farm; registry hỗ trợ 12/36/36+36 đúng stage, retail không chiếm production slot.",
+      "acceptance": "Stage 1 chỉ có Family Farm; registry hỗ trợ 12/36/36+36 đúng stage, retail không chiếm production slot. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.",
       "tests": [
-        "11.6"
+        "11.6",
+        "MAP-BEDS-01"
       ],
       "counterfactual": "Chuyển fixture sang Stage 1 khi market chưa mở → switch bị từ chối; đổi footprint ra ngoài bounds → validator bắt lỗi.",
       "designIntent": "Bảo đảm stage 1 chỉ có Family Farm; registry hỗ trợ 12/36/36+36 đúng stage, retail không chiếm production slot.",
@@ -2461,11 +2511,13 @@
         "Không làm sai phép đối chứng: Chuyển fixture sang Stage 1 khi market chưa mở → switch bị từ chối; đổi footprint ra ngoài bounds → validator bắt lỗi."
       ],
       "regression": [
-        "11.6"
+        "11.6",
+        "MAP-BEDS-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.01 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.01 và ca hồi quy.",
+        "MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -2519,15 +2571,16 @@
       ],
       "source": "docs/design/WORLD_DESIGN.md",
       "sourceKey": "8.2",
-      "legacyStatus": "retained",
-      "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Vẽ ô đã mua, ô khóa, viền liền cạnh mua được và footprint",
-      "acceptance": "Nhìn phân biệt đất xây được và nền cảnh",
+      "legacyStatus": "updated",
+      "mappingReason": "D311-A/B replaces obsolete seed or layout semantics. Retain the ID and unrelated checks.",
+      "implementation": "Show purchased, eligible, locked and scenic land with trail markers. Read parcels v2 links.",
+      "acceptance": "Distinguish a buyable footprint and its access walk at Fit and detail. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.",
       "tests": [
-        "UI-02"
+        "UI-02",
+        "MAP-BEDS-01"
       ],
-      "counterfactual": "Đổi ô sát cạnh thành chỉ chạm góc → mất viền mua được.",
-      "designIntent": "Thực hiện Vẽ ô đã mua, ô khóa, viền liền cạnh mua được và footprint để bảo vệ trải nghiệm của P02.",
+      "counterfactual": "Remove a link but keep the same coordinates. The trail and purchase option must disappear.",
+      "designIntent": "Distinguish a buyable footprint and its access walk at Fit and detail.",
       "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -2536,16 +2589,18 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Đổi ô sát cạnh thành chỉ chạm góc → mất viền mua được."
+        "Không bỏ ca đối chứng: Remove a link but keep the same coordinates. The trail and purchase option must disappear."
       ],
       "regression": [
-        "UI-02"
+        "UI-02",
+        "MAP-BEDS-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.03 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.03 và ca hồi quy.",
+        "MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
-      "requiresVisual": false,
+      "requiresVisual": true,
       "requiresIndependentReview": false
     },
     {
@@ -2600,9 +2655,10 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "Walkability grid, A*, path endpoint tương tác và hủy đường cũ",
-      "acceptance": "Không xuyên sông; đi tới cạnh mục tiêu thay vì tâm nhà",
+      "acceptance": "Không xuyên sông; đi tới cạnh mục tiêu thay vì tâm nhà Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.",
       "tests": [
-        "UI-02"
+        "UI-02",
+        "MAP-BEDS-01"
       ],
       "counterfactual": "Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu.",
       "designIntent": "Thực hiện Walkability grid, A*, path endpoint tương tác và hủy đường cũ để bảo vệ trải nghiệm của P02.",
@@ -2617,12 +2673,14 @@
         "Không bỏ ca đối chứng: Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu."
       ],
       "regression": [
-        "UI-02"
+        "UI-02",
+        "MAP-BEDS-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.05 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2639,9 +2697,10 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "PC: WASD, click đi, E, Esc, cuộn zoom; xử lý focus trong textbox",
-      "acceptance": "Gõ tên farm không điều khiển nhân vật",
+      "acceptance": "Gõ tên farm không điều khiển nhân vật Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.",
       "tests": [
-        "UI-03"
+        "UI-03",
+        "MAP-ZOOM-01"
       ],
       "counterfactual": "Gõ W/E trong textbox → player đứng yên.",
       "designIntent": "Thực hiện PC: WASD, click đi, E, Esc, cuộn zoom; xử lý focus trong textbox để bảo vệ trải nghiệm của P02.",
@@ -2656,12 +2715,14 @@
         "Không bỏ ca đối chứng: Gõ W/E trong textbox → player đứng yên."
       ],
       "regression": [
-        "UI-03"
+        "UI-03",
+        "MAP-ZOOM-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.06 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2678,9 +2739,10 @@
       "legacyStatus": "updated",
       "mappingReason": "WEB 3.1.0 · Chuyển hợp đồng input sang phân loại click, kéo và hủy chuột trên PC.",
       "implementation": "Phân biệt click trái, kéo nút giữa và wheel zoom theo §8, capture chuột và hủy khi blur/resize",
-      "acceptance": "Kéo map không mua đất hoặc thu nhầm",
+      "acceptance": "Kéo map không mua đất hoặc thu nhầm Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.",
       "tests": [
-        "UI-01"
+        "UI-01",
+        "MAP-ZOOM-01"
       ],
       "counterfactual": "Resize khi kéo hoặc mất capture → thả chuột không phát lệnh, click mới chỉ thực hiện một lần.",
       "designIntent": "Thực hiện Phân biệt click trái, kéo nút giữa và wheel zoom theo §8, capture chuột và hủy khi blur/resize để bảo vệ trải nghiệm của P02.",
@@ -2695,12 +2757,14 @@
         "Không bỏ ca đối chứng: Resize khi kéo hoặc mất capture → thả chuột không phát lệnh, click mới chỉ thực hiện một lần."
       ],
       "regression": [
-        "UI-01"
+        "UI-01",
+        "MAP-ZOOM-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.07 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2716,10 +2780,11 @@
       "sourceKey": "8.5",
       "legacyStatus": "updated",
       "mappingReason": "Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.",
-      "implementation": "Camera follow/free-pan/zoom quantization và camera snapshot theo map; screen↔world sau resize/DPR.",
-      "acceptance": "Quay lại map khôi phục camera/zoom/selection hợp lệ mà không reset simulation.",
+      "implementation": "Camera follow/free-pan/smooth pointer zoom and snapped inverse transform và camera snapshot theo map; screen↔world sau resize/DPR.",
+      "acceptance": "Quay lại map khôi phục camera/zoom/selection hợp lệ mà không reset simulation. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.",
       "tests": [
-        "UI-02"
+        "UI-02",
+        "MAP-ZOOM-01"
       ],
       "counterfactual": "Đổi map rồi resize → camera riêng được phục hồi và target world đúng; camera không phát giao dịch.",
       "designIntent": "Bảo đảm quay lại map khôi phục camera/zoom/selection hợp lệ mà không reset simulation.",
@@ -2734,12 +2799,14 @@
         "Không làm sai phép đối chứng: Đổi map rồi resize → camera riêng được phục hồi và target world đúng; camera không phát giao dịch."
       ],
       "regression": [
-        "UI-02"
+        "UI-02",
+        "MAP-ZOOM-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.08 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2757,9 +2824,10 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "Interaction target registry, highlight, prompt và kiểm tra lại khi tới nơi",
-      "acceptance": "Mục tiêu đổi/đã hết hàng trong lúc đi không giao dịch với dữ liệu cũ",
+      "acceptance": "Mục tiêu đổi/đã hết hàng trong lúc đi không giao dịch với dữ liệu cũ Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.",
       "tests": [
-        "CMD-02"
+        "CMD-02",
+        "MAP-ZOOM-01"
       ],
       "counterfactual": "Xóa mục tiêu lúc đang đi → không thực hiện lệnh tới ID cũ.",
       "designIntent": "Thực hiện Interaction target registry, highlight, prompt và kiểm tra lại khi tới nơi để bảo vệ trải nghiệm của P02.",
@@ -2774,11 +2842,13 @@
         "Không bỏ ca đối chứng: Xóa mục tiêu lúc đang đi → không thực hiện lệnh tới ID cũ."
       ],
       "regression": [
-        "CMD-02"
+        "CMD-02",
+        "MAP-ZOOM-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.09 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.09 và ca hồi quy.",
+        "MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -2880,12 +2950,13 @@
       "legacyStatus": "updated",
       "mappingReason": "Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.",
       "implementation": "Render lifecycle active/inactive, ref-count bundles, context loss/recovery, culling và memory counters.",
-      "acceptance": "Unload map dừng animation/pathfinding/audio cosmetic; simulation vẫn tiếp tục, khôi phục không NewGame.",
+      "acceptance": "Unload map dừng animation/pathfinding/audio cosmetic; simulation vẫn tiếp tục, khôi phục không NewGame. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.",
       "tests": [
         "VIEW-01",
         "SIM-MAP-03",
         "SIM-MAP-08",
-        "SIM-MAP-09"
+        "SIM-MAP-09",
+        "MAP-ZOOM-01"
       ],
       "counterfactual": "Mất context khi pan → khôi phục camera và state, không tạo farm mới.",
       "designIntent": "Bảo đảm unload map dừng animation/pathfinding/audio cosmetic; simulation vẫn tiếp tục, khôi phục không NewGame.",
@@ -2903,12 +2974,14 @@
         "VIEW-01",
         "SIM-MAP-03",
         "SIM-MAP-08",
-        "SIM-MAP-09"
+        "SIM-MAP-09",
+        "MAP-ZOOM-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.12 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2923,13 +2996,14 @@
       "legacyStatus": "updated",
       "mappingReason": "Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.",
       "implementation": "Config carrot/seed/Tier1 và validator lấy WEB_BALANCE_V3, không giữ DEFAULT_V2 như nguồn thẩm quyền. Map stable carrot, seed and store IDs to English display labels.",
-      "acceptance": "4 carrot/15s, giá cơ sở 40 và gieo lại 10 theo V3; mọi con số giữ version và kiểm được bằng ledger. No raw IDs or missing English names in the first catalog.",
+      "acceptance": "4 carrot/15s, giá cơ sở 40 và gieo lại miễn phí theo 3.1.1; mọi con số giữ version và kiểm được bằng ledger. No raw IDs or missing English names in the first catalog. Preserve the free starter and 3.0.0 imports. Replant at zero, snapshot work and keep mastery independent.",
       "tests": [
         "11.6",
-        "COPY-EN-02"
+        "COPY-EN-02",
+        "CHEST-01"
       ],
       "counterfactual": "Đặt duration bằng 0 trong fixture → validator bắt đúng carrot.",
-      "designIntent": "Bảo đảm 4 carrot/15s, giá cơ sở 40 và gieo lại 10 theo V3; mọi con số giữ version và kiểm được bằng ledger.",
+      "designIntent": "Bảo đảm 4 carrot/15s, giá cơ sở 40 và gieo lại miễn phí theo 3.1.1; mọi con số giữ version và kiểm được bằng ledger.",
       "expectedExperience": "Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -2942,12 +3016,14 @@
       ],
       "regression": [
         "11.6",
-        "COPY-EN-02"
+        "COPY-EN-02",
+        "CHEST-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.01 và ca hồi quy.",
-        "Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
+        "Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.",
+        "CHEST-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -2964,11 +3040,12 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "Field state Empty/Growing/Ready/Blocked và cycleId",
-      "acceptance": "Không đổi giống giữa vụ để nhận lãi kép",
+      "acceptance": "Không đổi giống giữa vụ để nhận lãi kép Preserve the free starter and 3.0.0 imports. Replant at zero, snapshot work and keep mastery independent.",
       "tests": [
-        "FARM-01"
+        "FARM-01",
+        "CHEST-01"
       ],
-      "counterfactual": "Yêu cầu đổi giống khi Growing rồi hủy xác nhận → giữ cycleId và snapshot. Xác nhận hủy vụ thì mất hạt, không yield/XP.",
+      "counterfactual": "Yêu cầu đổi giống khi Growing rồi hủy xác nhận → giữ cycleId và snapshot. Xác nhận hủy vụ thì mất tiến độ vụ, không yield/XP.",
       "designIntent": "Thực hiện Field state Empty/Growing/Ready/Blocked và cycleId để bảo vệ trải nghiệm của P03.",
       "expectedExperience": "Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.",
       "constraints": [
@@ -2978,14 +3055,16 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Yêu cầu đổi giống khi Growing rồi hủy xác nhận → giữ cycleId và snapshot. Xác nhận hủy vụ thì mất hạt, không yield/XP."
+        "Không bỏ ca đối chứng: Yêu cầu đổi giống khi Growing rồi hủy xác nhận → giữ cycleId và snapshot. Xác nhận hủy vụ thì mất tiến độ vụ, không yield/XP."
       ],
       "regression": [
-        "FARM-01"
+        "FARM-01",
+        "CHEST-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.02 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.02 và ca hồi quy.",
+        "CHEST-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -2999,15 +3078,16 @@
       ],
       "source": "docs/gameplay/FARMING.md",
       "sourceKey": "6.1",
-      "legacyStatus": "retained",
-      "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Plant kiểm tra hạt/quyền gieo, tiêu đúng một lần; first sow miễn phí một lần",
-      "acceptance": "Spam gieo không tiêu hai lần hoặc tạo hai vụ",
+      "legacyStatus": "updated",
+      "mappingReason": "D311-A/B replaces obsolete seed or layout semantics. Retain the ID and unrelated checks.",
+      "implementation": "Plant with permanent eligible seed rights, snapshot seed level independently of mastery.",
+      "acceptance": "Replant at zero, never debit, never create two cycles. Preserve the free starter and 3.0.0 imports. Replant at zero, snapshot work and keep mastery independent.",
       "tests": [
-        "CMD-01"
+        "CMD-01",
+        "CHEST-01"
       ],
-      "counterfactual": "Gieo hai lần ở cùng ô → không có hai quyền gieo đầu.",
-      "designIntent": "Thực hiện Plant kiểm tra hạt/quyền gieo, tiêu đúng một lần; first sow miễn phí một lần để bảo vệ trải nghiệm của P03.",
+      "counterfactual": "Spam Plant, replay after reload and try an unavailable type. No second cycle, charge or unlock.",
+      "designIntent": "Replant at zero, never debit, never create two cycles.",
       "expectedExperience": "Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -3016,14 +3096,16 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Gieo hai lần ở cùng ô → không có hai quyền gieo đầu."
+        "Không bỏ ca đối chứng: Spam Plant, replay after reload and try an unavailable type. No second cycle, charge or unlock."
       ],
       "regression": [
-        "CMD-01"
+        "CMD-01",
+        "CHEST-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.03 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.03 và ca hồi quy.",
+        "CHEST-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -3236,10 +3318,11 @@
       "legacyStatus": "updated",
       "mappingReason": "Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.",
       "implementation": "Lần bán đầu, lifetime stats và mục tiêu mua plot 2; mục tiêu kinh doanh dựa trên action/event. Write English first-sale instructions.",
-      "acceptance": "Plot mới có giá theo V3; không giữ plot 3 như lần mua đất đầu. English prompts track the real sale receipt.",
+      "acceptance": "Plot mới có giá theo V3; không giữ plot 3 như lần mua đất đầu. English prompts track the real sale receipt. Preserve the free starter and 3.0.0 imports. Replant at zero, snapshot work and keep mastery independent.",
       "tests": [
         "WEB-02",
-        "COPY-EN-02"
+        "COPY-EN-02",
+        "CHEST-01"
       ],
       "counterfactual": "Chờ lâu mà chưa bán → mục tiêu sale chưa hoàn thành.",
       "designIntent": "Bảo đảm plot mới có giá theo V3; không giữ plot 3 như lần mua đất đầu.",
@@ -3255,19 +3338,21 @@
       ],
       "regression": [
         "WEB-02",
-        "COPY-EN-02"
+        "COPY-EN-02",
+        "CHEST-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.09 và ca hồi quy.",
-        "Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
+        "Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.",
+        "CHEST-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
     },
     {
       "id": "P03.10",
-      "module": "Recovery command",
+      "module": "Starter recovery selector",
       "phase": "P03",
       "deps": [
         "P03.05",
@@ -3275,15 +3360,16 @@
       ],
       "source": "docs/gameplay/ONBOARDING.md",
       "sourceKey": "8.21",
-      "legacyStatus": "retained",
-      "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Rescue sow theo điều kiện không còn đường kiếm tiền; không cấp hạt nếu còn hàng/cây",
-      "acceptance": "Không farm quà bằng giấu hàng trên kệ hoặc hủy mẻ",
+      "legacyStatus": "updated",
+      "mappingReason": "D311-A/B replaces obsolete seed or layout semantics. Retain the ID and unrelated checks.",
+      "implementation": "Replace insolvency grants with permanent starter recovery, unblock pending stock and guide free planting.",
+      "acceptance": "Empty wallets can restart without farming rewards or bypassing storage. Preserve the free starter and 3.0.0 imports. Replant at zero, snapshot work and keep mastery independent.",
       "tests": [
-        "WEB-02"
+        "WEB-02",
+        "CHEST-01"
       ],
-      "counterfactual": "Giữ món cuối trên kệ → không nhận rescue, sau đó thử tình huống thực sự cạn nguồn.",
-      "designIntent": "Thực hiện Rescue sow theo điều kiện không còn đường kiếm tiền; không cấp hạt nếu còn hàng/cây để bảo vệ trải nghiệm của P03.",
+      "counterfactual": "Hide stock, cancel and reload at zero. Never award a second chest. Pending output still blocks Plant.",
+      "designIntent": "Empty wallets can restart without farming rewards or bypassing storage.",
       "expectedExperience": "Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -3292,14 +3378,16 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Giữ món cuối trên kệ → không nhận rescue, sau đó thử tình huống thực sự cạn nguồn."
+        "Không bỏ ca đối chứng: Hide stock, cancel and reload at zero. Never award a second chest. Pending output still blocks Plant."
       ],
       "regression": [
-        "WEB-02"
+        "WEB-02",
+        "CHEST-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.10 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.10 và ca hồi quy.",
+        "CHEST-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -3358,12 +3446,13 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "Reload ở từng bước và kiểm tra state tiền/kho/kệ/dấu quà",
-      "acceptance": "Không nhân hàng còn trên kệ, không nhận sow đầu lần nữa",
+      "acceptance": "Không nhân hàng còn trên kệ, không mở lại starter chest Preserve the free starter and 3.0.0 imports. Replant at zero, snapshot work and keep mastery independent.",
       "tests": [
         "WEB-02",
-        "SAVE-03"
+        "SAVE-03",
+        "CHEST-01"
       ],
-      "counterfactual": "Reload từng bước khi còn 3 món trên kệ → không tái cấp lượt gieo hoặc trả lại món đã bán.",
+      "counterfactual": "Reload từng bước khi còn 3 món trên kệ → không cấp lại rương hoặc trả lại món đã bán.",
       "designIntent": "Thực hiện Reload ở từng bước và kiểm tra state tiền/kho/kệ/dấu quà để bảo vệ trải nghiệm của P03.",
       "expectedExperience": "Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.",
       "constraints": [
@@ -3373,15 +3462,17 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Reload từng bước khi còn 3 món trên kệ → không tái cấp lượt gieo hoặc trả lại món đã bán."
+        "Không bỏ ca đối chứng: Reload từng bước khi còn 3 món trên kệ → không cấp lại rương hoặc trả lại món đã bán."
       ],
       "regression": [
         "WEB-02",
-        "SAVE-03"
+        "SAVE-03",
+        "CHEST-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.12 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.12 và ca hồi quy.",
+        "CHEST-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -3443,12 +3534,13 @@
       "legacyStatus": "updated",
       "mappingReason": "Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.",
       "implementation": "Bảng giá plot 2–12 Family Farm theo thứ tự mua; Stage 2 unlock trần 36 chung và Stage 3 hai vùng 36 chuyên biệt.",
-      "acceptance": "Adjacency 4 cạnh, giá không phụ thuộc tọa độ; chưa mở stage không mua vượt capacity.",
+      "acceptance": "Explicit plot links, giá không phụ thuộc tọa độ; chưa mở stage không mua vượt capacity. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.",
       "tests": [
-        "11.6"
+        "11.6",
+        "MAP-BEDS-01"
       ],
       "counterfactual": "Ở Stage 1 mua plot 13 → từ chối; ở Stage 2 mua cùng ordinal ở tọa độ hợp lệ khác → cùng giá.",
-      "designIntent": "Bảo đảm adjacency 4 cạnh, giá không phụ thuộc tọa độ; chưa mở stage không mua vượt capacity.",
+      "designIntent": "Bảo đảm adjacency theo graph, giá không phụ thuộc tọa độ; chưa mở stage không mua vượt capacity.",
       "expectedExperience": "Dùng lợi nhuận mở Family Farm và lựa chọn giống/công trình trong 12 ô dùng chung.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -3460,12 +3552,14 @@
         "Không làm sai phép đối chứng: Ở Stage 1 mua plot 13 → từ chối; ở Stage 2 mua cùng ordinal ở tọa độ hợp lệ khác → cùng giá."
       ],
       "regression": [
-        "11.6"
+        "11.6",
+        "MAP-BEDS-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.01 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -3482,9 +3576,10 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "Preview ô/giá/số dư, command mua atomic",
-      "acceptance": "Double-click chỉ mua một lần, không âm tiền",
+      "acceptance": "Double-click chỉ mua một lần, không âm tiền Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.",
       "tests": [
-        "CMD-02"
+        "CMD-02",
+        "MAP-BEDS-01"
       ],
       "counterfactual": "Giảm ví sau preview và double-click → không mua theo ví cũ.",
       "designIntent": "Thực hiện Preview ô/giá/số dư, command mua atomic để bảo vệ trải nghiệm của P04.",
@@ -3499,12 +3594,14 @@
         "Không bỏ ca đối chứng: Giảm ví sau preview và double-click → không mua theo ví cũ."
       ],
       "regression": [
-        "CMD-02"
+        "CMD-02",
+        "MAP-BEDS-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.02 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -3636,9 +3733,10 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "Thêm dữ liệu apple/wheat và cây lâu năm với yield/cost chính xác; wheat chỉ mở chơi sau `tut.restaurant` ở P07",
-      "acceptance": "Apple ra lại quả; thay cây có xác nhận mất cây đang trồng; wheat không mở sớm sai điều kiện",
+      "acceptance": "Apple ra lại quả; thay cây có xác nhận mất cây đang trồng; wheat không mở sớm sai điều kiện Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate.",
       "tests": [
-        "FARM-01"
+        "FARM-01",
+        "CHEST-03"
       ],
       "counterfactual": "Chưa có tut.restaurant → wheat chưa mở, apple tái vụ không clone cây.",
       "designIntent": "Thực hiện Thêm dữ liệu apple/wheat và cây lâu năm với yield/cost chính xác; wheat chỉ mở chơi sau `tut.restaurant` ở P07 để bảo vệ trải nghiệm của P04.",
@@ -3653,34 +3751,39 @@
         "Không bỏ ca đối chứng: Chưa có tut.restaurant → wheat chưa mở, apple tái vụ không clone cây."
       ],
       "regression": [
-        "FARM-01"
+        "FARM-01",
+        "CHEST-03"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.06 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.06 và ca hồi quy.",
+        "CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
     },
     {
       "id": "P04.07",
-      "module": "`src/sim/shops/`, SeedShopPanel",
+      "module": "SeedChestsPanel and supply counter",
       "phase": "P04",
       "deps": [
         "P04.06"
       ],
-      "source": "docs/economy/CONTENT_CATALOG.md",
+      "source": "docs/gameplay/SEED_CHESTS.md",
       "sourceKey": "5.4",
-      "legacyStatus": "retained",
-      "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Seed Shop: 3 nhóm luôn bán/stock theo kỳ/chưa mở; epoch 5 phút",
-      "acceptance": "Reload không đổi stock/kỳ hoặc phục hồi lượt mua",
+      "legacyStatus": "updated",
+      "mappingReason": "D311-A/B replaces obsolete seed or layout semantics. Retain the ID and unrelated checks.",
+      "implementation": "Implement OpenSeedChest 1/10, discovery, ordered results, rare reveal, Skip, accessibility and a supply-only 300 s rotation.",
+      "acceptance": "Exact odds and prices, durable debit, ten rolls, saved cursor and automatic level jumps before reveal. No direct seed sale. Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults. Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate. Inspect rare reveal and ordered result text. Skip, mute, turn on reduced motion and compare receipt identity.",
       "tests": [
         "CMD-02",
-        "11.6"
+        "11.6",
+        "CHEST-02",
+        "CHEST-03",
+        "CHEST-04"
       ],
-      "counterfactual": "Để panel mở xuyên kỳ, thử Max khi còn 1 gói rồi reload → từ chối offer cũ, không hồi stock hoặc tự bù giá chuẩn. Kiểm hai Legendary khi P09 mở.",
-      "designIntent": "Thực hiện Seed Shop: 3 nhóm luôn bán/stock theo kỳ/chưa mở; epoch 5 phút để bảo vệ trải nghiệm của P04.",
+      "counterfactual": "Race two tabs, reload after commit before reveal, retry and skip twice. Recover exactly one order. Reject stale supply quotes and prevent quota refill across rollback.",
+      "designIntent": "Exact odds and prices, durable debit, ten rolls, saved cursor and automatic level jumps before reveal. No direct seed sale.",
       "expectedExperience": "Dùng lợi nhuận mở Family Farm và lựa chọn giống/công trình trong 12 ô dùng chung.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -3689,16 +3792,22 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Để panel mở xuyên kỳ, thử Max khi còn 1 gói rồi reload → từ chối offer cũ, không hồi stock hoặc tự bù giá chuẩn. Kiểm hai Legendary khi P09 mở."
+        "Không bỏ ca đối chứng: Race two tabs, reload after commit before reveal, retry and skip twice. Recover exactly one order. Reject stale supply quotes and prevent quota refill across rollback."
       ],
       "regression": [
         "CMD-02",
-        "11.6"
+        "11.6",
+        "CHEST-02",
+        "CHEST-03",
+        "CHEST-04"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.07 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "CHEST-02 — record actual state and observed results for implemented scope. Keep later integration open.",
+        "CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open.",
+        "CHEST-04 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -3868,9 +3977,11 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "Save migration nếu schema mở rộng, fixture từ P03",
-      "acceptance": "Save cũ giữ đúng hàng/quầy/đất",
+      "acceptance": "Save cũ giữ đúng hàng/quầy/đất Preserve the free starter and 3.0.0 imports. Replant at zero, snapshot work and keep mastery independent. Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults.",
       "tests": [
-        "SAVE-06"
+        "SAVE-06",
+        "CHEST-01",
+        "CHEST-02"
       ],
       "counterfactual": "Mở lại fixture P03 với kệ dở → giữ ownership, tier và đất.",
       "designIntent": "Thực hiện Save migration nếu schema mở rộng, fixture từ P03 để bảo vệ trải nghiệm của P04.",
@@ -3885,11 +3996,15 @@
         "Không bỏ ca đối chứng: Mở lại fixture P03 với kệ dở → giữ ownership, tier và đất."
       ],
       "regression": [
-        "SAVE-06"
+        "SAVE-06",
+        "CHEST-01",
+        "CHEST-02"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.12 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.12 và ca hồi quy.",
+        "CHEST-01 — record actual state and observed results for implemented scope. Keep later integration open.",
+        "CHEST-02 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -4523,13 +4638,14 @@
       "sourceKey": "6.2",
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Extra 25% min 1, DoubleMoney gắn mẫu một lần, Lucky/SecretSeed riêng seed inventory",
-      "acceptance": "Chia lô không làm tăng bonus; bonus không áp export",
+      "implementation": "Extra 25% min 1, DoubleMoney gắn mẫu một lần, Lucky/Secret Seed update permanent copies by cycle ID",
+      "acceptance": "Chia lô không làm tăng bonus; bonus không áp export Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate.",
       "tests": [
-        "FARM-02"
+        "FARM-02",
+        "CHEST-03"
       ],
       "counterfactual": "Tách lô rồi nhập lại → không nhân bonus hay sinh hạt mới.",
-      "designIntent": "Thực hiện Extra 25% min 1, DoubleMoney gắn mẫu một lần, Lucky/SecretSeed riêng seed inventory để bảo vệ trải nghiệm của P06.",
+      "designIntent": "Thực hiện Extra 25% min 1, DoubleMoney gắn mẫu một lần, Lucky/Secret Seed update permanent copies by cycle ID để bảo vệ trải nghiệm của P06.",
       "expectedExperience": "Thu được bất ngờ, giữ an toàn mẫu hiếm và hiểu nguồn/quyền sở hữu của chúng.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -4541,11 +4657,13 @@
         "Không bỏ ca đối chứng: Tách lô rồi nhập lại → không nhân bonus hay sinh hạt mới."
       ],
       "regression": [
-        "FARM-02"
+        "FARM-02",
+        "CHEST-03"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P06.05 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P06.05 và ca hồi quy.",
+        "CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -4712,14 +4830,15 @@
       "sourceKey": "6.8",
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Gift apple lần đầu và fallback Seed Shop cùng grantId",
-      "acceptance": "Nhận trên xe rồi shop không nhận lại",
+      "implementation": "Apple chest + three apples and counter fallback cùng grantId",
+      "acceptance": "Nhận trên xe rồi shop không nhận lại Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate.",
       "tests": [
         "CMD-01",
-        "11.8"
+        "11.8",
+        "CHEST-03"
       ],
       "counterfactual": "Nhận táo tại shop rồi thử lại trên xe → chung grant, không phát lần hai.",
-      "designIntent": "Thực hiện Gift apple lần đầu và fallback Seed Shop cùng grantId để bảo vệ trải nghiệm của P06.",
+      "designIntent": "Thực hiện Apple chest + three apples and counter fallback cùng grantId để bảo vệ trải nghiệm của P06.",
       "expectedExperience": "Thu được bất ngờ, giữ an toàn mẫu hiếm và hiểu nguồn/quyền sở hữu của chúng.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -4732,11 +4851,13 @@
       ],
       "regression": [
         "CMD-01",
-        "11.8"
+        "11.8",
+        "CHEST-03"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P06.10 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P06.10 và ca hồi quy.",
+        "CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -5100,15 +5221,16 @@
       ],
       "source": "docs/gameplay/AUTOMATION.md",
       "sourceKey": "5.9",
-      "legacyStatus": "retained",
-      "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "AutoPlanter: lựa giống, seed inventory, auto-buy opt-in, coin reserve/budget",
-      "acceptance": "Không trồng giống khác hoặc vượt ngân sách ngầm",
+      "legacyStatus": "updated",
+      "mappingReason": "D311-A/B replaces obsolete seed or layout semantics. Retain the ID and unrelated checks.",
+      "implementation": "Auto Planter uses the selected eligible permanent right and the same Plant snapshot.",
+      "acceptance": "Replant at zero without any purchase or implicit crop substitution. Keep feed budget separate. Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate.",
       "tests": [
-        "OFF-05"
+        "OFF-05",
+        "CHEST-03"
       ],
-      "counterfactual": "Thiếu hạt và còn tiền đúng bằng reserve → không mua hoặc đổi giống ngầm.",
-      "designIntent": "Thực hiện AutoPlanter: lựa giống, seed inventory, auto-buy opt-in, coin reserve/budget để bảo vệ trải nghiệm của P07.",
+      "counterfactual": "Lock selected type or fill output. No fallback, spending, chest roll or progress. Unlock and retry.",
+      "designIntent": "Replant at zero without any purchase or implicit crop substitution. Keep feed budget separate.",
       "expectedExperience": "Chuỗi nông sản–chăn nuôi–chế biến tự chạy có điểm nghẽn và cách sửa rõ ràng.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -5117,14 +5239,16 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Thiếu hạt và còn tiền đúng bằng reserve → không mua hoặc đổi giống ngầm."
+        "Không bỏ ca đối chứng: Lock selected type or fill output. No fallback, spending, chest roll or progress. Unlock and retry."
       ],
       "regression": [
-        "OFF-05"
+        "OFF-05",
+        "CHEST-03"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P07.08 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P07.08 và ca hồi quy.",
+        "CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -5341,9 +5465,10 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "Juice tutorial 3 apple, reserve/grant 1 lần, fallback trồng lại",
-      "acceptance": "Bán nguyên liệu rồi reload không nhận vô hạn",
+      "acceptance": "Bán nguyên liệu rồi reload không nhận vô hạn Reconcile retail-only variety after duplicates against the current stage. No grant counts as a paid SKU.",
       "tests": [
-        "11.8"
+        "11.8",
+        "CHEST-05"
       ],
       "counterfactual": "Bán táo trước hướng dẫn rồi reload → còn đường trồng lại, không nhận grant lặp.",
       "designIntent": "Thực hiện Juice tutorial 3 apple, reserve/grant 1 lần, fallback trồng lại để bảo vệ trải nghiệm của P07.",
@@ -5358,11 +5483,13 @@
         "Không bỏ ca đối chứng: Bán táo trước hướng dẫn rồi reload → còn đường trồng lại, không nhận grant lặp."
       ],
       "regression": [
-        "11.8"
+        "11.8",
+        "CHEST-05"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P07.14 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P07.14 và ca hồi quy.",
+        "CHEST-05 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -5805,9 +5932,10 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "ETA đọc supply graph sau chia; không báo thời gian hữu hạn khi rate 0",
-      "acceptance": "Hiện cần trồng/mở máy/mua hạt thay “0 phút”",
+      "acceptance": "Hiện cần trồng/mở máy/mở quyền trồng thay “0 phút” Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate.",
       "tests": [
-        "EXP-06"
+        "EXP-06",
+        "CHEST-03"
       ],
       "counterfactual": "Tắt nguồn SKU cuối → không còn ETA hữu hạn, có lý do.",
       "designIntent": "Thực hiện ETA đọc supply graph sau chia; không báo thời gian hữu hạn khi rate 0 để bảo vệ trải nghiệm của P08.",
@@ -5822,11 +5950,13 @@
         "Không bỏ ca đối chứng: Tắt nguồn SKU cuối → không còn ETA hữu hạn, có lý do."
       ],
       "regression": [
-        "EXP-06"
+        "EXP-06",
+        "CHEST-03"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P08.10 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P08.10 và ca hồi quy.",
+        "CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -6074,15 +6204,16 @@
       "deps": [],
       "source": "docs/economy/CONTENT_CATALOG.md",
       "sourceKey": "5.3",
-      "legacyStatus": "retained",
-      "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Đưa 15 giống đầu vào shop, unlock, Collection và bộ hình; hoàn thiện 6 size và 6 mutation đầu",
-      "acceptance": "Mỗi giống có nguồn, đầu ra, công dụng và sprite hợp lệ",
+      "legacyStatus": "updated",
+      "mappingReason": "D311-A/B replaces obsolete seed or layout semantics. Retain the ID and unrelated checks.",
+      "implementation": "Đưa 15 giống đầu vào chest pool, unlock, Collection và bộ hình; hoàn thiện 6 size và 6 mutation đầu",
+      "acceptance": "Mỗi giống có nguồn, đầu ra, công dụng và sprite hợp lệ Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate.",
       "tests": [
-        "11.6"
+        "11.6",
+        "CHEST-03"
       ],
-      "counterfactual": "Gỡ nguồn mở của một giống → validator báo đích không thể tới dù sprite đủ. Khi cả hai Legendary có ưu đãi, mua thanh long rồi reload → thanh long còn 0, khế sao còn 1. Xem §5.4.",
-      "designIntent": "Thực hiện Đưa 15 giống đầu vào shop, unlock, Collection và bộ hình; hoàn thiện 6 size và 6 mutation đầu để bảo vệ trải nghiệm của P09.",
+      "counterfactual": "Remove a discovery path and require failure even with every sprite present. Exercise both distinct Legendary weight intervals and replay.",
+      "designIntent": "Mỗi giống có nguồn, đầu ra, công dụng và sprite hợp lệ",
       "expectedExperience": "Mixed Farm tăng đến 36 ô chung, siêu thị T4–6 và lựa chọn đầu tư dài hạn có đánh đổi.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -6091,14 +6222,16 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Gỡ nguồn mở của một giống → validator báo đích không thể tới dù sprite đủ. Khi cả hai Legendary có ưu đãi, mua thanh long rồi reload → thanh long còn 0, khế sao còn 1. Xem §5.4."
+        "Không bỏ ca đối chứng: Remove a discovery path and require failure even with every sprite present. Exercise both distinct Legendary weight intervals and replay."
       ],
       "regression": [
-        "11.6"
+        "11.6",
+        "CHEST-03"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P09.01 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P09.01 và ca hồi quy.",
+        "CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -7083,13 +7216,14 @@
       "sourceKey": "4.13",
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Báo cáo trước/sau: tiền ròng, chi phí hạt/thức ăn, sản lượng, RP, chuyến và thời gian bị chặn",
-      "acceptance": "Tổng khớp state; nút đóng chỉ đánh dấu đã xem",
+      "implementation": "Báo cáo trước/sau: tiền ròng, chi phí rương/thức ăn, sản lượng, RP, chuyến và thời gian bị chặn",
+      "acceptance": "Tổng khớp state; nút đóng chỉ đánh dấu đã xem Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults.",
       "tests": [
-        "OFF-07"
+        "OFF-07",
+        "CHEST-02"
       ],
       "counterfactual": "Thêm chi phí feed trong khoảng vắng → báo net khớp ví, không nhầm gross.",
-      "designIntent": "Thực hiện Báo cáo trước/sau: tiền ròng, chi phí hạt/thức ăn, sản lượng, RP, chuyến và thời gian bị chặn để bảo vệ trải nghiệm của P10.",
+      "designIntent": "Thực hiện Báo cáo trước/sau: tiền ròng, chi phí rương/thức ăn, sản lượng, RP, chuyến và thời gian bị chặn để bảo vệ trải nghiệm của P10.",
       "expectedExperience": "Toàn doanh nghiệp tiếp tục mô phỏng khi vắng, báo cáo khớp tài sản thật và không giới hạn ngày.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -7101,11 +7235,13 @@
         "Không bỏ ca đối chứng: Thêm chi phí feed trong khoảng vắng → báo net khớp ví, không nhầm gross."
       ],
       "regression": [
-        "OFF-07"
+        "OFF-07",
+        "CHEST-02"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P10.11 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P10.11 và ca hồi quy.",
+        "CHEST-02 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -7407,14 +7543,15 @@
       "source": "docs/economy/CONTENT_CATALOG.md",
       "sourceKey": "5.3",
       "legacyStatus": "updated",
-      "mappingReason": "Retain implementation/content scope; make component evidence explicit and assign real late-tier/route campaign integration to P11.02 and the P11 gate to avoid a semantic dependency loop.",
+      "mappingReason": "D311-A/B replaces obsolete seed or layout semantics. Retain the ID and unrelated checks.",
       "implementation": "Thêm Sunflower King và Galaxy Fruit để đủ 17 giống",
-      "acceptance": "Có đường mở không bắt buộc trúng RNG hiếm Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress.",
+      "acceptance": "Có đường mở không bắt buộc trúng RNG hiếm Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress. Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate.",
       "tests": [
-        "11.6"
+        "11.6",
+        "CHEST-03"
       ],
-      "counterfactual": "Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn. So thêm hạn mức §5.4 cho cả 17 giống, từng giống Legendary, Mythic, Secret được chọn có 1 gói.",
-      "designIntent": "Thực hiện Thêm Sunflower King và Galaxy Fruit để đủ 17 giống để bảo vệ trải nghiệm của P11.",
+      "counterfactual": "Withhold all random first copies. Verify guaranteed discovery for each of 17 types after its gate, including both final crops. Reject a missing rarity weight.",
+      "designIntent": "Có đường mở không bắt buộc trúng RNG hiếm Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress.",
       "expectedExperience": "Ba map có đủ 72 ô sản xuất, 7 loài, 17 cây, 9 tier và 10 tuyến với progression vô hạn.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -7424,15 +7561,17 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn. So thêm hạn mức §5.4 cho cả 17 giống, từng giống Legendary, Mythic, Secret được chọn có 1 gói."
+        "Không bỏ ca đối chứng: Withhold all random first copies. Verify guaranteed discovery for each of 17 types after its gate, including both final crops. Reject a missing rarity weight."
       ],
       "regression": [
-        "11.6"
+        "11.6",
+        "CHEST-03"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P11.03 và ca hồi quy.",
-        "Label each result as component fixture, locked-preview UI or actual campaign sequence; link deferred campaign integration to P11.02/P11 and final P14.02/P14.03."
+        "Label each result as component fixture, locked-preview UI or actual campaign sequence; link deferred campaign integration to P11.02/P11 and final P14.02/P14.03.",
+        "CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -8404,13 +8543,14 @@
       "sourceKey": "8.21",
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Có đường nhận quà tutorial tại shop khi lỡ xe; hạt cốt lõi luôn có nguồn",
-      "acceptance": "Nghỉ 7 ngày không khóa một công thức cốt lõi",
+      "implementation": "Có đường nhận quà tutorial tại shop khi lỡ xe; event chests and deterministic crop discovery share the seed book",
+      "acceptance": "Nghỉ 7 ngày không khóa một công thức cốt lõi Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate.",
       "tests": [
-        "11.8"
+        "11.8",
+        "CHEST-03"
       ],
-      "counterfactual": "Vắng 7 ngày, bỏ qua xe → nhận táo ở shop đúng một lần, còn nguồn hạt cơ bản.",
-      "designIntent": "Thực hiện Có đường nhận quà tutorial tại shop khi lỡ xe; hạt cốt lõi luôn có nguồn để bảo vệ trải nghiệm của P12.",
+      "counterfactual": "Vắng 7 ngày, bỏ qua xe → nhận táo ở shop đúng một lần, giữ quyền trồng.",
+      "designIntent": "Thực hiện Có đường nhận quà tutorial tại shop khi lỡ xe; event chests and deterministic crop discovery share the seed book để bảo vệ trải nghiệm của P12.",
       "expectedExperience": "Thời tiết, sự kiện và nhiệm vụ bổ sung nhịp chơi mà không khóa tiến trình chính.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -8419,15 +8559,17 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Vắng 7 ngày, bỏ qua xe → nhận táo ở shop đúng một lần, còn nguồn hạt cơ bản."
+        "Không bỏ ca đối chứng: Vắng 7 ngày, bỏ qua xe → nhận táo ở shop đúng một lần, giữ quyền trồng."
       ],
       "regression": [
-        "11.8"
+        "11.8",
+        "CHEST-03"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P12.13 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8519,9 +8661,10 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "17 giống có đủ giai đoạn và lớp size/mutation; tối đa 49 cây minh họa mỗi ruộng gần",
-      "acceptance": "Nhận biết cây chín, đang lớn và hiếm mà không cần mở panel",
+      "acceptance": "Nhận biết cây chín, đang lớn và hiếm mà không cần mở panel Inspect rare reveal and ordered result text. Skip, mute, turn on reduced motion and compare receipt identity.",
       "tests": [
-        "LUCK-02"
+        "LUCK-02",
+        "CHEST-04"
       ],
       "counterfactual": "Đổi sản lượng và preset cùng cây hiếm → giữ dấu chín, tối đa 49 cây minh họa mỗi ruộng gần.",
       "designIntent": "Thực hiện 17 giống có đủ giai đoạn và lớp size/mutation; tối đa 49 cây minh họa mỗi ruộng gần để bảo vệ trải nghiệm của P13.",
@@ -8536,11 +8679,13 @@
         "Không bỏ ca đối chứng: Đổi sản lượng và preset cùng cây hiếm → giữ dấu chín, tối đa 49 cây minh họa mỗi ruộng gần."
       ],
       "regression": [
-        "LUCK-02"
+        "LUCK-02",
+        "CHEST-04"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.03 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.03 và ca hồi quy.",
+        "CHEST-04 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -8784,12 +8929,13 @@
       "legacyStatus": "updated",
       "mappingReason": "WEB 3.1.0 · Giữ responsive và thay nghiệm thu bằng resize cửa sổ desktop và bàn phím.",
       "implementation": "Giữ panel responsive, nút chính 44 CSS px, menu và focus khi resize cửa sổ desktop qua 1280 px. Inspect each management panel during live desktop resize.",
-      "acceptance": "Tại 1024×768, 1366×768 và 1920×1080, menu tiếng Anh đọc rõ, CTA và lỗi truy cập được bằng chuột và bàn phím. Visible actions, scrolling and focus survive resize.",
+      "acceptance": "Tại 1024×768, 1366×768 và 1920×1080, menu tiếng Anh đọc rõ, CTA và lỗi truy cập được bằng chuột và bàn phím. Visible actions, scrolling and focus survive resize. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.",
       "tests": [
         "UI-05",
         "UI-06",
         "VIS-V3-12",
-        "VIS-V3-13"
+        "VIS-V3-13",
+        "MAP-ZOOM-01"
       ],
       "counterfactual": "Resize khi đang gõ ở panel dài → còn CTA, giữ focus, cuộn không zoom world.",
       "designIntent": "Thực hiện Giữ panel responsive, nút chính 44 CSS px, menu và focus khi resize cửa sổ desktop qua 1280 px để bảo vệ trải nghiệm của P13.",
@@ -8807,13 +8953,15 @@
         "UI-05",
         "UI-06",
         "VIS-V3-12",
-        "VIS-V3-13"
+        "VIS-V3-13",
+        "MAP-ZOOM-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.10 và ca hồi quy.",
         "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
-        "Record VIS-V3-12, VIS-V3-13 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
+        "Record VIS-V3-12, VIS-V3-13 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.",
+        "MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8830,14 +8978,15 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "Keyboard focus, Esc/Back, giảm chuyển động, mute, format số và text overflow. Audit all English copy including dialog, catalog labels, errors and accessible names.",
-      "acceptance": "Hoàn thành vòng chơi cốt lõi không cần âm thanh hoặc chỉ phân biệt màu. No missing, mixed or clipped game text in either browser locale.",
+      "acceptance": "Hoàn thành vòng chơi cốt lõi không cần âm thanh hoặc chỉ phân biệt màu. No missing, mixed or clipped game text in either browser locale. Inspect rare reveal and ordered result text. Skip, mute, turn on reduced motion and compare receipt identity.",
       "tests": [
         "UI-03",
         "UI-04",
         "UI-07",
         "COPY-EN-01",
         "COPY-EN-02",
-        "VIS-V3-15"
+        "VIS-V3-15",
+        "CHEST-04"
       ],
       "counterfactual": "Dùng phím và tắt tiếng/chuyển động → vẫn hoàn thành loop, focus trở về. Remove an English label in an isolated fixture. Coverage must fail even if the UI falls back silently.",
       "designIntent": "Thực hiện Keyboard focus, Esc/Back, giảm chuyển động, mute, format số và text overflow để bảo vệ trải nghiệm của P13.",
@@ -8857,13 +9006,15 @@
         "UI-07",
         "COPY-EN-01",
         "COPY-EN-02",
-        "VIS-V3-15"
+        "VIS-V3-15",
+        "CHEST-04"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.11 và ca hồi quy.",
         "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
-        "Record COPY-EN-01, COPY-EN-02, VIS-V3-15 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
+        "Record COPY-EN-01, COPY-EN-02, VIS-V3-15 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.",
+        "CHEST-04 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8881,9 +9032,10 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "Gộp feedback thường, ưu tiên kỷ lục, bảo vệ lựa chọn chờ khỏi toast che",
-      "acceptance": "Rush, harvest và VIP đồng thời không làm tràn màn hình",
+      "acceptance": "Rush, harvest và VIP đồng thời không làm tràn màn hình Inspect rare reveal and ordered result text. Skip, mute, turn on reduced motion and compare receipt identity.",
       "tests": [
-        "UI-07"
+        "UI-07",
+        "CHEST-04"
       ],
       "counterfactual": "Cho Rush, record và VIP trùng lúc → không mất hoặc che lựa chọn.",
       "designIntent": "Thực hiện Gộp feedback thường, ưu tiên kỷ lục, bảo vệ lựa chọn chờ khỏi toast che để bảo vệ trải nghiệm của P13.",
@@ -8898,11 +9050,13 @@
         "Không bỏ ca đối chứng: Cho Rush, record và VIP trùng lúc → không mất hoặc che lựa chọn."
       ],
       "regression": [
-        "UI-07"
+        "UI-07",
+        "CHEST-04"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.12 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.12 và ca hồi quy.",
+        "CHEST-04 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -9080,9 +9234,11 @@
       "legacyStatus": "updated",
       "mappingReason": "Retain the V2 ID while separating first-30 goals from the later V3 business expansions and post-expansion Export/Research milestones.",
       "implementation": "Measure first-30 goals, Grand Opening at 45–90 active minutes, Great Ranch at 8–16 mixed-play hours, and later/endless investment outcomes under several strategies; compare the declared model with observed gameplay.",
-      "acceptance": "Cashflow, throughput, ROI, opportunity cost and ETA explain each result. Report assumptions, blockers and deviations without retuning expected values simply to claim the target is met. Include a complete Family Farm → Growing Business → Agricultural Empire sequence and later-tier/route progression using legitimate commands; separate real UI/campaign evidence from model or fixture-only results.",
+      "acceptance": "Cashflow, throughput, ROI, opportunity cost and ETA explain each result. Report assumptions, blockers and deviations without retuning expected values simply to claim the target is met. Include a complete Family Farm → Growing Business → Agricultural Empire sequence and later-tier/route progression using legitimate commands; separate real UI/campaign evidence from model or fixture-only results. Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults. Reconcile retail-only variety after duplicates against the current stage. No grant counts as a paid SKU.",
       "tests": [
-        "11.7"
+        "11.7",
+        "CHEST-02",
+        "CHEST-05"
       ],
       "counterfactual": "Change investment priority at the same seed and input budget: compare each stage gate, cashflow and ETA, and identify whether the result came from a model, automated UI or a human session.",
       "designIntent": "Make V3 stage timing and investment tradeoffs testable while keeping model evidence distinct from actual player experience.",
@@ -9097,11 +9253,15 @@
         "Do not omit the counterfactual: Change investment priority at the same seed and input budget: compare each stage gate, cashflow and ETA, and identify whether the result came from a model, automated UI or a human session."
       ],
       "regression": [
-        "11.7"
+        "11.7",
+        "CHEST-02",
+        "CHEST-05"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P14.03 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P14.03 và ca hồi quy.",
+        "CHEST-02 — record actual state and observed results for implemented scope. Keep later integration open.",
+        "CHEST-05 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -9156,12 +9316,14 @@
       "legacyStatus": "updated",
       "mappingReason": "WEB 3.1.0 · Kiểm engine và cấu hình desktop PC với giao diện tiếng Anh.",
       "implementation": "Kiểm tra Chromium/Firefox/WebKit và các PC thật có sẵn. Repeat the English flows under en-US and vi-VN browser preferences on desktop.",
-      "acceptance": "Môi trường chưa đo được ghi rõ. No locale-dependent copy, save, formatting or input regression.",
+      "acceptance": "Môi trường chưa đo được ghi rõ. No locale-dependent copy, save, formatting or input regression. Inspect rare reveal and ordered result text. Skip, mute, turn on reduced motion and compare receipt identity. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.",
       "tests": [
         "WEB-02",
         "UI-01",
         "COPY-EN-01",
-        "COPY-EN-02"
+        "COPY-EN-02",
+        "CHEST-04",
+        "MAP-ZOOM-01"
       ],
       "counterfactual": "Cùng save và viewport trên ba engine → ghi sai khác, ghi rõ PC thật và cấu hình.",
       "designIntent": "Thực hiện Kiểm tra Chromium/Firefox/WebKit và các PC thật có sẵn để bảo vệ trải nghiệm của P14.",
@@ -9179,12 +9341,16 @@
         "WEB-02",
         "UI-01",
         "COPY-EN-01",
-        "COPY-EN-02"
+        "COPY-EN-02",
+        "CHEST-04",
+        "MAP-ZOOM-01"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P14.05 và ca hồi quy.",
-        "Record COPY-EN-01, COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
+        "Record COPY-EN-01, COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.",
+        "CHEST-04 — record actual state and observed results for implemented scope. Keep later integration open.",
+        "MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -10078,7 +10244,7 @@
       "module": "`src/content/slices/familySlice.ts` · `tests/fixtures/`",
       "deps": [],
       "implementation": "Create a small Family Farm slice using real map and entity state, with a reproducible legal fixture.",
-      "acceptance": "The slice contains shop, field, river, bridge, nature and production building; fixture assumptions are documented separately from fresh-save playtesting.",
+      "acceptance": "The slice contains shop, field, river, bridge, nature and production building; fixture assumptions are documented separately from fresh-save playtesting. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.",
       "source": "docs/design/VISUAL_VERTICAL_SLICE.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -10095,17 +10261,20 @@
       ],
       "tests": [
         "VIS-V3-01",
-        "SIM-01"
+        "SIM-01",
+        "MAP-BEDS-01"
       ],
       "counterfactual": "Disable rendering: the same authoritative entities still exist, rather than disappearing with a backdrop image.",
       "regression": [
         "VIS-V3-01",
-        "SIM-01"
+        "SIM-01",
+        "MAP-BEDS-01"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.01.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
+        "MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10200,7 +10369,7 @@
         "P16.02"
       ],
       "implementation": "Produce and connect one complete carrot visual lifecycle: empty, planted, growing, ready and harvested.",
-      "acceptance": "Ready and empty states are readable in a resized desktop window; cycle ID, yield and save state remain correct.",
+      "acceptance": "Ready and empty states are readable in a resized desktop window; cycle ID, yield and save state remain correct. Preserve the free starter and 3.0.0 imports. Replant at zero, snapshot work and keep mastery independent.",
       "source": "docs/design/ASSET_MANIFEST.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -10217,17 +10386,20 @@
       ],
       "tests": [
         "FARM-01",
-        "VIS-V3-01"
+        "VIS-V3-01",
+        "CHEST-01"
       ],
       "counterfactual": "Disable harvest effects and harvest the same cycle: the result is still exactly 4 carrots.",
       "regression": [
         "FARM-01",
-        "VIS-V3-01"
+        "VIS-V3-01",
+        "CHEST-01"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.04.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
+        "CHEST-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10240,7 +10412,7 @@
         "P16.01"
       ],
       "implementation": "Finish the slice terrain, dirt path, riverbank, bridge, trees, flowers and occlusion on the 16-pixel grid.",
-      "acceptance": "Bridge navigation, collision and visual bounds agree; camera movement reveals no tile seams.",
+      "acceptance": "Bridge navigation, collision and visual bounds agree; camera movement reveals no tile seams. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.",
       "source": "docs/design/WORLD_DESIGN.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -10257,17 +10429,20 @@
       ],
       "tests": [
         "UI-02",
-        "VIS-V3-16"
+        "VIS-V3-16",
+        "MAP-BEDS-01"
       ],
       "counterfactual": "Block the bridge in a test fixture and target the opposite bank: navigation must not cross water.",
       "regression": [
         "UI-02",
-        "VIS-V3-16"
+        "VIS-V3-16",
+        "MAP-BEDS-01"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.05.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
+        "MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10323,7 +10498,7 @@
         "P16.06"
       ],
       "implementation": "Connect the HUD and one interaction panel to selectors and commands, including loading, error, disabled, desktop resizing, mouse and keyboard behavior. Walk the first loop in English, including focus and errors.",
-      "acceptance": "A player completes the loop through real UI; modal focus and camera input do not interfere. The English UI stays readable through desktop resizing.",
+      "acceptance": "A player completes the loop through real UI; modal focus and camera input do not interfere. The English UI stays readable through desktop resizing. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.",
       "source": "docs/design/SCREEN_SPECIFICATIONS.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -10344,7 +10519,8 @@
         "UI-05",
         "VIS-V3-15",
         "COPY-EN-01",
-        "COPY-EN-02"
+        "COPY-EN-02",
+        "MAP-ZOOM-01"
       ],
       "counterfactual": "Reduce the wallet to one less than a quote: both UI and command handler reject the purchase consistently.",
       "regression": [
@@ -10353,13 +10529,15 @@
         "UI-05",
         "VIS-V3-15",
         "COPY-EN-01",
-        "COPY-EN-02"
+        "COPY-EN-02",
+        "MAP-ZOOM-01"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.07.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
         "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
-        "Record COPY-EN-01, COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
+        "Record COPY-EN-01, COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.",
+        "MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10585,7 +10763,7 @@
       "module": "`src/sim/business/expansionEligibility.ts` · `ExpansionPanel`",
       "deps": [],
       "implementation": "Evaluate Grand Opening requirements and cost from V3 data, showing progress, diversity, land and retail conditions.",
-      "acceptance": "Every unmet requirement has a reason; alternative legal farm layouts can qualify without filler purchases.",
+      "acceptance": "Every unmet requirement has a reason; alternative legal farm layouts can qualify without filler purchases. Reconcile retail-only variety after duplicates against the current stage. No grant counts as a paid SKU.",
       "source": "docs/gameplay/BUSINESS_EXPANSION.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -10602,17 +10780,20 @@
       ],
       "tests": [
         "MIG-03",
-        "MIG-04"
+        "MIG-04",
+        "CHEST-05"
       ],
       "counterfactual": "Wait beyond 90 minutes without meeting requirements: expansion stays locked. Meet all conditions earlier: a quote becomes available.",
       "regression": [
         "MIG-03",
-        "MIG-04"
+        "MIG-04",
+        "CHEST-05"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.01.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
+        "CHEST-05 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10665,7 +10846,7 @@
         "P17.02"
       ],
       "implementation": "Commit expansion through the one-writer CAS transaction covering backup, fee, stage, entities, inventory indexes and receipt.",
-      "acceptance": "The transaction commits once or preserves the complete previous state; repeated command IDs never charge twice.",
+      "acceptance": "The transaction commits once or preserves the complete previous state; repeated command IDs never charge twice. Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults.",
       "source": "docs/architecture/MAP_MIGRATION.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -10683,17 +10864,20 @@
       "tests": [
         "MIG-01",
         "MIG-05",
-        "MIG-06"
+        "MIG-06",
+        "CHEST-02"
       ],
       "counterfactual": "Double-click and reload at each injected boundary: recovery is a valid before-state or after-state with conserved assets.",
       "regression": [
         "MIG-01",
         "MIG-05",
-        "MIG-06"
+        "MIG-06",
+        "CHEST-02"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.03.",
-        "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/."
+        "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
+        "CHEST-02 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -10706,7 +10890,7 @@
         "P17.03"
       ],
       "implementation": "Apply the documented movement of retail, employees and machines to market while farm_home changes from family to mixed.",
-      "acceptance": "Stable entity/production IDs, stock and remaining work survive; home ownership stays and the previous retail area is freed.",
+      "acceptance": "Stable entity/production IDs, stock and remaining work survive; home ownership stays and the previous retail area is freed. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.",
       "source": "docs/architecture/MAP_MIGRATION.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -10724,17 +10908,20 @@
       "tests": [
         "MIG-10",
         "MIG-11",
-        "MIG-12"
+        "MIG-12",
+        "MAP-BEDS-01"
       ],
       "counterfactual": "Move a machine after its 3 apples were consumed while juice is pending: it remains one batch with no reset or reminted output.",
       "regression": [
         "MIG-10",
         "MIG-11",
-        "MIG-12"
+        "MIG-12",
+        "MAP-BEDS-01"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.04.",
-        "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/."
+        "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
+        "MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -10791,7 +10978,7 @@
         "P17.04"
       ],
       "implementation": "Implement stage-aware map tabs, one-click shortcuts, keyboard navigation and per-map camera, zoom and selection.",
-      "acceptance": "Only one scene is active; the page does not reload and inactive farming and retail continue. Warm switching targets 200–400 ms.",
+      "acceptance": "Only one scene is active; the page does not reload and inactive farming and retail continue. Warm switching targets 200–400 ms. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.",
       "source": "docs/architecture/MULTI_MAP_ARCHITECTURE.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -10810,19 +10997,22 @@
         "MAP-01",
         "MAP-07",
         "MAP-08",
-        "SIM-MAP-01"
+        "SIM-MAP-01",
+        "MAP-ZOOM-01"
       ],
       "counterfactual": "Switch 100 times on the same timeline: authoritative state matches a fixed-view run and counters/listeners stabilize.",
       "regression": [
         "MAP-01",
         "MAP-07",
         "MAP-08",
-        "SIM-MAP-01"
+        "SIM-MAP-01",
+        "MAP-ZOOM-01"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.06.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
+        "MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11094,7 +11284,7 @@
       "module": "`src/sim/business/expansionEligibility.ts` · `ExpansionPanel`",
       "deps": [],
       "implementation": "Evaluate Great Ranch requirements/cost and show the before/after business plan.",
-      "acceptance": "Crop-specialist and animal-heavy layouts have a viable path using the same V3 milestones and costs.",
+      "acceptance": "Crop-specialist and animal-heavy layouts have a viable path using the same V3 milestones and costs. Reconcile retail-only variety after duplicates against the current stage. No grant counts as a paid SKU.",
       "source": "docs/gameplay/BUSINESS_EXPANSION.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -11112,18 +11302,21 @@
       "tests": [
         "MIG-02",
         "MIG-03",
-        "MIG-04"
+        "MIG-04",
+        "CHEST-05"
       ],
       "counterfactual": "Use two legal layouts with equivalent qualifications: both may expand. Waiting alone never grants the stage.",
       "regression": [
         "MIG-02",
         "MIG-03",
-        "MIG-04"
+        "MIG-04",
+        "CHEST-05"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.01.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
+        "CHEST-05 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11136,7 +11329,7 @@
         "P18.01"
       ],
       "implementation": "Deterministically place all existing pens in ranch and grant max(6, occupiedPenCells), capped at 36, while preserving home ownership.",
-      "acceptance": "An all 36-pen farm receives enough owned ranch cells; zero pens receive 6. Existing home plots remain owned and become available for crops.",
+      "acceptance": "An all 36-pen farm receives enough owned ranch cells; zero pens receive 6. Existing home plots remain owned and become available for crops. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.",
       "source": "docs/architecture/MAP_MIGRATION.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -11153,17 +11346,20 @@
       ],
       "tests": [
         "MIG-15",
-        "MIG-16"
+        "MIG-16",
+        "MAP-BEDS-01"
       ],
       "counterfactual": "Compare zero, one and 36 occupied pen-cell fixtures: grants and freed home plots follow the same rule.",
       "regression": [
         "MIG-16",
         "MIG-17",
-        "MIG-15"
+        "MIG-15",
+        "MAP-BEDS-01"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.02.",
-        "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/."
+        "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
+        "MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -11176,7 +11372,7 @@
         "P18.02"
       ],
       "implementation": "Atomically change Stage 2 to Stage 3, home kind to crop and animal locations to ranch while preserving production IDs, feed, levels, reservations and receipts.",
-      "acceptance": "Every asset, progress remainder, pending output, contract and setting remains present exactly once.",
+      "acceptance": "Every asset, progress remainder, pending output, contract and setting remains present exactly once. Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults.",
       "source": "docs/architecture/MAP_MIGRATION.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -11196,7 +11392,8 @@
         "MIG-11",
         "MIG-12",
         "MIG-15",
-        "MIG-18"
+        "MIG-18",
+        "CHEST-02"
       ],
       "counterfactual": "Split during animal cycles and machine batches: each source ID has one outcome and recovery produces a valid complete state.",
       "regression": [
@@ -11204,11 +11401,13 @@
         "MIG-11",
         "MIG-12",
         "MIG-15",
-        "MIG-18"
+        "MIG-18",
+        "CHEST-02"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.03.",
-        "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/."
+        "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
+        "CHEST-02 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -11304,7 +11503,7 @@
         "P18.04"
       ],
       "implementation": "Build the ranch layout with 36 slots, accessible pens, feeding/collection points, pond, shop, silos and decoration zones.",
-      "acceptance": "Every pen remains interactable within bounds; the resized desktop scene stays readable at overview zoom.",
+      "acceptance": "Every pen remains interactable within bounds; the resized desktop scene stays readable at overview zoom. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.",
       "source": "docs/design/WORLD_DESIGN.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -11321,17 +11520,20 @@
       ],
       "tests": [
         "VIS-V3-07",
-        "UI-02"
+        "UI-02",
+        "MAP-BEDS-01"
       ],
       "counterfactual": "Fill all 36 pen slots and inspect each entity: none becomes unreachable or leaves legal bounds.",
       "regression": [
         "VIS-V3-07",
-        "UI-02"
+        "UI-02",
+        "MAP-BEDS-01"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.06.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
+        "MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11432,7 +11634,7 @@
         "P18.08"
       ],
       "implementation": "Extend overview, switching, camera state, selection and notifications to all three maps and relocated stable entities.",
-      "acceptance": "Switching during harvest, sales, processing, Rush or mutation does not lose commands or valid selection.",
+      "acceptance": "Switching during harvest, sales, processing, Rush or mutation does not lose commands or valid selection. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.",
       "source": "docs/architecture/MULTI_MAP_ARCHITECTURE.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -11452,7 +11654,8 @@
         "MAP-03",
         "MAP-04",
         "MAP-05",
-        "MAP-06"
+        "MAP-06",
+        "MAP-ZOOM-01"
       ],
       "counterfactual": "Follow a pre-migration notification about a home pen after commit: it opens that same entity in ranch.",
       "regression": [
@@ -11460,12 +11663,14 @@
         "MAP-03",
         "MAP-04",
         "MAP-05",
-        "MAP-06"
+        "MAP-06",
+        "MAP-ZOOM-01"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.09.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
+        "MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -13353,6 +13558,82 @@
       ],
       "acceptance": "COPY-EN-01/02 verify English UI, accessible names, tutorial, item and crop labels, dialogue, errors and recovery. Use en-US regardless of browser preferences and preserve Unicode names.",
       "status": "SPECIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "V3-30",
+      "title": "Permanent seed book, earned chests and deterministic variety",
+      "documents": [
+        "MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md",
+        "MY_FARM_MARKET_GDD.md",
+        "docs/gameplay/SEED_CHESTS.md",
+        "docs/testing/V3_TEST_CASES.md"
+      ],
+      "tasks": [
+        "P03.01",
+        "P03.02",
+        "P03.03",
+        "P03.09",
+        "P03.10",
+        "P03.12",
+        "P04.06",
+        "P04.07",
+        "P04.12",
+        "P06.05",
+        "P06.10",
+        "P07.08",
+        "P07.14",
+        "P08.10",
+        "P09.01",
+        "P10.11",
+        "P11.03",
+        "P12.13",
+        "P13.03",
+        "P13.11",
+        "P13.12",
+        "P14.03",
+        "P14.05",
+        "P16.04",
+        "P17.01",
+        "P17.03",
+        "P18.01",
+        "P18.03"
+      ],
+      "acceptance": "Preserve the free starter and 3.0.0 imports. Replant at zero, snapshot work and keep mastery independent. Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults. Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate. Inspect rare reveal and ordered result text. Skip, mute, turn on reduced motion and compare receipt identity. Reconcile retail-only variety after duplicates against the current stage. No grant counts as a paid SKU.",
+      "status": "SPECIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "V3-31",
+      "title": "Authored open districts, stable unlock paths and desktop zoom",
+      "documents": [
+        "MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md",
+        "MY_FARM_MARKET_GDD.md",
+        "docs/design/WORLD_DESIGN.md",
+        "docs/testing/V3_TEST_CASES.md"
+      ],
+      "tasks": [
+        "P02.01",
+        "P02.03",
+        "P02.05",
+        "P02.06",
+        "P02.07",
+        "P02.08",
+        "P02.09",
+        "P02.12",
+        "P04.01",
+        "P04.02",
+        "P13.10",
+        "P14.05",
+        "P16.01",
+        "P16.05",
+        "P16.07",
+        "P17.04",
+        "P17.06",
+        "P18.02",
+        "P18.06",
+        "P18.09"
+      ],
+      "acceptance": "Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.",
+      "status": "SPECIFIED_NOT_RUNTIME_VERIFIED"
     }
   ],
   "v3TestIds": [
@@ -13425,7 +13706,14 @@
     "PERF-V3-10",
     "PERF-V3-11",
     "COPY-EN-01",
-    "COPY-EN-02"
+    "COPY-EN-02",
+    "CHEST-01",
+    "CHEST-02",
+    "CHEST-03",
+    "CHEST-04",
+    "CHEST-05",
+    "MAP-BEDS-01",
+    "MAP-ZOOM-01"
   ],
   "v3FixtureIds": [
     "F50_STAGE1_READY",
@@ -13433,7 +13721,9 @@
     "F52_STAGE2_ALL_ANIMALS",
     "F53_STAGE3_EMPIRE",
     "F54_MIGRATION_FAULTS",
-    "F55_MAP_SWITCH_RACE"
+    "F55_MAP_SWITCH_RACE",
+    "F56_SEED_BOOK",
+    "F57_DISTRICTS"
   ],
   "webScope": {
     "platform": "desktop-pc-browser",

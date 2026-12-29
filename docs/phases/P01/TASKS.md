@@ -35,7 +35,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.01:** Đổi ví thành 10²⁴+1 → codec giữ đúng chữ số cuối sau trừ 1.
 
-**Regression tests:** [NUM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2810)
+**Regression tests:** [NUM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2798)
 
 **Evidence requirements**
 
@@ -77,7 +77,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.02:** Khởi tạo rồi reload → đúng 1 plot owned, 1 quyền gieo, 0 tiền; không hiện market/ranch.
 
-**Regression tests:** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958)
+**Regression tests:** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2946)
 
 **Evidence requirements**
 
@@ -119,7 +119,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.03:** Chia đôi đoạn tại deadline → không lặp event đúng biên.
 
-**Regression tests:** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2806)
+**Regression tests:** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2794)
 
 **Evidence requirements**
 
@@ -161,7 +161,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.04:** Tăng 100 particle → cursor RNG gameplay không đổi.
 
-**Regression tests:** [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805)
+**Regression tests:** [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2793)
 
 **Evidence requirements**
 
@@ -203,7 +203,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.05:** Gửi lại cùng commandId rồi hai lệnh khác cùng revision → không tiêu hai lần.
 
-**Regression tests:** [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2808) · [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2809)
+**Regression tests:** [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2796) · [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2797)
 
 **Evidence requirements**
 
@@ -245,7 +245,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.06:** Đổi hàng từ free sang reserved → available giảm, tổng sở hữu và tiền giữ.
 
-**Regression tests:** [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813)
+**Regression tests:** [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2801)
 
 **Evidence requirements**
 
@@ -287,7 +287,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.07:** Abort sau write trước complete → reload không thấy nửa giao dịch.
 
-**Regression tests:** [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2885)
+**Regression tests:** [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2873)
 
 **Evidence requirements**
 
@@ -329,7 +329,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.08:** Cắt nguồn sau lệnh critical trước mốc 10 s → current hoặc backup nguyên vẹn.
 
-**Regression tests:** [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2885)
+**Regression tests:** [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2873)
 
 **Evidence requirements**
 
@@ -371,7 +371,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.09:** Đánh thức writer cũ sau đổi epoch → CAS cũ bị từ chối.
 
-**Regression tests:** [SAVE-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2883) · [SAVE-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2884)
+**Regression tests:** [SAVE-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2871) · [SAVE-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2872)
 
 **Evidence requirements**
 
@@ -413,7 +413,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.10:** Nhập schema tương lai sau preview → main và backup giữ nguyên.
 
-**Regression tests:** [SAVE-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2886) · [SAVE-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2887) · [WEB-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2959)
+**Regression tests:** [SAVE-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2874) · [SAVE-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2875) · [WEB-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2947)
 
 **Evidence requirements**
 
@@ -456,7 +456,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.11:** Làm hỏng cả hai bản → cho xuất bản lỗi, không tự NewGame.
 
-**Regression tests:** [SAVE-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2889)
+**Regression tests:** [SAVE-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2877)
 
 **Evidence requirements**
 
@@ -498,7 +498,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.12:** Rút quota lúc lưu → không báo Saved, vẫn có hành động phục hồi.
 
-**Regression tests:** [SAVE-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2890)
+**Regression tests:** [SAVE-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2878)
 
 **Evidence requirements**
 
@@ -541,7 +541,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.13:** Replay lại seed với bước đồng hồ khác → state và RNG khớp.
 
-**Regression tests:** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2806) · [SAVE-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2891)
+**Regression tests:** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2794) · [SAVE-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2879)
 
 **Evidence requirements**
 
@@ -583,7 +583,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P01.14:** Mở title từ tab chỉ đọc → không có đường ghi đè save.
 
-**Regression tests:** [WEB-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2959) · [WEB-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2960)
+**Regression tests:** [WEB-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2947) · [WEB-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2948)
 
 **Evidence requirements**
 

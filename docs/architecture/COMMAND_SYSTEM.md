@@ -7,7 +7,7 @@ Dùng cho P01.05, mọi nút hoặc automation thay đổi kinh tế và mọi s
 - `query` trả DTO chỉ đọc, `revision` đã commit và `viewSequence` của dữ liệu đang hiển thị. `subscribe` trả hàm hủy đăng ký. Đóng panel phải bỏ listener. Tooltip, mở lại panel và dự báo không được tiêu RNG, claim quà hay đổi tỷ lệ. ETA có thể là `known`, `blocked` hoặc `insufficient_history`.
 - `dispatch` nhận `commandId`, `expectedRevision` dạng chuỗi thập phân, `type`, target và quote khi cần, payload theo union. Parse ngay tại biên. UI gửi số lượng và ID cần thiết. Clock do adapter cấp, engine tra giá, reward và unlock. Retry cùng ý định dùng lại ID. Khi đã đổi lựa chọn và xác nhận lại thì đó là ý định mới.
 - Host xử lý nối tiếp. Tự động hóa dùng cùng kiểm tra và luật của lệnh tương ứng. Giữ ưu tiên của thao tác tự động trong [scheduler](SIMULATION.md), tránh đẩy toàn bộ tác vụ tự động sang ưu tiên lệnh tay hoặc buộc ghi IndexedDB cho từng món.
-- Nếu loại thao tác chưa có payload chi tiết như `BuySeed`, `BuyTruckOffer`, `FeedAnimal`, `SetReservePolicy`, `ChooseVIPOffer` hay `DepositOrder`, khai báo union, quyền, lỗi và fixture trước khi nối nút. Xem [chuyển chủ động từ hàng free](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.7). Không mở API sửa state tổng quát.
+- Nếu loại thao tác chưa có payload chi tiết như `BuyTruckOffer`, `FeedAnimal`, `SetReservePolicy`, `ChooseVIPOffer` hay `DepositOrder`, khai báo union, quyền, lỗi và fixture trước khi nối nút. Xem [chuyển chủ động từ hàng free](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.7). Không mở API sửa state tổng quát.
 
 ## Một lần dispatch hợp lệ
 
@@ -38,7 +38,7 @@ Các handler nhận entity/plot/bay IDs đầy đủ; không dùng activeMapId n
 |---|---|---|
 | Query `PreviewExpansion` | expansionId | quoteId, revision tại lúc đọc, layoutRevision, balanceVersion, gate, fee, placement và benefit diff; không giữ tiền/đổi state |
 | `ExpandBusiness` | commandId, expansionId, quoteId, expectedRevision, expectedLayoutRevision, expectedBalanceVersion | Advance/revalidate, deterministic draft, CAS commit kèm backup/marker/report; chi tiết ở MAP_MIGRATION |
-| `PurchasePlot` | plotId có map namespace | Đúng stage, eligible, chưaowned, adjacency theo map, giá theo region/owned count |
+| `PurchasePlot` | plotId có map namespace | Đúng stage, eligible, chưaowned, adjacency theo graph parcels v2, giá theo region/owned count |
 | `PlaceBuilding` / `PlaceStoredBuilding` | entity/type và destination plot hoặc service bay | Crop/pen theo map kind; machine/warehouse/store đúng service bay; ID và capacity hợp lệ |
 | `MoveBuilding` | entityId, destination | Cùng map/kind cho move thường; cross-map relocation chỉ qua explicit expansion plan, không đường bỏ gate |
 | View intent `switchTo` | mapId, optional focusTarget | Query map đã mở; thay scene/settings; không dispatch economic transaction |
@@ -48,3 +48,7 @@ Bổ sung `MAP_NOT_UNLOCKED`, `INVALID_MAP_KIND`, `MIGRATION_CAPACITY` bên cạ
 Trước khi gửi confirm, UI đọc revision tổng mới nhất và đặt vào `expectedRevision`; không giữ revision cũ của lần mở preview làm điều kiện phải khớp tuyệt đối. Quote ràng buộc expansion, stage, layout/ownership, balance version, fee và placement đã xem qua `quoteId`, `expectedLayoutRevision`, `expectedBalanceVersion`. Một retail sale bình thường có thể tăng revision/ví/revenue nhưng không làm quote hết hiệu lực. Host vẫn revalidate gate và số dư sau `advanceTo`; nếu chỉ revision tổng đổi vì thu nhập thì dùng state mới, không bắt người chơi xác nhận cùng preview mãi. Layout hoặc giá/version đổi cần quote mới và xác nhận lại. CAS của persistence so với `baseCommittedRevision` mới nhất của host và writer epoch, không dùng revision preview thay cho CAS.
 
 Một receipt expansion chỉ phát `BusinessExpanded` sau complete. Grand Opening chỉ ghi entitlement bền vững `grant.grand_opening_rush` cùng operationId; không tạo `Announced`/`Running`, start/end time hay lịch tự chạy trong expansion transaction. Khi có hàng bán hợp lệ trong kệ/kho và không có Rush đang Announced/Running, UI đề nghị dùng entitlement; một command Rush riêng revalidate rồi tiêu entitlement và tạo lịch 30 giây warning/60 giây Running atomic. Thiếu hàng hoặc có Rush xung đột giữ entitlement để dùng sau; đổi map, reload, skip hay replay celebration không tự dùng/cấp lại. Tutorial Rush giữ entitlement riêng. Notification của pending command resolve location của entity tại lúc hiển thị; đổi scene không hủy kết quả đã commit. Ca MIG-01..18 và LOG-01..04 là đối chứng bổ sung.
+
+## OpenSeedChest · P04.07
+
+Follow [operation, recovery and reveal ordering](../gameplay/SEED_CHESTS.md). A ten-open command has one debit and ten linked roll records. Reject retired direct purchases and attempts to spend through Plant or Planter. Deduplicate beyond the general receipt ring.

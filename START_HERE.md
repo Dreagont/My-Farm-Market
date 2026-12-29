@@ -1,6 +1,6 @@
-# Bắt đầu My Farm Market V3.1.0
+# Bắt đầu My Farm Market V3.1.1
 
-**WEB V3.1.0 sau P01** áp dụng [hợp đồng giao diện](docs/design/UI_DESIGN_SYSTEM.md#english) cho mọi task còn lại. Game chỉ dùng tiếng Anh (en-US), kể cả hướng dẫn, nhãn cây/vật phẩm, hội thoại, trợ năng và lỗi. Chỉ hỗ trợ trình duyệt desktop PC, bàn phím và chuột. Kiểm resize, menu, focus, save và hiệu năng desktop. Tài liệu có thể dùng tiếng Việt. P00/P01 đã DEPLOYED, 26/268 tại mốc sửa kế hoạch. P15.01 đủ điều kiện trước P02, luôn kiểm lại status khi tiếp tục.
+**WEB V3.1.1 sau P15** áp dụng [hợp đồng giao diện](docs/design/UI_DESIGN_SYSTEM.md#english) cho mọi task còn lại. Game chỉ dùng tiếng Anh (en-US), kể cả hướng dẫn, nhãn cây/vật phẩm, hội thoại, trợ năng và lỗi. Chỉ hỗ trợ trình duyệt desktop PC, bàn phím và chuột. Kiểm resize, menu, focus, save và hiệu năng desktop. Tài liệu có thể dùng tiếng Việt. P00/P01/P15 deployed at the amendment baseline, 38/268. Recheck status. Read [3.1.1 decisions](docs/decisions.md#scope-311), [Seed Chests](docs/gameplay/SEED_CHESTS.md) and [World Design](docs/design/WORLD_DESIGN.md) before P02.
 
 Mở đúng checkout của repo trong Codex và dùng nguyên [MASTER_EXECUTION_PROMPT.md](MASTER_EXECUTION_PROMPT.md) để giao quá trình triển khai toàn game. Khi phiên bị ngắt, dùng [RESUME_PROMPT.md](RESUME_PROMPT.md). File trong repo không tự chạy agent hoặc tự tiếp tục một phiên đã hết quota.
 
@@ -15,7 +15,7 @@ Công cụ dùng Node.js có ESM và `node:test`, không cần npm package cho p
 ```sh
 node tools/validation/run.mjs check
 node tools/validation/run.mjs status
-node tools/validation/run.mjs context P15.01
+node tools/validation/run.mjs context P02.01
 ```
 
 Thay ID bằng task hiện tại do status trả về. Nếu output là phase gate, đọc phần đóng cổng còn thiếu. Đọc [AGENTS.md](AGENTS.md), [Document Index](docs/DOCUMENT_INDEX.md), [Phase Index](docs/phases/PHASE_INDEX.md) và [progress](docs/progress.md). [CLI README](tools/validation/README.md) giải thích source, sync và evidence.

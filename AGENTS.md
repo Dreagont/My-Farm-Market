@@ -1,6 +1,6 @@
-# My Farm Market · Điều phối triển khai V3.1.0
+# My Farm Market · Điều phối triển khai V3.1.1
 
-**WEB V3.1.0 sau P01** áp dụng [hợp đồng giao diện](docs/design/UI_DESIGN_SYSTEM.md#english) cho mọi task còn lại. Game chỉ dùng tiếng Anh (en-US), kể cả hướng dẫn, nhãn cây/vật phẩm, hội thoại, trợ năng và lỗi. Chỉ hỗ trợ trình duyệt desktop PC, bàn phím và chuột. Kiểm resize, menu, focus, save và hiệu năng desktop. Tài liệu có thể dùng tiếng Việt. P00/P01 đã DEPLOYED, 26/268 tại mốc sửa kế hoạch. P15.01 đủ điều kiện trước P02, luôn kiểm lại status khi tiếp tục.
+**WEB V3.1.1 sau P15** áp dụng [hợp đồng giao diện](docs/design/UI_DESIGN_SYSTEM.md#english) cho mọi task còn lại. Game chỉ dùng tiếng Anh (en-US), kể cả hướng dẫn, nhãn cây/vật phẩm, hội thoại, trợ năng và lỗi. Chỉ hỗ trợ trình duyệt desktop PC, bàn phím và chuột. Kiểm resize, menu, focus, save và hiệu năng desktop. Tài liệu có thể dùng tiếng Việt. P00/P01/P15 deployed at the amendment baseline, 38/268. Recheck status. Read [3.1.1 decisions](docs/decisions.md#scope-311), [Seed Chests](docs/gameplay/SEED_CHESTS.md) and [World Design](docs/design/WORLD_DESIGN.md) before P02.
 
 Dự án là game web 2D single-player hoàn chỉnh: một ô ruộng và sạp rau → Family Farm 12 ô → Mixed Farm 36 ô + supermarket → Crop Farm 36 ô + Animal Farm 36 ô + Mega Market. Có chín tier, mười tuyến và progression vô hạn, không rebirth. [GDD](MY_FARM_MARKET_GDD.md) giải thích sản phẩm; [Master Plan](MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md) và các hợp đồng chuyên trách quy định cách triển khai.
 
@@ -10,7 +10,7 @@ Dự án là game web 2D single-player hoàn chỉnh: một ô ruộng và sạp
 
 Giữ TypeScript strict, Vite, PixiJS v8, HTML/CSS, IndexedDB và GitHub Pages; không backend bắt buộc. Có một wallet, inventory và clock cho mọi map. Chỉ active map render, mọi map vẫn được simulation xử lý. Tiền/hàng/XP/quota dùng số nguyên chính xác. Không cộng tiền từ view, reroll khi reload, dùng đồ khóa, tăng quota đã nhận, cắt ngày offline hoặc tự đổi giá/xác suất để đạt test. Xem [Hard Constraints](docs/rules/HARD_CONSTRAINTS.md).
 
-**V3.1.0 chỉ sửa kế hoạch và validator tài liệu. Giữ pipeline CI/Pages tự động, không đổi runtime, cấu hình hay triển khai thủ công.** Khi nhận một lệnh triển khai toàn game sau đó, làm theo phạm vi của lệnh mới và các gate. Quyền commit/push không tự có nghĩa đã được deploy. Không force push hoặc xóa lịch sử.
+**V3.1.1 updates the plan, validators and starter preview only. Keep CI/Pages automatic. No phase credit for models.** Khi nhận một lệnh triển khai toàn game sau đó, làm theo phạm vi của lệnh mới và các gate. Quyền commit/push không tự có nghĩa đã được deploy. Không force push hoặc xóa lịch sử.
 
 ## Trình tự mỗi phiên
 

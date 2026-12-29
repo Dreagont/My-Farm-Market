@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
@@ -32,17 +32,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not introduce a second fake state system solely for the presentation.
 
-**Acceptance criteria:** The slice contains shop, field, river, bridge, nature and production building; fixture assumptions are documented separately from fresh-save playtesting.
+**Acceptance criteria:** The slice contains shop, field, river, bridge, nature and production building; fixture assumptions are documented separately from fresh-save playtesting. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.
 
 **Counterfactual tests · CF-P16.01:** Disable rendering: the same authoritative entities still exist, rather than disappearing with a backdrop image.
 
-**Regression tests:** [VIS-V3-01](../../testing/VISUAL_QA.md#L25) · [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805)
+**Regression tests:** [VIS-V3-01](../../testing/VISUAL_QA.md#L25) · [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2793) · [MAP-BEDS-01](../../testing/V3_TEST_CASES.md#L116)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.01.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
 - Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -78,7 +79,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P16.02:** Skip the final work frame: the command result is unchanged and the pose returns to its correct state.
 
-**Regression tests:** [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2961) · [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962) · [VIS-V3-16](../../testing/VISUAL_QA.md#L40)
+**Regression tests:** [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2949) · [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2950) · [VIS-V3-16](../../testing/VISUAL_QA.md#L40)
 
 **Evidence requirements**
 
@@ -120,7 +121,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P16.03:** Leave shelves empty across service slots: customers may move, but no revenue receipt is created.
 
-**Regression tests:** [SHOP-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2825) · [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2826)
+**Regression tests:** [SHOP-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813) · [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2814)
 
 **Evidence requirements**
 
@@ -158,17 +159,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not shorten the 15-second growth interval or alter yield to make a demonstration faster.
 
-**Acceptance criteria:** Ready and empty states are readable in a resized desktop window; cycle ID, yield and save state remain correct.
+**Acceptance criteria:** Ready and empty states are readable in a resized desktop window; cycle ID, yield and save state remain correct. Preserve the free starter and 3.0.0 imports. Replant at zero, snapshot work and keep mastery independent.
 
 **Counterfactual tests · CF-P16.04:** Disable harvest effects and harvest the same cycle: the result is still exactly 4 carrots.
 
-**Regression tests:** [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2819) · [VIS-V3-01](../../testing/VISUAL_QA.md#L25)
+**Regression tests:** [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2807) · [VIS-V3-01](../../testing/VISUAL_QA.md#L25) · [CHEST-01](../../testing/V3_TEST_CASES.md#L111)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.04.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
 - Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- CHEST-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -200,17 +202,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not use perspective or an isometric grid to hide footprint mistakes.
 
-**Acceptance criteria:** Bridge navigation, collision and visual bounds agree; camera movement reveals no tile seams.
+**Acceptance criteria:** Bridge navigation, collision and visual bounds agree; camera movement reveals no tile seams. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.
 
 **Counterfactual tests · CF-P16.05:** Block the bridge in a test fixture and target the opposite bank: navigation must not cross water.
 
-**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962) · [VIS-V3-16](../../testing/VISUAL_QA.md#L40)
+**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2950) · [VIS-V3-16](../../testing/VISUAL_QA.md#L40) · [MAP-BEDS-01](../../testing/V3_TEST_CASES.md#L116)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.05.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
 - Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -246,7 +249,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P16.06:** Fill storage when the batch completes, reload twice, then free one slot: exactly 1 juice is received.
 
-**Regression tests:** [MACH-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2827) · [MACH-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2828) · [INV-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2815)
+**Regression tests:** [MACH-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2815) · [MACH-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2816) · [INV-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2803)
 
 **Evidence requirements**
 
@@ -284,11 +287,11 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - DOM text or a success toast must not become the authoritative transaction.
 
-**Acceptance criteria:** A player completes the loop through real UI; modal focus and camera input do not interfere. The English UI stays readable through desktop resizing.
+**Acceptance criteria:** A player completes the loop through real UI; modal focus and camera input do not interfere. The English UI stays readable through desktop resizing. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.
 
 **Counterfactual tests · CF-P16.07:** Reduce the wallet to one less than a quote: both UI and command handler reject the purchase consistently.
 
-**Regression tests:** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963) · [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) · [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965) · [VIS-V3-15](../../testing/VISUAL_QA.md#L39) · [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98)
+**Regression tests:** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2951) · [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2952) · [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2953) · [VIS-V3-15](../../testing/VISUAL_QA.md#L39) · [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98) · [MAP-ZOOM-01](../../testing/V3_TEST_CASES.md#L117)
 
 **Evidence requirements**
 
@@ -296,6 +299,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
 - Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 - Record COPY-EN-01, COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.
+- MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -331,7 +335,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P16.08:** Mute audio, reduce motion and skip coin travel: wallet and inventory match the full-effects run.
 
-**Regression tests:** [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2967) · [LUCK-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2823)
+**Regression tests:** [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2955) · [LUCK-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2811)
 
 **Evidence requirements**
 
@@ -415,7 +419,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P16.10:** Terminate before and after a sale commit: recovery yields the complete before-state or after-state with no duplicate receipt.
 
-**Regression tests:** [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2885) · [SAVE-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2891)
+**Regression tests:** [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2873) · [SAVE-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2879)
 
 **Evidence requirements**
 
@@ -498,7 +502,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P16.12:** Remove a required compact desktop capture or its build identity: the gate remains unverified until the correct evidence is inspected.
 
-**Regression tests:** [VIS-V3-01](../../testing/VISUAL_QA.md#L25) · [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958) · [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957) · [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2885) · [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97)
+**Regression tests:** [VIS-V3-01](../../testing/VISUAL_QA.md#L25) · [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2946) · [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2945) · [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2873) · [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97)
 
 **Evidence requirements**
 

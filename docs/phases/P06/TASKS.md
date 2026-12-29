@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
@@ -37,7 +37,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P06.01:** Ép mẫu ở hai phía mọi ranh giới nửa mở → đúng một nhánh, bảng thật giữ nguyên.
 
-**Regression tests:** [LUCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2822)
+**Regression tests:** [LUCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2810)
 
 **Evidence requirements**
 
@@ -79,7 +79,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P06.02:** Reload sát lần Golden và thu lại → một grant thay roll thường.
 
-**Regression tests:** [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2819) · [FARM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2821)
+**Regression tests:** [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2807) · [FARM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2809)
 
 **Evidence requirements**
 
@@ -121,7 +121,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P06.03:** Ép nhánh Giant cùng mutation → tối đa một candidate.
 
-**Regression tests:** [FARM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2820) · [LUCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2822)
+**Regression tests:** [FARM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2808) · [LUCK-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2810)
 
 **Evidence requirements**
 
@@ -163,7 +163,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P06.04:** Ép mẫu trên yield 1 → ordinary 0, sample 1.
 
-**Regression tests:** [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813)
+**Regression tests:** [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2801)
 
 **Evidence requirements**
 
@@ -184,11 +184,11 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Source:** [LUCKY_HARVEST](../../gameplay/LUCKY_HARVEST.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Design intent:** Thực hiện Extra 25% min 1, DoubleMoney gắn mẫu một lần, Lucky/SecretSeed riêng seed inventory để bảo vệ trải nghiệm của P06.
+**Design intent:** Thực hiện Extra 25% min 1, DoubleMoney gắn mẫu một lần, Lucky/Secret Seed update permanent copies by cycle ID để bảo vệ trải nghiệm của P06.
 
 **Expected experience:** Thu được bất ngờ, giữ an toàn mẫu hiếm và hiểu nguồn/quyền sở hữu của chúng.
 
-**Required implementation:** Extra 25% min 1, DoubleMoney gắn mẫu một lần, Lucky/SecretSeed riêng seed inventory
+**Required implementation:** Extra 25% min 1, DoubleMoney gắn mẫu một lần, Lucky/Secret Seed update permanent copies by cycle ID
 
 **Hard constraints**
 
@@ -201,16 +201,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
 - Không bỏ ca đối chứng: Tách lô rồi nhập lại → không nhân bonus hay sinh hạt mới.
 
-**Acceptance criteria:** Chia lô không làm tăng bonus; bonus không áp export
+**Acceptance criteria:** Chia lô không làm tăng bonus; bonus không áp export Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate.
 
 **Counterfactual tests · CF-P06.05:** Tách lô rồi nhập lại → không nhân bonus hay sinh hạt mới.
 
-**Regression tests:** [FARM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2820)
+**Regression tests:** [FARM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2808) · [CHEST-03](../../testing/V3_TEST_CASES.md#L113)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P06.05 và ca hồi quy.
+- CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -247,7 +248,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P06.06:** Khóa mẫu duy nhất và chạy mọi consumer → không nguồn tự động nào lấy được.
 
-**Regression tests:** [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2814)
+**Regression tests:** [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2802)
 
 **Evidence requirements**
 
@@ -289,7 +290,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P06.07:** Đổi mẫu trưng bày → không clone bản cũ và không mất kỷ lục.
 
-**Regression tests:** [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2814)
+**Regression tests:** [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2802)
 
 **Evidence requirements**
 
@@ -332,7 +333,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P06.08:** Gộp pile lớn có record và lock riêng → giữ cả hai cùng tổng qty.
 
-**Regression tests:** [OFF-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2882)
+**Regression tests:** [OFF-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2870)
 
 **Evidence requirements**
 
@@ -374,7 +375,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P06.09:** Reload giữa kỳ sau mua → giữ nguyên ba offer và stock đã trừ.
 
-**Regression tests:** [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2809)
+**Regression tests:** [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2797)
 
 **Evidence requirements**
 
@@ -395,11 +396,11 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Source:** [EVENTS](../../gameplay/EVENTS.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Design intent:** Thực hiện Gift apple lần đầu và fallback Seed Shop cùng grantId để bảo vệ trải nghiệm của P06.
+**Design intent:** Thực hiện Apple chest + three apples and counter fallback cùng grantId để bảo vệ trải nghiệm của P06.
 
 **Expected experience:** Thu được bất ngờ, giữ an toàn mẫu hiếm và hiểu nguồn/quyền sở hữu của chúng.
 
-**Required implementation:** Gift apple lần đầu và fallback Seed Shop cùng grantId
+**Required implementation:** Apple chest + three apples and counter fallback cùng grantId
 
 **Hard constraints**
 
@@ -412,16 +413,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
 - Không bỏ ca đối chứng: Nhận táo tại shop rồi thử lại trên xe → chung grant, không phát lần hai.
 
-**Acceptance criteria:** Nhận trên xe rồi shop không nhận lại
+**Acceptance criteria:** Nhận trên xe rồi shop không nhận lại Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate.
 
 **Counterfactual tests · CF-P06.10:** Nhận táo tại shop rồi thử lại trên xe → chung grant, không phát lần hai.
 
-**Regression tests:** [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2808) · [§11.8](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2936)
+**Regression tests:** [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2796) · [§11.8](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2924) · [CHEST-03](../../testing/V3_TEST_CASES.md#L113)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P06.10 và ca hồi quy.
+- CHEST-03 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -458,7 +460,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P06.11:** Cho xe đỗ sát đường đi → không sửa walkability hoặc nhầm chức năng xe.
 
-**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962)
+**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2950)
 
 **Evidence requirements**
 
@@ -501,7 +503,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P06.12:** Tắt FX trước lúc thu rồi reload → giữ mẫu, record, cursor và thông báo quan trọng.
 
-**Regression tests:** [LUCK-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2823)
+**Regression tests:** [LUCK-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2811)
 
 **Evidence requirements**
 

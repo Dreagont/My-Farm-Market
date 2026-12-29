@@ -70,6 +70,10 @@ The tools prove document/source consistency, ID coverage, graph validity, specif
 
 See [validator scenarios](../../docs/testing/VALIDATOR_TESTS.md), [skill routing](../../docs/PROJECT_SKILLS.md) and [V2→V3 mapping](../../docs/V2_TO_V3_MAPPING.md).
 
+## WEB 3.1.1
+
+V3-30/31 map acquisition and layout to CHEST-01..05, MAP-BEDS-01, MAP-ZOOM-01 and fixtures F56/F57. Edit the catalog and run `node tools/economy/run.mjs sync` before the documentation sync. The economy reference uses Node 24 native TypeScript stripping for the shared RNG. A passing design check does not close a gameplay gate.
+
 ## WEB 3.1.0
 
 The webScope field in v3-model.json sets the post-P01 language and platform for context and generated phase documents. V3-28/29 trace desktop and English requirements. COPY-EN-01/02 come from V3_TEST_CASES.md. The validator checks these mappings and flags retired terminology in remaining contracts and source case rows. P00/P01 cards and historical evidence retain their original scope. Inspect English and desktop behavior at the assigned runtime gates.

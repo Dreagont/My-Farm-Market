@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P10](../P10/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
@@ -20,7 +20,7 @@ Ba map có đủ 72 ô sản xuất, 7 loài, 17 cây, 9 tier và 10 tuyến v�
 
 Ba map có đủ 72 ô sản xuất, 7 loài, 17 cây, 9 tier và 10 tuyến với progression vô hạn.
 
-Đọc [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [RETAIL](../../gameplay/RETAIL.md) · [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [MUTATIONS](../../gameplay/MUTATIONS.md) · [PROCESSING](../../gameplay/PROCESSING.md) · [ANIMALS](../../gameplay/ANIMALS.md) · [AUTOMATION](../../gameplay/AUTOMATION.md) · [EXPORT](../../gameplay/EXPORT.md) · [PROGRESSION](../../gameplay/PROGRESSION.md) · [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [VFX](../../design/VFX.md) · [CROP_FARM_DESIGN](../../gameplay/CROP_FARM_DESIGN.md) · [SUPERMARKET_DESIGN](../../gameplay/SUPERMARKET_DESIGN.md) · [ANIMAL_FARM_DESIGN](../../gameplay/ANIMAL_FARM_DESIGN.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+Đọc [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [RETAIL](../../gameplay/RETAIL.md) · [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [MUTATIONS](../../gameplay/MUTATIONS.md) · [PROCESSING](../../gameplay/PROCESSING.md) · [ANIMALS](../../gameplay/ANIMALS.md) · [AUTOMATION](../../gameplay/AUTOMATION.md) · [EXPORT](../../gameplay/EXPORT.md) · [PROGRESSION](../../gameplay/PROGRESSION.md) · [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [VFX](../../design/VFX.md) · [SEED_CHESTS](../../gameplay/SEED_CHESTS.md) · [CROP_FARM_DESIGN](../../gameplay/CROP_FARM_DESIGN.md) · [SUPERMARKET_DESIGN](../../gameplay/SUPERMARKET_DESIGN.md) · [ANIMAL_FARM_DESIGN](../../gameplay/ANIMAL_FARM_DESIGN.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
 
 ## Authoritative flow
 

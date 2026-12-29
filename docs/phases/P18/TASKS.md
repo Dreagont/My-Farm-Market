@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
@@ -32,17 +32,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not force a single layout or require selling animals.
 
-**Acceptance criteria:** Crop-specialist and animal-heavy layouts have a viable path using the same V3 milestones and costs.
+**Acceptance criteria:** Crop-specialist and animal-heavy layouts have a viable path using the same V3 milestones and costs. Reconcile retail-only variety after duplicates against the current stage. No grant counts as a paid SKU.
 
 **Counterfactual tests · CF-P18.01:** Use two legal layouts with equivalent qualifications: both may expand. Waiting alone never grants the stage.
 
-**Regression tests:** [MIG-02](../../testing/V3_TEST_CASES.md#L44) · [MIG-03](../../testing/V3_TEST_CASES.md#L45) · [MIG-04](../../testing/V3_TEST_CASES.md#L46)
+**Regression tests:** [MIG-02](../../testing/V3_TEST_CASES.md#L44) · [MIG-03](../../testing/V3_TEST_CASES.md#L45) · [MIG-04](../../testing/V3_TEST_CASES.md#L46) · [CHEST-05](../../testing/V3_TEST_CASES.md#L115)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.01.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
 - Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- CHEST-05 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -74,16 +75,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not delete animals to fit a fixed six-plot grant or create a land-refund duplication loop.
 
-**Acceptance criteria:** An all 36-pen farm receives enough owned ranch cells; zero pens receive 6. Existing home plots remain owned and become available for crops.
+**Acceptance criteria:** An all 36-pen farm receives enough owned ranch cells; zero pens receive 6. Existing home plots remain owned and become available for crops. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.
 
 **Counterfactual tests · CF-P18.02:** Compare zero, one and 36 occupied pen-cell fixtures: grants and freed home plots follow the same rule.
 
-**Regression tests:** [MIG-16](../../testing/V3_TEST_CASES.md#L58) · [MIG-17](../../testing/V3_TEST_CASES.md#L59) · [MIG-15](../../testing/V3_TEST_CASES.md#L57)
+**Regression tests:** [MIG-16](../../testing/V3_TEST_CASES.md#L58) · [MIG-17](../../testing/V3_TEST_CASES.md#L59) · [MIG-15](../../testing/V3_TEST_CASES.md#L57) · [MAP-BEDS-01](../../testing/V3_TEST_CASES.md#L116)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.02.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
+- MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -115,16 +117,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not require harvesting, packing or demolishing everything before migration.
 
-**Acceptance criteria:** Every asset, progress remainder, pending output, contract and setting remains present exactly once.
+**Acceptance criteria:** Every asset, progress remainder, pending output, contract and setting remains present exactly once. Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults.
 
 **Counterfactual tests · CF-P18.03:** Split during animal cycles and machine batches: each source ID has one outcome and recovery produces a valid complete state.
 
-**Regression tests:** [MIG-02](../../testing/V3_TEST_CASES.md#L44) · [MIG-11](../../testing/V3_TEST_CASES.md#L53) · [MIG-12](../../testing/V3_TEST_CASES.md#L54) · [MIG-15](../../testing/V3_TEST_CASES.md#L57) · [MIG-18](../../testing/V3_TEST_CASES.md#L60)
+**Regression tests:** [MIG-02](../../testing/V3_TEST_CASES.md#L44) · [MIG-11](../../testing/V3_TEST_CASES.md#L53) · [MIG-12](../../testing/V3_TEST_CASES.md#L54) · [MIG-15](../../testing/V3_TEST_CASES.md#L57) · [MIG-18](../../testing/V3_TEST_CASES.md#L60) · [CHEST-02](../../testing/V3_TEST_CASES.md#L112)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.03.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
+- CHEST-02 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -160,7 +163,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P18.04:** Request better feed without its inputs: no free productivity is granted; happiness changes do not create unaccounted inventory.
 
-**Regression tests:** [MIG-14](../../testing/V3_TEST_CASES.md#L56) · [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813) · [LOG-03](../../testing/V3_TEST_CASES.md#L82)
+**Regression tests:** [MIG-14](../../testing/V3_TEST_CASES.md#L56) · [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2801) · [LOG-03](../../testing/V3_TEST_CASES.md#L82)
 
 **Evidence requirements**
 
@@ -202,7 +205,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P18.05:** Run a tractor against ineligible plots: no yield is invented, and its activity corresponds to actual eligible work.
 
-**Regression tests:** [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2819) · [VIS-V3-06](../../testing/VISUAL_QA.md#L30)
+**Regression tests:** [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2807) · [VIS-V3-06](../../testing/VISUAL_QA.md#L30)
 
 **Evidence requirements**
 
@@ -240,17 +243,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not embed the entire ranch as a single interactive backdrop image.
 
-**Acceptance criteria:** Every pen remains interactable within bounds; the resized desktop scene stays readable at overview zoom.
+**Acceptance criteria:** Every pen remains interactable within bounds; the resized desktop scene stays readable at overview zoom. Load both authored home variants and ranch as permitted. Check stable ID links, glades, full occupancy, paths and endpoints.
 
 **Counterfactual tests · CF-P18.06:** Fill all 36 pen slots and inspect each entity: none becomes unreachable or leaves legal bounds.
 
-**Regression tests:** [VIS-V3-07](../../testing/VISUAL_QA.md#L31) · [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962)
+**Regression tests:** [VIS-V3-07](../../testing/VISUAL_QA.md#L31) · [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2950) · [MAP-BEDS-01](../../testing/V3_TEST_CASES.md#L116)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.06.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
 - Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- MAP-BEDS-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -286,7 +290,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P18.07:** Finish Great Ranch without route 4: the Tier 7 preview remains locked with the correct reason and P18 can still close after its own requirements.
 
-**Regression tests:** [BUILD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2817) · [BUILD-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2818) · [LOG-04](../../testing/V3_TEST_CASES.md#L83)
+**Regression tests:** [BUILD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805) · [BUILD-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2806) · [LOG-04](../../testing/V3_TEST_CASES.md#L83)
 
 **Evidence requirements**
 
@@ -365,17 +369,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not store persistent notification targets as sprite-instance references.
 
-**Acceptance criteria:** Switching during harvest, sales, processing, Rush or mutation does not lose commands or valid selection.
+**Acceptance criteria:** Switching during harvest, sales, processing, Rush or mutation does not lose commands or valid selection. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets.
 
 **Counterfactual tests · CF-P18.09:** Follow a pre-migration notification about a home pen after commit: it opens that same entity in ranch.
 
-**Regression tests:** [MAP-02](../../testing/V3_TEST_CASES.md#L29) · [MAP-03](../../testing/V3_TEST_CASES.md#L30) · [MAP-04](../../testing/V3_TEST_CASES.md#L31) · [MAP-05](../../testing/V3_TEST_CASES.md#L32) · [MAP-06](../../testing/V3_TEST_CASES.md#L33)
+**Regression tests:** [MAP-02](../../testing/V3_TEST_CASES.md#L29) · [MAP-03](../../testing/V3_TEST_CASES.md#L30) · [MAP-04](../../testing/V3_TEST_CASES.md#L31) · [MAP-05](../../testing/V3_TEST_CASES.md#L32) · [MAP-06](../../testing/V3_TEST_CASES.md#L33) · [MAP-ZOOM-01](../../testing/V3_TEST_CASES.md#L117)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.09.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
 - Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- MAP-ZOOM-01 — record actual state and observed results for implemented scope. Keep later integration open.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 

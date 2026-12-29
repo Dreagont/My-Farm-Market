@@ -241,3 +241,16 @@ test('WEB 3.1 keeps desktop and English scope in remaining tasks and test source
  rejectChange('docs/testing/VISUAL_QA.md',s=>s.replace('Resize 1920×1080','Require tablet and resize 1920×1080'),/Retired WEB requirement VIS-V3-12/)
  assert.match(ok('context','P15.01'),/English only.*Desktop PC browser only/)
 })
+
+test('amendment rejects lost gates, retired direct purchases and coordinate shortcuts',()=>{
+ for(const [owner,mutate,pattern] of [
+  ['P04.07',t=>t.regression=t.regression.filter(id=>id!=='CHEST-02'),/Missing amendment gate/],
+  ['P02.08',t=>t.tests=t.tests.filter(id=>id!=='MAP-ZOOM-01'),/Missing amendment gate/],
+  ['P03.03',t=>t.implementation+=' through BuySeed',/Retired acquisition/],
+  ['P02.01',t=>t.implementation+=' on pitch8',/Retired acquisition/]
+ ]){
+  const copy=structuredClone(model.data)
+  mutate(copy.tasks.find(t=>t.id===owner))
+  assert.throws(()=>validateData(copy),pattern)
+ }
+})

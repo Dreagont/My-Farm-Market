@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Đọc yêu cầu gốc, source contract, diff và artifacts thật; không dựa riêng vào tóm tắt người viết. Theo [review workflow](../../rules/REVIEW_WORKFLOW.md).
 
@@ -20,7 +20,7 @@
 
 - [ ] [P11.01](TASKS.md#task-p11-01) — Dùng 36 animal pens trước split → grant đủ 36 ranch plots; home ownership giữ nguyên, crop slots được giải phóng.
 - [ ] [P11.02](TASKS.md#task-p11-02) — At Stage 3 / Tier 6 with 50m but without earned route 4, Tier 7 purchase remains rejected. After the genuine route milestone, run 6→7→8→9 and route progression; no fixture unlock flag, scene event or expansion receipt substitutes for the required player achievements.
-- [ ] [P11.03](TASKS.md#task-p11-03) — Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn. So thêm hạn mức §5.4 cho cả 17 giống, từng giống Legendary, Mythic, Secret được chọn có 1 gói.
+- [ ] [P11.03](TASKS.md#task-p11-03) — Withhold all random first copies. Verify guaranteed discovery for each of 17 types after its gate, including both final crops. Reject a missing rarity weight.
 - [ ] [P11.04](TASKS.md#task-p11-04) — Ép ba kết quả muộn tại biên nguồn thích hợp → đúng protection và Collection.
 - [ ] [P11.05](TASKS.md#task-p11-05) — Đổi trái cây sẵn có giữa mẻ kem → output không đổi theo kho mới.
 - [ ] [P11.06](TASKS.md#task-p11-06) — Recipe sữa bò chỉ có sữa dê → không chạy; pig source truffle vắng → unlock/source validator báo đúng ID.

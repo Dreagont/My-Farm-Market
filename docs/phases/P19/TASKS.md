@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
@@ -288,7 +288,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P19.07:** Lose WebGL context during a map switch: Retry restores a legal scene at the same revision without NewGame.
 
-**Regression tests:** [PERF-V3-10](../../testing/PERFORMANCE.md#L32) · [PERF-V3-11](../../testing/PERFORMANCE.md#L33) · [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2970)
+**Regression tests:** [PERF-V3-10](../../testing/PERFORMANCE.md#L32) · [PERF-V3-11](../../testing/PERFORMANCE.md#L33) · [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958)
 
 **Evidence requirements**
 
@@ -412,7 +412,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P19.10:** Render the same sales trace on Low and Ultra: actor counts differ but receipt totals and shelf depletion agree.
 
-**Regression tests:** [PERF-V3-02](../../testing/PERFORMANCE.md#L24) · [PERF-V3-03](../../testing/PERFORMANCE.md#L25) · [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2826)
+**Regression tests:** [PERF-V3-02](../../testing/PERFORMANCE.md#L24) · [PERF-V3-03](../../testing/PERFORMANCE.md#L25) · [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2814)
 
 **Evidence requirements**
 

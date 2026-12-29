@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 ## Phase outcomes
 
@@ -26,13 +26,13 @@
 | [P07.05](TASKS.md#task-p07-05) | Hai máy không dùng cùng 3 táo |
 | [P07.06](TASKS.md#task-p07-06) | Di chuyển/reload không chạy lại hoặc mất mẻ |
 | [P07.07](TASKS.md#task-p07-07) | Bật/tắt không hồi tố sản lượng |
-| [P07.08](TASKS.md#task-p07-08) | Không trồng giống khác hoặc vượt ngân sách ngầm |
+| [P07.08](TASKS.md#task-p07-08) | Replant at zero without any purchase or implicit crop substitution. Keep feed budget separate. Test eligible odds, guaranteed discovery, gated Secret, supply-only offers and zero Planter spending at the relevant gate. |
 | [P07.09](TASKS.md#task-p07-09) | Manual và auto cùng thời điểm chỉ thu một lần |
 | [P07.10](TASKS.md#task-p07-10) | Không lấy input reserved, specimen locked, order escrow |
 | [P07.11](TASKS.md#task-p07-11) | Không dùng toàn bộ nguyên liệu nếu user đặt giữ tối thiểu |
 | [P07.12](TASKS.md#task-p07-12) | Có success/failure từng ô; không cần rollback ô đã hợp lệ vì ô khác chưa chín |
 | [P07.13](TASKS.md#task-p07-13) | Bấm cảnh báo đưa đúng map/entity; sửa policy từ overview không cần chuyển map lặp. |
-| [P07.14](TASKS.md#task-p07-14) | Bán nguyên liệu rồi reload không nhận vô hạn |
+| [P07.14](TASKS.md#task-p07-14) | Bán nguyên liệu rồi reload không nhận vô hạn Reconcile retail-only variety after duplicates against the current stage. No grant counts as a paid SKU. |
 | [P07.15](TASKS.md#task-p07-15) | Phân biệt rate tiềm năng và rate có hàng thật |
 | [P07.16](TASKS.md#task-p07-16) | Không gợi ý nâng output nếu shelf đang giới hạn doanh thu |
 

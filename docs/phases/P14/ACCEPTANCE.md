@@ -4,7 +4,7 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+[WEB 3.1.1](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
 
 ## Phase outcomes
 
@@ -21,9 +21,9 @@
 |---|---|
 | [P14.01](TASKS.md#task-p14-01) | Mỗi ca có build, môi trường, kết quả và bằng chứng. All reachable English flows pass on desktop. |
 | [P14.02](TASKS.md#task-p14-02) | Record first-30 automation and expansion preview separately from the 45–90 minute Grand Opening target and post-expansion research. Distinguish actual new players, agent-driven UI sessions and model/headless runs. Include a complete Family Farm → Growing Business → Agricultural Empire sequence and later-tier/route progression using legitimate commands; separate real UI/campaign evidence from model or fixture-only results. |
-| [P14.03](TASKS.md#task-p14-03) | Cashflow, throughput, ROI, opportunity cost and ETA explain each result. Report assumptions, blockers and deviations without retuning expected values simply to claim the target is met. Include a complete Family Farm → Growing Business → Agricultural Empire sequence and later-tier/route progression using legitimate commands; separate real UI/campaign evidence from model or fixture-only results. |
+| [P14.03](TASKS.md#task-p14-03) | Cashflow, throughput, ROI, opportunity cost and ETA explain each result. Report assumptions, blockers and deviations without retuning expected values simply to claim the target is met. Include a complete Family Farm → Growing Business → Agricultural Empire sequence and later-tier/route progression using legitimate commands; separate real UI/campaign evidence from model or fixture-only results. Fence the writer, replay a batch and compare ordered IDs, costs, level crossings, RNG cursor and pending reveals after faults. Reconcile retail-only variety after duplicates against the current stage. No grant counts as a paid SKU. |
 | [P14.04](TASKS.md#task-p14-04) | Không có vòng lợi nhuận vô hạn từ mua, bán lại hoặc hoàn tiền |
-| [P14.05](TASKS.md#task-p14-05) | Môi trường chưa đo được ghi rõ. No locale-dependent copy, save, formatting or input regression. |
+| [P14.05](TASKS.md#task-p14-05) | Môi trường chưa đo được ghi rõ. No locale-dependent copy, save, formatting or input regression. Inspect rare reveal and ordered result text. Skip, mute, turn on reduced motion and compare receipt identity. Verify smooth anchored wheel zoom, Fit Map, pan and the same hit ID at min/max and after resize. Profile culling under desktop budgets. |
 | [P14.06](TASKS.md#task-p14-06) | Ghi preset, viewport, thiết bị, kịch bản; không ghi FPS ước đoán |
 | [P14.07](TASKS.md#task-p14-07) | Báo runtime/memory riêng từng map và simulation; không bỏ features để đạt budget. |
 | [P14.08](TASKS.md#task-p14-08) | Save hợp lệ không tự reset; có đường phục hồi |

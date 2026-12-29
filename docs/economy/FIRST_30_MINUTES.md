@@ -4,7 +4,7 @@ P03/P04/P07 tạo vòng Family; P16 review hình/gameplay; P17 mở market; P08 
 
 ## Ba loại bằng chứng khác nhau
 
-**Sổ tính toán:** chạy `node tools/economy/run.mjs check` và test economy. Controller bước một giây, chủ động thao tác ngay, giá/yield/cycle thật từ config; một Golden hướng dẫn được giữ, không cộng lợi nhuận Lucky ngẫu nhiên. Ledger tiền và từng SKU đối soát sau mỗi bước. Seed/feed, đất, tool, juicer, paid expansion và đơn đầu đều có khoản thật. Output không có chỗ ở pending nguồn và chặn mẻ mới.
+**Sổ tính toán:** chạy `node tools/economy/run.mjs check` và test economy. Controller bước một giây, chủ động thao tác ngay, giá/yield/cycle thật từ config; một Golden hướng dẫn được giữ, không cộng lợi nhuận Lucky ngẫu nhiên. Ledger tiền và từng SKU đối soát sau mỗi bước. Chest/feed, đất, tool, juicer, paid expansion và đơn đầu đều có khoản thật. Output không có chỗ ở pending nguồn và chặn mẻ mới.
 
 **Mô hình chiến lược:** baseline có/không Rush, kho nhỏ, không mua tool và nâng Store Level sớm dùng cùng giá/gate. Không được chỉ chọn một controller cho ra đúng khoảng45–90 rồi gọi đó là thời gian cân bằng. Chiến lược throughput chủ động có thể mở Grand Opening sớm hơn đáng kể; báo cả kết quả nhanh và phần model bỏ sót. Không tự tăng giá để làm đẹp báo cáo.
 
@@ -26,6 +26,8 @@ P03/P04/P07 tạo vòng Family; P16 review hình/gameplay; P17 mở market; P08 
 
 ## Nhánh không may mắn và phục hồi
 
-Bỏ Rush/Mystery Truck/VIP, giữ Golden, trưng bày Mega, không trúng mutation hiếm; vẫn có đường mở rộng bằng sản phẩm thường. Nếu bán ba apple được tặng sau khi bỏ reserve, trồng từ sapling chuẩn để tự bù; không phát thêm grant. Kit chicken có thể cất khi hết chỗ. Nếu trồng hết loại khác, quest nhà hàng chỉ đường trồng carrot lại.
+Bỏ Rush/Mystery Truck/VIP, giữ Golden, trưng bày Mega, không trúng mutation hiếm; vẫn có đường mở rộng bằng sản phẩm thường. Nếu bán ba apple được tặng sau khi bỏ reserve, trồng từ quyền Apple vĩnh viễn để tự bù; không phát thêm grant. Kit chicken có thể cất khi hết chỗ. Nếu trồng hết loại khác, quest nhà hàng chỉ đường trồng carrot lại.
 
 Đo cả thứ tự đất trước quầy, Store Level trước tier, kho nhỏ, automation tắt, no-animal và pen-heavy. Sau expansion, so từng location/SKU/cycle/pending và quyền sở hữu; đổi map không thay ledger. Cuối phiên ghi build/version, thời điểm từng milestone, quyết định của người chơi, khoản chi/thu, tồn, lỗi UI, bước đã bỏ và mong muốn quay lại.
+
+Compare the [orchard-1 controller](ECONOMY_MODEL_REPORT.md) with no purchase, one, ten, ten duplicates and 64 seeded ten-opening runs. At each checkpoint separate chest spending, paid units by SKU, actual revenue and unsold supply. Force zero coins after duplicate batches, replant, earn free discoveries and sell six ordinary types. Repeat with realistic input delays in P14.
