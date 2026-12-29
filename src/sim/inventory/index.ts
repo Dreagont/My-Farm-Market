@@ -1,3 +1,4 @@
+import type { Mutation, Profile } from '../../content/specimens';
 import type { MegaSnapshot } from '../mega';
 import type { sizes } from '../../content/foundation';
 export const locations = [
@@ -10,6 +11,7 @@ export const locations = [
   'animal.pendingOutput',
   'machine.pendingOutput',
   'collection.protected',
+  'collection.showcase',
   'reclaim.pending',
 ] as const;
 export type Place = (typeof locations)[number];
@@ -23,6 +25,10 @@ export interface Stack {
     size: (typeof sizes)[number][0];
     grams: number;
     golden: boolean;
+    mutation?: Mutation | undefined;
+    source?: { field: string; at: number; profile: Profile } | undefined;
+    pinned?: boolean | undefined;
+    pile?: { min: number; max: number; first: string; last: string; best: string } | undefined;
     double: boolean;
   } | null;
 }
@@ -70,11 +76,18 @@ export function moveItems(
   reason: string,
 ) {
   if (!reason || !l.stacks.includes(source) || qty <= 0n || qty > source.qty) throw Error('NOT_ENOUGH_ITEMS');
+  if (
+    source.place.startsWith('collection.') ||
+    source.place === 'order.escrow' ||
+    (source.place === 'warehouse.reserved' && reason !== 'ReleaseApples') ||
+    (source.place === 'warehouse.locked' && source.sample)
+  )
+    throw Error('PROTECTED');
   if (source.place !== 'warehouse.free' && destination.place !== 'warehouse.free') throw Error('PROTECTED');
   if (
     destination.place === 'order.escrow' ||
     destination.place.endsWith('pendingOutput') ||
-    destination.place === 'collection.protected' ||
+    destination.place.startsWith('collection.') ||
     destination.place === 'reclaim.pending'
   )
     throw Error('INVALID_DESTINATION');
@@ -85,6 +98,14 @@ export function moveItems(
     throw Error('CAPACITY_FULL');
   source.qty -= qty;
   if (!source.qty) l.stacks.splice(l.stacks.indexOf(source), 1);
-  add(l, { ...source, ...destination, qty });
+  const next = { ...source, ...destination, qty };
+  if (source.sample?.pile && source.qty) {
+    // A partial transfer is still an aggregate, never a new exact specimen.
+    let suffix = 1;
+    const key = 'pile:' + source.sample.pile.first + ':';
+    while (l.stacks.some((i) => i.sample?.id === key + suffix)) suffix++;
+    next.sample = { ...structuredClone(source.sample), id: key + suffix };
+  }
+  add(l, next);
   return { reason, qty, sku: source.sku, from: source.place, to: destination.place };
 }

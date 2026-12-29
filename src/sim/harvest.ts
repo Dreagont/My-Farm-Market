@@ -1,18 +1,9 @@
 import { grant, pick as seedPick, poolFor } from './chests';
 import { plant } from './farming';
-import { clearGoldenBps, lucky, sizes } from '../content/foundation';
-import { drawBelow, type Stream } from '../core/rng';
+import { candidate } from './quality';
+import { compact, recordFind } from './collection';
 import { receive, warehouseUsed, type Stack } from './inventory';
 import type { Field, GameState } from './state';
-
-function pick<T extends readonly [string, number, ...number[]]>(rng: Stream, table: readonly T[]): T {
-  let roll = drawBelow(rng, 10000);
-  for (const row of table) {
-    roll -= row[1];
-    if (roll < 0) return row;
-  }
-  throw Error('Incomplete loot table');
-}
 
 // Both immediate harvest and the last successful pending transfer finish the
 // old cycle here. A perennial takes a fresh work snapshot only at this point.
@@ -21,32 +12,35 @@ export function clearHarvest(s: GameState, field: Field, cropId: string) {
   if (field.building === 'orchard') plant(s, field, cropId);
 }
 
-export function harvest(s: GameState, f: Field) {
+export function harvest(s: GameState, f: Field, cycleId: string) {
   const crop = f.crop;
-  if (crop.kind !== 'ripe') throw Error('NOT_READY');
-  const rolled = pick(f.rng, lucky)[0];
-  const golden = s.grants.golden && crop.cropId === 'carrot';
-  const outcome = golden ? 'golden' : rolled;
-  if (golden) s.grants.golden = false;
-  const size = pick(f.rng, sizes);
-  const mutation = drawBelow(f.rng, 10000) < clearGoldenBps;
-  const grams = size[2] + drawBelow(f.rng, size[3] - size[2] + 1);
-  // Keep the original bound of 1 for a singleton. This preserves the fifth
-  // draw even when the bonus is unused, without adding a rejection retry.
+  if (crop.kind !== 'ripe' || crop.cycleId !== cycleId || !s.fields.includes(f)) throw Error('NOT_READY');
+  const tutorial = s.grants.golden && crop.cropId === 'carrot';
   const pool = poolFor(s);
-  const bonus = drawBelow(f.rng, pool.length === 1 ? 1 : pool.reduce((n, c) => n + c.weight, 0));
-  if (outcome === 'seed') grant(s, seedPick(pool, bonus));
-  if (outcome === 'secret') grant(s, 'galaxy_fruit');
+  const bound = pool.length === 1 ? 1 : pool.reduce((n, c) => n + c.weight, 0);
+  const { outcome, size, mutation, grams, bonus } = candidate(
+    f.rng,
+    crop.cropId,
+    crop.lootTableSnapshotId,
+    tutorial,
+    bound,
+  );
+  if (tutorial) s.grants.golden = false;
+  const seed = outcome === 'seed' ? seedPick(pool, bonus) : outcome === 'secret' ? 'galaxy_fruit' : '';
+  if (seed) grant(s, seed);
   const sample = {
     id: crop.cycleId,
-    size: outcome === 'giant' ? sizes[3][0] : size[0],
+    size,
+    mutation,
     grams,
     double: outcome === 'double',
-    golden: outcome === 'golden' || mutation,
+    golden: mutation === 'golden',
+    source: { field: f.id, at: s.header.simulatedThroughUtc, profile: crop.lootTableSnapshotId },
   };
   s.stats.maxGrams = Math.max(s.stats.maxGrams, grams);
   const extra = crop.yieldSnapshot / 4n || 1n;
   const qty = crop.yieldSnapshot + (outcome === 'extra' ? extra : 0n);
+  recordFind(s, { ...sample, sku: crop.cropId }, qty, outcome, seed, f.rng.draws, tutorial);
   s.stats.harvested += qty;
   const xp = 10n + BigInt(Math.min(100, (qty + 1n).toString(2).length - 1));
   s.stats.masteryXp += xp;
@@ -67,12 +61,14 @@ export function harvest(s: GameState, f: Field) {
     }
   }
   const item: Stack = { sku: crop.cropId, place: 'warehouse.free', owner: '', qty: 1n, sample: null };
-  if (sample.size !== 'normal' || sample.golden || sample.double) {
+  if (sample.size !== 'normal' || mutation !== 'none' || sample.double) {
     bulk--;
-    if (sample.golden || ['giant', 'titanic', 'colossal'].includes(sample.size)) {
+    if (mutation !== 'none' || ['giant', 'titanic', 'colossal'].includes(sample.size)) {
       receive(s.inventory, { ...item, sample, place: 'collection.protected', owner: sample.id });
     } else route({ ...item, sample });
   }
+  const found = s.inventory.stacks.find((i) => i.sample?.id === sample.id);
+  if (found) compact(s, found);
   if (bulk) route({ ...item, qty: bulk });
   if (blocked) f.crop = { kind: 'output_blocked', cycleId: crop.cycleId, cropId: crop.cropId };
   else clearHarvest(s, f, crop.cropId);

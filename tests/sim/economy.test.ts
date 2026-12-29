@@ -230,7 +230,7 @@ it('Discovery credits only 12 further payments, concurrently, offline and withou
   expect(s.family!.discoveries).toEqual({ potato: 72n, apple: 72n, corn: 72n, tomato: 72n });
   s = act(s, { type: 'ClaimApple', payload: {} }, 'apple');
   expect(fragments(s, 'apple')).toBe(1n);
-  expect(count(s.inventory, 'warehouse.free', 'apple')).toBe(3n);
+  expect(count(s.inventory, 'warehouse.reserved', 'apple')).toBe(3n);
   expect(reject(s, { type: 'ClaimApple', payload: {} }, 'apple')).toBe('ALREADY_CLAIMED');
   expect(s.stats.sold).toBe(72n);
   discover(s);
@@ -313,6 +313,7 @@ it('P04.08 two checkouts straddle a UTC boundary, retaining the original price a
 
 it('P04.09 only free goods move and the next sale uses the changed priority', () => {
   let s = act(ready(), { type: 'ClaimApple', payload: {} }, 'apple');
+  s = act(s, {type:'ReleaseApples', payload:{confirmed:true}}, 'apple');
   s = stock(stock(s, 3, 'apple'), 3);
   const changed = act(s, { type: 'SetPolicy', payload: { policy: 'pinned', pins: ['carrot'] } });
   expect(changed.inventory).toEqual(s.inventory);
@@ -487,6 +488,7 @@ it('Fresh 0/2/3/4 farm reaches five paid SKUs with no purchased chest or Lucky s
     if (s.store.tier === 1 && s.stats.sold >= 8n && s.wallet.coins >= 200n) {
       s = upgrade(s, 2);
       s = act(s, { type: 'ClaimApple', payload: {} }, 'apple');
+      s = act(s, { type: 'ReleaseApples', payload: {confirmed:true} }, 'apple');
     }
     if (s.store.tier === 2 && s.stats.sold >= 20n && s.wallet.coins >= 800n) s = upgrade(s, 3);
   }

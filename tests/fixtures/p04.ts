@@ -47,6 +47,7 @@ export function fullFarm(now = Date.now()) {
       payload: { tier, price: String(balance.storeTiers[tier - 1]!.price) },
     });
   s = commit(s, { type: 'ClaimApple', targetId: 'apple', payload: {} });
+  s = commit(s, { type: 'ReleaseApples', targetId: 'apple', payload: {confirmed:true} });
   s = commit(s, { type: 'StockShelf', targetId: storeId, payload: { sku: 'carrot', qty: '12' } });
   advanceTo(s, now - 18000, 'online');
   for (let i = 0; i < 12; i++) {

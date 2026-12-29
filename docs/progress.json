@@ -293,7 +293,7 @@
       }
     },
     "P06": {
-      "status": "PLANNED"
+      "status": "IN_PROGRESS"
     },
     "P07": {
       "status": "PLANNED"
@@ -2106,7 +2106,7 @@
       }
     },
     "P06.01": {
-      "status": "PLANNED"
+      "status": "IN_PROGRESS"
     },
     "P06.02": {
       "status": "PLANNED"
@@ -2130,7 +2130,7 @@
       "status": "PLANNED"
     },
     "P06.09": {
-      "status": "PLANNED"
+      "status": "IN_PROGRESS"
     },
     "P06.10": {
       "status": "PLANNED"

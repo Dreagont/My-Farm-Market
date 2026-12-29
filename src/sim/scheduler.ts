@@ -1,3 +1,4 @@
+import { visit } from './truck';
 import { discover } from './chests';
 import { workPress, routeJuice } from './factory';
 import { ceilDiv } from '../core/numeric';
@@ -61,5 +62,6 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
     settleRush(s, start, end, service, events);
   }
   if (legacy && mode === 'offline') discover(s);
+  if (s.truck) s.truck = visit(s);
   return events;
 }

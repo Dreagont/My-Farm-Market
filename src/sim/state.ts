@@ -1,3 +1,6 @@
+import type { Collection } from './collection';
+import type { Visit } from './truck';
+import type { Profile } from '../content/specimens';
 import type { MegaState } from './mega';
 import type { RushState } from './events/rush';
 import type { Press } from './factory';
@@ -43,7 +46,7 @@ export interface Field {
         watered?: boolean | undefined;
         yieldSnapshot: bigint;
         requiredQ: bigint;
-      } & ({ kind: 'growing'; progressQ: bigint } | { kind: 'ripe'; lootTableSnapshotId: 'clear' }));
+      } & ({ kind: 'growing'; progressQ: bigint } | { kind: 'ripe'; lootTableSnapshotId: Profile }));
 }
 export const eventCommands = [
   'CallRush',
@@ -58,6 +61,13 @@ export const eventCommands = [
 ] as const;
 export const commandTypes = [
   ...eventCommands,
+  'MarkSeen',
+  'LockSpecimen',
+  'ShowcaseSpecimen',
+  'SellSpecimen',
+  'TruckGift',
+  'BuyTruckOffer',
+  'ReleaseApples',
   'PlaceBuilding',
   'MoveBuilding',
   'PackBuilding',
@@ -137,6 +147,7 @@ export interface Family {
   sold: Record<string, bigint>;
   mastery: Record<string, bigint>;
   appleGift: boolean;
+  appleGrant?: { id: string; via: string; first: boolean; at: number } | undefined;
   warehouse: number;
   supplies: Record<string, bigint>;
   period: number;
@@ -149,6 +160,8 @@ export interface Family {
   fraction: bigint;
 }
 export interface GameState {
+  truck?: Visit | undefined;
+  collection?: Collection | undefined;
   mega?: MegaState | undefined;
   rush?: RushState | undefined;
   family?: Family | undefined;

@@ -1,3 +1,4 @@
+import { juiceOwner, appleGrant, visit, truckView, type TruckIntent } from './truck';
 import { balance, getCrop } from '../content/catalog';
 import { crops } from '../content/crops';
 import { storeLot } from '../content/foundation';
@@ -101,6 +102,7 @@ export const policies = ['rotation', 'price', 'demand', 'pinned'];
 export const products = [...crops.map((c) => c.id), 'apple_juice'];
 
 export type MarketIntent =
+  | TruckIntent
   | { type: 'UpgradeStore'; payload: { tier: number; price: string } }
   | { type: 'UpgradeWarehouse'; payload: { level: number; price: string } }
   | { type: 'BuySupply'; payload: { period: number; price: string; qty: string } }
@@ -183,13 +185,37 @@ export function trade(s: GameState, c: MarketIntent & { targetId: string }, spen
     f.supplies[item.id] = item.held + qty;
     return qty;
   }
-  if (c.type === 'ClaimApple') {
+  if (c.type === 'ReleaseApples') {
+    const held = ledger.stacks.find(i => i.place === 'warehouse.reserved' && i.owner === juiceOwner);
+    if (!held || c.targetId !== 'apple' || c.payload.confirmed !== true) throw Error('INVALID_TARGET');
+    moveItems(ledger, held, { place: 'warehouse.free', owner: '' }, held.qty, 'ReleaseApples');
+    return 3n;
+  }
+  if (c.type === 'BuyTruckOffer' || c.type === 'TruckGift') {
+    const truck = truckView(s);
+    if (!truck.open || truck.id !== c.payload.visit) throw Error('EXPIRED_OFFER');
+    const v = s.truck = visit(s);
+    if (c.type === 'BuyTruckOffer') {
+      const item = truck.offers.find(o => o.id === c.targetId);
+      if (!item || c.payload.price !== String(item.price)) throw Error('STALE_STATE');
+      if (item.bought) throw Error('NOT_ENOUGH_ITEMS');
+      spend(s.wallet, BigInt(item.price));
+      v.bought.push(item.id);
+      v.totals[item.id] = (v.totals[item.id] ?? 0n) + 1n;
+      f.supplies[item.id] = item.held + BigInt(item.units);
+      return BigInt(item.units);
+    }
+  }
+  if (c.type === 'ClaimApple' || c.type === 'TruckGift') {
     if (c.targetId !== 'apple') throw Error('INVALID_TARGET');
-    if (typeof c.payload !== 'object' || Array.isArray(c.payload) || Object.keys(c.payload).length)
+    if (c.type === 'ClaimApple' && (typeof c.payload !== 'object' || Array.isArray(c.payload) || Object.keys(c.payload).length))
       throw Error('INVALID_COMMAND');
     if (s.store.tier < 2 || s.world.maps.farm_home!.ownedPlotIds.length < 2) throw Error('LOCKED');
     if (f.appleGift || s.press?.supplied) throw Error('ALREADY_CLAIMED');
-    receive(ledger, { sku: 'apple', qty: 3n, place: 'warehouse.free', owner: '', sample: null });
+    if (count(ledger, 'warehouse.reserved', 'apple')) throw Error('ALREADY_RESERVED');
+    receive(ledger, { sku: 'apple', qty: 3n, place: 'warehouse.reserved', owner: juiceOwner, sample: null });
+    f.appleGrant = { id: appleGrant, via: c.type === 'TruckGift' ? c.payload.visit : 'counter',
+      first: fragments(s, 'apple') === undefined, at: s.header.simulatedThroughUtc };
     f.appleGift = true;
     grant(s, 'apple');
     return 3n;

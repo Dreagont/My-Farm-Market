@@ -1,5 +1,5 @@
 import { balance } from '../../content/catalog';
-import { sizes, stand } from '../../content/foundation';
+import { stand } from '../../content/foundation';
 import { ceilDiv } from '../../core/numeric';
 import { workForDuration } from '../../core/time';
 import { discover, fragments, periodAt, rules } from '../chests';
@@ -17,11 +17,8 @@ export function serviceRate(tier: number, efficiency: number) {
   return { unit: workForDuration(config.rateDen * 1000), speed: BigInt(efficiency) * BigInt(config.rateNum) };
 }
 
-export function multiplierFor(sample: Stack['sample']) {
-  return sample
-    ? sizes.find((r) => r[0] === sample.size)![4] * (sample.double ? 2 : 1) * (sample.golden ? 3 : 1)
-    : 1;
-}
+import { multiplierFor } from '../quality';
+export { multiplierFor };
 
 interface Candidate {
   item: Stack;

@@ -1,3 +1,4 @@
+import { specimens, type SpecimenIntent } from './collection';
 import { megaCommand, type MegaIntent } from './mega';
 import { rushCommand, type RushIntent } from './events/rush';
 import { eventPriority, eventKey, isEventCommand } from './events/coordinator';
@@ -17,6 +18,7 @@ type Intent =
   | MegaIntent
   | BuildingIntent
   | MarketIntent
+  | SpecimenIntent
   | { type: 'OpenSeedChest'; payload: Order }
   | { type: 'AcknowledgeChest'; payload: { sequence: string } }
   | { type: 'StartJuicer'; payload: { recipe: 'apple_juice' } }
@@ -60,6 +62,11 @@ function reduce(s: GameState, c: Command) {
     return 1n;
   }
   switch (c.type) {
+    case 'LockSpecimen':
+    case 'MarkSeen':
+    case 'SellSpecimen':
+    case 'ShowcaseSpecimen':
+      return specimens(s, c);
     case 'CallRush':
     case 'CloseRush':
       if (eventPriority(s) === 'mega') throw Error('MEGA_PENDING');
@@ -81,6 +88,9 @@ function reduce(s: GameState, c: Command) {
     case 'UpgradeStore':
     case 'UpgradeWarehouse':
     case 'ClaimApple':
+    case 'TruckGift':
+    case 'BuyTruckOffer':
+    case 'ReleaseApples':
     case 'SetPolicy':
     case 'BuySupply':
     case 'StockShelf':
@@ -125,7 +135,7 @@ function reduce(s: GameState, c: Command) {
     return 1n;
   }
   if (c.type === 'CancelCrop') return cancelCrop(field, c.payload.confirmed);
-  if (c.type === 'Harvest') return harvest(s, field);
+  if (c.type === 'Harvest') return harvest(s, field, c.payload.cycleId);
   if (c.type !== 'CollectPending' || field.crop.kind !== 'output_blocked') throw Error('INVALID_COMMAND');
   let moved = 0n;
   for (const stack of [...l.stacks]) {
@@ -189,7 +199,7 @@ export function prepare(
     }
     // Both choices target the same pedestal. Match the actual intent on
     // retry, even if a competing command reused the same operation ID.
-    const intentKey = isEventCommand(c.type) ? eventKey(c.type, c.payload) : undefined;
+    const intentKey = commandKey(c.type, c.payload);
     const cached = s.receipts.find((r) => r.commandId === id);
     if (cached)
       return cached.events[0]?.type === c.type &&
@@ -249,4 +259,29 @@ export function prepare(
   } catch (e) {
     return fail(e instanceof Error && /^[A-Z_]+$/.test(e.message) ? e.message : 'INVALID_COMMAND');
   }
+}
+
+const payloadKeys: Record<string, string> = {
+  MarkSeen: 'best',
+  LockSpecimen: 'action,confirmed',
+  ShowcaseSpecimen: 'action,confirmed',
+  SellSpecimen: 'confirmed,qty,quote,release',
+  BuyTruckOffer: 'price,visit',
+  TruckGift: 'visit',
+  ReleaseApples: 'confirmed',
+};
+export function commandKey(type: Command['type'], payload: object) {
+  if (isEventCommand(type)) return eventKey(type, payload);
+  if (!Object.hasOwn(payloadKeys, type)) return;
+  const entries = Object.entries(payload).sort(([a], [b]) => (a < b ? -1 : 1));
+  if (
+    entries.map(([k]) => k).join(',') !== payloadKeys[type] ||
+    entries.some(([k, v]) =>
+      ['confirmed', 'release'].includes(k)
+        ? typeof v !== 'boolean'
+        : typeof v !== 'string' || !v || v.length > 4096,
+    )
+  )
+    throw Error('INVALID_COMMAND');
+  return JSON.stringify(entries);
 }

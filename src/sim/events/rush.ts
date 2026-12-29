@@ -29,7 +29,7 @@ export interface RushState {
 
 // A Mega sale increases recognized revenue but never passes the checkout.
 function checkoutRevenue(s: GameState) {
-  return s.wallet.lifetimeRetailRevenue - (s.mega?.revenue ?? 0n);
+  return s.wallet.lifetimeRetailRevenue - (s.mega?.revenue ?? 0n) - (s.collection?.revenue ?? 0n);
 }
 
 function hasStock(s: GameState) {
