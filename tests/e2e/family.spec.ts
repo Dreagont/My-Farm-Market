@@ -211,14 +211,20 @@ test('Family Farm · guaranteed first duplicate, seven paid units and the same c
   await settledReveal(p, 'arrive', 0.18);
   await shot(p, 'duplicate');
   // Closing the dialog queues AcknowledgeChest on its native close event.
-  // Wait for that specific commit before the next planting command.
+  // A disk commit may precede the HUD update. Let the panel consume the
+  // acknowledgement before Plant replaces it as the latest action.
   await pauseOnline(p);
   await submitOnline(p, button(p, 'Close'));
   let acknowledged = await disk(p);
-  while (!acknowledged.family.chest.archive[0].acknowledgement) {
+  const panel = p.locator('.farm-dialog .panel-body');
+  while (
+    !acknowledged.family.chest.archive[0].acknowledgement ||
+    (await panel.getAttribute('aria-busy')) === 'true'
+  ) {
     await p.clock.fastForward(250);
     acknowledged = await disk(p);
   }
+  await expect(panel).toHaveJSProperty('inert', false);
   const order = acknowledged.family.chest.archive[0];
   expect(order.receipt.commandId).toBe(first.family.chest.unread);
   expect(order.acknowledgement.events[0].type).toBe('AcknowledgeChest');
