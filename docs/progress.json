@@ -22,7 +22,8 @@
     "results": [
       "39.725 s New Farm to one 40-coin receipt including Inventory and resize. Three stocked, two remain.",
       "CF-P03.13 empty release, cancel, import, backup, demo and rollback passed.",
-      "CI 52526281508 and Pages 52527441238 passed for 0.1.0-199fe0742c63."
+      "CI 52526281508 and Pages 52527441238 passed for 0.1.0-199fe0742c63.",
+      "Published e2cf827db340522dbd6aaab5b15b3130168e36b6 via CI 52532668449, web artifact 18148574079, Pages 52533841341. Profile, world, checkout and reload passed on 0.1.0-199fe0742c63."
     ],
     "defects": [
       "SwiftShader frame times above target. Independent visual and device review due at P16."
