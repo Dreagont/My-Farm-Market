@@ -2,7 +2,7 @@
   "checkpoint": {
     "phase": "P06",
     "task": "P06.12",
-    "identity": "Root Family Farm P06 implementation edd8311 and test checkpoint 7fa6fb5 on pinned main ffbe040.",
+    "identity": "Family Farm P06 release on main at d1074c752097f86b61acb3e935a9b30515d4c725, CI 52626845996 and Pages 52628935730.",
     "build": "0.1.0-f77878d7e92c",
     "content": "3.1.1 / WEB_BALANCE_V3",
     "schema": "Schema 3 reads 1 and 2. Layout v2, independent release and preview databases.",
@@ -20,14 +20,17 @@
     ],
     "results": [
       "162 runtime tests, 79 validator tests, 8 QA tests, six negative controls, typecheck, boundaries, content, economy, atlas and production build passed. Both P06 Chromium flows passed twice.",
-      "The 95 g Golden, cursor 17, one showcase item and three reserved apples survived the real-clock desktop smoke."
+      "The 95 g Golden, cursor 17, one showcase item and three reserved apples survived the real-clock desktop smoke.",
+      "All twelve P06 tasks verified on d1074c752097f86b61acb3e935a9b30515d4c725. Full CI 52626845996 passed 49 Chromium cases and tag history. Pages 52628935730 passed the public profiles, gameplay walkthrough and live file seal.",
+      "Web artifact 18189892126 sha256:fd8a2a90b7bcac9ea285486c8b9a58ca6224c18e551a42aac682733b64e81cdc. Verified 41 files and live-9acd7b7a1cd7ff9384bca4fd36467d84bf954effd42d68426267a151fc9c3939."
     ],
     "defects": [
       "Corrected compressed vehicle art and separated the visit timestamp from native browser frames.",
-      "The commerce walkthrough now releases its apples explicitly before placing them on the shelf."
+      "The commerce walkthrough now releases its apples explicitly before placing them on the shelf.",
+      "CI 52626621018 exposed links to tests absent from the isolated documentation fixture. Kept their paths readable and repeated the full gates."
     ],
     "remaining": "Cloud software rendering only. No human listening, hardware or independent playtest. Live Harvester, weather, exports and map switching retain their own gates. Farmer and planted carrot art remain open.",
-    "next": "Verify this exact build through full main CI and Pages before closing P06.",
+    "next": "P07.01 is the next dependency. Start it separately after handoff.",
     "docs": [
       "AGENTS.md",
       "docs/phases/P06/TASKS.md",
@@ -35,7 +38,8 @@
       "docs/phases/P06/ACCEPTANCE.md",
       "docs/decisions.md",
       "docs/KNOWN_ISSUES.md",
-      "docs/evidence/p06/REVIEW.md"
+      "docs/evidence/p06/REVIEW.md",
+      "docs/evidence/p06/LIVE.md"
     ]
   },
   "phases": {
@@ -289,20 +293,20 @@
       }
     },
     "P06": {
-      "status": "IN_REVIEW",
+      "status": "DEPLOYED",
       "evidence": {
         "build": "0.1.0-f77878d7e92c",
-        "utc": "2026-12-29T22:22:07.597Z",
+        "utc": "2026-12-29T22:43:39.350Z",
         "review": "self-review",
         "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
-        "verdict": "PENDING_LIVE",
+        "verdict": "PASS",
         "scope": "Lucky, crop specimens, collection, Mystery Truck, shared Apple grant and feedback.",
-        "result": "Twelve P06 comparisons passed in the production build. Awaiting live publication.",
-        "automated": "162 runtime tests, 79 validator tests, 8 QA tests, six negative controls, typecheck, boundaries, content, economy, atlas and production build passed. Both P06 Chromium flows passed twice.",
+        "result": "All twelve P06 tasks verified on d1074c752097f86b61acb3e935a9b30515d4c725. Full CI 52626845996 passed 49 Chromium cases and tag history. Pages 52628935730 passed the public profiles, gameplay walkthrough and live file seal.",
+        "automated": "162 runtime tests, 79 validator tests, 8 QA tests, six negative controls, typecheck, boundaries, content, economy, atlas and production build passed. Both P06 Chromium flows passed twice. Full hosted CI passed 49 Chromium cases. The public release smoke verified a new Golden, display, Apple reservation and reload.",
         "manual": "One AI reviewer inspected wide and compact gameplay, animation events and transforms, focus, reload and the three vehicle silhouettes.",
         "balance": "WEB_BALANCE_V3 unchanged. All 10,000 Lucky inputs checked. Exact 10% discounts use two feed for 9 coins and five fertilizer for 450.",
         "gaps": "Cloud software rendering only. No human listening, hardware or independent playtest. Live Harvester, weather, exports and map switching retain their own gates. Farmer and planted carrot art remain open.",
-        "next": "Verify this exact build through full main CI and Pages before closing P06.",
+        "next": "P07.01 is the next dependency. Start it separately after handoff.",
         "smoke": [
           "Import a ripe two-plot save and harvest by keyboard. Check the Golden, source and weight.",
           "Display it, remove it and explicitly confirm the protected sale. Check its historical record.",
@@ -333,8 +337,15 @@
           "docs/evidence/p06/f77878d7e92c/truck.json",
           "docs/evidence/p06/f77878d7e92c/truck.png",
           "docs/evidence/p06/f77878d7e92c/wide-truck.json",
-          "docs/evidence/p06/f77878d7e92c/wide-truck.png"
-        ]
+          "docs/evidence/p06/f77878d7e92c/wide-truck.png",
+          "docs/evidence/p06/LIVE.md",
+          "docs/evidence/p06/f77878d7e92c/live.json",
+          "docs/evidence/p06/f77878d7e92c/hosted.json"
+        ],
+        "url": "https://dreagont.github.io/My-Farm-Market/",
+        "workflow": "https://github.com/Dreagont/My-Farm-Market/actions/runs/52628935730",
+        "liveBuild": "0.1.0-f77878d7e92c",
+        "publicationScope": "root"
       }
     },
     "P07": {

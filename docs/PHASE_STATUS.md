@@ -2,7 +2,7 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-111/268 VERIFIED hoặc DEPLOYED. Tiếp theo P06 (review và đóng phase)
+111/268 VERIFIED hoặc DEPLOYED. Tiếp theo P07.01
 
 | Phase | State | Verified tasks | Gate | Live |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@
 | [P16](phases/P16/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P16/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P04](phases/P04/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P04/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P05](phases/P05/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P05/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
-| [P06](phases/P06/OVERVIEW.md) | IN_REVIEW | 12/12 | [ACCEPTANCE](phases/P06/ACCEPTANCE.md) | Not verified live |
+| [P06](phases/P06/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P06/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P07](phases/P07/OVERVIEW.md) | PLANNED | 0/16 | [ACCEPTANCE](phases/P07/ACCEPTANCE.md) | Not verified live |
 | [P17](phases/P17/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P17/ACCEPTANCE.md) | Not verified live |
 | [P08](phases/P08/OVERVIEW.md) | PLANNED | 0/16 | [ACCEPTANCE](phases/P08/ACCEPTANCE.md) | Not verified live |
@@ -194,3 +194,24 @@
 - liveBuild — 0.1.0-7debb02448f7
 - publicationScope — root
 - workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52605460852
+
+## P06
+
+- build — 0.1.0-f77878d7e92c
+- utc — 2026-12-29T22:43:39.350Z
+- review — self-review
+- save — Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.
+- verdict — PASS
+- scope — Lucky, crop specimens, collection, Mystery Truck, shared Apple grant and feedback.
+- result — All twelve P06 tasks verified on d1074c752097f86b61acb3e935a9b30515d4c725. Full CI 52626845996 passed 49 Chromium cases and tag history. Pages 52628935730 passed the public profiles, gameplay walkthrough and live file seal.
+- automated — 162 runtime tests, 79 validator tests, 8 QA tests, six negative controls, typecheck, boundaries, content, economy, atlas and production build passed. Both P06 Chromium flows passed twice. Full hosted CI passed 49 Chromium cases. The public release smoke verified a new Golden, display, Apple reservation and reload.
+- manual — One AI reviewer inspected wide and compact gameplay, animation events and transforms, focus, reload and the three vehicle silhouettes.
+- balance — WEB_BALANCE_V3 unchanged. All 10,000 Lucky inputs checked. Exact 10% discounts use two feed for 9 coins and five fertilizer for 450.
+- gaps — Cloud software rendering only. No human listening, hardware or independent playtest. Live Harvester, weather, exports and map switching retain their own gates. Farmer and planted carrot art remain open.
+- next — P07.01 is the next dependency. Start it separately after handoff.
+- smoke — Import a ripe two-plot save and harvest by keyboard. Check the Golden, source and weight. · Display it, remove it and explicitly confirm the protected sale. Check its historical record. · Compare vehicles and buy feed during the 90-second window. Reload and check stock. · Try both Apple grant orders and verify three reserved apples. · Turn off effects and reload the Journal. Compare field cursor, inventory and record.
+- files — docs/evidence/p06/REVIEW.md · docs/evidence/p06/f77878d7e92c/apple.json · docs/evidence/p06/f77878d7e92c/apple.png · docs/evidence/p06/f77878d7e92c/desktop.txt · docs/evidence/p06/f77878d7e92c/gates.txt · docs/evidence/p06/f77878d7e92c/inspect.json · docs/evidence/p06/f77878d7e92c/inspect.png · docs/evidence/p06/f77878d7e92c/journal.json · docs/evidence/p06/f77878d7e92c/journal.png · docs/evidence/p06/f77878d7e92c/loopback.json · docs/evidence/p06/f77878d7e92c/negative.json · docs/evidence/p06/f77878d7e92c/parked.json · docs/evidence/p06/f77878d7e92c/parked.png · docs/evidence/p06/f77878d7e92c/reveal.json · docs/evidence/p06/f77878d7e92c/reveal.png · docs/evidence/p06/f77878d7e92c/sale.json · docs/evidence/p06/f77878d7e92c/sale.png · docs/evidence/p06/f77878d7e92c/showcase.json · docs/evidence/p06/f77878d7e92c/showcase.png · docs/evidence/p06/f77878d7e92c/truck.json · docs/evidence/p06/f77878d7e92c/truck.png · docs/evidence/p06/f77878d7e92c/wide-truck.json · docs/evidence/p06/f77878d7e92c/wide-truck.png · docs/evidence/p06/LIVE.md · docs/evidence/p06/f77878d7e92c/live.json · docs/evidence/p06/f77878d7e92c/hosted.json
+- url — https://dreagont.github.io/My-Farm-Market/
+- workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52628935730
+- liveBuild — 0.1.0-f77878d7e92c
+- publicationScope — root

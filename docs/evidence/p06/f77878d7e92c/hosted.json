@@ -1,0 +1,59 @@
+{
+  "buildId": "0.1.0-f77878d7e92c",
+  "browser": "161.0.8219.4",
+  "timings": {
+    "count": 34,
+    "p95FrameMs": 783.3000000000002,
+    "maxFrameMs": 1283.199999999999
+  },
+  "grant": {
+    "id": "grant.tut.apple_gift",
+    "via": "counter",
+    "first": true,
+    "at": 1798584155582
+  },
+  "harvest": {
+    "id": "cycle:1",
+    "size": "normal",
+    "mutation": "golden",
+    "grams": 95,
+    "double": false,
+    "golden": true,
+    "source": {
+      "field": "entity:1",
+      "at": 1798584151191,
+      "profile": "clear"
+    },
+    "sku": "carrot",
+    "previous": 0,
+    "record": true,
+    "qty": "4",
+    "outcome": "golden",
+    "seed": "",
+    "cursor": "17",
+    "tutorial": true
+  },
+  "owned": [
+    {
+      "sku": "carrot",
+      "place": "collection.showcase",
+      "owner": "cycle:1",
+      "qty": "1",
+      "sample": {
+        "id": "cycle:1",
+        "size": "normal",
+        "mutation": "golden",
+        "grams": 95,
+        "double": false,
+        "golden": true,
+        "source": {
+          "field": "entity:1",
+          "at": 1798584151191,
+          "profile": "clear"
+        },
+        "pinned": true
+      }
+    }
+  ],
+  "errors": []
+}
