@@ -4,9 +4,9 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**74/268 VERIFIED hoặc DEPLOYED. Tiếp theo P16.12**
+**75/268 VERIFIED hoặc DEPLOYED. Tiếp theo P04.01**
 
-Checkpoint P16 / [P16.12](phases/P16/TASKS.md#task-p16-12) · Family Farm release live from f9a037f3f1dd164262c0dd501416990de921644d. Independent P16.12 release review pending.
+Checkpoint P16 / [P16.12](phases/P16/TASKS.md#task-p16-12) · P16 complete. Family Farm live at root, independently reviewed on f9a037f3f1dd164262c0dd501416990de921644d.
 
 - Build — 0.1.0-d471dc9cbe47
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
@@ -14,9 +14,9 @@ Checkpoint P16 / [P16.12](phases/P16/TASKS.md#task-p16-12) · Family Farm releas
 
 ## Next action
 
-P16.12 only. Inspect docs/evidence/P16/LIVE.md and CUTOVER.md. Keep the task in review until the independent release decision.
+P04 in a separate native project session. No further P16 work planned.
 
-Remaining — Obtain independent review of the exact live release 0.1.0-d471dc9cbe47 and cutover evidence, then verify the phase tag and full closure publication.
+Remaining — P16 complete. Retain the documented device and visual limits for later work.
 
 ## Changed
 
@@ -41,6 +41,7 @@ P16-A Keep the 16 px world and existing simulation. Native detail follows commit
 - 90 runtime tests, eight QA tests, negative gates, module boundaries, atlas repack and production build passed.
 - Full CI 52549343604 passed including 39 browser and 79 documentation cases. Full Pages 52551591714 and public receipt verification passed.
 - The synthetic P03 farm resumed in preview. Release stayed empty until explicit confirmation. Harvest changed release alone. Both public checkout loops resumed with 40 coins.
+- Dot accepted the exact P16.12 live build after reviewing source, actual frames, public CI and Pages logs and sealed receipt.
 
 ## Defects and limits
 
@@ -130,3 +131,4 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P16.09](phases/P16/TASKS.md#task-p16-09) — WebGL used physical NVIDIA hardware. High and Ultra density scenes measured p95 7.2 and 7.1 ms. Medium gameplay measured 7.9 ms p95. · [REVISION](evidence/P16/REVISION.md) · [layer-final.png](evidence/P16/0.1.0-e41d0595c09c/device/layer-final.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
 - [P16.10](phases/P16/TASKS.md#task-p16-10) — Production IDB retained growth, sales, imports, backup identity and pending output. · [REVISION](evidence/P16/REVISION.md) · [blocked.png](evidence/P16/0.1.0-e41d0595c09c/blocked.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
 - [P16.11](phases/P16/TASKS.md#task-p16-11) — Dot accepted the revised Family Farm vertical slice after identifying the first submission deficiencies. · [ACCEPTED](evidence/P16/ACCEPTED.md) · [REVISION](evidence/P16/REVISION.md) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [review-a.png](evidence/P16/0.1.0-e41d0595c09c/review-a.png) · [review-b.png](evidence/P16/0.1.0-e41d0595c09c/review-b.png) · [starter.png](evidence/P16/0.1.0-e41d0595c09c/starter.png) · [checkout.png](evidence/P16/0.1.0-e41d0595c09c/checkout.png) · [orchard-wide-fit.png](evidence/P16/0.1.0-e41d0595c09c/orchard-wide-fit.png) · [willow-compact-fit.png](evidence/P16/0.1.0-e41d0595c09c/willow-compact-fit.png) · [night-play.png](evidence/P16/0.1.0-e41d0595c09c/night-play.png) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [device.json](evidence/P16/0.1.0-e41d0595c09c/device/device.json)
+- [P16.12](phases/P16/TASKS.md#task-p16-12) — Full CI 52549343604 and Pages 52551591714 passed. Dot verified the live build and root receipt against the public commit. · [ACCEPTED](evidence/P16/ACCEPTED.md) · [CUTOVER](evidence/P16/CUTOVER.md) · [LIVE](evidence/P16/LIVE.md) · [candidate.png](evidence/P16/0.1.0-d471dc9cbe47/candidate.png) · [confirm.png](evidence/P16/0.1.0-d471dc9cbe47/confirm.png) · [wide.png](evidence/P16/0.1.0-d471dc9cbe47/live/wide.png) · [compact.png](evidence/P16/0.1.0-d471dc9cbe47/live/compact.png) · [compact-fit.png](evidence/P16/0.1.0-d471dc9cbe47/live/compact-fit.png) · [loops.json](evidence/P16/0.1.0-d471dc9cbe47/live/loops.json) · [continuity.txt](evidence/P16/0.1.0-d471dc9cbe47/live/continuity.txt) · [root-frames.json](evidence/P16/0.1.0-d471dc9cbe47/live/root-frames.json)

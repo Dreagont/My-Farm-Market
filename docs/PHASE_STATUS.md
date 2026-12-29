@@ -2,7 +2,7 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-74/268 VERIFIED hoặc DEPLOYED. Tiếp theo P16.12
+75/268 VERIFIED hoặc DEPLOYED. Tiếp theo P04.01
 
 | Phase | State | Verified tasks | Gate | Live |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@
 | [P15](phases/P15/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P15/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P02](phases/P02/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P02/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P03](phases/P03/OVERVIEW.md) | DEPLOYED | 13/13 | [ACCEPTANCE](phases/P03/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
-| [P16](phases/P16/OVERVIEW.md) | IN_PROGRESS | 11/12 | [ACCEPTANCE](phases/P16/ACCEPTANCE.md) | Not verified live |
+| [P16](phases/P16/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P16/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P04](phases/P04/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P04/ACCEPTANCE.md) | Not verified live |
 | [P05](phases/P05/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P05/ACCEPTANCE.md) | Not verified live |
 | [P06](phases/P06/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P06/ACCEPTANCE.md) | Not verified live |
@@ -127,3 +127,28 @@
 - gaps — Virtualized SwiftShader above hardware budget. Independent art review, actual hardware and later-phase district and automation integrations remain open.
 - next — P16 per graph. Retain the legacy root pending P16.12.
 - smoke — Open the original demo and preview under the repository base. · Create a new local farm and verify the permanent Carrot. · Plant by keyboard, decline cancellation and wait until ripe. · Harvest, focus the stall, resize Inventory and stock three. · Observe receipt, 40 coins, one free and two shelf. · Reload and compare wallet, farm ID and entitlement.
+
+## P16
+
+- build — 0.1.0-d471dc9cbe47
+- liveBuild — 0.1.0-d471dc9cbe47
+- utc — 2026-12-29T15:31:02.848Z
+- url — https://dreagont.github.io/My-Farm-Market/
+- workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52551591714
+- publicationScope — root
+- review — independent
+- reviewer — Coordinating Dot, independent AI reviewer
+- reviewedBuild — 0.1.0-d471dc9cbe47
+- reviewedCommit — f9a037f3f1dd164262c0dd501416990de921644d
+- reviewScope — P16.12 public release identity, promotion, title and gameplay frames, database isolation, confirmed transfer, real checkout and sealed live publication. Separate P16.11 visual review.
+- verdict — PASS
+- save — Schema 1, Family layout v2. P03 preview resumed with the same ID, seed and cycle. Release had no farm until confirmation. Backup, independent writes and reload verified.
+- files — docs/evidence/P16/ACCEPTED.md · docs/evidence/P16/CUTOVER.md · docs/evidence/P16/LIVE.md · docs/evidence/P16/0.1.0-d471dc9cbe47/candidate.png · docs/evidence/P16/0.1.0-d471dc9cbe47/confirm.png · docs/evidence/P16/0.1.0-d471dc9cbe47/live/wide.png · docs/evidence/P16/0.1.0-d471dc9cbe47/live/compact.png · docs/evidence/P16/0.1.0-d471dc9cbe47/live/compact-fit.png · docs/evidence/P16/0.1.0-d471dc9cbe47/live/loops.json · docs/evidence/P16/0.1.0-d471dc9cbe47/live/continuity.txt · docs/evidence/P16/0.1.0-d471dc9cbe47/live/root-frames.json
+- scope — Small playable Family Farm from free planting through paid retail, native world, avatar, machine primitive, UI, lighting, device evidence and release promotion.
+- result — 12/12 tasks accepted. Separate visual and release identity decisions recorded. Family Farm runs at the root with preview and demo retained.
+- automated — Full CI 52549343604 including 90 runtime, 79 docs, eight QA and 39 browser cases. Full Pages 52551591714 verified the artifact, transfers, both worlds, checkout and reload.
+- manual — Dot examined actual frames against both concepts on the approved slice and separately verified the root title, screenshots, smoke source and public logs. No human playtest.
+- balance — WEB_BALANCE_V3 3.1.1 orchard-1. Permanent free Carrot. Four harvested, three stocked, one sale at 40, two on shelf and one stored on each route.
+- gaps — Repeated meadow, straight channel, two customer costumes, scrolling tall machine states. Reviewed slice RTX gameplay p95 7.9 ms with 73.2 ms maximum under contention. No endgame art or full release performance claim.
+- next — P04 is eligible for a separate session. Preserve release and preview isolation.
+- smoke — Open root and preview in an isolated profile and check English build footers and preserved demo. · Resume a prior preview and confirm root has no automatic copy. · Export, cancel import, then confirm and check the previous release backup. · Plant the free carrot, wait for readiness, harvest four and stock three. · Verify retail:1 pays 40 once and reload both profiles to compare stock and coins. · Compare compact Follow and Fit with wide play and confirm the gold action remains visible.

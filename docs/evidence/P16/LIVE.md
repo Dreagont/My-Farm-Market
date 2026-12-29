@@ -4,6 +4,12 @@
 
 Build `0.1.0-d471dc9cbe47` went live from [f9a037f3f1dd164262c0dd501416990de921644d](https://github.com/Dreagont/My-Farm-Market/commit/f9a037f3f1dd164262c0dd501416990de921644d) on 29 December 2026. This is the writer’s evidence for independent review of the release entry, transfer, gameplay, build identity and publication. [The scoped P16.11 review](ACCEPTED.md) covers the preceding visual build.
 
+## Independent release decision
+
+**PASS for P16.12** on `0.1.0-d471dc9cbe47` from `f9a037f3f1dd164262c0dd501416990de921644d`. The coordinating Dot independently fetched main and checked evidence commit `60be998537fd6b2c5c96e8d13772df4f3a5fcb80`, CUTOVER.md, this live record, the promotion and checkout scripts, and actual CI and Pages jobs. Dot verified both world checks, separate stores, cancellation and confirmed import, backup, reload, the preserved demo, both 40-coin receipts, 30 verified live files and the seal below. The CF-P16.12 evidence includes rejection of missing compact frames and mismatched review data.
+
+Dot inspected the [title](0.1.0-d471dc9cbe47/candidate.png) with its build footer, local save notice, explicit preview transfer and old demo link. The wide and compact frames retained the approved art and HUD, with field, player, gold action and balance visible. Compact Follow clips the stall roof and Fit restores it. Dot found no unacceptable regression. This independent AI decision covers the release identity. The owner did not perform a playtest as part of this review and the earlier device measurements remain scoped to P16.11.
+
 ## Full publication
 
 [CI 52549343604](https://github.com/Dreagont/My-Farm-Market/actions/runs/52549343604) ran 90 runtime, 79 documentation, eight QA and 39 browser cases. [Pages 52551591714](https://github.com/Dreagont/My-Farm-Market/actions/runs/52551591714) took the full route. Its [live job](https://github.com/Dreagont/My-Farm-Market/actions/runs/52551591714/job/162595504251) checked both entries, the legacy demo, profile isolation, world interaction, checkout and reload, then verified the public files and sealed the receipt. No previous preview proof was reused.

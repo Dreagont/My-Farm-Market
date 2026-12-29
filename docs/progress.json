@@ -2,7 +2,7 @@
   "checkpoint": {
     "phase": "P16",
     "task": "P16.12",
-    "identity": "Family Farm release live from f9a037f3f1dd164262c0dd501416990de921644d. Independent P16.12 release review pending.",
+    "identity": "P16 complete. Family Farm live at root, independently reviewed on f9a037f3f1dd164262c0dd501416990de921644d.",
     "build": "0.1.0-d471dc9cbe47",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Schema 1, layout v2, separate my-farm-market and my-farm-market-preview. Explicit transfer only.",
@@ -29,13 +29,14 @@
       "Root and preview both completed a 40-coin sale, reload and independent profile checks. Cancel, explicit transfer and pre-import backup passed.",
       "90 runtime tests, eight QA tests, negative gates, module boundaries, atlas repack and production build passed.",
       "Full CI 52549343604 passed including 39 browser and 79 documentation cases. Full Pages 52551591714 and public receipt verification passed.",
-      "The synthetic P03 farm resumed in preview. Release stayed empty until explicit confirmation. Harvest changed release alone. Both public checkout loops resumed with 40 coins."
+      "The synthetic P03 farm resumed in preview. Release stayed empty until explicit confirmation. Harvest changed release alone. Both public checkout loops resumed with 40 coins.",
+      "Dot accepted the exact P16.12 live build after reviewing source, actual frames, public CI and Pages logs and sealed receipt."
     ],
     "defects": [
       "Seven gameplay intervals over 16.7 ms, maximum 73.2 ms. Repeating meadow and service patterns, straight channel and two customer costumes remain visible."
     ],
-    "remaining": "Obtain independent review of the exact live release 0.1.0-d471dc9cbe47 and cutover evidence, then verify the phase tag and full closure publication.",
-    "next": "P16.12 only. Inspect docs/evidence/P16/LIVE.md and CUTOVER.md. Keep the task in review until the independent release decision.",
+    "remaining": "P16 complete. Retain the documented device and visual limits for later work.",
+    "next": "P04 in a separate native project session. No further P16 work planned.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
@@ -282,7 +283,50 @@
       }
     },
     "P16": {
-      "status": "IN_PROGRESS"
+      "status": "DEPLOYED",
+      "evidence": {
+        "build": "0.1.0-d471dc9cbe47",
+        "liveBuild": "0.1.0-d471dc9cbe47",
+        "utc": "2026-12-29T15:31:02.848Z",
+        "url": "https://dreagont.github.io/My-Farm-Market/",
+        "workflow": "https://github.com/Dreagont/My-Farm-Market/actions/runs/52551591714",
+        "publicationScope": "root",
+        "review": "independent",
+        "reviewer": "Coordinating Dot, independent AI reviewer",
+        "reviewedBuild": "0.1.0-d471dc9cbe47",
+        "reviewedCommit": "f9a037f3f1dd164262c0dd501416990de921644d",
+        "reviewScope": "P16.12 public release identity, promotion, title and gameplay frames, database isolation, confirmed transfer, real checkout and sealed live publication. Separate P16.11 visual review.",
+        "verdict": "PASS",
+        "save": "Schema 1, Family layout v2. P03 preview resumed with the same ID, seed and cycle. Release had no farm until confirmation. Backup, independent writes and reload verified.",
+        "files": [
+          "docs/evidence/P16/ACCEPTED.md",
+          "docs/evidence/P16/CUTOVER.md",
+          "docs/evidence/P16/LIVE.md",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/candidate.png",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/confirm.png",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/wide.png",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/compact.png",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/compact-fit.png",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/loops.json",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/continuity.txt",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/root-frames.json"
+        ],
+        "scope": "Small playable Family Farm from free planting through paid retail, native world, avatar, machine primitive, UI, lighting, device evidence and release promotion.",
+        "result": "12/12 tasks accepted. Separate visual and release identity decisions recorded. Family Farm runs at the root with preview and demo retained.",
+        "automated": "Full CI 52549343604 including 90 runtime, 79 docs, eight QA and 39 browser cases. Full Pages 52551591714 verified the artifact, transfers, both worlds, checkout and reload.",
+        "manual": "Dot examined actual frames against both concepts on the approved slice and separately verified the root title, screenshots, smoke source and public logs. No human playtest.",
+        "balance": "WEB_BALANCE_V3 3.1.1 orchard-1. Permanent free Carrot. Four harvested, three stocked, one sale at 40, two on shelf and one stored on each route.",
+        "gaps": "Repeated meadow, straight channel, two customer costumes, scrolling tall machine states. Reviewed slice RTX gameplay p95 7.9 ms with 73.2 ms maximum under contention. No endgame art or full release performance claim.",
+        "next": "P04 is eligible for a separate session. Preserve release and preview isolation.",
+        "smoke": [
+          "Open root and preview in an isolated profile and check English build footers and preserved demo.",
+          "Resume a prior preview and confirm root has no automatic copy.",
+          "Export, cancel import, then confirm and check the previous release backup.",
+          "Plant the free carrot, wait for readiness, harvest four and stock three.",
+          "Verify retail:1 pays 40 once and reload both profiles to compare stock and coins.",
+          "Compare compact Follow and Fit with wide play and confirm the gold action remains visible."
+        ]
+      }
     },
     "P17": {
       "status": "PLANNED"
@@ -2439,7 +2483,42 @@
       }
     },
     "P16.12": {
-      "status": "IN_REVIEW"
+      "status": "DEPLOYED",
+      "evidence": {
+        "build": "0.1.0-d471dc9cbe47",
+        "liveBuild": "0.1.0-d471dc9cbe47",
+        "utc": "2026-12-29T15:31:02.848Z",
+        "url": "https://dreagont.github.io/My-Farm-Market/",
+        "workflow": "https://github.com/Dreagont/My-Farm-Market/actions/runs/52551591714",
+        "publicationScope": "root",
+        "review": "independent",
+        "reviewer": "Coordinating Dot, independent AI reviewer",
+        "reviewedBuild": "0.1.0-d471dc9cbe47",
+        "reviewedCommit": "f9a037f3f1dd164262c0dd501416990de921644d",
+        "reviewScope": "P16.12 public release identity, promotion, title and gameplay frames, database isolation, confirmed transfer, real checkout and sealed live publication. Separate P16.11 visual review.",
+        "verdict": "PASS",
+        "save": "Schema 1, Family layout v2. P03 preview resumed with the same ID, seed and cycle. Release had no farm until confirmation. Backup, independent writes and reload verified.",
+        "files": [
+          "docs/evidence/P16/ACCEPTED.md",
+          "docs/evidence/P16/CUTOVER.md",
+          "docs/evidence/P16/LIVE.md",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/candidate.png",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/confirm.png",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/wide.png",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/compact.png",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/compact-fit.png",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/loops.json",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/continuity.txt",
+          "docs/evidence/P16/0.1.0-d471dc9cbe47/live/root-frames.json"
+        ],
+        "intent": "Open the approved Family Farm slice at the English root with the original demo preserved and explicit transfer only.",
+        "result": "Full CI 52549343604 and Pages 52551591714 passed. Dot verified the live build and root receipt against the public commit.",
+        "checks": "CF-P16.12 Missing or altered captures, mismatched build, absent independent identity, self-review and REVISE each prevented promotion.",
+        "counterfactual": "Omitting Orchard compact or zeroing Willow compact Fit rejected prebuild. The original pinned evidence admitted the real build.",
+        "regression": "90 runtime, 79 docs, eight QA and 39 browser tests passed. Both public farms retained one retail:1 sale and 40 coins on reload.",
+        "visual": "inspected",
+        "observations": "English entry offers New Farm and Import with the exact build. Wide and compact frames show player, field, balance and planting action. Fit restores the stall roof clipped by compact Follow."
+      }
     },
     "P17.01": {
       "status": "PLANNED"
