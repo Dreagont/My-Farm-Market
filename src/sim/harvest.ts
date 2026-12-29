@@ -1,7 +1,7 @@
 import { grant, pick as seedPick, poolFor } from './chests';
 import { plant } from './farming';
-import { candidate } from './quality';
-import { compact, recordFind } from './collection';
+import { candidate } from './specimens/quality';
+import { compact, recordFind } from './specimens/collection';
 import { receive, warehouseUsed, type Stack } from './inventory';
 import type { Field, GameState } from './state';
 
@@ -15,6 +15,9 @@ export function clearHarvest(s: GameState, field: Field, cropId: string) {
 export function harvest(s: GameState, f: Field, cycleId: string) {
   const crop = f.crop;
   if (crop.kind !== 'ripe' || crop.cycleId !== cycleId || !s.fields.includes(f)) throw Error('NOT_READY');
+  if (f.harvestedCycle && BigInt(cycleId.slice(6)) <= BigInt(f.harvestedCycle.slice(6)))
+    throw Error('STALE_STATE');
+  f.harvestedCycle = cycleId;
   const tutorial = s.grants.golden && crop.cropId === 'carrot';
   const pool = poolFor(s);
   const bound = pool.length === 1 ? 1 : pool.reduce((n, c) => n + c.weight, 0);

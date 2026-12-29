@@ -7,6 +7,7 @@ import type { Crop } from '../renderer/WorldPipeline';
 import type { rushView } from '../../sim/events/rush';
 import type { megaView } from '../../sim/mega';
 export interface Projection {
+  truck?: boolean;
   rush?: ReturnType<typeof rushView>;
   mega?: ReturnType<typeof megaView>;
   tier?: number;

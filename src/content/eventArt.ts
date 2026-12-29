@@ -2,6 +2,9 @@
 // inspection panel share the same silhouettes, palette and lighting.
 export const eventSizes = {
   coach: [64, 34],
+  truck: [64, 38],
+  export: [72, 38],
+  medal: [32, 32],
   pedestal: [80, 38],
   giant: [48, 56],
   golden: [48, 56],
@@ -32,6 +35,86 @@ export function eventArt(
     rect('#315068', x + 1, y + 1, w - 2, h - 2);
     rect('#4898ab', x + 1, y + 1, w - 2, h - 4);
     for (let i = 0; i < Math.min(w - 3, h - 3); i++) rect(sky, x + w - 4 - i, y + 1 + i, 2, 1);
+  }
+  if (name === 'medal') {
+    for (const x of [8, 17]) {
+      rect(ink, x, 16, 8, 15);
+      rect('#e85a3b', x + 1, 17, 6, 12);
+      rect('#ff9a54', x + 1, 17, 2, 11);
+    }
+    for (const [color, r] of [
+      [ink, 12],
+      [amber, 10],
+      [cream, 9],
+      [gold, 8],
+      ['#af592c', 6],
+    ] as const)
+      for (let i = -r; i <= r; i++) {
+        const dx = Math.floor(Math.sqrt(r * r - i * i));
+        rect(color, 16 - dx, 13 + i, 2 * dx + 1, 1);
+      }
+    rect(cream, 15, 7, 3, 13);
+    rect(cream, 10, 12, 13, 3);
+    rect(cream, 13, 10, 7, 7);
+    return;
+  }
+  if (name === 'truck' || name === 'export') {
+    const inbound = name === 'truck';
+    const cab = inbound ? 39 : 1;
+    const paint = inbound ? '#e75135' : '#5c68bb';
+    const glint = inbound ? '#ff9952' : '#a0aef4';
+    round('#392339', 1, 30, inbound ? 61 : 70, 6);
+    round(ink, 1, 23, inbound ? 63 : 70, 9);
+    round(ink, cab, 8, 20, 21);
+    round(paint, cab + 2, 9, 16, 18);
+    rect(glint, cab + 3, 9, 14, 2);
+    glass(cab + 3, 12, 14, 9);
+    rect(ink, cab + 10, 12, 2, 9);
+    rect(ink, cab + 3, 22, 4, 2);
+    const hood = inbound ? 55 : 0;
+    round(ink, hood, 20, 9, 10);
+    rect(paint, hood + 1, 21, 7, 7);
+    rect(cream, hood + 2, 23, 5, 3);
+    rect(rim, hood + 1, 28, 8, 2);
+    if (inbound) {
+      // Open bed, produce crates, striped canvas roof and a hanging price tag.
+      for (const x of [3, 19]) {
+        round(ink, x, 10, 18, 16);
+        round(amber, x + 1, 11, 16, 13);
+        for (const y of [12, 18]) rect(gold, x + 2, y, 14, 3);
+        rect(shadow, x + 3, 11, 2, 13);
+        rect(shadow, x + 13, 11, 2, 13);
+      }
+      round(ink, 0, 1, 40, 10);
+      for (let i = 0; i < 6; i++) {
+        rect(i % 2 ? cream : paint, 2 + i * 6, 3, 6, 6);
+        rect(i % 2 ? gold : amber, 2 + i * 6, 9, 5, 2);
+      }
+      round(ink, 10, 11, 20, 14);
+      round('#fff4be', 11, 12, 18, 11);
+      rect(shadow, 13, 16, 3, 3);
+      rect(amber, 19, 14, 6, 7);
+      rect(gold, 20, 14, 4, 5);
+      rect(paint, 2, 26, 37, 3);
+    } else {
+      // Sealed high box with brass fasteners and outbound route arrow.
+      round(ink, 20, 0, 52, 29);
+      rect('#34487e', 22, 2, 48, 25);
+      rect('#8198db', 22, 2, 48, 3);
+      for (const x of [24, 64]) {
+        rect(steel, x, 5, 3, 21);
+        for (const y of [6, 22]) rect(gold, x - 1, y, 5, 3);
+      }
+      rect(cream, 37, 12, 19, 5);
+      for (let i = 0; i < 7; i++) rect(cream, 31 + i, 14 - i, 3, 1 + i * 2);
+    }
+    for (const x of inbound ? [8, 45] : [5, 44, 56]) {
+      round(ink, x, 26, 12, 12, 3);
+      round(steel, x + 2, 28, 8, 8);
+      rect(rim, x + 3, 28, 5, 2);
+      rect(ink, x + 4, 30, 4, 4);
+    }
+    return;
   }
   if (name === 'coach') {
     round(ink, 1, 3, 61, 26);

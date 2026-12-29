@@ -184,6 +184,9 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
     if (!r.ok) {
       if (r.code === 'SAVE_FAILED') throw Error(r.code);
       const reasons: Record<string, string> = {
+        PIN_LIMIT: 'Unpin a find before keeping another exact specimen.',
+        PROTECTED: 'This find is protected. Review its current location first.',
+        ALREADY_CLAIMED: 'You already collected this Apple pack.',
         MEGA_PENDING: 'Choose Sell or Display before continuing.',
         LOCKED: 'Check your sale history, land and event requirements.',
         LIMIT_REACHED: 'This crop has already received five doses.',

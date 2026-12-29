@@ -1,5 +1,5 @@
-import type { Collection } from './collection';
-import type { Visit } from './truck';
+import type { Collection } from './specimens/collection';
+import type { Visit } from './shops/truck';
 import type { Profile } from '../content/specimens';
 import type { MegaState } from './mega';
 import type { RushState } from './events/rush';
@@ -31,6 +31,8 @@ export interface ExpansionReceipt {
   placements: Record<string, { mapId: MapId; location: string }>;
 }
 export interface Field {
+  // Monotonic per field, independent of the bounded command and feedback histories.
+  harvestedCycle?: string | undefined;
   building?: 'field' | 'orchard' | undefined;
   id: string;
   level: bigint;

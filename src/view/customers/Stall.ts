@@ -71,6 +71,10 @@ export function stallView(
   coin.zIndex = (aisle + 28) * 10000;
   const bus = parent.addChild(new Sprite(materials.event('coach')));
   bus.visible = false;
+  const truck = parent.addChild(new Sprite(materials.event('truck')));
+  truck.visible = false;
+  truck.position.set(x + 144, y + 103);
+  truck.zIndex = (truck.y + 38) * 10000;
   let stats = {
     group: 0,
     coin: false,
@@ -80,7 +84,8 @@ export function stallView(
     visible: 0,
     limit: initial.limit,
   };
-  function draw(d: Demand, t: number, motion: boolean, rush?: Projection['rush']) {
+  function draw(d: Demand, t: number, motion: boolean, rush?: Projection['rush'], visiting = false) {
+    truck.visible = visiting;
     const active = rush?.phase === 'Active';
     const arrival = active ? ((60000 - rush.remainingMs) % 4000) / 4000 : 0;
     bus.visible = active && !!d.limit;

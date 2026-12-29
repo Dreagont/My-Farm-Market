@@ -1,9 +1,9 @@
-import type { lucky } from '../content/foundation';
-import { decodeInteger } from '../core/numeric';
-import { warehouseUsed, type Stack } from './inventory';
-import { retailPrice } from './market';
+import type { lucky } from '../../content/foundation';
+import { decodeInteger } from '../../core/numeric';
+import { warehouseUsed, type Stack } from '../inventory';
+import { retailPrice } from '../market';
 import { multiplierFor } from './quality';
-import type { GameState } from './state';
+import type { GameState } from '../state';
 
 type Sample = NonNullable<Stack['sample']>;
 export type Find = Sample & { sku: string };
@@ -18,6 +18,7 @@ export type Result = Find & {
 };
 export interface Collection {
   entries: Record<string, { first: Find; best: Find; count: bigint; fresh: boolean }>;
+  unweighed: Record<string, bigint>;
   records: Find[];
   breaks: bigint;
   latest: Result[];
@@ -25,7 +26,15 @@ export interface Collection {
   revenue: bigint;
 }
 export function book(s: GameState): Collection {
-  return (s.collection ??= { entries: {}, records: [], breaks: 0n, latest: [], sales: {}, revenue: 0n });
+  return (s.collection ??= {
+    entries: {},
+    unweighed: {},
+    records: [],
+    breaks: 0n,
+    latest: [],
+    sales: {},
+    revenue: 0n,
+  });
 }
 export function trait(s: Sample) {
   return s.mutation ?? (s.golden ? 'golden' : 'none');
@@ -48,9 +57,14 @@ export function recordFind(
   const previous = entry.count ? entry.best.grams : 0;
   // Count received units, including ordinary produce from the rest of this lot.
   entry.count++;
+  if (find.size === 'normal' && trait(find) === 'none') {
+    entry.count += b.unweighed[find.sku] ?? 0n;
+    delete b.unweighed[find.sku];
+  }
   if (qty > 1n) {
     const bulk = b.entries[find.sku + ':normal:none'];
     if (bulk) bulk.count += qty - 1n;
+    else b.unweighed[find.sku] = (b.unweighed[find.sku] ?? 0n) + qty - 1n;
   }
   const record = find.grams > previous;
   if (record) {
@@ -88,7 +102,8 @@ export function compact(s: GameState, item: Stack) {
     const pile = old.sample!.pile!;
     pile.min = Math.min(pile.min, y.grams);
     pile.max = Math.max(pile.max, y.grams);
-    pile.last = y.id;
+    if (BigInt(y.id.slice(6)) < BigInt(pile.first.slice(6))) pile.first = y.id;
+    if (BigInt(y.id.slice(6)) > BigInt(pile.last.slice(6))) pile.last = y.id;
     if (y.grams > old.sample!.grams) {
       old.sample!.grams = y.grams;
       pile.best = y.id;
@@ -112,7 +127,7 @@ export type SpecimenIntent =
 
 export function specimenQuote(s: GameState, i: Stack) {
   const price = retailPrice(i.sku, multiplierFor(i.sample), s.family?.demand[i.sku] ?? 10000);
-  return { price, quote: [i.sample!.id, i.place, i.qty, price, s.header.revision].join(':') };
+  return { price, quote: [i.sample!.id, i.place, i.qty, price].join(':') };
 }
 export function specimens(s: GameState, c: SpecimenIntent & { targetId: string }) {
   if (c.type === 'MarkSeen') {
@@ -179,4 +194,29 @@ export function specimens(s: GameState, c: SpecimenIntent & { targetId: string }
   s.wallet.coins += price * qty;
   s.wallet.lifetimeRetailRevenue += price * qty;
   return qty;
+}
+
+export function collectionView(s: GameState) {
+  const b = s.collection;
+  return {
+    entries: structuredClone(b?.entries ?? {}),
+    recent: structuredClone(b?.latest ?? []),
+    history: structuredClone(b?.records ?? []),
+    items: s.inventory.stacks.flatMap((i) =>
+      i.sample
+        ? [
+            {
+              ...structuredClone(i.sample),
+              sku: i.sku,
+              key: keyFor(i.sku, i.sample),
+              qty: i.qty,
+              place: i.place,
+              held: i.place === 'collection.protected' || i.place === 'warehouse.locked',
+              base: retailPrice(i.sku, multiplierFor(i.sample), 10000),
+              ...specimenQuote(s, i),
+            },
+          ]
+        : [],
+    ),
+  };
 }

@@ -1,3 +1,5 @@
+import { collectionView } from './specimens/collection';
+import { truckView } from './shops/truck';
 import { eventPriority } from './events/coordinator';
 import { rushFactor, rushView } from './events/rush';
 import { megaView } from './mega';
@@ -99,6 +101,9 @@ export function farm(s: GameState, epoch = '0') {
   }
   return Object.freeze({
     ...summary(s),
+    collection: collectionView(s),
+    truck: truckView(s),
+    appleGrant: family?.appleGrant ? {...family.appleGrant} : undefined,
     priority,
     rush,
     mega: megaView(s),

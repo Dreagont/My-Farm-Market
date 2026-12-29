@@ -1,7 +1,7 @@
-import { drawBelow, periodStream } from '../core/rng';
-import { periodAt } from './chests';
-import { supplies } from './market';
-import type { GameState } from './state';
+import { drawBelow, periodStream } from '../../core/rng';
+import { periodAt } from '../chests';
+import { supplies } from '../../content/supplies';
+import type { GameState } from '../state';
 
 export const appleGrant = 'grant.tut.apple_gift';
 export const juiceOwner = 'tut.juice_1';

@@ -1,3 +1,4 @@
+import { truckTime } from './Truck';
 import { control, number, units } from './components/controls';
 import { cropName } from '../content/crops';
 import { getCrop } from '../content/catalog';
@@ -65,6 +66,7 @@ export function familyPanels(
       p.cash,
       p.sold,
       p.offers[0]?.period,
+      p.truck.open,
       p.lastAction?.eventId,
       p.shelf,
       p.used,
@@ -139,6 +141,8 @@ export function familyPanels(
     if (events.update()) return;
     if (seed.check()) return;
     if (!active || !d.modal.open || !d.modal.classList.contains('family-manager')) return;
+    const clock = d.body.querySelector('.truck-clock');
+    if (clock && clock.textContent !== truckTime(p.truck)) clock.textContent=truckTime(p.truck);
     const timer = d.body.querySelector('time');
     if (timer) {
       const secs = Math.ceil((300000 - (p.utc % 300000)) / 1000);
@@ -415,6 +419,8 @@ export function familyPanels(
     manage,
     update,
     dock: events.dock,
+    collection: events.collection,
+    truck: events.truck,
     seeds: seed.open,
     shop: market.shop,
     storage: market.storage,

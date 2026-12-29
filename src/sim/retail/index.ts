@@ -17,7 +17,7 @@ export function serviceRate(tier: number, efficiency: number) {
   return { unit: workForDuration(config.rateDen * 1000), speed: BigInt(efficiency) * BigInt(config.rateNum) };
 }
 
-import { multiplierFor } from '../quality';
+import { multiplierFor } from '../specimens/quality';
 export { multiplierFor };
 
 interface Candidate {

@@ -79,7 +79,9 @@ export function moveItems(
   if (
     source.place.startsWith('collection.') ||
     source.place === 'order.escrow' ||
-    (source.place === 'warehouse.reserved' && reason !== 'ReleaseApples') ||
+    source.place === 'reclaim.pending' ||
+    (source.place === 'warehouse.reserved' &&
+      (source.owner !== 'tut.juice_1' || reason !== 'ReleaseApples')) ||
     (source.place === 'warehouse.locked' && source.sample)
   )
     throw Error('PROTECTED');

@@ -1,4 +1,4 @@
-import { visit } from './truck';
+import { visit } from './shops/truck';
 import { discover } from './chests';
 import { workPress, routeJuice } from './factory';
 import { ceilDiv } from '../core/numeric';

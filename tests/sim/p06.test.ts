@@ -1,17 +1,18 @@
 import { expect, it } from 'vitest';
 import { lucky, sizes } from '../../src/content/foundation';
+import { firstBay, pressId } from '../../src/content/slices/familySlice';
 import { weights } from '../../src/content/specimens';
 import { exportSave, importSave } from '../../src/platform/saveTransfer';
 import { fragments } from '../../src/sim/chests';
-import { specimenQuote } from '../../src/sim/collection';
+import { specimenQuote } from '../../src/sim/specimens/collection';
 import { prepare, type Command } from '../../src/sim/commands';
 import { harvest } from '../../src/sim/harvest';
 import { count, moveItems, warehouseUsed } from '../../src/sim/inventory';
 import { fieldId, newGame, storeId } from '../../src/sim/newGame';
-import { gramRange, interval, mutationAt, multiplierFor } from '../../src/sim/quality';
+import { gramRange, interval, mutationAt, multiplierFor } from '../../src/sim/specimens/quality';
 import { advanceTo } from '../../src/sim/scheduler';
 import type { GameState } from '../../src/sim/state';
-import { truckView } from '../../src/sim/truck';
+import { truckView } from '../../src/sim/shops/truck';
 import { commit } from '../fixtures/p04';
 import { readyFarm } from '../fixtures/p06';
 
@@ -74,24 +75,32 @@ it('CF-P06.03–04 MAP-06 Giant preserves the ripe profile, one unit replaces th
   if (crop.kind !== 'ripe') throw Error();
   crop.lootTableSnapshotId = 'rain';
   crop.yieldSnapshot = 1n;
-  // Third draw from this stream is 9*9890+11. Use a deterministic search for Crystal.
-  for (let i = 0; i < 100000; i++) {
-    s.fields[0]!.rng.words = [9890, 0, i, 0];
-    const a = commit(s, pick, 720001);
-    const row = a.collection!.latest[0]!;
-    if (row.mutation !== 'crystal') continue;
-    expect(row).toMatchObject({ size: 'giant', qty: 1n, source: { profile: 'rain' } });
-    expect(row.grams).toBeGreaterThan(500);
-    expect(count(a.inventory)).toBe(1n);
-    expect(count(a.inventory, 'warehouse.free')).toBe(0n);
-    expect(reload(a)).toEqual(a);
-    return;
-  }
-  throw Error('Missing deterministic input');
+  // Fixed raw stream, not a change to production odds.
+  s.fields[0]!.rng.words = [9890, 0, 452, 0];
+  const a = commit(s, pick, 720001);
+  expect(a.collection!.latest[0]).toMatchObject({
+    size: 'giant',
+    mutation: 'crystal',
+    grams: 1344,
+    qty: 1n,
+    source: { profile: 'rain' },
+  });
+  expect(count(a.inventory)).toBe(1n);
+  expect(count(a.inventory, 'warehouse.free')).toBe(0n);
+  expect(reload(a)).toEqual(a);
 });
 
 it('CF-P06.05 Extra and Double stay on their own lot. Seed copies survive retry and Secret remains gated', () => {
-  const extra = commit(ripe(6990), pick);
+  const one = ripe(6990);
+  const base = one.fields[0]!.crop;
+  if (base.kind !== 'ripe') throw Error();
+  base.yieldSnapshot = 1n;
+  expect(count(commit(one, pick).inventory)).toBe(2n);
+  const source = ripe(6990);
+  source.fields[0]!.rng.words[2] = 834;
+  const extra = commit(source, pick);
+  expect(extra.inventory.stacks.find((i) => i.sample)?.sample).toMatchObject({ size: 'large', grams: 182 });
+  expect(extra.inventory.stacks.find((i) => !i.sample)?.qty).toBe(4n);
   expect(count(extra.inventory)).toBe(5n);
   const s = commit(ripe(8490), pick);
   const item = s.inventory.stacks.find((i) => i.sample)!;
@@ -108,6 +117,23 @@ it('CF-P06.05 Extra and Double stay on their own lot. Seed copies survive retry 
       'Return',
     );
   }
+  for (let n = 0; n < 100; n++) {
+    const sample = s.inventory.stacks.find((i) => i.sample)!;
+    moveItems(s.inventory, sample, { place: 'store.shelf', owner: storeId }, 1n, 'StockShelf');
+    if (n < 99)
+      moveItems(
+        s.inventory,
+        s.inventory.stacks.find((i) => i.sample)!,
+        { place: 'warehouse.free', owner: '' },
+        1n,
+        'Return',
+      );
+  }
+  const paid = reload(s);
+  advanceTo(paid, 30000, 'online');
+  expect(reload(paid).wallet.coins).toBe(s.wallet.coins + 80n);
+  expect(paid.inventory.stacks.every((i) => !i.sample)).toBe(true);
+  expect(paid.collection).toEqual(s.collection);
   expect(reload(s).inventory.stacks.filter((i) => i.sample)).toHaveLength(1);
   for (const [roll, id] of [
     [9290, 'carrot'],
@@ -180,6 +206,7 @@ it('CF-P06.09 CMD-02 persisted Truck counters, offers, price, cash and UTC bound
   const t = truckView(s);
   expect(t.offers.map((o) => o.price).slice(0, 2)).toEqual([9, 450]);
   expect(t.offers).toHaveLength(3);
+  expect(truckView(reload(s))).toEqual(t);
   let a = s;
   for (const o of t.offers) {
     const buy = {
@@ -196,6 +223,7 @@ it('CF-P06.09 CMD-02 persisted Truck counters, offers, price, cash and UTC bound
       prepare(a, { ...buy, commandId: 'stale', expectedRevision: String(s.header.revision) }, 89999, true),
     ).toMatchObject({ ok: false, code: 'STALE_STATE' });
   }
+  expect(a.world).toEqual(s.world);
   expect(truckView(a).offers.every((o) => o.bought === 1)).toBe(true);
   const b = structuredClone(a);
   advanceTo(a, 300000, 'online');
@@ -224,6 +252,14 @@ it('CF-P06.10 CHEST-03 both orders share one receipt, juice reservation and perm
     expect(() =>
       commit(b, { type: 'StockShelf', targetId: storeId, payload: { sku: 'apple', qty: '3' } }),
     ).toThrow();
+    const juicer = structuredClone(b);
+    juicer.press = { id: pressId, supplied: 0n, batches: 0n };
+    juicer.world.maps.farm_home!.serviceBayAssignments[firstBay] = pressId;
+    const start = { type: 'StartJuicer', targetId: pressId, payload: { recipe: 'apple_juice' } } as const;
+    const running = reload(commit(juicer, start));
+    expect(count(running.inventory, undefined, 'apple')).toBe(0n);
+    expect(running.press!.batch?.apples).toBe(3n);
+    expect(() => commit(running, start)).toThrow();
     const free = reload(
       commit(b, { type: 'ReleaseApples', targetId: 'apple', payload: { confirmed: true } }),
     );

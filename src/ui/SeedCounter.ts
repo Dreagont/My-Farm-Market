@@ -1,3 +1,4 @@
+import { applePack } from './Truck';
 import { balance } from '../content/catalog';
 import { cropName } from '../content/crops';
 import type { Batch } from '../sim/state';
@@ -13,7 +14,7 @@ function fragments(value: bigint, level: number) {
     : number(value) + ' lifetime fragments · Max level';
 }
 
-function chest() {
+export function chest() {
   const box = element('div', '', 'chest');
   box.setAttribute('aria-hidden', 'true');
   box.append(element('i', '', 'spark'), element('i', '', 'lid'), element('i', '', 'clasp'));
@@ -231,23 +232,7 @@ export function seedCounter(
       const row = element('div', '', 'action-row');
       row.append(control('Recent orders', '', history), control('Manage store', '', ctx.shop));
       content.push(row);
-      const gift = p.appleGift
-        ? 'Apple pack claimed'
-        : p.appleReady
-          ? 'Claim Apple pack · Free'
-          : 'Apple pack · Locked';
-      content.push(
-        control(
-          gift,
-          '',
-          () => submit({ type: 'ClaimApple', targetId: 'apple', payload: {} }, () => open()),
-          write() && p.appleReady,
-        ),
-      );
-      if (!p.appleGift)
-        content.push(
-          note('Guaranteed Apple seed and 3 apples. Requires two plots, Tier 2 and 3 free warehouse spaces.'),
-        );
+      content.push(...applePack(ctx,false,()=>open(),options.effects));
     }
     content.push(note('Outside this pool · 0%', 'key-figure'));
     for (const seed of p.seeds.filter((s) => !s.eligible))

@@ -141,6 +141,8 @@ export function hud(
       control('Store · Tier ' + profile().tier, '', panels.shop),
       control('Manage warehouse', '', panels.storage),
       ...panel.content,
+      control('Open collection','',panels.collection),
+      control('Mystery Truck · View stock','',panels.truck),
     ]);
   });
   dialog.modal.addEventListener('close', () => {

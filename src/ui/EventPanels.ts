@@ -1,3 +1,5 @@
+import { truckPanel, truckTime } from './Truck';
+import { collectionPanel, description, emblem } from './Collection';
 import { cropName } from '../content/crops';
 import { eventArt, eventSizes } from '../content/eventArt';
 import { art, cash, element, note, type Actions, type Page } from './FamilyPanels';
@@ -16,7 +18,7 @@ function timer(ms: number) {
 function label(node: HTMLElement, text: string) {
   if (node.textContent !== text) node.textContent = text;
 }
-function picture(kind: Parameters<typeof eventArt>[0]) {
+export function picture(kind: Parameters<typeof eventArt>[0]) {
   const icon = element('img', '', kind);
   icon.alt = '';
   const surface = document.createElement('canvas');
@@ -73,7 +75,72 @@ export function eventPanels(
   }
   const rushLabel = badge(rushButton, picture('coach'), 'Shopping Rush');
   const megaLabel = badge(megaButton, picture('giant'), 'Mega Crop');
-  dock.append(rushButton, megaButton);
+  const truck = truckPanel(ctx, options);
+  const journal = collectionPanel(ctx, d, locate);
+  const truckButton = control('', '', truck);
+  const bookButton = control('', '', journal.list);
+  const visit = badge(truckButton, picture('truck'), 'Mystery Truck');
+  const count = badge(bookButton, picture('medal'), 'Collection');
+  const find = control('', '', journal.latest);
+  find.className = 'find-reveal';
+  find.hidden = true;
+  find.setAttribute('aria-live', 'polite');
+  let seen = read().lastAction?.eventId;
+  let until = 0;
+  let priority = 0;
+  dock.append(rushButton, megaButton, truckButton, bookButton, find);
+  function reward(p: Farm) {
+    const item = p.collection.recent.at(-1);
+    const now = performance.now();
+    const blocked = p.priority !== 'none' || !!p.unread || !!d.modal.open;
+    if (now >= until || blocked) {
+      find.hidden = true;
+      priority = 0;
+    }
+    if (seen === p.lastAction?.eventId) return;
+    seen = p.lastAction?.eventId;
+    if (!item || p.lastAction?.type !== 'Harvest' || blocked) return;
+    const rare = item.record || !!item.seed;
+    if (!rare && item.outcome === 'normal' && item.size === 'normal' && !item.golden) return;
+    if (priority > Number(rare)) return;
+    priority = Number(rare);
+    until = now + (rare ? 5200 : 2500);
+    const badge = emblem(item);
+    if (rare)
+      for (let k = 0; k < 6; k++) {
+        const star = element('i');
+        star.style.setProperty('--angle', k * 60 + 'deg');
+        badge.append(star);
+      }
+    const text = element('div');
+    const home = p.collection.items.find((i) => i.id === item.id);
+    const place =
+      home?.held ||
+      (!home && (item.mutation !== 'none' || ['giant', 'titanic', 'colossal'].includes(item.size)))
+        ? 'Protected in archive'
+        : p.fields.find((f) => f.id === item.source?.field)?.kind === 'output_blocked'
+          ? 'Check pending goods'
+          : 'In storage';
+    text.append(
+      element(
+        'strong',
+        item.seed
+          ? cropName(item.seed) + ' seed +1'
+          : item.record
+            ? item.previous
+              ? 'New record'
+              : 'First find'
+            : item.outcome === 'extra'
+              ? 'Extra harvest'
+              : 'Lucky harvest',
+      ),
+      note(description(item) + ' · ' + number(item.grams) + ' g'),
+      note(place + ' · Harvest × ' + number(item.qty)),
+    );
+    find.hidden = false;
+    find.replaceChildren(badge, text);
+    find.classList.toggle('celebrate', rare && options.effects && !motion.matches);
+  }
 
   let shownChoice = '',
     shownReport = '',
@@ -559,7 +626,13 @@ export function eventPanels(
               ? 'Free seed'
               : 'Pedestal',
     );
-    dock.hidden = !f.sold;
+    label(visit, truckTime(f.truck));
+    const fresh = Object.values(f.collection.entries).filter((i) => i.fresh).length;
+    label(count, fresh ? fresh + ' new' : f.collection.items.length + ' lots');
+    reward(f);
+    dock.hidden = !f.sold && !f.collection.recent.length;
+    rushButton.hidden = megaButton.hidden = truckButton.hidden = !f.sold;
+    truckButton.classList.toggle('visiting', f.truck.open);
     rushButton.disabled = !!m.pending && r.hasReport;
     rushButton.title = rushButton.disabled ? 'Resolve your Mega harvest to view the report.' : '';
     dock.classList.toggle('pending', !!m.pending);
@@ -575,5 +648,5 @@ export function eventPanels(
     else live = undefined;
     return !!m.pending && d.modal.open;
   }
-  return { dock, mega, update };
+  return { dock, mega, update, collection: journal.list, truck };
 }

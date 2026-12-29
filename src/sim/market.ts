@@ -1,4 +1,4 @@
-import { juiceOwner, appleGrant, visit, truckView, type TruckIntent } from './truck';
+import { juiceOwner, appleGrant, visit, truckView, type TruckIntent } from './shops/truck';
 import { balance, getCrop } from '../content/catalog';
 import { crops } from '../content/crops';
 import { storeLot } from '../content/foundation';
@@ -10,14 +10,8 @@ import { discover, fragments, gate, grant, periodAt } from './chests';
 import { count, moveItems, receive } from './inventory';
 import type { GameState } from './state';
 
-// Master §5.4, §5.10. Each displayed offer has one item in stock.
-// Supply stacks do not use product capacity or confer planting rights.
-export const supplies = [
-  { id: 'feed_basic', name: 'Basic feed', price: balance.feed.feed_basic },
-  { id: 'feed_flower', name: 'Flower feed', price: balance.feed.feed_flower },
-  { id: 'fertilizer_basic', name: 'Basic fertilizer', price: 100 },
-  { id: 'mega_seed', name: 'Mega input', price: 200 },
-];
+import { supplies } from '../content/supplies';
+export { supplies };
 export function offers(s: GameState) {
   const period = s.family?.period ?? periodAt(s.header.simulatedThroughUtc);
   const rng = periodStream(s.rng.seed, BigInt(period), 1);
@@ -53,13 +47,14 @@ export function rotate(s: GameState, time: number) {
 // Packing after a rotation cannot change its quote. Import can still check
 // the snapshot against permanent rights and existing (including packed) buildings.
 export function demandSources(s: GameState, includePacked = false) {
-
   // Base pricing for the opening one-plot tutorial. After plot two, lock
   // promotions at the next UTC boundary, including a basic crop when possible.
   const home = s.world.maps.farm_home!;
   if (home.ownedPlotIds.length < 2) return [];
   const placed = new Set(Object.values(home.placements));
-  const types = new Set(s.fields.filter((b) => includePacked || placed.has(b.id)).map((b) => b.building ?? 'field'));
+  const types = new Set(
+    s.fields.filter((b) => includePacked || placed.has(b.id)).map((b) => b.building ?? 'field'),
+  );
   const pool = crops
     .filter(
       (c) =>
@@ -186,7 +181,7 @@ export function trade(s: GameState, c: MarketIntent & { targetId: string }, spen
     return qty;
   }
   if (c.type === 'ReleaseApples') {
-    const held = ledger.stacks.find(i => i.place === 'warehouse.reserved' && i.owner === juiceOwner);
+    const held = ledger.stacks.find((i) => i.place === 'warehouse.reserved' && i.owner === juiceOwner);
     if (!held || c.targetId !== 'apple' || c.payload.confirmed !== true) throw Error('INVALID_TARGET');
     moveItems(ledger, held, { place: 'warehouse.free', owner: '' }, held.qty, 'ReleaseApples');
     return 3n;
@@ -194,9 +189,9 @@ export function trade(s: GameState, c: MarketIntent & { targetId: string }, spen
   if (c.type === 'BuyTruckOffer' || c.type === 'TruckGift') {
     const truck = truckView(s);
     if (!truck.open || truck.id !== c.payload.visit) throw Error('EXPIRED_OFFER');
-    const v = s.truck = visit(s);
+    const v = (s.truck = visit(s));
     if (c.type === 'BuyTruckOffer') {
-      const item = truck.offers.find(o => o.id === c.targetId);
+      const item = truck.offers.find((o) => o.id === c.targetId);
       if (!item || c.payload.price !== String(item.price)) throw Error('STALE_STATE');
       if (item.bought) throw Error('NOT_ENOUGH_ITEMS');
       spend(s.wallet, BigInt(item.price));
@@ -208,14 +203,21 @@ export function trade(s: GameState, c: MarketIntent & { targetId: string }, spen
   }
   if (c.type === 'ClaimApple' || c.type === 'TruckGift') {
     if (c.targetId !== 'apple') throw Error('INVALID_TARGET');
-    if (c.type === 'ClaimApple' && (typeof c.payload !== 'object' || Array.isArray(c.payload) || Object.keys(c.payload).length))
+    if (
+      c.type === 'ClaimApple' &&
+      (typeof c.payload !== 'object' || Array.isArray(c.payload) || Object.keys(c.payload).length)
+    )
       throw Error('INVALID_COMMAND');
     if (s.store.tier < 2 || s.world.maps.farm_home!.ownedPlotIds.length < 2) throw Error('LOCKED');
     if (f.appleGift || s.press?.supplied) throw Error('ALREADY_CLAIMED');
     if (count(ledger, 'warehouse.reserved', 'apple')) throw Error('ALREADY_RESERVED');
     receive(ledger, { sku: 'apple', qty: 3n, place: 'warehouse.reserved', owner: juiceOwner, sample: null });
-    f.appleGrant = { id: appleGrant, via: c.type === 'TruckGift' ? c.payload.visit : 'counter',
-      first: fragments(s, 'apple') === undefined, at: s.header.simulatedThroughUtc };
+    f.appleGrant = {
+      id: appleGrant,
+      via: c.type === 'TruckGift' ? c.payload.visit : 'counter',
+      first: fragments(s, 'apple') === undefined,
+      at: s.header.simulatedThroughUtc,
+    };
     f.appleGift = true;
     grant(s, 'apple');
     return 3n;

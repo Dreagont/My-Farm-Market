@@ -1,4 +1,4 @@
-import { juiceOwner } from '../truck';
+import { juiceOwner } from '../shops/truck';
 import { juice } from '../../content/recipes';
 import { count, moveItems, receive, warehouseUsed } from '../inventory';
 import type { GameState } from '../state';
@@ -55,7 +55,10 @@ export function operate(s: GameState, id: string, operation: string, reserve: bo
   if (reserve && count(l, 'warehouse.reserved', 'apple')) throw Error('ALREADY_RESERVED');
   const inputs = l.stacks.filter(
     (item) =>
-      item.place === place && item.sku === 'apple' && !item.sample && (item.owner === (reserve ? '' : id) || (!reserve && item.owner === juiceOwner)),
+      item.place === place &&
+      item.sku === 'apple' &&
+      !item.sample &&
+      (item.owner === (reserve ? '' : id) || (!reserve && item.owner === juiceOwner)),
   );
   if (inputs.reduce((sum, i) => sum + i.qty, 0n) < juice.apples) throw Error('NOT_ENOUGH_ITEMS');
   let left = juice.apples;

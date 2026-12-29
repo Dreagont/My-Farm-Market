@@ -1,7 +1,7 @@
-import { clearGoldenBps, lucky, sizes } from '../content/foundation';
-import { mutations, profiles, weights, type Mutation, type Profile } from '../content/specimens';
-import { drawBelow, type Stream } from '../core/rng';
-import type { Stack } from './inventory';
+import { clearGoldenBps, lucky, sizes } from '../../content/foundation';
+import { mutations, profiles, weights, type Mutation, type Profile } from '../../content/specimens';
+import { drawBelow, type Stream } from '../../core/rng';
+import type { Stack } from '../inventory';
 
 export function interval<T extends readonly [string, number, ...number[]]>(
   table: readonly T[],

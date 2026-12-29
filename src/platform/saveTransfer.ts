@@ -1,8 +1,8 @@
-import type { Find } from '../sim/collection';
+import type { Find } from '../sim/specimens/collection';
 import { mutations, profiles } from '../content/specimens';
-import { keyFor, trait } from '../sim/collection';
-import { gramRange } from '../sim/quality';
-import { appleGrant, juiceOwner, manifest, truckPack } from '../sim/truck';
+import { keyFor, trait } from '../sim/specimens/collection';
+import { gramRange } from '../sim/specimens/quality';
+import { appleGrant, juiceOwner, manifest, truckPack } from '../sim/shops/truck';
 import { familyBays, pressId } from '../content/slices/familySlice';
 import { juice } from '../content/recipes';
 import { familyMap, frontier, variantFor } from '../content/world';
@@ -144,6 +144,7 @@ const stock = z.record(
 const find = sample.extend({ sku });
 const collection = record({
   entries: z.record(id, record({ first: find, best: find, count: positive, fresh: z.boolean() })),
+  unweighed: quantities,
   records: z.array(find).max(100),
   breaks: big,
   latest: z
@@ -326,7 +327,14 @@ const schema = record({
     }).optional(),
     fields: z
       .array(
-        record({ id, building: z.enum(['field', 'orchard']).optional(), level: positive, rng: stream, crop }),
+        record({
+          id,
+          harvestedCycle: id.optional(),
+          building: z.enum(['field', 'orchard']).optional(),
+          level: positive,
+          rng: stream,
+          crop,
+        }),
       )
       .min(1)
       .max(24),
@@ -673,9 +681,17 @@ function validTarget(s: GameState, r: Receipt, ids: Set<string>) {
         e.type === 'Ripe' ||
         e.type === 'RetailSaleRecorded' ||
         commandKey(e.type, data) !== r.intentKey ||
-        e.sku
+        (e.type === 'Harvest' ? !e.sku : !!e.sku)
       )
         return false;
+      if (e.type === 'Harvest') {
+        const field = s.fields.find((f) => f.id === e.targetId);
+        return (
+          !!field?.harvestedCycle &&
+          /^cycle:[1-9][0-9]*$/.test(data.cycleId) &&
+          BigInt(data.cycleId.slice(6)) <= BigInt(field.harvestedCycle.slice(6))
+        );
+      }
       if (e.type === 'BuyTruckOffer' || e.type === 'TruckGift') {
         const v = manifest(s.rng.seed, periodAt(r.appliedAtUtc));
         if (!s.truck || data.visit !== v.id || r.appliedAtUtc % 300000 >= 90000) return false;
@@ -786,6 +802,16 @@ function validate(s: GameState) {
     );
     if (i === 0) invariant((field.building ?? 'field') === 'field');
     else invariant(!!field.building);
+    if (field.harvestedCycle) {
+      const prior = field.harvestedCycle;
+      invariant(/^cycle:[1-9][0-9]*$/.test(prior) && BigInt(prior.slice(6)) <= h.sequence && !!s.collection);
+      if (c.kind !== 'empty')
+        invariant(
+          c.kind === 'output_blocked'
+            ? c.cycleId === prior
+            : /^cycle:[1-9][0-9]*$/.test(c.cycleId) && BigInt(c.cycleId.slice(6)) > BigInt(prior.slice(6)),
+        );
+    }
     if (c.kind === 'empty') continue;
     invariant(
       placements.includes(field.id) &&
@@ -883,8 +909,20 @@ function validate(s: GameState) {
     );
   };
   if (journal) {
+    const sales = s.receipts.filter((r) => r.events[0]!.type === 'SellSpecimen');
+    let retained = 0n;
+    for (const r of sales) {
+      try {
+        const fields = Object.fromEntries(JSON.parse(r.intentKey!));
+        const parts = fields.quote.split(':');
+        retained += BigInt(parts.at(-1)) * r.events[0]!.qty;
+      } catch {
+        invariant(false);
+      }
+    }
+    invariant(s.receipts.length === 512 ? retained <= journal.revenue : retained === journal.revenue);
     invariant(BigInt(journal.records.length) === (journal.breaks < 100n ? journal.breaks : 100n));
-    let total = 0n;
+    let total = Object.values(journal.unweighed).reduce((a, b) => a + b, 0n);
     for (const [key, entry] of Object.entries(journal.entries)) {
       checkFind(entry.first);
       checkFind(entry.best);
@@ -905,6 +943,9 @@ function validate(s: GameState) {
     for (const row of journal.latest) {
       invariant(
         row.record === row.grams > row.previous &&
+          (row.outcome !== 'giant' || row.size === 'giant') &&
+          (row.outcome !== 'golden' || row.golden) &&
+          (row.outcome === 'double') === row.double &&
           row.cursor <= s.fields.find((f) => f.id === row.source!.field)!.rng.draws &&
           (!row.tutorial || (row.sku === 'carrot' && row.outcome === 'golden' && !s.grants.golden)) &&
           (row.outcome === 'secret'
@@ -952,6 +993,7 @@ function validate(s: GameState) {
       continue;
     }
     if (sample) {
+      if (!sample.source && !sample.pile) invariant(!sample.mutation && sample.grams <= 25000);
       invariant(
         (sample.pile
           ? /^pile:cycle:[1-9][0-9]*(:[1-9][0-9]*)?$/.test(sample.id)

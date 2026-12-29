@@ -1,0 +1,250 @@
+.journal-tabs,
+.journal-tools,
+.truck-offer,
+.road-guide,
+.journal-grid > button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.journal-tabs {
+  flex-wrap: wrap;
+}
+.journal-tools input {
+  flex: 1;
+}
+.journal-tools select,
+.journal-tools input {
+  background: #172638;
+  color: #fff5db;
+  border: 2px solid #809aae;
+  padding: 8px;
+  font-size: 14px;
+}
+.journal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.record-card,
+.truck-offer {
+  border: 2px solid #537483;
+  padding: 12px;
+  background: #142234;
+}
+.record-card .find-icon,
+.unseen img {
+  float: left;
+  margin-right: 14px;
+}
+.record-card button {
+  margin-top: 6px;
+}
+.unseen img {
+  filter: brightness(0.1);
+}
+.find-icon {
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  background: radial-gradient(#396861, #1a303d);
+  border: 3px double #60bdb4;
+  box-shadow: 0 3px #111522;
+}
+.find-icon.golden {
+  background: radial-gradient(#ffdf71, #934728);
+  border-color: #ffe697;
+}
+.find-icon b {
+  position: absolute;
+  bottom: -8px;
+  background: #292231;
+  color: #ffdd82;
+  letter-spacing: 2px;
+}
+.find-icon.titanic {
+  outline: 2px solid #adeafa;
+}
+.find-icon.colossal {
+  outline: 3px double #ea97ff;
+}
+.find-icon img {
+  width: 44px;
+  height: 44px;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px #30213288);
+}
+.road-guide {
+  text-align: center;
+  align-items: stretch;
+}
+.road-guide div {
+  flex: 1;
+  background: #132331;
+  border-bottom: 3px solid #419996;
+  padding: 10px;
+}
+.road-guide div:first-child {
+  background: #483442;
+  border-color: #ffbd58;
+}
+.family-manager .road-guide img {
+  display: block;
+  margin: 0 auto 5px;
+  width: auto;
+  height: 68px;
+}
+.family-manager .road-guide img:not(.coach) {
+  height: 76px;
+  margin-bottom: -3px;
+}
+.truck-offer {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 14px;
+}
+.truck-clock {
+  color: #ffdf89;
+}
+.family-manager .panel-body input[type='checkbox'] {
+  width: 24px;
+  height: 24px;
+}
+.playing .event-dock img.medal {
+  width: 34px;
+}
+.playing .event-dock {
+  flex-wrap: wrap;
+  max-width: calc(100% - 24px);
+}
+.playing .event-dock button {
+  font-size: 13px;
+}
+@media (max-width: 1150px) {
+  .playing .event-dock button {
+    padding: 5px;
+    column-gap: 4px;
+  }
+  .playing .event-dock button img {
+    width: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .unwrap .lid {
+    animation: open-lid 220ms 160ms ease-out both;
+  }
+  .unwrap img {
+    animation: find-rise 0.55s 0.32s cubic-bezier(0.2, 1, 0.3, 1) both;
+  }
+}
+@keyframes find-rise {
+  0% {
+    transform: translateY(14px) scale(0.5);
+  }
+  64% {
+    transform: translateY(-6px) scale(1.14);
+  }
+  100% {
+    transform: none;
+  }
+}
+.playing .event-dock button[hidden] {
+  display: none;
+}
+.playing .event-dock .visiting {
+  background: linear-gradient(130deg, #854332, #46283a);
+}
+.playing .event-dock button.find-reveal {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  gap: 14px;
+  border: 3px double #ffda80;
+  padding: 10px 18px 12px 12px;
+  background: linear-gradient(125deg, #472c40, #182539 55%);
+  box-shadow:
+    0 5px 0 #1e192c88,
+    0 7px 22px #15152c55;
+  min-width: 324px;
+}
+.find-reveal p {
+  color: #fff5db;
+  margin: 3px 0;
+  font-weight: 500;
+}
+.find-reveal strong {
+  color: #ffdd8a;
+  font-size: 16px;
+}
+.playing .event-dock button.find-reveal img {
+  width: 48px;
+  grid-row: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .celebrate .find-icon {
+    animation: find-rise 600ms cubic-bezier(0.15, 0.8, 0.25, 1);
+  }
+  .celebrate .find-icon i {
+    position: absolute;
+    left: 26px;
+    top: 26px;
+    width: 5px;
+    height: 5px;
+    background: #fff6c6;
+    box-shadow: 0 0 0 2px #ffc545;
+    animation: find-star 0.68s ease-out both;
+  }
+}
+@keyframes find-star {
+  from {
+    transform: rotate(var(--angle)) translateX(12px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--angle)) translateX(50px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.family-manager .road-guide .truck {
+  width: 128px;
+}
+.family-manager .road-guide .export {
+  width: 144px;
+}
+.family-manager .road-guide .coach {
+  width: 128px;
+}
+.family-manager .panel-body input[type='checkbox'] {
+  accent-color: #7ee6ca;
+}
+.find-icon.golden img {
+  filter: sepia(0.92) saturate(3) drop-shadow(2px 1px #fff495) drop-shadow(-2px -1px #ffd257);
+}
+.find-icon.golden:before,
+.find-icon.golden:after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fffce1;
+  box-shadow:
+    0 -4px #ffe87e,
+    0 4px #fff8a8,
+    4px 0 #ffe87e,
+    -4px 0 #fff6bc;
+}
+.find-icon.golden:before {
+  left: 11px;
+  top: 10px;
+}
+.find-icon.golden:after {
+  bottom: 12px;
+  right: 10px;
+}

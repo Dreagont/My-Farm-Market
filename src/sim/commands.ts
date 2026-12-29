@@ -1,4 +1,4 @@
-import { specimens, type SpecimenIntent } from './collection';
+import { specimens, type SpecimenIntent } from './specimens/collection';
 import { megaCommand, type MegaIntent } from './mega';
 import { rushCommand, type RushIntent } from './events/rush';
 import { eventPriority, eventKey, isEventCommand } from './events/coordinator';
@@ -262,6 +262,7 @@ export function prepare(
 }
 
 const payloadKeys: Record<string, string> = {
+  Harvest: 'cycleId',
   MarkSeen: 'best',
   LockSpecimen: 'action,confirmed',
   ShowcaseSpecimen: 'action,confirmed',

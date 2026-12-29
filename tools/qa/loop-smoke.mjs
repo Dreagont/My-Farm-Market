@@ -195,4 +195,5 @@ try {
 if (process.argv[2]) {
   await import('tsx/esm');
   await import('./events-smoke.mjs');
+  await import('./finds-smoke.mjs');
 }

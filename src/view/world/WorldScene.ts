@@ -571,7 +571,7 @@ export function buildScene(
       giant.width = width;
       giant.height = Math.round((width * 56) / 48);
     }
-    if (projection.retail) stall?.draw(projection.retail, t, motion, projection.rush);
+    if (projection.retail) stall?.draw(projection.retail, t, motion, projection.rush, projection.truck);
     if (lastAction !== projection.action?.eventId) {
       lastAction = projection.action?.eventId;
       started = t;

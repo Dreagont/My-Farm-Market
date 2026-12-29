@@ -48,6 +48,7 @@ export function mapSession(
     snapshot() {
       const latest = profile().farm;
       return {
+        truck: latest.truck.open && latest.sold > 0n,
         rush: latest.rush,
         mega: latest.mega,
         retail: {
