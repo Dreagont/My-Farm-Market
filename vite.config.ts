@@ -31,6 +31,16 @@ export default defineConfig({
   },
   plugins: [{
     name: 'build-identity',
+    // Preserve the historical demo source. Its built entry must not make an
+    // implicit request for /favicon.ico outside the repository Pages base.
+    transformIndexHtml(html, ctx) {
+      if (ctx.filename !== resolve('index.html')) return html;
+      return [{
+        tag: 'link',
+        attrs: { rel: 'icon', href: './assets/sprites/ui.coin.png' },
+        injectTo: 'head',
+      }];
+    },
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'build-meta.json', source: JSON.stringify({ buildId, schema: 1, content: 'WEB_BALANCE_V3', stage: 'foundation' }) });
       this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' });

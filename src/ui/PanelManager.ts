@@ -12,7 +12,7 @@ export function panelManager(root: HTMLElement) {
   modal.append(title, body, close);
   root.append(modal);
   modal.onkeydown = (e) => {
-    if (e.repeat && ['Enter', ' '].includes(e.key)) e.preventDefault();
+    if (e.repeat && e.target instanceof HTMLButtonElement && ['Enter', ' '].includes(e.key)) e.preventDefault();
     e.stopPropagation();
   };
   function open(name: string, content: HTMLElement[]) {
