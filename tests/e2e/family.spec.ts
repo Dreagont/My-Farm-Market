@@ -210,10 +210,20 @@ test('Family Farm · guaranteed first duplicate, seven paid units and the same c
   expect(first.family.chest.unread).toBeTruthy();
   await settledReveal(p, 'arrive', 0.18);
   await shot(p, 'duplicate');
-  await click('Close');
-  await expect.poll(async () => (await disk(p)).family.chest.unread).toBeUndefined();
-  await expect(button(p, 'Seed chests')).toBeFocused();
+  // Closing the dialog queues AcknowledgeChest on its native close event.
+  // Wait for that specific commit before the next planting command.
   await pauseOnline(p);
+  await submitOnline(p, button(p, 'Close'));
+  let acknowledged = await disk(p);
+  while (!acknowledged.family.chest.archive[0].acknowledgement) {
+    await p.clock.fastForward(250);
+    acknowledged = await disk(p);
+  }
+  const order = acknowledged.family.chest.archive[0];
+  expect(order.receipt.commandId).toBe(first.family.chest.unread);
+  expect(order.acknowledgement.events[0].type).toBe('AcknowledgeChest');
+  expect(acknowledged.family.chest.unread).toBeUndefined();
+  await expect(button(p, 'Seed chests')).toBeFocused();
   await click('Plant carrots · Free');
   await expect(p.locator('.farm-panel')).toContainText('Seed level 1');
   await harvest();
