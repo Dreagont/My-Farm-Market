@@ -62,10 +62,15 @@ test('CF-P05.04/05 · late real restock, distinct demand, no report bonus', asyn
   await p.clock.install();
   await p.setViewportSize({ width: 1920, height: 1080 });
   await open(p, 'ready');
+  // Keep the writer lease stable across the first wide software-rendered pan.
+  // Start the timed portion only when the booking control owns focus.
+  await p.clock.pauseAt(new Date((await p.evaluate(() => Date.now())) + 4000));
   await button(p, 'Watch stall').click();
   await button(p, /^Shopping Rush/).click();
   const call = button(p, 'Call bus · Use ticket');
+  await expect(call).toBeEnabled();
   await expect(call).toBeFocused();
+  await p.clock.resume();
   await call.press('Enter');
   await expect(modal(p)).toContainText('Bus in');
   await shot(p, 'warning');

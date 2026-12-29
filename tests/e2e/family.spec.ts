@@ -236,6 +236,9 @@ test('Family Farm · guaranteed first duplicate, seven paid units and the same c
   await expect(p.locator('.paid')).toContainText('Receipt #7');
   await expect(land).toBeEnabled();
   await land.click();
+  // Garden 2 rebuilds the district. Wait for the new scene's first projection.
+  await p.getByRole('button', { name: /^Mega Crop.*Free seed/ }).waitFor();
+  expect((await disk(p)).receipts.at(-1).events[0].type).toBe('PurchasePlot');
   await expect(p.locator('.amount')).toContainText('2 plots');
   await click('Plant carrots · Free');
   await expect(button(p, 'Cancel crop')).toBeVisible();

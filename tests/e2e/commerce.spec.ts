@@ -72,6 +72,9 @@ test('P04 root · depot, orchard, T2–3 retail, supply watermark, warehouse and
   await expect(dialog).toContainText('400 / 800');
   await click('Close');
   await click('Buy plot · 150 coins');
+  // Garden 2 rebuilds the district. Wait for the new scene's first projection.
+  await p.getByRole('button', { name: /^Mega Crop.*Free seed/ }).waitFor();
+  expect((await disk()).receipts.at(-1).events[0].type).toBe('PurchasePlot');
   await expect(p.locator('.amount')).toContainText('2 plots');
   const land = () => click('Build & land');
   await land();
