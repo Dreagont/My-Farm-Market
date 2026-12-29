@@ -6,14 +6,14 @@ import { defineConfig } from 'vite';
 function sourceBuildId(): string {
   const hash = createHash('sha256');
   function add(path: string): void {
-    for (const entry of readdirSync(path, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    for (const entry of readdirSync(path, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
       const file = resolve(path, entry.name);
       if (entry.isDirectory()) add(file);
-      else if (entry.isFile()) hash.update(relative(process.cwd(), file)).update(readFileSync(file));
+      else if (entry.isFile()) hash.update(relative(process.cwd(), file).replaceAll('\\', '/')).update(readFileSync(file));
     }
   }
   for (const directory of ['src', 'public', 'preview']) add(resolve(directory));
-  for (const file of ['package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.json', 'index.html']) {
+  for (const file of ['package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.json', 'index.html', 'docs/economy/web-balance-v3.json', 'docs/design/world-layout.v3.json']) {
     hash.update(file).update(readFileSync(file));
   }
   return `0.1.0-${hash.digest('hex').slice(0, 12)}`;

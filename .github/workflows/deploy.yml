@@ -39,6 +39,15 @@ jobs:
           path: dist
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
+      - name: Require the existing artifact publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          if [ "$mode" != "workflow" ]; then
+            echo '::error::Pages currently publishes from a branch. Owner approval is required to change its source to GitHub Actions. No settings were changed.'
+            exit 1
+          fi
       - name: Read existing Pages configuration
         uses: actions/configure-pages@v5
         with:

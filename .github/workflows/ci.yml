@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  pages: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -27,6 +28,10 @@ jobs:
           cache: npm
       - name: Pin npm
         run: npm install --global npm@11.21.3
+      - name: Inspect existing Pages publisher without changing it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type, status, html_url}'
       - name: Install locked dependencies
         run: npm ci
       - name: Types and module boundaries
