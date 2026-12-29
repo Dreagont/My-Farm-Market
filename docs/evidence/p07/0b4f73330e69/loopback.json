@@ -1,0 +1,85 @@
+{
+    "buildId": "0.1.0-0b4f73330e69",
+    "browser": "156.0.8078.79",
+    "timing": {
+        "count": 486,
+        "p95": 1249.9000000000015
+    },
+    "time": 1798587430690,
+    "elapsedMs": 89788,
+    "units": [
+        {
+            "id": "producer:1",
+            "kind": "chicken",
+            "level": 1,
+            "habitat": 0,
+            "premium": false,
+            "priority": 100,
+            "partial": true,
+            "repeat": false,
+            "enabled": true,
+            "limit": "0",
+            "reserve": 1,
+            "starts": "1",
+            "completed": "1",
+            "used": "1",
+            "made": "2"
+        },
+        {
+            "id": "producer:2",
+            "kind": "juicer",
+            "level": 1,
+            "habitat": 0,
+            "premium": false,
+            "priority": 100,
+            "partial": true,
+            "repeat": false,
+            "enabled": true,
+            "limit": "0",
+            "reserve": 1,
+            "starts": "1",
+            "completed": "1",
+            "used": "3",
+            "made": "1"
+        }
+    ],
+    "sale": {
+        "type": "RetailSaleRecorded",
+        "eventId": "retail:1201",
+        "sourceOperationId": "retail:1201",
+        "occurredAtUtc": 1798587491318,
+        "targetId": "entity:2",
+        "sku": "apple_juice",
+        "qty": "1",
+        "demandBps": 10000,
+        "multiplier": 1,
+        "unitPrice": "600",
+        "total": "600",
+        "period": "5995291"
+    },
+    "stacks": [
+        {
+            "sku": "carrot",
+            "qty": "4",
+            "place": "warehouse.free",
+            "owner": "",
+            "sample": null
+        },
+        {
+            "place": "warehouse.free",
+            "owner": "",
+            "qty": "2",
+            "sku": "egg",
+            "sample": null
+        }
+    ],
+    "wallet": {
+        "coins": "44350",
+        "researchPoints": "0",
+        "lifetimeRetailRevenue": "48600",
+        "lifetimeExportRevenue": "0",
+        "lifetimeGiftCoins": "0",
+        "lifetimeSpending": "4250"
+    },
+    "errors": []
+}

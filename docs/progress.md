@@ -4,37 +4,40 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**111/268 VERIFIED hoặc DEPLOYED. Tiếp theo P07.01**
+**127/268 VERIFIED hoặc DEPLOYED. Tiếp theo P07 (review và đóng phase)**
 
-Checkpoint P07 / [P07.01](phases/P07/TASKS.md#task-p07-01) · P07 production draft from 5cff21a
+Checkpoint P07 / [P07.16](phases/P07/TASKS.md#task-p07-16) · P07 production and desktop play from 3d9872d
 
-- Build — P07 local work in progress
+- Build — 0.1.0-0b4f73330e69
 - Content — 3.1.1 / WEB_BALANCE_V3
 - Schema — Schema 4, prior 1 to 3 supported
 
 ## Next action
 
-Inspect real Family Farm management and production states.
+Verify the exact public build before accepting P07.
 
-Remaining — Desktop UI integration, counterfactuals, visual and publication gates pending.
+Remaining — P07 hosted CI, publication, receipt verification and release closure.
 
 ## Changed
 
 - src/
 - tests/
+- public/
+- art/
+- tools/
 - docs/
 
 ## Decisions
 
-Apply V3 gates and reserve the first Apple grant once. · [Decision log](decisions.md)
+Preserve later-stage gates. No export unlock or cross-map shipping in Family. · Use a single physical ledger, producer snapshots and minute measurements. · [Decision log](decisions.md)
 
 ## Observed results
 
-- Eight focused production groups passed alongside 23 targeted regression cases.
+- 180 runtime tests and two focused Chromium cases passed. The real-time walkthrough sold one juice and verified reload.
 
 ## Defects and limits
 
-- Dotted service and restaurant IDs now parse as typed receipt targets.
+- Prevented automatic rolls without a storage route. Restricted producer animation redraws to visible sites outside dialogs.
 
 ## Context
 
@@ -133,6 +136,22 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P06.10](phases/P06/TASKS.md#task-p06-10) — One guaranteed copy, three reserved apples and one durable grant identity survived reload. · [REVIEW](evidence/p06/REVIEW.md) · [apple.png](evidence/p06/f77878d7e92c/apple.png) · [apple.json](evidence/p06/f77878d7e92c/apple.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
 - [P06.11](phases/P06/TASKS.md#task-p06-11) — Only the visiting supply van is drawn beside the road. Purchases leave world data unchanged. · [REVIEW](evidence/p06/REVIEW.md) · [parked.png](evidence/p06/f77878d7e92c/parked.png) · [parked.json](evidence/p06/f77878d7e92c/parked.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
 - [P06.12](phases/P06/TASKS.md#task-p06-12) — FX on and off returned the same 95 g Golden and cursor 17. Journal survived reload. · [REVIEW](evidence/p06/REVIEW.md) · [journal.png](evidence/p06/f77878d7e92c/journal.png) · [journal.json](evidence/p06/f77878d7e92c/journal.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P07.01](phases/P07/TASKS.md#task-p07-01) — The eighth ordinary carrot grants one kit and 20 feed. · [REVIEW](evidence/p07/REVIEW.md) · [order.png](evidence/p07/0b4f73330e69/order.png) · [order.json](evidence/p07/0b4f73330e69/order.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.02](phases/P07/TASKS.md#task-p07-02) — Feed, work, output, comfort and mastery persist per pen and species. · [REVIEW](evidence/p07/REVIEW.md) · [feed.png](evidence/p07/0b4f73330e69/feed.png) · [feed.json](evidence/p07/0b4f73330e69/feed.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.03](phases/P07/TASKS.md#task-p07-03) — Two basic feeds cost 10 coins and restarted a hungry coop. · [REVIEW](evidence/p07/REVIEW.md) · [feed-motion.png](evidence/p07/0b4f73330e69/feed-motion.png) · [feed-motion.json](evidence/p07/0b4f73330e69/feed-motion.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.04](phases/P07/TASKS.md#task-p07-04) — The Juicer spends three apples once. Level ten admits six parallel batches. · [REVIEW](evidence/p07/REVIEW.md) · [juicer.png](evidence/p07/0b4f73330e69/juicer.png) · [juicer.json](evidence/p07/0b4f73330e69/juicer.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.05](phases/P07/TASKS.md#task-p07-05) — The earlier priority gets the last whole recipe. · [REVIEW](evidence/p07/REVIEW.md) · [juicer.png](evidence/p07/0b4f73330e69/juicer.png) · [juicer.json](evidence/p07/0b4f73330e69/juicer.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.06](phases/P07/TASKS.md#task-p07-06) — Freeing one slot delivered the only juice. · [REVIEW](evidence/p07/REVIEW.md) · [blocked.png](evidence/p07/0b4f73330e69/blocked.png) · [blocked.json](evidence/p07/0b4f73330e69/blocked.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.07](phases/P07/TASKS.md#task-p07-07) — Carrots gained 10 percent work at planting. · [REVIEW](evidence/p07/REVIEW.md) · [tools.png](evidence/p07/0b4f73330e69/tools.png) · [tools.json](evidence/p07/0b4f73330e69/tools.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.08](phases/P07/TASKS.md#task-p07-08) — The selected seed goes through the manual Plant operation. · [REVIEW](evidence/p07/REVIEW.md) · [tools.png](evidence/p07/0b4f73330e69/tools.png) · [tools.json](evidence/p07/0b4f73330e69/tools.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.09](phases/P07/TASKS.md#task-p07-09) — One ripe cycle advanced the field cursor once. · [REVIEW](evidence/p07/REVIEW.md) · [yard.png](evidence/p07/0b4f73330e69/yard.png) · [yard.json](evidence/p07/0b4f73330e69/yard.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.10](phases/P07/TASKS.md#task-p07-10) — Stocker followed product priority and kept reservations intact. · [REVIEW](evidence/p07/REVIEW.md) · [tools.png](evidence/p07/0b4f73330e69/tools.png) · [tools.json](evidence/p07/0b4f73330e69/tools.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.11](phases/P07/TASKS.md#task-p07-11) — The higher priority of two pens took the only available feed. · [REVIEW](evidence/p07/REVIEW.md) · [feed.png](evidence/p07/0b4f73330e69/feed.png) · [feed.json](evidence/p07/0b4f73330e69/feed.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.12](phases/P07/TASKS.md#task-p07-12) — The ripe selection committed and the growing garden reported Not ready. · [REVIEW](evidence/p07/REVIEW.md) · [tools.png](evidence/p07/0b4f73330e69/tools.png) · [tools.json](evidence/p07/0b4f73330e69/tools.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.13](phases/P07/TASKS.md#task-p07-13) — The production warning led to the affected Juicer and its Bay 1 map prompt. · [REVIEW](evidence/p07/REVIEW.md) · [off.png](evidence/p07/0b4f73330e69/off.png) · [off.json](evidence/p07/0b4f73330e69/off.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.14](phases/P07/TASKS.md#task-p07-14) — The first three reserved apples became one paid juice. · [REVIEW](evidence/p07/REVIEW.md) · [juicer.png](evidence/p07/0b4f73330e69/juicer.png) · [juicer.json](evidence/p07/0b4f73330e69/juicer.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.15](phases/P07/TASKS.md#task-p07-15) — A positive two-unit minute predicted time to fill from net growth. · [REVIEW](evidence/p07/REVIEW.md) · [order.png](evidence/p07/0b4f73330e69/order.png) · [order.json](evidence/p07/0b4f73330e69/order.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
+- [P07.16](phases/P07/TASKS.md#task-p07-16) — A full shelf pointed to checkout capacity. · [REVIEW](evidence/p07/REVIEW.md) · [blocked.png](evidence/p07/0b4f73330e69/blocked.png) · [blocked.json](evidence/p07/0b4f73330e69/blocked.json) · [gates.txt](evidence/p07/0b4f73330e69/gates.txt) · [desktop.txt](evidence/p07/0b4f73330e69/desktop.txt)
 - [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
 - [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
 - [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)

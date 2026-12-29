@@ -1,0 +1,173 @@
+3d9872d06f3377ec9ad1d010dc4a3838ba479955
+{"buildId":"0.1.0-0b4f73330e69","schema":4,"content":"WEB_BALANCE_V3","stage":"family","root":"release"}
+
+> my-farm-market@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/My-Farm-Market
+
+
+ Test Files  20 passed (20)
+      Tests  180 passed (180)
+   Start at  23:34:28
+   Duration  27.54s (tests 64%, import 26%, transform 9%, worker 1%)
+
+    Isolate  20 workers spawned · ~881ms startup each (spawn + environment, per file)
+             at least ~4.99s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> my-farm-market@0.1.0 lint
+> eslint src tests tools/validate-content.ts vite.config.ts vitest.config.ts playwright.config.ts && node tools/check-boundaries.mjs
+
+Module boundaries: PASS
+
+> my-farm-market@0.1.0 test:content
+> node --import tsx tools/validate-content.ts && node tools/economy/run.mjs check && node tools/assets/validate-manifest.mjs && node tools/assets/validate-layout.mjs && npm run art:check
+
+Runtime content valid: 3.1.1/WEB_BALANCE_V3; 17 crops, 7 species, 6 recipes, 51 asset bindings. Asset bytes/approval are a separate release gate.
+Economy check PASS:17crops,7species+variant,6recipes,9tiers,2expansions;9 deterministic90-minute scenarios reconcile, including legal early Store-Level paths.
+Asset metadata valid: 254 entries; 62 approved. Runtime visual quality is not verified.
+V3 layout valid: stage capacities, bounds, service bays, retail fixture/queue separation and template reachability. Runtime navigation not yet verified.
+
+> my-farm-market@0.1.0 art:check
+> npm run art:pack -- --check && npm run art:pack -- --test-repack
+
+
+> my-farm-market@0.1.0 art:pack
+> node --import tsx tools/assets/pack-atlases.ts --check
+
+Reviewed frames checked: 62 assets in 6 bundles
+
+> my-farm-market@0.1.0 art:pack
+> node --import tsx tools/assets/pack-atlases.ts --test-repack
+
+Reviewed frames checked: 62 assets in 6 bundles
+
+> my-farm-market@0.1.0 prebuild
+> node tools/qa/promotion.mjs && node --import tsx tools/validate-content.ts && npm run art:check
+
+Accepted P16 slice: 0.1.0-e41d0595c09c
+Runtime content valid: 3.1.1/WEB_BALANCE_V3; 17 crops, 7 species, 6 recipes, 51 asset bindings. Asset bytes/approval are a separate release gate.
+
+> my-farm-market@0.1.0 art:check
+> npm run art:pack -- --check && npm run art:pack -- --test-repack
+
+
+> my-farm-market@0.1.0 art:pack
+> node --import tsx tools/assets/pack-atlases.ts --check
+
+Reviewed frames checked: 62 assets in 6 bundles
+
+> my-farm-market@0.1.0 art:pack
+> node --import tsx tools/assets/pack-atlases.ts --test-repack
+
+Reviewed frames checked: 62 assets in 6 bundles
+
+> my-farm-market@0.1.0 build
+> npm run typecheck && vite build
+
+
+> my-farm-market@0.1.0 typecheck
+> tsc --noEmit
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 958 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/.nojekyll                                   0.00 kB
+dist/build-meta.json                             0.10 kB │ gzip:   0.11 kB
+dist/preview/index.html                          0.95 kB │ gzip:   0.54 kB
+dist/index.html                                  0.97 kB │ gzip:   0.54 kB
+dist/demo.html                                  19.53 kB │ gzip:   8.37 kB
+dist/assets/main-DDFtaR0V.css                   33.91 kB │ gzip:   9.16 kB
+dist/assets/WebGLRenderer-Cllws1fO.js            0.06 kB │ gzip:   0.08 kB
+dist/assets/webworkerAll-CFPAyYdY.js             0.07 kB │ gzip:   0.08 kB
+dist/assets/canvasUtils-Drx54VrS.js              5.86 kB │ gzip:   1.95 kB
+dist/assets/init-CtWgvnVE.js                    15.23 kB │ gzip:   4.76 kB
+dist/assets/CanvasRenderer-BKdax0gW.js          17.23 kB │ gzip:   5.68 kB
+dist/assets/browserAll-BhWtE3GI.js              43.63 kB │ gzip:  11.27 kB
+dist/assets/WebGPURenderer-qsJMIe-K.js          61.12 kB │ gzip:  17.45 kB
+dist/assets/main-Bw9NSCHj.js                   366.22 kB │ gzip: 116.85 kB
+dist/assets/createPreviewRenderer-DhYjDAsA.js  428.45 kB │ gzip: 130.01 kB
+
+✓ built in 1.96s
+✔ only a single direct main push can reuse the full parent (33.218682ms)
+✔ complete tree defeats truncated changes, path tricks, and runtime-affecting docs (6.413715ms)
+✔ publish only from explicit, mutually exclusive full and closure results (39.025441ms)
+✔ parent successful full run, unique immutable artifact and exact smoke seal are all necessary (356.585482ms)
+✔ pending phase has no premature tag, closure freezes staged CF and review, prior tags cannot drift (29.063202ms)
+✔ recording another real publication of the same build grants no credit (23.365841ms)
+✔ CF-P16.12: incomplete or unreviewed evidence cannot promote the root (451.93499ms)
+✔ phase tags publish once, keep old history and reject incomplete or stale input (1112.462908ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1748.661959
+✔ planned metadata is structurally valid without pretending assets are produced (372.392552ms)
+✔ release mode rejects required assets still planned (178.713099ms)
+✔ duplicate asset ID (200.862527ms)
+✔ missing asset ID (217.298131ms)
+✔ missing required asset entry (175.363543ms)
+✔ required asset cannot bypass release by disabling its flag (230.496401ms)
+✔ missing mandatory crop state (206.633449ms)
+✔ null asset entry (135.866253ms)
+✔ unknown palette (158.897094ms)
+✔ incomplete palette registry (131.065008ms)
+✔ source path traversal (96.692085ms)
+✔ Windows absolute source path (137.551024ms)
+✔ invalid frame index (353.689216ms)
+✔ nondivisible sheet size (163.437867ms)
+✔ pivot outside frame (114.131678ms)
+✔ visual bounds outside frame (349.596472ms)
+✔ missing produced source and export (188.814853ms)
+✔ approval without real review evidence (257.645179ms)
+✔ real PNG fixture validates dimensions and fails corrupted dimensions/format (45.142487ms)
+✔ canonical layout passes all stage and nine-tier fixture checks (392.887287ms)
+✔ wrong final production capacity (590.40207ms)
+✔ wrong first-stage eligibility origin (247.809108ms)
+✔ wrong expanded map dimensions (154.055585ms)
+✔ service bay outside parent facility (231.548867ms)
+✔ overlapping processor bays (209.558505ms)
+✔ duplicate service bay identity (209.015466ms)
+✔ missing auxiliary warehouse bay (137.791309ms)
+✔ wrong retail stock capacity (180.841037ms)
+✔ family shelf outside tiny stall (269.023689ms)
+✔ family counter blocks access (198.981331ms)
+✔ invalid family forecourt queue (238.080761ms)
+✔ shelf blocks reserved queue (187.84322ms)
+✔ fixture overlap (173.944609ms)
+✔ narrow choke point cannot pass as two-tile aisle (135.615924ms)
+✔ canonical floor growth cannot exceed reserved lot (129.625119ms)
+✔ CF-P15.02 doubled avatar density (176.11061ms)
+✔ CF-P15.04 reject concept backdrop (139.843616ms)
+✔ frame change invalidates native review (80.798933ms)
+✔ CF-P15.01 reference provenance remains independent of layout and missing inputs stop review (14.345114ms)
+✔ missing stable ID (71.815575ms)
+✔ beds collide (128.726728ms)
+✔ river invasion (86.387143ms)
+✔ service lot invasion (89.929205ms)
+✔ broken crossing (71.993309ms)
+✔ disconnected ownership (115.86451ms)
+✔ variant moves owned bed (495.49395ms)
+✔ blocked spawn (208.398148ms)
+✔ stable Family footprints, load/expand identity, distinct choices and fit-to-detail hit oracle (70.101656ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9729.249723
+OK 20 phases, 268 tasks, 166 Test IDs, 37 Fixture IDs, 31 V3 requirements.
+Checked 261 Markdown files, 9799 internal links, 3466 current source lines and 107 generated pages.
+127/268 VERIFIED hoặc DEPLOYED. Tiếp theo P07 (review và đóng phase) Documentation/tool verification only; not runtime gameplay, visual QA or performance.
+Economy check PASS:17crops,7species+variant,6recipes,9tiers,2expansions;9 deterministic90-minute scenarios reconcile, including legal early Store-Level paths.
+Asset metadata valid: 254 entries; 62 approved. Runtime visual quality is not verified.
+V3 layout valid: stage capacities, bounds, service bays, retail fixture/queue separation and template reachability. Runtime navigation not yet verified.

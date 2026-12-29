@@ -1,0 +1,13 @@
+
+Running 2 tests using 1 worker
+
+(node:7655) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/e2e/p07.spec.ts:60:1 › P07 Family · restaurant, egg, live producer poses, reserve and tools (1.0m)
+(node:8171) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [chromium] › tests/e2e/p07.spec.ts:106:1 › CF-P07.13 · blocked producer opens exact bay, frees space and turns off (23.5s)
+
+  2 passed (1.5m)
