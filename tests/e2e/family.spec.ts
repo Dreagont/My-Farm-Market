@@ -284,12 +284,19 @@ test('CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduc
   await shot(p, 'last-product');
   await p.keyboard.press('Escape');
   const key = async (name: string) => {
-    await button(p, name).focus();
-    await p.keyboard.press('Enter');
+    // IndexedDB can reflect the acknowledgement before the HUD has settled the
+    // command. Wait for the panel to accept keyboard input before pressing Enter.
+    await expect(p.locator('.panel-body[aria-busy="true"]')).toHaveCount(0);
+    const action = button(p, name);
+    await expect(action).toBeEnabled();
+    await action.focus();
+    await expect(action).toBeFocused();
+    await action.press('Enter');
   };
   const open = async () => {
     await key('Seed chests');
     await key('Open 10 · 1,080 coins');
+    await expect(p.getByRole('dialog', { name: 'Review your order' })).toBeVisible();
     await key('Confirm 10 · 1,080 coins');
     await expect(p.locator('.rewards li')).toHaveCount(10);
   };
