@@ -94,3 +94,21 @@ describe('P00.08 shipped content validation', () => {
     expect(Object.isFrozen(balance.crops[0])).toBe(true);
   });
 });
+
+import { cropName, starter } from '../../src/content/crops';
+import { stand } from '../../src/content/stores';
+it('CF-P03.01 and COPY-EN-02 reject missing names, zero duration and starter drift', () => {
+  expect(cropName(starter.id)).toBe('Carrot');
+  expect(cropName(balance.starting.starterChest)).toBe('Carrot');
+  expect(() => cropName('missing')).toThrow('Missing English');
+  expect(stand.name).toBe('Vegetable Stand');
+  const pack = freshPack();
+  Object.assign(pack.balance.crops[0]!, { cycleSeconds: 0 });
+  Object.assign(pack.balance.storeTiers[0]!, { name: 'wood_crate' });
+  Object.assign(pack.balance.seedChests, { productionCost: 1 });
+  expect(validateContentPack(pack)).toEqual(expect.arrayContaining([
+    expect.objectContaining({ entityId: 'carrot', field: 'cycleSeconds' }),
+    expect.objectContaining({ entityId: 'wood_crate', field: 'name' }),
+    expect.objectContaining({ entityId: 'carrot', field: 'productionCost' }),
+  ]));
+});

@@ -1,9 +1,9 @@
 {
   "checkpoint": {
-    "phase": "P02",
-    "task": "P02.12",
-    "identity": "P02 DEPLOYED at v3-p02 dea32189d6ea2c7f4f2973fce9fc240ebaec5de7. Live evidence recorded in a subsequent documentation commit.",
-    "build": "0.1.0-cb3e94105857",
+    "phase": "P03",
+    "task": "P03.01",
+    "identity": "P03 on 0d8c2ab. One writer, preview only.",
+    "build": "0.1.0-5bfd00745693",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Preview schema 1, layout v2. Legacy data binds on read and persists on write.",
     "changed": [
@@ -20,15 +20,13 @@
       "P02-A/B/C bind layout 2 on read, separate camera from ownership and isolate later-stage fixtures."
     ],
     "results": [
-      "Strict types, lint, boundary, 73 runtime, content and art checks, 79 tooling tests, phase tag regression, isolated negative gates, build and 34 Chromium cases. Twelve 60 s traces with elapsed-time parity.",
-      "Reviewed all twelve P02 contracts against the playable preview and the full-occupancy district harness.",
-      "Published v3-p02 at dea32189d6ea2c7f4f2973fce9fc240ebaec5de7. Main CI 52517517912 and Pages 52518661315 confirmed the exact build, Unicode profile, world selection, one Plant receipt and reload."
+      "Carrot and Vegetable Stand resolve by ID. Four units, 15 seconds, 40 base, 10 slots at 1/5 s."
     ],
     "defects": [
       "Full occupancy SwiftShader timings exceed the desktop hardware target. Keep P16 device measurements open."
     ],
     "remaining": "Hardware and independent slice review remain open for P16. Later district transactions and complete art follow the existing phase graph.",
-    "next": "Stop at P02. P03.01 is next eligible in a fresh session.",
+    "next": "Review P03.02 and continue P03 only.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
@@ -36,8 +34,8 @@
       "docs/gameplay/SEED_CHESTS.md",
       "docs/economy/ECONOMY_MODEL_REPORT.md",
       "docs/design/WORLD_DESIGN.md",
-      "docs/phases/P02/OVERVIEW.md",
-      "docs/evidence/P02_WORLD.md"
+      "docs/phases/P03/OVERVIEW.md",
+      "docs/evidence/P03_LOOP.md"
     ]
   },
   "phases": {
@@ -162,7 +160,7 @@
       }
     },
     "P03": {
-      "status": "PLANNED"
+      "status": "IN_PROGRESS"
     },
     "P04": {
       "status": "PLANNED"
@@ -1105,7 +1103,23 @@
       }
     },
     "P03.01": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5bfd00745693",
+        "utc": "2026-12-29T12:31:30.647Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P03_LOOP.md"
+        ],
+        "intent": "Keep the starter free and use the versioned catalog.",
+        "result": "Carrot and Vegetable Stand resolve by ID. Four units, 15 seconds, 40 base, 10 slots at 1/5 s.",
+        "checks": "CF-P03.01 Carrot and Vegetable Stand resolve by ID. Four units, 15 seconds, 40 base, 10 slots at 1/5 s.",
+        "counterfactual": "Zero cycle, missing English name and nonzero sowing cost rejected.",
+        "regression": "Runtime suite including P01 fixtures, 3.0.0 migration, P02 geometry and command replay. See P03_LOOP for scope.",
+        "save": "Schema 1, layout v2, isolated preview profile. Old paid work and permanent starter retained.",
+        "visual": "na: simulation, catalog or persistence only. No presentation changes in this task."
+      }
     },
     "P03.02": {
       "status": "PLANNED"

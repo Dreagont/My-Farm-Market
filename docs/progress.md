@@ -4,17 +4,17 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**50/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.01**
+**51/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.02**
 
-Checkpoint P02 / [P02.12](phases/P02/TASKS.md#task-p02-12) · P02 DEPLOYED at v3-p02 dea32189d6ea2c7f4f2973fce9fc240ebaec5de7. Live evidence recorded in a subsequent documentation commit.
+Checkpoint P03 / [P03.01](phases/P03/TASKS.md#task-p03-01) · P03 on 0d8c2ab. One writer, preview only.
 
-- Build — 0.1.0-cb3e94105857
+- Build — 0.1.0-5bfd00745693
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
 - Schema — Preview schema 1, layout v2. Legacy data binds on read and persists on write.
 
 ## Next action
 
-Stop at P02. P03.01 is next eligible in a fresh session.
+Review P03.02 and continue P03 only.
 
 Remaining — Hardware and independent slice review remain open for P16. Later district transactions and complete art follow the existing phase graph.
 
@@ -33,9 +33,7 @@ D311-A permanent crop rights, discovery and earned-coin chests. · D311-B author
 
 ## Observed results
 
-- Strict types, lint, boundary, 73 runtime, content and art checks, 79 tooling tests, phase tag regression, isolated negative gates, build and 34 Chromium cases. Twelve 60 s traces with elapsed-time parity.
-- Reviewed all twelve P02 contracts against the playable preview and the full-occupancy district harness.
-- Published v3-p02 at dea32189d6ea2c7f4f2973fce9fc240ebaec5de7. Main CI 52517517912 and Pages 52518661315 confirmed the exact build, Unicode profile, world selection, one Plant receipt and reload.
+- Carrot and Vegetable Stand resolve by ID. Four units, 15 seconds, 40 base, 10 slots at 1/5 s.
 
 ## Defects and limits
 
@@ -43,7 +41,7 @@ D311-A permanent crop rights, discovery and earned-coin chests. · D311-B author
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [OWNER_311](evidence/OWNER_311.md) · [SEED_CHESTS](gameplay/SEED_CHESTS.md) · [ECONOMY_MODEL_REPORT](economy/ECONOMY_MODEL_REPORT.md) · [WORLD_DESIGN](design/WORLD_DESIGN.md) · [OVERVIEW](phases/P02/OVERVIEW.md) · [P02_WORLD](evidence/P02_WORLD.md)
+[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [OWNER_311](evidence/OWNER_311.md) · [SEED_CHESTS](gameplay/SEED_CHESTS.md) · [ECONOMY_MODEL_REPORT](economy/ECONOMY_MODEL_REPORT.md) · [WORLD_DESIGN](design/WORLD_DESIGN.md) · [OVERVIEW](phases/P03/OVERVIEW.md) · [P03_LOOP](evidence/P03_LOOP.md)
 
 ## Blocked
 
@@ -89,6 +87,7 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P02.10](phases/P02/TASKS.md#task-p02-10) — Scrolled a real land dialog and restored focus. The alternate purchase costs exactly 150 from a 10^21 wallet. · [P02_WORLD](evidence/P02_WORLD.md) · [start.png](evidence/p02/start.png) · [modal.png](evidence/p02/modal.png) · [legacy.png](evidence/p02/legacy.png)
 - [P02.11](phases/P02/TASKS.md#task-p02-11) — A covered player changes the mask to 45 percent and walking forward restores it. · [P02_WORLD](evidence/P02_WORLD.md) · [start.png](evidence/p02/start.png) · [oak-back.png](evidence/p02/oak-back.png) · [oak-front.png](evidence/p02/oak-front.png) · [awning.png](evidence/p02/awning.png) · [stall.png](evidence/p02/stall.png)
 - [P02.12](phases/P02/TASKS.md#task-p02-12) — One active view through 100 scene switches and 20 play mounts. All twelve stress traces preserve the elapsed-time control. Hardware latency remains open. · [P02_WORLD](evidence/P02_WORLD.md) · [compact.png](evidence/p02/compact.png) · [family.png](evidence/p02/family.png) · [willow-detail.png](evidence/p02/willow-detail.png) · [orchard-detail.png](evidence/p02/orchard-detail.png) · [frames.json](evidence/p02/frames.json) · [mounts.json](evidence/p02/mounts.json)
+- [P03.01](phases/P03/TASKS.md#task-p03-01) — Carrot and Vegetable Stand resolve by ID. Four units, 15 seconds, 40 base, 10 slots at 1/5 s. · [P03_LOOP](evidence/P03_LOOP.md)
 - [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
 - [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
 - [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)

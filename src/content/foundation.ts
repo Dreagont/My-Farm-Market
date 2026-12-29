@@ -1,11 +1,10 @@
 import layout from '../../docs/design/world-layout.v3.json';
-import { balance, getCrop } from './catalog';
 import { deepFreeze } from '../core/readonly';
 
 export const family = deepFreeze(layout.stages[0]!);
 export const storeLot = deepFreeze(layout.farmHome.storeServiceLot);
-export const stand = balance.storeTiers.find((t) => t.tier === balance.starting.storeTier)!;
-export const starter = getCrop('carrot');
+export { stand } from './stores';
+export { starter } from './crops';
 // Master §6.2–4. First field, clear weather. Inclusive gram intervals for carrot.
 export const sizes = [
   ['normal', 7500, 80, 120, 1],

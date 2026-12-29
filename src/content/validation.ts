@@ -83,6 +83,19 @@ export function validateContentPack(pack: ContentPack): ContentDiagnostic[] {
   const expansions = rows('expansions');
   const entityId = (row: Row): string => typeof row.id === 'string' ? row.id : '<invalid id>';
 
+  const starting = source.starting;
+  if (!isRecord(starting) || starting.starterChest !== 'carrot' || starting.storeTier !== 1)
+    fail('starting', 'starterChest', 'expected permanent Carrot and Tier 1');
+  if (!isRecord(source.seedChests) || source.seedChests.productionCost !== 0)
+    fail('carrot', 'productionCost', 'planting must be free');
+  const checkFirst = (rows: Row[], id: string, expected: Row) => {
+    const row = rows.find((r) => r.id === id);
+    for (const [key, value] of Object.entries(expected))
+      if (row?.[key] !== value) fail(id, key, 'expected WEB 3.1.1 starter value ' + String(value));
+  };
+  checkFirst(crops, 'carrot', { unlock: 'initial', cycleSeconds: 15, baseYield: 4, salePrice: 40 });
+  checkFirst(tiers, 'wood_crate', { tier: 1, name: 'Vegetable Stand', rateNum: 1, rateDen: 5, shelfCapacity: 10 });
+
   const amount = (row: Row, key: string, positive = false): void => {
     if (!isWhole(row[key])) fail(entityId(row), key, 'expected a nonnegative exact integer or decimal whole string');
     else if (positive && BigInt(row[key] as string | number) === 0n) fail(entityId(row), key, 'must be greater than zero');
