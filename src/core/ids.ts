@@ -13,7 +13,7 @@ export type CycleId = Id<'cycle'>;
 export type BatchId = Id<'batch'>;
 
 function catalogId<K extends string>(value: unknown, kind: K): Id<K> {
-  if (typeof value !== 'string' || !/^[a-z][a-z0-9]*(?:_[a-z0-9]+)*(?![\\s\\S])/.test(value)) {
+  if (typeof value !== 'string' || !/^[a-z][a-z0-9]*(?:_[a-z0-9]+)*(?![\s\S])/.test(value)) {
     throw new TypeError('Invalid catalog ID: ' + kind);
   }
   return value as Id<K>;
@@ -33,7 +33,7 @@ export function plotId(map: MapId, row: number, col: number): PlotId {
 }
 export function parsePlotId(value: unknown): { id: PlotId; mapId: MapId; row: number; col: number } {
   if (typeof value !== 'string') throw new TypeError('Invalid plot ID');
-  const parts = /^plot:([^:]+):([0-5]):([0-5])(?![\\s\\S])/.exec(value);
+  const parts = /^plot:([^:]+):([0-5]):([0-5])(?![\s\S])/.exec(value);
   const map = parts?.[1];
   if (!parts || !isMapId(map)) throw new TypeError('Invalid plot ID');
   const row = Number(parts[2]);
