@@ -1,8 +1,8 @@
 {
   "checkpoint": {
-    "phase": "P00",
-    "task": "P00.03",
-    "identity": "Isolated branch codex/p00-foundation; first commits 965b271 and 4d521e3; main remains baseline pending current-source acceptance",
+    "phase": "P01",
+    "task": "P01.01",
+    "identity": "P00 accepted on main at 7f95bda. Paused before P01.",
     "build": "0.1.0-e61820297646",
     "content": "3.0.0 / WEB_BALANCE_V3 unchanged canonical numeric values",
     "schema": "Foundation metadata schema 0; production save implementation begins P01",
@@ -33,14 +33,14 @@
       "Current source has 9 browser cases; all scenarios passed locally across combined and one isolated rerun, with browser setup limitation disclosed.",
       "Opened current-build desktop/mobile captures; fixed mobile emblem clipping and unsupported arrow glyph.",
       "Boundary bypasses and content-blind build identity repaired and independently retested.",
-      "Phase-tag real local remote test passed without moving prior tags."
+      "Phase-tag real local remote test passed without moving prior tags.",
+      "Current nine-case suite passed CI 52483270101. Pages 52483500531 and live smoke confirmed 0.1.0-e61820297646. Previous artifact recovery verified."
     ],
     "defects": [
-      "Current-source native 9-case CI, isolated clean checkout, artifact recovery and live publication are still pending.",
       "No V3 farming loop, durable save, world rendering or final artwork is implemented by P00."
     ],
-    "remaining": "Complete P00 acceptance/publication and tag, then continue P01 and every later eligible phase through P14.",
-    "next": "Commit current reviewed source/evidence to work branch, run native 9-case CI and clean npm ci, then fast-forward main only after checks and verify publication before closing P00.",
+    "remaining": "P01 onward in V3 dependency order. No P01 implementation started.",
+    "next": "Resume P01.01 from main only after the owner starts a new session.",
     "docs": [
       "AGENTS.md",
       "docs/phases/P00/TASKS.md",
@@ -49,12 +49,40 @@
       "docs/evidence/P00_TOOLING_REVIEW.md",
       "docs/evidence/P00_VISUAL_REVIEW.md",
       "docs/release.md",
-      "tools/validation/README.md"
+      "tools/validation/README.md",
+      "docs/phases/P01/TASKS.md"
     ]
   },
   "phases": {
     "P00": {
-      "status": "IN_PROGRESS"
+      "status": "DEPLOYED",
+      "evidence": {
+        "build": "0.1.0-e61820297646",
+        "utc": "2026-12-29T08:40:31.615456Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P00_IMPLEMENTATION.md",
+          "docs/evidence/P00_QA.md",
+          "docs/evidence/P00_TOOLING_REVIEW.md"
+        ],
+        "result": "P00 preview published and verified on Pages.",
+        "scope": "Build, CI, boot preview, preserved demo and recovery.",
+        "automated": "CI 52483270101, nine browser scenarios, validator and tag tests.",
+        "manual": "Desktop and mobile captures reviewed by QA. Public footer matched metadata.",
+        "save": "No production save. Legacy demo cash stays isolated.",
+        "balance": "WEB_BALANCE_V3 unchanged.",
+        "gaps": "No V3 gameplay or real device performance certification.",
+        "next": "Resume P01.01 from main only after the owner starts a new session.",
+        "smoke": [
+          "Open and reload the legacy root.",
+          "Open and reload the preview.",
+          "Compare build metadata with the footer and check console and requests."
+        ],
+        "url": "https://dreagont.github.io/My-Farm-Market/preview/",
+        "workflow": "https://github.com/Dreagont/My-Farm-Market/actions/runs/52483500531",
+        "liveBuild": "0.1.0-e61820297646"
+      }
     },
     "P01": {
       "status": "PLANNED"
@@ -157,28 +185,180 @@
       }
     },
     "P00.03": {
-      "status": "IN_REVIEW"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e61820297646",
+        "utc": "2026-12-29T08:40:31.615456Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P00_IMPLEMENTATION.md",
+          "docs/evidence/P00_QA.md",
+          "docs/evidence/P00_TOOLING_REVIEW.md"
+        ],
+        "result": "Clean npm ci and build reproduced the release without existing node_modules.",
+        "intent": "Verify P00.03 against its foundation acceptance contract.",
+        "checks": "CF-P00.03 Clean npm ci and build reproduced the release without existing node_modules.",
+        "counterfactual": "Clean npm ci and build reproduced the release without existing node_modules.",
+        "regression": "CI 52483270101 passed the nine browser cases and automated checks.",
+        "save": "No production save or import.",
+        "visual": "na: tooling and publication evidence recorded separately from screen review."
+      }
     },
     "P00.04": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e61820297646",
+        "utc": "2026-12-29T08:40:31.615456Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P00_IMPLEMENTATION.md",
+          "docs/evidence/P00_QA.md",
+          "docs/evidence/P00_TOOLING_REVIEW.md"
+        ],
+        "result": "Headless imports work and forbidden cross-layer dependencies are rejected.",
+        "intent": "Verify P00.04 against its foundation acceptance contract.",
+        "checks": "CF-P00.04 Headless imports work and forbidden cross-layer dependencies are rejected.",
+        "counterfactual": "Headless imports work and forbidden cross-layer dependencies are rejected.",
+        "regression": "CI 52483270101 passed the nine browser cases and automated checks.",
+        "save": "No production save or import.",
+        "visual": "na: tooling and publication evidence recorded separately from screen review."
+      }
     },
     "P00.05": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e61820297646",
+        "utc": "2026-12-29T08:40:31.615456Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P00_IMPLEMENTATION.md",
+          "docs/evidence/P00_QA.md",
+          "docs/evidence/P00_TOOLING_REVIEW.md"
+        ],
+        "result": "Compiler, bundler, boundary and content fault injections returned nonzero before restoration.",
+        "intent": "Verify P00.05 against its foundation acceptance contract.",
+        "checks": "CF-P00.05 Compiler, bundler, boundary and content fault injections returned nonzero before restoration.",
+        "counterfactual": "Compiler, bundler, boundary and content fault injections returned nonzero before restoration.",
+        "regression": "CI 52483270101 passed the nine browser cases and automated checks.",
+        "save": "No production save or import.",
+        "visual": "na: tooling and publication evidence recorded separately from screen review."
+      }
     },
     "P00.06": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e61820297646",
+        "utc": "2026-12-29T08:40:31.615456Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P00_IMPLEMENTATION.md",
+          "docs/evidence/P00_QA.md",
+          "docs/evidence/P00_TOOLING_REVIEW.md",
+          "docs/evidence/p00/desktop-ready.png",
+          "docs/evidence/p00/mobile-error.png",
+          "docs/evidence/P00_VISUAL_REVIEW.md"
+        ],
+        "result": "Root and preview survive refresh under repository base with one canvas each.",
+        "intent": "Verify P00.06 against its foundation acceptance contract.",
+        "checks": "CF-P00.06 Root and preview survive refresh under repository base with one canvas each.",
+        "counterfactual": "Root and preview survive refresh under repository base with one canvas each.",
+        "regression": "CI 52483270101 passed the nine browser cases and automated checks.",
+        "save": "No production save or import.",
+        "visual": "inspected",
+        "observations": "QA confirmed the readable footer and responsive Retry state after mobile clipping correction."
+      }
     },
     "P00.07": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e61820297646",
+        "utc": "2026-12-29T08:40:31.615456Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P00_IMPLEMENTATION.md",
+          "docs/evidence/P00_QA.md",
+          "docs/evidence/P00_TOOLING_REVIEW.md",
+          "docs/evidence/p00/desktop-ready.png",
+          "docs/evidence/p00/mobile-error.png",
+          "docs/evidence/P00_VISUAL_REVIEW.md"
+        ],
+        "result": "Delayed and invalid manifests exercise loading, error and Retry without duplicate canvas.",
+        "intent": "Verify P00.07 against its foundation acceptance contract.",
+        "checks": "CF-P00.07 Delayed and invalid manifests exercise loading, error and Retry without duplicate canvas.",
+        "counterfactual": "Delayed and invalid manifests exercise loading, error and Retry without duplicate canvas.",
+        "regression": "CI 52483270101 passed the nine browser cases and automated checks.",
+        "save": "No production save or import.",
+        "visual": "inspected",
+        "observations": "QA confirmed the readable footer and responsive Retry state after mobile clipping correction."
+      }
     },
     "P00.08": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e61820297646",
+        "utc": "2026-12-29T08:40:31.615456Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P00_IMPLEMENTATION.md",
+          "docs/evidence/P00_QA.md",
+          "docs/evidence/P00_TOOLING_REVIEW.md"
+        ],
+        "result": "Invalid content fixtures identify the offending entity and field.",
+        "intent": "Verify P00.08 against its foundation acceptance contract.",
+        "checks": "CF-P00.08 Invalid content fixtures identify the offending entity and field.",
+        "counterfactual": "Invalid content fixtures identify the offending entity and field.",
+        "regression": "CI 52483270101 passed the nine browser cases and automated checks.",
+        "save": "No production save or import.",
+        "visual": "na: tooling and publication evidence recorded separately from screen review."
+      }
     },
     "P00.09": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e61820297646",
+        "utc": "2026-12-29T08:40:31.615456Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P00_IMPLEMENTATION.md",
+          "docs/evidence/P00_QA.md",
+          "docs/evidence/P00_TOOLING_REVIEW.md"
+        ],
+        "result": "PR 1 rejected TS2307 without web artifact, then accepted the correction.",
+        "intent": "Verify P00.09 against its foundation acceptance contract.",
+        "checks": "CF-P00.09 PR 1 rejected TS2307 without web artifact, then accepted the correction.",
+        "counterfactual": "PR 1 rejected TS2307 without web artifact, then accepted the correction.",
+        "regression": "CI 52483270101 passed the nine browser cases and automated checks.",
+        "save": "No production save or import.",
+        "visual": "na: tooling and publication evidence recorded separately from screen review."
+      }
     },
     "P00.10": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e61820297646",
+        "utc": "2026-12-29T08:40:31.615456Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P00_IMPLEMENTATION.md",
+          "docs/evidence/P00_QA.md",
+          "docs/evidence/P00_TOOLING_REVIEW.md"
+        ],
+        "result": "Only the successful main run produced the published site, matching the preview footer.",
+        "intent": "Verify P00.10 against its foundation acceptance contract.",
+        "checks": "CF-P00.10 Only the successful main run produced the published site, matching the preview footer.",
+        "counterfactual": "Only the successful main run produced the published site, matching the preview footer.",
+        "regression": "CI 52483270101 passed the nine browser cases and automated checks.",
+        "save": "No production save or import.",
+        "visual": "na: tooling and publication evidence recorded separately from screen review."
+      }
     },
     "P00.11": {
       "status": "VERIFIED",
@@ -204,7 +384,25 @@
       }
     },
     "P00.12": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e61820297646",
+        "utc": "2026-12-29T08:40:31.615456Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P00_IMPLEMENTATION.md",
+          "docs/evidence/P00_QA.md",
+          "docs/evidence/P00_TOOLING_REVIEW.md"
+        ],
+        "result": "Clean build reproduced and older artifact restored locally with its own ID.",
+        "intent": "Verify P00.12 against its foundation acceptance contract.",
+        "checks": "CF-P00.12 Clean build reproduced and older artifact restored locally with its own ID.",
+        "counterfactual": "Clean build reproduced and older artifact restored locally with its own ID.",
+        "regression": "CI 52483270101 passed the nine browser cases and automated checks.",
+        "save": "No production save or import.",
+        "visual": "na: tooling and publication evidence recorded separately from screen review."
+      }
     },
     "P01.01": {
       "status": "PLANNED"

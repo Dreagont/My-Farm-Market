@@ -36,3 +36,50 @@ Phase tagging is implemented with an exact-main check, complete-phase/task check
 Three actual subagents were used and reused: A Gameplay, B Visual/UI, C QA. Main alone made Git changes. A independently reviewed Main's boundary/build/publication tooling; B explicitly self-reviewed its UI; C independently reviewed and exercised the integrated runtime. All observed source defects were repaired and the relevant cases rerun.
 
 Before P00 closes, finish the current-source clean install/native CI, artifact recovery rehearsal, exact main publication and public build-ID smoke. Main will update the ledger only from those observations. Do not use this foundation evidence to mark P01 or gameplay tasks complete.
+
+
+## Acceptance update · 2026-12-29T08:40:31.615456Z
+
+This closes the pending checks listed above for 7f95bda (build 0.1.0-e61820297646). The isolated validator fixture initially omitted the three P00.11 README files. After including them, clean install, lint, 18 unit tests, content, 60 documentation tests, tag test and build succeeded. Branch CI 52483017755 and main CI 52483270101 passed including nine browser cases. Pages run 52483500531 published the verified main artifact. Later ledger edits have no runtime inputs.
+
+CF-P00.10 uses the rejected faulty PR described above as the negative control. The publisher only takes successful main push artifacts. Public Chromium smoke on the published build follows. Each row gives URL, action, visible value or metadata, and canvas count.
+
+```json
+{
+  "steps": [
+    [
+      "https://dreagont.github.io/My-Farm-Market/build-meta.json?release=7f95bda",
+      "open",
+      "{\"buildId\":\"0.1.0-e61820297646\",\"schema\":0,\"content\":\"WEB_BALANCE_V3\",\"stage\":\"foundation\"}",
+      0
+    ],
+    [
+      "https://dreagont.github.io/My-Farm-Market/?release=7f95bda",
+      "open",
+      "1,250",
+      1
+    ],
+    [
+      "https://dreagont.github.io/My-Farm-Market/?release=7f95bda",
+      "reload",
+      "1,250",
+      1
+    ],
+    [
+      "https://dreagont.github.io/My-Farm-Market/preview/?release=7f95bda",
+      "open",
+      "0.1.0-e61820297646",
+      1
+    ],
+    [
+      "https://dreagont.github.io/My-Farm-Market/preview/?release=7f95bda",
+      "reload",
+      "0.1.0-e61820297646",
+      1
+    ]
+  ],
+  "errors": []
+}
+```
+
+CF-P00.12 reproduced the app in an isolated directory and verified recovery of the previous artifact as recorded in P00_QA.md. P00 ends here by owner request.
