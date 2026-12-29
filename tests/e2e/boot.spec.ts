@@ -34,7 +34,7 @@ for (const viewport of VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     const failures = observeFailures(page);
 
-    await page.goto('./');
+    await page.goto('demo.html');
     await expect(page).toHaveTitle(/My Farm Market/);
     await expect(page.locator('#game')).toBeVisible();
     await expect(page.locator('#cash')).toHaveText('1,250');

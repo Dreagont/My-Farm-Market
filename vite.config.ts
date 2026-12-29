@@ -13,7 +13,7 @@ function sourceBuildId(): string {
     }
   }
   for (const directory of ['src', 'public', 'preview']) add(resolve(directory));
-  for (const file of ['package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.json', 'index.html', 'docs/economy/web-balance-v3.json', 'docs/design/world-layout.v3.json']) {
+  for (const file of ['package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.json', 'index.html', 'demo.html', 'docs/economy/web-balance-v3.json', 'docs/design/world-layout.v3.json']) {
     hash.update(file).update(readFileSync(file));
   }
   return `0.1.0-${hash.digest('hex').slice(0, 12)}`;
@@ -26,7 +26,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     rolldownOptions: {
-      input: { main: resolve('index.html'), preview: resolve('preview/index.html') },
+      input: { main: resolve('index.html'), demo: resolve('demo.html'), preview: resolve('preview/index.html') },
     },
   },
   plugins: [{
@@ -34,7 +34,7 @@ export default defineConfig({
     // Preserve the historical demo source. Its built entry must not make an
     // implicit request for /favicon.ico outside the repository Pages base.
     transformIndexHtml(html, ctx) {
-      if (ctx.filename !== resolve('index.html')) return html;
+      if (ctx.path !== '/demo.html') return html;
       return [{
         tag: 'link',
         attrs: { rel: 'icon', href: './assets/sprites/ui.coin.png' },
@@ -42,7 +42,7 @@ export default defineConfig({
       }];
     },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'build-meta.json', source: JSON.stringify({ buildId, schema: 1, content: 'WEB_BALANCE_V3', stage: 'foundation' }) });
+      this.emitFile({ type: 'asset', fileName: 'build-meta.json', source: JSON.stringify({ buildId, schema: 1, content: 'WEB_BALANCE_V3', stage: 'family', root: 'release' }) });
       this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' });
     },
   }],

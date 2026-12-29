@@ -1,28 +1,12 @@
-// Isolated dry run. The publish job never consumes this directory.
-import { stage } from './promotion.mjs';
+// Exercise unmodified release and preview in one disposable browser origin.
 import { chromium } from '@playwright/test';
-import { readFile, copyFile } from 'node:fs/promises';
-import { spawn } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { setTimeout as delay } from 'node:timers/promises';
-
-const dir = await stage();
-const base = 'http://127.0.0.1:4183/My-Farm-Market/';
-const server = spawn('python3', ['-m', 'http.server', '4183', '--bind', '127.0.0.1', '--directory', dir], {
-  stdio: 'ignore',
-});
+const base = new URL(process.argv[2]).href;
+const { buildId } = JSON.parse(await readFile('dist/build-meta.json', 'utf8'));
+const capture = process.env.P16_CAPTURE;
 let browser;
 try {
-  for (let i = 0; i < 50; i++) {
-    await delay(100);
-    assert.equal(server.exitCode, null);
-    if (
-      await fetch(base)
-        .then((r) => r.ok)
-        .catch(() => false)
-    )
-      break;
-  }
   browser = await chromium.launch({
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
     args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
@@ -61,20 +45,32 @@ try {
   const release = 'my-farm-market',
     preview = release + '-preview';
   const id = (raw) => JSON.parse(raw).save.header.saveId;
-  await p.goto(base + 'preview/?profile=release');
+  const visit = async (entry, scope) => {
+    await p.goto(
+      base + entry + '?build=' + buildId + '&profile=' + (scope === 'release' ? 'preview' : 'release'),
+    );
+    await b('New Farm').waitFor();
+    assert.equal(await p.getByTestId('build-id').innerText(), buildId);
+    assert.equal(await p.locator('html').getAttribute('lang'), 'en');
+    assert.equal(await p.locator('html').getAttribute('data-profile'), scope);
+    assert.equal(await p.locator('.demo-link').getAttribute('href'), new URL(base).pathname + 'demo.html');
+  };
+  await visit('preview/', null);
   await create('Đồi xanh');
   const downloaded = p.waitForEvent('download');
   await b('Export save').click();
   const source = await readFile(await (await downloaded).path(), 'utf8');
   assert(!(await p.evaluate(async () => (await indexedDB.databases()).map((d) => d.name))).includes(release));
-  await p.goto(base + '?profile=preview');
+  await visit('', 'release');
   await b('New Farm').waitFor();
   assert.equal(await b('Continue').count(), 0);
   assert.equal(await read(release), undefined);
   const original = await read(preview);
   assert.equal(id(original), id(source));
-  if (process.env.P03_CAPTURE) await p.screenshot({ path: process.env.P03_CAPTURE + '/candidate.png' });
-  await create('Candidate');
+  if (capture) await p.screenshot({ path: capture + '/candidate.png' });
+  await create('Release Farm');
+  await p.locator('canvas[data-world]').waitFor();
+  if (capture) await p.screenshot({ path: capture + '/root.png' });
   await b('Back to title').click();
   await b('Continue').waitFor();
   const prior = await read(release);
@@ -87,7 +83,7 @@ try {
     assert.equal(await read(release), prior);
   };
   await upload();
-  if (process.env.P03_CAPTURE) await p.screenshot({ path: process.env.P03_CAPTURE + '/confirm.png' });
+  if (capture) await p.screenshot({ path: capture + '/confirm.png' });
   await b('Back').click();
   await b('Continue').waitFor();
   assert.equal(await read(release), prior);
@@ -102,20 +98,37 @@ try {
   await p.locator('#game').waitFor();
   assert.equal(p.url(), base + 'demo.html');
   assert.equal((await p.locator('#cash').innerText()).trim(), '1,250');
-  await copyFile('dist/index.html', dir + '/My-Farm-Market/index.html');
-  await p.goto(base + '?rollback');
-  await p.locator('#game').waitFor();
-  assert.equal((await p.locator('#cash').innerText()).trim(), '1,250');
+  if (new URL(base).hostname === '127.0.0.1') {
+    // Simulate the previous entry in this one disposable tab only.
+    await p.route(base + '?rollback', (r) => r.fulfill({ path: 'dist/demo.html', contentType: 'text/html' }));
+    await p.goto(base + '?rollback');
+    await p.locator('#game').waitFor();
+    assert.equal((await p.locator('#cash').innerText()).trim(), '1,250');
+    assert.equal(await read(preview), original);
+    assert.equal(id(await read(release)), id(source));
+  }
+  await visit('', 'release');
+  await b('Continue').click();
+  await p.getByRole('heading', { name: 'Đồi xanh' }).waitFor();
+  await b('Plant carrots · Free').click();
+  await b('Water · +10%').waitFor();
+  assert.equal(JSON.parse(await read(release)).save.receipts.at(-1).events[0].type, 'Plant');
   assert.equal(await read(preview), original);
-  assert.equal(id(await read(release)), id(source));
+  await visit('preview/', null);
+  await b('Continue').click();
+  await b('Plant carrots · Free').waitFor();
+  assert.equal(id(await read(preview)), id(source));
+  assert.equal(JSON.parse(await read(preview)).save.receipts.length, 0);
+  assert.equal(await read(release, 'backups', 'before_import'), prior);
   assert.deepEqual(errors, []);
   console.log(
-    'CF-P03.13 PASS',
+    'P16.12 transfer PASS',
+    base,
     JSON.parse(await readFile('dist/build-meta.json', 'utf8')).buildId,
     JSON.parse(source).save.rng.seed,
-    'separate profiles, cancel, import, backup, demo, rollback',
+    'separate databases, cancel, confirmed transfer, backup, reload, independent writes, preserved demo',
+    new URL(base).hostname === '127.0.0.1' ? 'local rollback exercised' : 'live entries',
   );
 } finally {
-  server.kill();
   await browser?.close();
 }

@@ -86,6 +86,9 @@ h1 span { color: #e9b843; }
 .boot-shell[data-phase=ready] :is(.boot-status-line,.boot-detail,.boot-scope), .compact .boot-description {display:none;}
 .boot-shell.compact h1 {margin-bottom:24px;}
 .boot-intro {min-width:0;}
+.transfer-note {max-width:46ch;color:#d6cebb;font-size:14px;line-height:1.45;margin:12px 0 0;}
+.transfer-note a {color:#ffe58d;font-weight:700;white-space:nowrap;}
+.playing .transfer-note {display:none;}
 .farm-panel {display:flex;flex-wrap:wrap;gap:12px;align-items:center;line-height:1.5;overflow-wrap:anywhere;}
 .farm-panel :is(p,h2,label) {width:100%;margin:0;}
 .farm-panel p {color:#d6cebb;font-size:15px;}

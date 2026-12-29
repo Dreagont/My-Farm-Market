@@ -22,13 +22,14 @@ try {
       const url = (path) => new URL(path + '?build=' + buildId, base).href;
       const meta = await page.request.get(url('build-meta.json'));
       assert.equal((await meta.json()).buildId, buildId);
-      await page.goto(url(''));
+      await page.goto(url('demo.html'));
       await page.locator('#game').waitFor();
       assert.equal((await page.locator('#cash').innerText()).trim(), '1,250');
       await page.goto(url('preview/'));
       const footer = page.getByTestId('build-id');
       assert.equal(await footer.innerText(), buildId);
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+      assert.equal(await page.locator('.demo-link').getAttribute('href'), base.pathname + 'demo.html');
       await page.getByRole('button', { name: 'New Farm' }).click();
       await page.getByLabel('Farm name').fill('Đồi xanh');
       await page.getByRole('button', { name: 'Confirm' }).click();
@@ -43,7 +44,12 @@ try {
         .waitFor();
       await page.locator('canvas').waitFor();
       assert.deepEqual(errors, []);
-      console.log('Profile smoke PASS', base.href, buildId, 'legacy cash, preview footer, new farm and reload');
+      console.log(
+        'Profile smoke PASS',
+        base.href,
+        buildId,
+        'legacy cash, preview footer, new farm and reload',
+      );
       break;
     } catch (error) {
       if (attempt === 8) throw error;
@@ -59,4 +65,5 @@ try {
 
 // Check the published map and a single real command in a separate clean context.
 // The world smoke reads the same URL argument and the same approved artifact.
+await import('./smoke-promotion.mjs');
 await import('./world-smoke.mjs');

@@ -15,7 +15,7 @@ export function createBootScreen(root: HTMLElement, buildId: string, onRetry: ()
   shell.className = 'boot-shell';
   shell.innerHTML = `
     <header class="boot-header">
-      <a class="wordmark" href="${import.meta.env.BASE_URL}${releaseEntry ? 'demo.html' : ''}" aria-label="My Farm Market — original demo">
+      <a class="wordmark" href="${import.meta.env.BASE_URL}demo.html" aria-label="My Farm Market — original demo">
         <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>MY FARM <strong>MARKET</strong></span>
       </a>
@@ -36,7 +36,8 @@ export function createBootScreen(root: HTMLElement, buildId: string, onRetry: ()
           <button class="boot-retry" data-testid="boot-retry" type="button" hidden>Retry</button>
           <p class="boot-scope" hidden>${releaseEntry ? 'Release build' : 'Preview build'}</p>
         </div>
-        <a class="demo-link" href="${import.meta.env.BASE_URL}${releaseEntry ? 'demo.html' : ''}">Open original demo <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" /></svg></a>
+        <p class="transfer-note">${releaseEntry ? 'Returning from Preview? Export your save there, then choose Import save here.' : 'Use Export save to take your farm to the main game.'} <a href="${import.meta.env.BASE_URL}${releaseEntry ? 'preview/' : ''}">${releaseEntry ? 'Open Preview' : 'Open main game'}</a></p>
+        <a class="demo-link" href="${import.meta.env.BASE_URL}demo.html">Open original demo <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" /></svg></a>
       </div>
       <aside class="boot-art" aria-label="River scene study">
         <div class="boot-canvas-host"></div>

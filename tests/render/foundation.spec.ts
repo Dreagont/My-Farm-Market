@@ -8,13 +8,13 @@ async function capture(p: Page, name: string) {
   const bytes = await p.screenshot({ fullPage: true });
   if (process.env.P15_CAPTURE) writeFileSync(shots + name + '.png', bytes);
 }
-async function open(p: Page) {
+async function open(p: Page, entry = 'preview/') {
   const errors: string[] = [];
   p.on('pageerror', (err) => errors.push(err.message));
   p.on('console', (m) => {
     if (/INVALID_OPERATION|PixiJS Error|shader.*error/i.test(m.text())) errors.push(m.text());
   });
-  await p.goto('preview/');
+  await p.goto(entry);
   await expect(p.locator('.farm-panel')).toBeVisible({ timeout: 30000 });
   await expect(p.locator('canvas')).toHaveCount(1);
   return errors;
@@ -27,11 +27,11 @@ async function ready(p: Page) {
   await p.locator('summary').click();
   await expect(p.locator('canvas')).toHaveAttribute('data-preset', 'Medium');
 }
-async function save(p: Page) {
+async function save(p: Page, database = 'my-farm-market-preview') {
   return p.evaluate(
-    () =>
+    (dbName) =>
       new Promise<string>((resolve, reject) => {
-        const req = indexedDB.open('my-farm-market-preview', 1);
+        const req = indexedDB.open(dbName, 1);
         req.onerror = () => reject(req.error);
         req.onsuccess = () => {
           const db = req.result;
@@ -42,105 +42,111 @@ async function save(p: Page) {
           };
         };
       }),
+    database,
   );
 }
-for (const locale of ['en-US', 'vi-VN']) {
-  test.describe(locale, () => {
-    test.use({ locale, reducedMotion: 'reduce' });
-    test('COPY-EN-01 CF-P15.10 English, keyboard, Unicode, recovery and resize', async ({ page: p }) => {
-      await p.setViewportSize({ width: 1920, height: 1080 });
-      const errors = await open(p);
-      expect(await p.evaluate(() => navigator.language)).toBe(locale);
-      await expect(p.locator('html')).toHaveAttribute('lang', 'en');
-      const button = (name: string) => p.getByRole('button', { name, exact: true });
-      await expect(p.locator('.farm-panel')).toHaveText(
-        'Saves stay in this browser. Export a copy to play on another computer.New FarmImport save',
-      );
-      await capture(p, 'wide');
-      await button('New Farm').focus();
-      await p.keyboard.press('Enter');
-      const input = p.getByLabel('Farm name');
-      await expect(input).toBeFocused();
-      await p.keyboard.press('Shift+Tab');
-      await expect(button('Back')).toBeFocused();
-      await p.keyboard.press('Tab');
-      await expect(input).toBeFocused();
-      const before = await p.locator('canvas').screenshot();
-      await input.fill('');
-      await p.keyboard.type('WE');
-      await expect(input).toHaveValue('WE');
-      expect((await p.locator('canvas').screenshot()).equals(before)).toBe(true);
-      await p.keyboard.press('Escape');
-      await expect(button('New Farm')).toBeFocused();
-      await button('New Farm').click();
-      await input.fill('Đồi xanh');
-      for (const width of [1366, 1024, 1366]) {
-        await p.setViewportSize({ width, height: 768 });
+for (const [entry, database] of [
+  ['./', 'my-farm-market'],
+  ['preview/', 'my-farm-market-preview'],
+] as const)
+  for (const locale of ['en-US', 'vi-VN']) {
+    test.describe(entry + ' ' + locale, () => {
+      test.use({ locale, reducedMotion: 'reduce' });
+      test('COPY-EN-01 CF-P15.10 English, keyboard, Unicode, recovery and resize', async ({ page: p }) => {
+        await p.setViewportSize({ width: 1920, height: 1080 });
+        const errors = await open(p, entry);
+        expect(await p.evaluate(() => navigator.language)).toBe(locale);
+        await expect(p.locator('html')).toHaveAttribute('lang', 'en');
+        const button = (name: string) => p.getByRole('button', { name, exact: true });
+        await expect(p.locator('.farm-panel')).toHaveText(
+          'Saves stay in this browser. Export a copy to play on another computer.New FarmImport save',
+        );
+        await capture(p, 'wide');
+        await button('New Farm').focus();
+        await p.keyboard.press('Enter');
+        const input = p.getByLabel('Farm name');
         await expect(input).toBeFocused();
-        await expect(input).toHaveValue('Đồi xanh');
-        expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-        for (const b of await p.locator('button:visible,input:visible,summary').all()) {
-          const rect = (await b.boundingBox())!;
-          expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(44);
+        await p.keyboard.press('Shift+Tab');
+        await expect(button('Back')).toBeFocused();
+        await p.keyboard.press('Tab');
+        await expect(input).toBeFocused();
+        const before = await p.locator('canvas').screenshot();
+        await input.fill('');
+        await p.keyboard.type('WE');
+        await expect(input).toHaveValue('WE');
+        expect((await p.locator('canvas').screenshot()).equals(before)).toBe(true);
+        await p.keyboard.press('Escape');
+        await expect(button('New Farm')).toBeFocused();
+        await button('New Farm').click();
+        await input.fill('Đồi xanh');
+        for (const width of [1366, 1024, 1366]) {
+          await p.setViewportSize({ width, height: 768 });
+          await expect(input).toBeFocused();
+          await expect(input).toHaveValue('Đồi xanh');
+          expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+          for (const b of await p.locator('button:visible,input:visible,summary').all()) {
+            const rect = (await b.boundingBox())!;
+            expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(44);
+          }
+          if (width === 1024) await capture(p, 'compact');
         }
-        if (width === 1024) await capture(p, 'compact');
-      }
-      await button('Confirm').click();
-      await expect(button('Plant carrots · Free')).toBeVisible();
-      const data = await save(p);
-      expect(JSON.parse(data).schemaVersion).toBe(1);
-      await p.reload();
-      await expect(button('Continue')).toBeVisible({ timeout: 30000 });
-      await expect(p.locator('.amount')).toContainText(
-        /Đồi xanh · 0 coins · Rank 1 · \d+\/\d+\/\d{4}, .*(AM|PM)/,
-      );
-      await expect(button('New Farm')).toBeEnabled({ timeout: 30000 });
-      const sample = JSON.parse(data);
-      Object.assign(sample.save.wallet, { coins: '12345', lifetimeGiftCoins: '12345' });
-      await p.locator('input[type=file]').setInputFiles({
-        name: 'grouped.json',
-        mimeType: 'application/json',
-        buffer: Buffer.from(JSON.stringify(sample)),
-      });
-      await expect(p.locator('.amount')).toContainText('12,345 coins');
-      await button('Back').click();
-      await expect(button('New Farm')).toBeVisible();
-      await p.locator('input[type=file]').setInputFiles({
-        name: 'bad.json',
-        mimeType: 'application/json',
-        buffer: Buffer.from('{"schemaVersion":2}'),
-      });
-      await expect(p.getByRole('alert')).toHaveText(
-        'This save requires a newer version. Keep the original file.',
-      );
-      await button('Continue').click();
-      await expect(p.getByRole('heading', { name: 'Đồi xanh' })).toBeVisible();
-      await button('Back to title').click();
-      await expect(button('New Farm')).toBeEnabled();
-      await p.evaluate(
-        () =>
-          new Promise<void>((resolve) => {
-            const r = indexedDB.open('my-farm-market-preview');
-            r.onsuccess = () => {
-              const tx = r.result.transaction('profiles', 'readwrite');
-              tx.objectStore('profiles').put('broken', 'main');
-              tx.oncomplete = () => {
-                r.result.close();
-                resolve();
+        await button('Confirm').click();
+        await expect(button('Plant carrots · Free')).toBeVisible();
+        const data = await save(p, database);
+        expect(JSON.parse(data).schemaVersion).toBe(1);
+        await p.reload();
+        await expect(button('Continue')).toBeVisible({ timeout: 30000 });
+        await expect(p.locator('.amount')).toContainText(
+          /Đồi xanh · 0 coins · Rank 1 · \d+\/\d+\/\d{4}, .*(AM|PM)/,
+        );
+        await expect(button('New Farm')).toBeEnabled({ timeout: 30000 });
+        const sample = JSON.parse(data);
+        Object.assign(sample.save.wallet, { coins: '12345', lifetimeGiftCoins: '12345' });
+        await p.locator('input[type=file]').setInputFiles({
+          name: 'grouped.json',
+          mimeType: 'application/json',
+          buffer: Buffer.from(JSON.stringify(sample)),
+        });
+        await expect(p.locator('.amount')).toContainText('12,345 coins');
+        await button('Back').click();
+        await expect(button('New Farm')).toBeVisible();
+        await p.locator('input[type=file]').setInputFiles({
+          name: 'bad.json',
+          mimeType: 'application/json',
+          buffer: Buffer.from('{"schemaVersion":2}'),
+        });
+        await expect(p.getByRole('alert')).toHaveText(
+          'This save requires a newer version. Keep the original file.',
+        );
+        await button('Continue').click();
+        await expect(p.getByRole('heading', { name: 'Đồi xanh' })).toBeVisible();
+        await button('Back to title').click();
+        await expect(button('New Farm')).toBeEnabled();
+        await p.evaluate(
+          (dbName) =>
+            new Promise<void>((resolve) => {
+              const r = indexedDB.open(dbName);
+              r.onsuccess = () => {
+                const tx = r.result.transaction('profiles', 'readwrite');
+                tx.objectStore('profiles').put('broken', 'main');
+                tx.oncomplete = () => {
+                  r.result.close();
+                  resolve();
+                };
               };
-            };
-          }),
-      );
-      await p.reload();
-      await expect(p.getByRole('heading', { name: 'Recover farm' })).toBeVisible({ timeout: 30000 });
-      await expect(button('Export damaged data')).toBeVisible();
-      await p.setViewportSize({ width: 1024, height: 768 });
-      await capture(p, 'recovery');
-      expect(await save(p)).toBe('broken');
-      expect(errors).toEqual([]);
+            }),
+          database,
+        );
+        await p.reload();
+        await expect(p.getByRole('heading', { name: 'Recover farm' })).toBeVisible({ timeout: 30000 });
+        await expect(button('Export damaged data')).toBeVisible();
+        await p.setViewportSize({ width: 1024, height: 768 });
+        await capture(p, 'recovery');
+        expect(await save(p, database)).toBe('broken');
+        expect(errors).toEqual([]);
+      });
     });
-  });
-}
+  }
 
 test('CF-P15.06 missing fragment precision selects visible Low fallback', async ({ page: p }) => {
   await p.addInitScript(() => {
@@ -246,8 +252,8 @@ test('CF-P15.11 stale bundle, rejected download, retry and context restore', asy
   await p.locator('[data-action=back]').click();
   await expect(p.locator('[data-action=continue]')).toBeVisible();
   const stored = await save(p);
-  const extension = await canvas.evaluateHandle(
-    (c: HTMLCanvasElement) => c.getContext('webgl2')!.getExtension('WEBGL_lose_context')!,
+  const extension = await canvas.evaluateHandle((c: HTMLCanvasElement) =>
+    c.getContext('webgl2')!.getExtension('WEBGL_lose_context')!,
   );
   await extension.evaluate((e) => e.loseContext());
   await expect(p.locator('.scene-note')).toContainText('Graphics paused');
@@ -283,7 +289,8 @@ test('CF-P15.12 linear sampling violates native pixel blocks', async ({ browser,
     await setting(p, 'zoom', '4');
     await p.addStyleTag({ content: '.boot-canvas-host{width:640px!important;height:384px!important}' });
     const buffer = await p.locator('canvas').screenshot();
-    if (process.env.P15_CAPTURE) writeFileSync(shots + (linear ? 'linear-reject' : 'nearest') + '.png', buffer);
+    if (process.env.P15_CAPTURE)
+      writeFileSync(shots + (linear ? 'linear-reject' : 'nearest') + '.png', buffer);
     const img = PNG.sync.read(buffer);
     let mixed = 0;
     for (let y = 4; y < img.height - 8; y += 8)

@@ -27,7 +27,7 @@
     "art:export": "node --import tsx tools/assets/export-family.mjs",
     "art:pack": "node --import tsx tools/assets/pack-atlases.ts",
     "art:check": "npm run art:pack -- --check && npm run art:pack -- --test-repack",
-    "prebuild": "node --import tsx tools/validate-content.ts && npm run art:check"
+    "prebuild": "node tools/qa/promotion.mjs && node --import tsx tools/validate-content.ts && npm run art:check"
   },
   "dependencies": {
     "pixi.js": "8.24.0",

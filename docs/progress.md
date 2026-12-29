@@ -6,17 +6,17 @@
 
 **74/268 VERIFIED hoặc DEPLOYED. Tiếp theo P16.12**
 
-Checkpoint P16 / [P16.12](phases/P16/TASKS.md#task-p16-12) · Independent Dot accepted the Family Farm visual slice on 5978067dc5d6d9760effc52ce0f71cb70d4955c4. Root release preparation.
+Checkpoint P16 / [P16.12](phases/P16/TASKS.md#task-p16-12) · Family Farm root candidate prepared after independent acceptance of the P16.11 visual slice. Publication and final identity review pending.
 
-- Build — 0.1.0-e41d0595c09c
+- Build — 0.1.0-d471dc9cbe47
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
-- Schema — Preview schema 1 and layout v2. Optional press and watered state. Root unchanged.
+- Schema — Schema 1, layout v2, separate my-farm-market and my-farm-market-preview. Explicit transfer only.
 
 ## Next action
 
-P16.12 only. Validate the root candidate and its live identity.
+P16.12 only. Complete publication, review and phase tag. No later work in this session.
 
-Remaining — Root entry, save isolation, full CI and publication evidence.
+Remaining — Verify full main CI and Pages, public continuity and transfer, then obtain independent confirmation on the exact release identity before closure.
 
 ## Changed
 
@@ -32,14 +32,13 @@ Remaining — Root entry, save isolation, full CI and publication evidence.
 
 ## Decisions
 
-P16-A Keep the 16 px world and existing simulation. Native detail follows committed outcomes. · P16-B Only an isolated import supplies an installed machine and apples. Preserve zero-cost permanent Carrot. · P16-C Hold root, release promotion and further content until independent acceptance. · P16-D Revise the native surfaces, marker scale, real shelf projection and compact HUD. Retain parcel geometry, receipts and saves. · [Decision log](decisions.md)
+P16-A Keep the 16 px world and existing simulation. Native detail follows committed outcomes. · P16-B Only an isolated import supplies an installed machine and apples. Preserve zero-cost permanent Carrot. · P16-C Hold root, release promotion and further content until independent acceptance. · P16-D Revise the native surfaces, marker scale, real shelf projection and compact HUD. Retain parcel geometry, receipts and saves. · P16-E Preserve the historical demo in demo.html. Run the full deployment path for root and test both databases. · [Decision log](decisions.md)
 
 ## Observed results
 
-- Fresh save harvested four at zero and sold four for 160. A 150-coin plot left 10.
-- 90 runtime, 37 browser and 79 documentation tests passed. Production build, lint, content, atlas repack and negative checks passed.
-- RTX 5070 Ti Laptop gameplay p95 7.9 ms over 60.5 seconds. High and Ultra scene p95 7.2 and 7.1 ms over 60 seconds each.
-- P16.11 independent review accepted the revised slice and confirmed CF-P16.11.
+- CF-P16.12 rejects missing or changed review evidence before build. Original demo preserved byte for byte.
+- Root and preview both completed a 40-coin sale, reload and independent profile checks. Cancel, explicit transfer and pre-import backup passed.
+- 90 runtime tests, eight QA tests, negative gates, module boundaries, atlas repack and production build passed.
 
 ## Defects and limits
 
@@ -47,7 +46,7 @@ P16-A Keep the 16 px world and existing simulation. Native detail follows commit
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) · [OVERVIEW](phases/P16/OVERVIEW.md) · [TEST_PLAN](phases/P16/TEST_PLAN.md) · [REVIEW](evidence/P16/REVIEW.md) · [release](release.md) · [REVISION](evidence/P16/REVISION.md) · [ACCEPTED](evidence/P16/ACCEPTED.md)
+[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) · [OVERVIEW](phases/P16/OVERVIEW.md) · [TEST_PLAN](phases/P16/TEST_PLAN.md) · [REVIEW](evidence/P16/REVIEW.md) · [release](release.md) · [REVISION](evidence/P16/REVISION.md) · [ACCEPTED](evidence/P16/ACCEPTED.md) · [CUTOVER](evidence/P16/CUTOVER.md)
 
 ## Blocked
 

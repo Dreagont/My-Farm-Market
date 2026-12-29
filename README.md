@@ -2,7 +2,7 @@
 
 My Farm Market targets desktop PC browsers only. It is an English-only single-player farming and supermarket game. The approved design grows one Family Farm into three persistent areas: Crop Farm, Animal Farm and Supermarket. See [START_HERE](START_HERE.md) for the task graph and [progress](docs/progress.md) for verified implementation status.
 
-The English preview at `/My-Farm-Market/preview/` includes the river study, the playable Family Farm and local saves. The root preserves the original Canvas demo. Paid chests and later districts follow the [3.1.1 plan](docs/decisions.md#scope-311).
+[Play Family Farm](https://dreagont.github.io/My-Farm-Market/). The [preview](https://dreagont.github.io/My-Farm-Market/preview/) has a separate local save. To bring a farm across, use **Export save** in Preview, choose **Import save** in the main game and check the replacement details before confirming. The [original Canvas demo](https://dreagont.github.io/My-Farm-Market/demo.html) remains available. Paid chests and later districts follow the [3.1.1 plan](docs/decisions.md#scope-311).
 
 ## Make the first sale
 
@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/My-Farm-Market/preview/`. The root demo is at `http://localhost:5173/My-Farm-Market/`. The preview shows the artifact's build ID, loading state and recoverable boot errors.
+Open `http://localhost:5173/My-Farm-Market/` or append `preview/` or `demo.html`. Each game entry shows the artifact's build ID, loading state and recoverable boot errors.
 
 ## Verify a build
 
@@ -44,7 +44,7 @@ npm run build
 npm run preview
 ```
 
-Open `http://127.0.0.1:4173/My-Farm-Market/preview/`. `dist/build-meta.json` and the preview footer must report the same build ID. The ID is a digest of application source, assets and build configuration, so the same inputs identify the same artifact even when it was built before a commit.
+Open `http://127.0.0.1:4173/My-Farm-Market/`. `dist/build-meta.json` and both game footers must report the same build ID. The ID is a digest of application source, assets and build configuration, so the same inputs identify the same artifact even when it was built before a commit.
 
 ## CI and publication
 

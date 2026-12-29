@@ -10,9 +10,11 @@ The artifact publication job still checks the existing mode and refuses to deplo
 
 ## Reproduce and inspect
 
-Use the Node/npm versions in `.nvmrc` and `package.json`, then follow the commands in [README](../README.md). Build both entries with `npm run build`; serve them with `npm run preview` at the `/My-Farm-Market/` base. Inspect the root demo, preview, `build-meta.json`, asset requests, reload and recoverable loading errors. Never serve the unbuilt TypeScript source as a production app.
+Use the Node/npm versions in `.nvmrc` and `package.json`, then follow the commands in [README](../README.md). Build the release, preview and historical demo with `npm run build`; serve them with `npm run preview` at the `/My-Farm-Market/` base. Inspect Family Farm at the root, the separate preview, demo.html, `build-meta.json`, asset requests, reload and recoverable loading errors. Never serve the unbuilt TypeScript source as a production app.
 
-The root demo remains byte-for-byte preserved in source during P00. Root cutover belongs to P16.12 after the visual vertical slice gates, not to this infrastructure phase.
+At P16.12 the approved [visual slice](evidence/P16/ACCEPTED.md) permits the [root cutover](evidence/P16/CUTOVER.md). The original source now lives byte-for-byte at demo.html. Prebuild checks the accepted build, reviewed commit, independent decision, pinned evidence manifest, image dimensions and original demo digest. Keep all original artifacts.
+
+Use a full CI, browser acceptance and Pages deployment for root changes and for recording P16.12 acceptance. The optimized receipt path remains preview-only. The existing workflow step names are retained so the receipt verifier continues to require them. The profile step now covers both entries, transfer, backup and world smoke. The checkout step exercises both independent databases.
 
 For [WEB 3.1.0](decisions.md#scope-310), keep the accepted P01 smoke in place until P15.10 translates the preview. Update both browser and live checks with the labels in that change. Run [COPY-EN-01](testing/V3_TEST_CASES.md) against the corresponding preview and repeat on the promoted game at cutover. Use isolated browser data for recovery. No publication settings change is needed.
 
@@ -24,7 +26,7 @@ For [WEB 3.1.0](decisions.md#scope-310), keep the accepted P01 smoke in place un
 4. Only successful checks upload `web-<commit SHA>`. Error diagnostics have a separate name and cannot be selected by the publisher.
 5. A successful CI **push** run on `main` triggers the publication workflow. It verifies that commit remains main and downloads the exact artifact from that exact CI run.
 6. The publication job reads Pages settings and requires workflow mode, uploads the prepared directory to the Pages artifact service and deploys it. It never changes Pages settings.
-7. Main must inspect Actions results and load the public preview, metadata and assets. The footer's build ID must match `build-meta.json` and the tested build. A successful workflow alone is not live smoke evidence.
+7. Main must inspect Actions results and load the public root, preview, preserved demo, metadata and assets. The footer's build ID must match `build-meta.json` and the tested build. A successful workflow alone is not live smoke evidence.
 
 New code is not accepted for main while required build/tests fail. QA fault commits live only on the isolated counterfactual branch and are never merged into main. Source/workflow changes are reviewed and tested again after corrections. No force push is needed.
 

@@ -1,0 +1,18 @@
+Profile smoke PASS http://127.0.0.1:4194/My-Farm-Market/ 0.1.0-d471dc9cbe47 legacy cash, preview footer, new farm and reload
+P16.12 transfer PASS http://127.0.0.1:4194/My-Farm-Market/ 0.1.0-d471dc9cbe47 [ 3742193677, 1146322212, 2713680474, 901058891 ] separate databases, cancel, confirmed transfer, backup, reload, independent writes, preserved demo local rollback exercised
+World smoke PASS http://127.0.0.1:4194/My-Farm-Market/ {
+  entry: '',
+  buildId: '0.1.0-d471dc9cbe47',
+  browser: '161.0.8219.4',
+  snapshots: [],
+  errors: [],
+  actions: 1
+}
+World smoke PASS http://127.0.0.1:4194/My-Farm-Market/ {
+  entry: 'preview/',
+  buildId: '0.1.0-d471dc9cbe47',
+  browser: '161.0.8219.4',
+  snapshots: [],
+  errors: [],
+  actions: 1
+}
