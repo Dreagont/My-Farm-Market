@@ -1,54 +1,45 @@
 {
   "checkpoint": {
-    "phase": "P16",
-    "task": "P16.12",
-    "identity": "P16 complete. Family Farm live at root, independently reviewed on f9a037f3f1dd164262c0dd501416990de921644d.",
-    "build": "0.1.0-d471dc9cbe47",
+    "phase": "P04",
+    "task": "P04.12",
+    "identity": "P04 local Family Farm review on main from 23a8245547800912b3328b70fbfd02039cf3c6d6. Integrated prior work and three independent reviews.",
+    "build": "0.1.0-742f6105f373",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Schema 1, layout v2, separate my-farm-market and my-farm-market-preview. Explicit transfer only.",
     "changed": [
-      "art/",
-      "references/assets/",
-      "public/assets/",
       "src/",
       "tests/",
+      "art/",
+      "public/assets/",
+      "references/assets/manifest.v3.json",
       "tools/assets/",
-      "tools/qa/",
-      "docs/",
-      "package.json"
+      "docs/progress.json",
+      "tools/qa/family-smoke.mjs",
+      "docs/evidence/p04/",
+      "docs/KNOWN_ISSUES.md"
     ],
     "decisions": [
-      "P16-A Keep the 16 px world and existing simulation. Native detail follows committed outcomes.",
-      "P16-B Only an isolated import supplies an installed machine and apples. Preserve zero-cost permanent Carrot.",
-      "P16-C Hold root, release promotion and further content until independent acceptance.",
-      "P16-D Revise the native surfaces, marker scale, real shelf projection and compact HUD. Retain parcel geometry, receipts and saves.",
-      "P16-E Preserve the historical demo in demo.html. Run the full deployment path for root and test both databases."
+      "P04-A Keep base prices on the opening garden. Snapshot up to two eligible promotions on the next UTC rotation after the second plot.",
+      "P04-B One unit per displayed supply per rotation. Production inputs remain separate from the permanent book.",
+      "P04-C Reuse same-type packed buildings. Archive order and acknowledgement independently of the receipt ring."
     ],
     "results": [
-      "CF-P16.12 rejects missing or changed review evidence before build. Original demo preserved byte for byte.",
-      "Root and preview both completed a 40-coin sale, reload and independent profile checks. Cancel, explicit transfer and pre-import backup passed.",
-      "90 runtime tests, eight QA tests, negative gates, module boundaries, atlas repack and production build passed.",
-      "Full CI 52549343604 passed including 39 browser and 79 documentation cases. Full Pages 52551591714 and public receipt verification passed.",
-      "The synthetic P03 farm resumed in preview. Release stayed empty until explicit confirmation. Harvest changed release alone. Both public checkout loops resumed with 40 coins.",
-      "Dot accepted the exact P16.12 live build after reviewing source, actual frames, public CI and Pages logs and sealed receipt."
+      "128 runtime tests and 42 Chromium tests passed with actual root and preview browser storage.",
+      "Eight release regressions and six negative controls passed. Hardware p95 7.1 ms for the full-farm drag sample.",
+      "All 22 new screenshots inspected. Demand and spending checks, legacy settlement, duplicate chime and quantity labeling corrected and reviewed."
     ],
     "defects": [
-      "Seven gameplay intervals over 16.7 ms, maximum 73.2 ms. Repeating meadow and service patterns, straight channel and two customer costumes remain visible."
+      "Long lists scroll. Sound was toggled without listening."
     ],
-    "remaining": "P16 complete. Retain the documented device and visual limits for later work.",
-    "next": "P04 in a separate native project session. No further P16 work planned.",
+    "remaining": "Verify full CI, Pages artifact and real root transactions before closing P04.",
+    "next": "Confirm live build, isolated export and reload. Then record publication through a full root gate.",
     "docs": [
       "AGENTS.md",
-      "docs/decisions.md",
-      "docs/design/VISUAL_VERTICAL_SLICE.md",
-      "docs/phases/P16/OVERVIEW.md",
-      "docs/phases/P16/TEST_PLAN.md",
-      "docs/evidence/P16/REVIEW.md",
+      "docs/phases/P04/OVERVIEW.md",
+      "docs/phases/P04/TEST_PLAN.md",
+      "docs/gameplay/SEED_CHESTS.md",
       "docs/release.md",
-      "docs/evidence/P16/REVISION.md",
-      "docs/evidence/P16/ACCEPTED.md",
-      "docs/evidence/P16/CUTOVER.md",
-      "docs/evidence/P16/LIVE.md"
+      "docs/evidence/p04/REVIEW.md"
     ]
   },
   "phases": {
@@ -212,7 +203,41 @@
       }
     },
     "P04": {
-      "status": "PLANNED"
+      "status": "IN_REVIEW",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "scope": "Family land, placement, permanent seeds, earned chests, T2 and T3 retail, storage and supplies.",
+        "result": "Twelve local task reviews complete. Public release checks pending.",
+        "verdict": "PENDING_LIVE",
+        "automated": "128 runtime and 42 Chromium tests, eight release-tool tests, build, lint, types, content, art and fault controls passed.",
+        "manual": "Lead and independent AI reviews of source, both references, 22 current captures, motion timing and transfer data. Independent route and economy probes repeated the key rejections.",
+        "balance": "3.1.1 orchard-1. Three plain sales pay 120. Saving funds plot two at four, buying the singleton delays it to seven. Twelve further payments guarantee each missing eligible type.",
+        "gaps": "One RTX laptop and software rendering. No human playtest or listening test. Future expansion, production and automation systems retain their later gates.",
+        "next": "P05 only after root publication and the annotated phase tag.",
+        "smoke": [
+          "Check the root and preview build identifiers and profile separation.",
+          "Plant free carrots, harvest and stock three, then inspect the 120-coin choice.",
+          "Buy a single, replant at zero, buy plot two after sale seven and move the growing field.",
+          "Upgrade storage and retail, pin Apple and check a 160-coin payment.",
+          "Import a full farm, purchase ten and reload during the reveal.",
+          "Acknowledge, export, import into preview and check that a second purchase affects preview only."
+        ],
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/overview.png",
+          "docs/evidence/p04/742f6105f373/rare.png",
+          "docs/evidence/p04/742f6105f373/hardware.json",
+          "docs/evidence/p04/742f6105f373/drag.json",
+          "docs/evidence/p04/742f6105f373/commerce.json",
+          "docs/evidence/p04/742f6105f373/timing.json",
+          "docs/evidence/p04/742f6105f373/transfer.json",
+          "docs/evidence/p04/742f6105f373/negative.json",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P05": {
       "status": "PLANNED"
@@ -1473,40 +1498,268 @@
       }
     },
     "P04.01": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Price connected plots by ownership count.",
+        "result": "Both authored variants reached 12 through explicit links. The store has its own lot.",
+        "checks": "CF-P04.01 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "A thirteenth purchase was rejected in Family. Different legal Mixed targets had the same ordinal quote.",
+        "regression": "MAP-BEDS-01 and §11.6 checked full occupancy and projected 36-bed routes.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "Fit at 111% separates twelve beds, public paths, the store and river.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/overview.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P04.02": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Show the next plot quote and recheck it on commit.",
+        "result": "Sale seven funded the 150-coin purchase after a chest and left 10.",
+        "checks": "CF-P04.02 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "A stale wallet and a repeated click could not buy another plot.",
+        "regression": "CMD-02 and MAP-BEDS-01 preserved ownership and the connected frontier.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "The next plot costs 300 and the preview leaves 250 of 550 coins.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/stocked.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P04.03": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Retain identity and work through moves and storage.",
+        "result": "An active field moved to Garden 2 with the same cycle. Packing and replacing the empty field retained entity:1.",
+        "checks": "CF-P04.03 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "Running and pending crops refused packing. A packed building must be reused before new construction of that type.",
+        "regression": "BUILD-01/03 preserved the ID, level, RNG and wallet on reload.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "A cyan six-by-six footprint identifies the south entrance and the 10-coin balance.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/placement.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P04.04": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Keep access paths and let a player cancel before committing.",
+        "result": "The preview rejected overlap and permitted the open bed.",
+        "checks": "CF-P04.04 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "Obstructing the last approach invalidated the layout. Repeated preview and cancellation left placements, receipts and coins unchanged.",
+        "regression": "BUILD-01 and MAP-BEDS-01 covered off-grid, footprint and path errors.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "The red entrance and explicit occupied message accompany a disabled confirmation and active Cancel.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/blocked.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P04.05": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Grow actual shelf and service capacity through T2 and T3.",
+        "result": "Store identity, stock, policy and fractional service survived both upgrades.",
+        "checks": "CF-P04.05 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "Even a funded Family farm cannot buy Tier 4. A full shelf retained every item after upgrade.",
+        "regression": "INV-01 reconciled stock and integer payments. Tier changes require sales and funds.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "The green canopy, two shelf fixtures and 30-unit action distinguish the wooden stall.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/tier-two.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P04.06": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Grow eligible annual and perennial crops from permanent rights.",
+        "result": "Apple fruit restarted once with new work after collection. A growing cycle kept its snapshot.",
+        "checks": "CF-P04.06 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "Wheat remained ineligible without the restaurant. Replacing a tree required confirmation.",
+        "regression": "FARM-01 and CHEST-03 checked real harvest mastery, exact pool intervals and fruit work.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "The apple silhouette identifies the orchard and the free quote leaves 1,750.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/orchard-preview.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P04.07": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Commit earned-coin batches before revealing permanent rewards.",
+        "result": "The 120-coin chest guaranteed Carrot and earned 1/2 toward level two. A ten-pack cost 1,080 and produced ten ordered rows.",
+        "checks": "CF-P04.07 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "Abort, quota, conflicts and stale writers preserved prior state. Replay after 513 commands, Skip and reload produced no new debit or grant.",
+        "regression": "CMD-02, CHEST-02/03/04 and §11.6 covered discovery at twelve further paid units, expiry, exact RNG and presentation.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "All ten cards, green level jumps, patterned Rare Apple badge and Close focus fit at 1024×768.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/rare-compact.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P04.08": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Freeze sourced promotions by five-minute UTC period.",
+        "result": "Checkout at 295 s retained the 40-coin price while the next checkout at 300 s used the new card.",
+        "checks": "CF-P04.08 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "Packing or unlocking mid-period did not reroll demand. Edited factors and conflicting current receipts were rejected.",
+        "regression": "SHOP-02 and bulk versus fine settlement retained the prior price, revenue and inventory.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "The last sale isolates Apple, quality, demand and 160 paid from lifetime revenue.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/apple-sale.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P04.09": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Stock only free quantities and apply the selected priority at the next sale.",
+        "result": "Pin Apple survived reload. Three on shelf became one with two payments.",
+        "checks": "CF-P04.09 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "Reserved and locked stock alone could not be displayed.",
+        "regression": "INV-02 checked protected quantities, rotation and price priority in the enabled store.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "The compact panel shows three free apples, 403/800 capacity and the focused quantity control.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/restock.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P04.10": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Explain capacity and keep excess output at its source.",
+        "result": "An upgrade raised storage from 400 to 800 for 500 coins.",
+        "checks": "CF-P04.10 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "With 400 already stored, four stayed pending until space returned and were collected once.",
+        "regression": "INV-03 checked partial fruit transfers, invalid upgrade quotes and full storage.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "The warning offers restocking and collection, with a 1,900-coin upgrade remainder.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/full-storage.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P04.11": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Recompute affordable goals from current cash and paid units.",
+        "result": "The HUD and query updated after spending. The first purchase choice explicitly names the alternative.",
+        "checks": "CF-P04.11 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "A 120-coin order reduced 160 to 40 and disabled the 150-coin plot purchase.",
+        "regression": "UI-08 checked the recovery action and exact shortfalls.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "Tier 2 shows 7/8 paid units and a 190-coin shortfall.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/store.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P04.12": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-742f6105f373",
+        "utc": "2026-12-29T16:39:03.944Z",
+        "review": "self-review",
+        "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
+        "intent": "Preserve earlier saves and separate both browser entries.",
+        "result": "The three-item P03 shelf yielded one payment and two remaining. Migration retained the prior backup and farm identity.",
+        "checks": "CF-P04.12 passed on the integrated build. See the review for fixture inputs and measured outcomes.",
+        "counterfactual": "Two pre-upgrade offline carrots paid 80 across a rotation. Corrupt claims, refunded spending and contradictory batch data were rejected.",
+        "regression": "SAVE-06 and CHEST-01/02 covered prior formats, read-only ownership, export, import, writer loss and reload.",
+        "verdict": "PASS",
+        "visual": "inspected",
+        "observations": "The saved ten-card result identifies the original payment and 12,650 remaining.",
+        "files": [
+          "docs/evidence/p04/REVIEW.md",
+          "docs/evidence/p04/742f6105f373/rare.png",
+          "docs/evidence/p04/742f6105f373/browser.txt"
+        ]
+      }
     },
     "P05.01": {
       "status": "PLANNED"

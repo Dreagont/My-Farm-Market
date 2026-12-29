@@ -22,6 +22,9 @@ export class SaveCoordinator {
   get writer() {
     return !!this.token;
   }
+  get epoch() {
+    return String(this.token?.epoch ?? 0n);
+  }
   get durable() {
     return this.base;
   }
@@ -85,9 +88,12 @@ export class SaveCoordinator {
           )
             throw Error('READ_ONLY_TAB');
           if (current !== undefined) {
-            if (this.committed)
-              tx.objectStore('backups').put(current, replacing ? 'before_import' : 'last_good');
-            else tx.objectStore('diagnostics').put(current, 'damaged');
+            if (this.committed) {
+              const backups = tx.objectStore('backups');
+              if (!this.committed.family && draft.family && !replacing)
+                backups.put(current, 'before_migration');
+              backups.put(current, replacing ? 'before_import' : 'last_good');
+            } else tx.objectStore('diagnostics').put(current, 'damaged');
           }
           const next = {
             ...owner,
@@ -152,7 +158,7 @@ export class SaveCoordinator {
     const s = this.state;
     if (!s) throw Error('NO_PROFILE');
     if (this.blocked) return failure(s, c.commandId, 'SAVE_FAILED');
-    const r = prepare(s, c, now, this.writer);
+    const r = prepare(s, c, now, this.writer, this.epoch);
     if (!r.ok) return r;
     if (!r.replayed) {
       try {

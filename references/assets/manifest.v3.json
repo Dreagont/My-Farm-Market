@@ -3259,7 +3259,7 @@
     {
       "assetId": "product.carrot.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_carrot_icon.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/ui/product_carrot_icon.png",
       "nativeResolution": [
         24,
@@ -3301,11 +3301,12 @@
       ],
       "palette": "crop_leaves",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "sku:carrot",
@@ -3313,13 +3314,20 @@
         "shelf",
         "export"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "8dc6b2a1073b1b0067ec37f95c5d53dff5b61be2c90b771b53931cd532c547e6"
+      }
     },
     {
       "assetId": "crop.potato.growth",
       "category": "crop",
-      "sourcePath": "art/source/crop/crop_potato_growth.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/crop/crop_potato_growth.png",
       "nativeResolution": [
         80,
@@ -3395,21 +3403,29 @@
       "shadowBehavior": "contact",
       "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "farm_home",
         "crop:potato"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "a5a14caa0b7715a6a2546b86aa31753e45ea259b95f92842ccc83fa3b642a4a4"
+      }
     },
     {
       "assetId": "product.potato.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_potato_icon.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/ui/product_potato_icon.png",
       "nativeResolution": [
         24,
@@ -3451,11 +3467,12 @@
       ],
       "palette": "crop_leaves",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "sku:potato",
@@ -3463,13 +3480,20 @@
         "shelf",
         "export"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "7056cd4f8fe732025e82246a824fecb8486be5402b7454c23a145a7964cc2cb1"
+      }
     },
     {
       "assetId": "crop.tomato.growth",
       "category": "crop",
-      "sourcePath": "art/source/crop/crop_tomato_growth.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/crop/crop_tomato_growth.png",
       "nativeResolution": [
         80,
@@ -3545,21 +3569,29 @@
       "shadowBehavior": "contact",
       "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "farm_home",
         "crop:tomato"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "dc9faff2e69719402fcf38213bc1c697f982c56ff87969528898543923fd41ea"
+      }
     },
     {
       "assetId": "product.tomato.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_tomato_icon.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/ui/product_tomato_icon.png",
       "nativeResolution": [
         24,
@@ -3601,11 +3633,12 @@
       ],
       "palette": "crop_leaves",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "sku:tomato",
@@ -3613,13 +3646,20 @@
         "shelf",
         "export"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "6d232b72ab9b30907125b221e680dbbdaed91304fd41acc209bf31d8925cdda1"
+      }
     },
     {
       "assetId": "crop.corn.growth",
       "category": "crop",
-      "sourcePath": "art/source/crop/crop_corn_growth.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/crop/crop_corn_growth.png",
       "nativeResolution": [
         80,
@@ -3695,21 +3735,29 @@
       "shadowBehavior": "contact",
       "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "farm_home",
         "crop:corn"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "929055b802e4f02ba357c4bbc9f0f587c7081cf63195ded99f996717922855ad"
+      }
     },
     {
       "assetId": "product.corn.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_corn_icon.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/ui/product_corn_icon.png",
       "nativeResolution": [
         24,
@@ -3751,11 +3799,12 @@
       ],
       "palette": "crop_leaves",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "sku:corn",
@@ -3763,8 +3812,15 @@
         "shelf",
         "export"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "86a18db87f30504b55c2478f1c130dd1cba37d49e7dba0bd4df7c66ce7196ef2"
+      }
     },
     {
       "assetId": "crop.strawberry.growth",
@@ -4369,7 +4425,7 @@
     {
       "assetId": "crop.apple.growth",
       "category": "crop",
-      "sourcePath": "art/source/crop/crop_apple_growth.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/crop/crop_apple_growth.png",
       "nativeResolution": [
         256,
@@ -4469,21 +4525,29 @@
       "shadowBehavior": "contact",
       "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "farm_home",
         "crop:apple"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "692352f9fcb3c352c9938364da27ac962c9b7e4a274539887d72dbb2d4184f78"
+      }
     },
     {
       "assetId": "product.apple.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_apple_icon.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/ui/product_apple_icon.png",
       "nativeResolution": [
         24,
@@ -4525,11 +4589,12 @@
       ],
       "palette": "crop_leaves",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "sku:apple",
@@ -4537,8 +4602,15 @@
         "shelf",
         "export"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "5f1520ba39e6648e7082270982cc721227c08a10dd883b0b178ae58cf7211b9b"
+      }
     },
     {
       "assetId": "crop.pineapple.growth",
@@ -8040,7 +8112,7 @@
     {
       "assetId": "product.apple_juice.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_apple_juice_icon.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/ui/product_apple_juice_icon.png",
       "nativeResolution": [
         24,
@@ -8082,11 +8154,12 @@
       ],
       "palette": "warm_timber",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "sku:apple_juice",
@@ -8094,8 +8167,15 @@
         "shelf",
         "export"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "a2d599386a1347e0f4f9eee5434cbdb3329c908c5da4ae347b614704a38ae6f8"
+      }
     },
     {
       "assetId": "machine.bakery.body",
@@ -8996,18 +9076,18 @@
     {
       "assetId": "building.store_t2.front",
       "category": "building",
-      "sourcePath": "art/source/building/building_store_t2_front.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/building/building_store_t2_front.png",
       "nativeResolution": [
-        64,
+        128,
         64
       ],
       "pivot": [
-        32,
+        64,
         63
       ],
       "frameDimensions": [
-        64,
+        128,
         64
       ],
       "animationStates": [
@@ -9029,44 +9109,52 @@
       "visualBounds": [
         0,
         0,
-        64,
+        128,
         64
       ],
       "sortingAnchor": [
-        32,
+        64,
         63
       ],
       "palette": "warm_timber",
       "shadowBehavior": "cast",
-      "atlasGroup": "map.store.tier2",
+      "atlasGroup": "map.home",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "farm_home",
         "storeTier:2"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "b87e8ad155babaeca94b5e0f6863acac2223f38a4405bca9e1baa95b9e51a496"
+      }
     },
     {
       "assetId": "building.store_t3.front",
       "category": "building",
-      "sourcePath": "art/source/building/building_store_t3_front.aseprite",
+      "sourcePath": "art/source/p04.mjs",
       "exportPath": "art/export/building/building_store_t3_front.png",
       "nativeResolution": [
-        64,
-        64
+        224,
+        80
       ],
       "pivot": [
-        32,
-        63
+        112,
+        79
       ],
       "frameDimensions": [
-        64,
-        64
+        224,
+        80
       ],
       "animationStates": [
         {
@@ -9087,27 +9175,35 @@
       "visualBounds": [
         0,
         0,
-        64,
-        64
+        224,
+        80
       ],
       "sortingAnchor": [
-        32,
-        63
+        112,
+        79
       ],
       "palette": "warm_timber",
       "shadowBehavior": "cast",
-      "atlasGroup": "map.store.tier3",
+      "atlasGroup": "map.home",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p04/visual/art.md"
       },
       "usageLocations": [
         "farm_home",
         "storeTier:3"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "P04 visual agent (native sheet self-review)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p04/visual/native.png",
+        "evidence": "docs/evidence/p04/visual/art.md",
+        "digest": "3fc4e2834e3a02b78463f8219108a8581c76b19f4a06b92b735612086c38aed7"
+      }
     },
     {
       "assetId": "building.store_t4.front",

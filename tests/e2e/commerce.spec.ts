@@ -1,0 +1,158 @@
+import { expect, test } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+
+test('P04 root · depot, orchard, T2–3 retail, supply watermark, warehouse and durable policy', async ({
+  page: p,
+}) => {
+  test.setTimeout(150000);
+  const errors: string[] = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  const b = (name: string | RegExp) => p.getByRole('button', { name, exact: typeof name === 'string' });
+  const click = (name: string | RegExp) => b(name).click();
+  const disk = async () =>
+    p.evaluate(async () => {
+      const db = await new Promise<IDBDatabase>((resolve) => {
+        const r = indexedDB.open('my-farm-market');
+        r.onsuccess = () => resolve(r.result);
+      });
+      const r = db.transaction('profiles').objectStore('profiles').get('main');
+      const raw = await new Promise<string>((resolve) => {
+        r.onsuccess = () => resolve(r.result);
+      });
+      db.close();
+      return JSON.parse(raw).save;
+    });
+  const dialog = p.getByRole('dialog');
+  const world = p.locator('canvas[data-world]');
+  const captures: unknown[] = [];
+  const root = 'docs/evidence/p04/' + (process.env.FAMILY_EVIDENCE || 'review') + '/';
+  async function shot(name: string) {
+    if (!process.env.FAMILY_EVIDENCE) return;
+    const s = await disk(),
+      w = JSON.parse((await world.getAttribute('data-world'))!);
+    captures.push({
+      name,
+      build: await p.getByTestId('build-id').textContent(),
+      size: p.viewportSize(),
+      dpr: await p.evaluate(() => devicePixelRatio),
+      map: w.id,
+      preset: await world.getAttribute('data-preset'),
+      camera: [w.x, w.y, w.z],
+      tier: s.store.tier,
+      utc: s.header.simulatedThroughUtc,
+      coins: s.wallet.coins,
+      revision: s.header.revision,
+      placements: s.world.maps.farm_home.placements,
+      action: s.receipts.at(-1)?.events[0].type,
+    });
+    await p.screenshot({ path: root + name + '.png' });
+  }
+  const now = 1800000000000;
+  await p.clock.install({ time: new Date(now) });
+  await p.setViewportSize({ width: 1024, height: 768 });
+  await p.goto('./');
+  const buffer = execFileSync(process.execPath, [
+    '--import',
+    'tsx',
+    '--input-type=module',
+    '-e',
+    "import {earlyStore} from './tests/fixtures/p04.ts';import {exportSave} from './src/platform/saveTransfer.ts';process.stdout.write(exportSave(earlyStore(1800000000000),1800000000000))",
+  ]);
+  await p
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'early.json', mimeType: 'application/json', buffer });
+  await click('Confirm import');
+  await world.waitFor();
+  await click('Inventory');
+  await click('Manage warehouse');
+  await expect(dialog).toContainText('400 / 400');
+  await shot('full-storage');
+  await click('Upgrade warehouse');
+  await expect(dialog).toContainText('400 / 800');
+  await click('Close');
+  await click('Buy plot · 150 coins');
+  await expect(p.locator('.amount')).toContainText('2 plots');
+  const land = () => click('Build & land');
+  await land();
+  await click(/^Garden 1 · Field/);
+  await click('Pack building');
+  await expect(dialog).toHaveCount(0);
+  await expect.poll(async () => Object.keys((await disk()).world.maps.farm_home.placements)).toHaveLength(0);
+  await land();
+  await click(/^Garden 1 · Open/);
+  await click(/^Place stored Field/);
+  await click('Confirm place stored');
+  await expect(dialog).toHaveCount(0);
+  expect((await disk()).world.maps.farm_home.placements).toEqual({ 'plot:farm_home:0:0': 'entity:1' });
+  await land();
+  await click(/Open for building/);
+  await click('Build orchard · Free');
+  await shot('orchard-preview');
+  await click('Confirm build');
+  await expect(dialog).toHaveCount(0);
+  const store = async (tier: number) => {
+    await click('Inventory');
+    await click('Store · Tier ' + tier);
+  };
+  await store(1);
+  await click('Upgrade to Tier 2');
+  await click('Confirm upgrade');
+  await expect.poll(async () => (await disk()).store.tier).toBe(2);
+  await click('Watch stall');
+  await expect(p.locator('.shelf')).toContainText('Wooden Market Stall');
+  await shot('tier-two');
+  await click('Seed chests');
+  await click('Claim Apple pack · Free');
+  await expect(dialog).toContainText('Apple pack claimed');
+  await click('Close');
+  await land();
+  await click(/Orchard · Level 1 · Empty/);
+  await click(/^Plant Apple/);
+  await expect(dialog).toHaveCount(0);
+  await p.setViewportSize({ width: 1366, height: 768 });
+  await store(2);
+  await click('Pin Apple');
+  await expect(b('Pin Apple')).toHaveAttribute('aria-pressed', 'true');
+  await click('Supply shop');
+  const offer = b(/^Buy 1 /).first();
+  await offer.click();
+  await expect(offer).toBeDisabled();
+  await shot('supply');
+  await click('Back to store');
+  await click('Upgrade to Tier 3');
+  await click('Confirm upgrade');
+  await expect.poll(async () => (await disk()).store.tier).toBe(3);
+  await expect(p.locator('.shelf')).toContainText('Small Grocery Store');
+  await click('Inventory');
+  await p.getByLabel('Product', { exact: true }).selectOption('apple');
+  await p.setViewportSize({ width: 1024, height: 768 });
+  await p.getByRole('spinbutton', { name: 'Quantity to display' }).fill('3');
+  await shot('restock');
+  await click('Move to shelf');
+  await expect(dialog).toHaveCount(0);
+  await expect.poll(async () => (await disk()).inventory.stacks.some((item: { place: string }) => item.place === 'store.shelf')).toBeTruthy();
+  await shot('stocked');
+  await p.setViewportSize({ width: 1366, height: 768 });
+  await p.clock.fastForward(4000);
+  await expect(p.locator('.paid')).toContainText('Apple');
+  await store(3);
+  await expect(dialog).toContainText('Last sale · Apple');
+  await shot('apple-sale');
+  const saved = await disk();
+  expect(saved.fields[1].crop.cropId).toBe('apple');
+  expect(saved.family.sold.apple).toBeDefined();
+  expect(saved.family.policy).toBe('pinned');
+  await p.reload();
+  await click('Continue');
+  await world.waitFor();
+  const resumed = await disk();
+  expect(resumed.store.tier).toBe(3);
+  expect(resumed.family.purchased).toEqual(saved.family.purchased);
+  expect(resumed.family.supplies).toEqual(saved.family.supplies);
+  expect(resumed.fields[1].crop.cycleId).toBe(saved.fields[1].crop.cycleId);
+  expect(resumed.inventory.capacity).toBe('800');
+  expect(errors).toEqual([]);
+  if (process.env.FAMILY_EVIDENCE)
+    writeFileSync(root + 'commerce.json', JSON.stringify(captures, null, 2) + '\n');
+});

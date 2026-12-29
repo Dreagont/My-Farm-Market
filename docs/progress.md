@@ -4,52 +4,50 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**75/268 VERIFIED hoặc DEPLOYED. Tiếp theo P04.01**
+**87/268 VERIFIED hoặc DEPLOYED. Tiếp theo P04 (review và đóng phase)**
 
-Checkpoint P16 / [P16.12](phases/P16/TASKS.md#task-p16-12) · P16 complete. Family Farm live at root, independently reviewed on f9a037f3f1dd164262c0dd501416990de921644d.
+Checkpoint P04 / [P04.12](phases/P04/TASKS.md#task-p04-12) · P04 local Family Farm review on main from 23a8245547800912b3328b70fbfd02039cf3c6d6. Integrated prior work and three independent reviews.
 
-- Build — 0.1.0-d471dc9cbe47
+- Build — 0.1.0-742f6105f373
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
 - Schema — Schema 1, layout v2, separate my-farm-market and my-farm-market-preview. Explicit transfer only.
 
 ## Next action
 
-P04 in a separate native project session. No further P16 work planned.
+Confirm live build, isolated export and reload. Then record publication through a full root gate.
 
-Remaining — P16 complete. Retain the documented device and visual limits for later work.
+Remaining — Verify full CI, Pages artifact and real root transactions before closing P04.
 
 ## Changed
 
-- art/
-- references/assets/
-- public/assets/
 - src/
 - tests/
+- art/
+- public/assets/
+- references/assets/manifest.v3.json
 - tools/assets/
-- tools/qa/
-- docs/
-- package.json
+- docs/progress.json
+- tools/qa/family-smoke.mjs
+- docs/evidence/p04/
+- docs/KNOWN_ISSUES.md
 
 ## Decisions
 
-P16-A Keep the 16 px world and existing simulation. Native detail follows committed outcomes. · P16-B Only an isolated import supplies an installed machine and apples. Preserve zero-cost permanent Carrot. · P16-C Hold root, release promotion and further content until independent acceptance. · P16-D Revise the native surfaces, marker scale, real shelf projection and compact HUD. Retain parcel geometry, receipts and saves. · P16-E Preserve the historical demo in demo.html. Run the full deployment path for root and test both databases. · [Decision log](decisions.md)
+P04-A Keep base prices on the opening garden. Snapshot up to two eligible promotions on the next UTC rotation after the second plot. · P04-B One unit per displayed supply per rotation. Production inputs remain separate from the permanent book. · P04-C Reuse same-type packed buildings. Archive order and acknowledgement independently of the receipt ring. · [Decision log](decisions.md)
 
 ## Observed results
 
-- CF-P16.12 rejects missing or changed review evidence before build. Original demo preserved byte for byte.
-- Root and preview both completed a 40-coin sale, reload and independent profile checks. Cancel, explicit transfer and pre-import backup passed.
-- 90 runtime tests, eight QA tests, negative gates, module boundaries, atlas repack and production build passed.
-- Full CI 52549343604 passed including 39 browser and 79 documentation cases. Full Pages 52551591714 and public receipt verification passed.
-- The synthetic P03 farm resumed in preview. Release stayed empty until explicit confirmation. Harvest changed release alone. Both public checkout loops resumed with 40 coins.
-- Dot accepted the exact P16.12 live build after reviewing source, actual frames, public CI and Pages logs and sealed receipt.
+- 128 runtime tests and 42 Chromium tests passed with actual root and preview browser storage.
+- Eight release regressions and six negative controls passed. Hardware p95 7.1 ms for the full-farm drag sample.
+- All 22 new screenshots inspected. Demand and spending checks, legacy settlement, duplicate chime and quantity labeling corrected and reviewed.
 
 ## Defects and limits
 
-- Seven gameplay intervals over 16.7 ms, maximum 73.2 ms. Repeating meadow and service patterns, straight channel and two customer costumes remain visible.
+- Long lists scroll. Sound was toggled without listening.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) · [OVERVIEW](phases/P16/OVERVIEW.md) · [TEST_PLAN](phases/P16/TEST_PLAN.md) · [REVIEW](evidence/P16/REVIEW.md) · [release](release.md) · [REVISION](evidence/P16/REVISION.md) · [ACCEPTED](evidence/P16/ACCEPTED.md) · [CUTOVER](evidence/P16/CUTOVER.md) · [LIVE](evidence/P16/LIVE.md)
+[AGENTS](../AGENTS.md) · [OVERVIEW](phases/P04/OVERVIEW.md) · [TEST_PLAN](phases/P04/TEST_PLAN.md) · [SEED_CHESTS](gameplay/SEED_CHESTS.md) · [release](release.md) · [REVIEW](evidence/p04/REVIEW.md)
 
 ## Blocked
 
@@ -108,6 +106,18 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P03.11](phases/P03/TASKS.md#task-p03-11) — Elapsed growth frames, ripe crop, till and receipt inspected. Goal and slots survive resize. · [P03_LOOP](evidence/P03_LOOP.md) · [sown.png](evidence/p03/sown.png) · [growing.png](evidence/p03/growing.png) · [ready.png](evidence/p03/ready.png) · [inventory.png](evidence/p03/inventory.png) · [checkout.png](evidence/p03/checkout.png)
 - [P03.12](phases/P03/TASKS.md#task-p03-12) — Same farm and starter, three stocked before catch-up, work and each receipt reconcile with the shelf and wallet after resume. · [P03_LOOP](evidence/P03_LOOP.md) · [resumed.png](evidence/p03/resumed.png)
 - [P03.13](phases/P03/TASKS.md#task-p03-13) — Exact artifact, legacy root, Unicode profile, map, first payment and reload verified in the Pages job. · [P03_LOOP](evidence/P03_LOOP.md) · [candidate.png](evidence/p03/candidate.png) · [confirm.png](evidence/p03/confirm.png)
+- [P04.01](phases/P04/TASKS.md#task-p04-01) — Both authored variants reached 12 through explicit links. The store has its own lot. · [REVIEW](evidence/p04/REVIEW.md) · [overview.png](evidence/p04/742f6105f373/overview.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
+- [P04.02](phases/P04/TASKS.md#task-p04-02) — Sale seven funded the 150-coin purchase after a chest and left 10. · [REVIEW](evidence/p04/REVIEW.md) · [stocked.png](evidence/p04/742f6105f373/stocked.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
+- [P04.03](phases/P04/TASKS.md#task-p04-03) — An active field moved to Garden 2 with the same cycle. Packing and replacing the empty field retained entity:1. · [REVIEW](evidence/p04/REVIEW.md) · [placement.png](evidence/p04/742f6105f373/placement.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
+- [P04.04](phases/P04/TASKS.md#task-p04-04) — The preview rejected overlap and permitted the open bed. · [REVIEW](evidence/p04/REVIEW.md) · [blocked.png](evidence/p04/742f6105f373/blocked.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
+- [P04.05](phases/P04/TASKS.md#task-p04-05) — Store identity, stock, policy and fractional service survived both upgrades. · [REVIEW](evidence/p04/REVIEW.md) · [tier-two.png](evidence/p04/742f6105f373/tier-two.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
+- [P04.06](phases/P04/TASKS.md#task-p04-06) — Apple fruit restarted once with new work after collection. A growing cycle kept its snapshot. · [REVIEW](evidence/p04/REVIEW.md) · [orchard-preview.png](evidence/p04/742f6105f373/orchard-preview.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
+- [P04.07](phases/P04/TASKS.md#task-p04-07) — The 120-coin chest guaranteed Carrot and earned 1/2 toward level two. A ten-pack cost 1,080 and produced ten ordered rows. · [REVIEW](evidence/p04/REVIEW.md) · [rare-compact.png](evidence/p04/742f6105f373/rare-compact.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
+- [P04.08](phases/P04/TASKS.md#task-p04-08) — Checkout at 295 s retained the 40-coin price while the next checkout at 300 s used the new card. · [REVIEW](evidence/p04/REVIEW.md) · [apple-sale.png](evidence/p04/742f6105f373/apple-sale.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
+- [P04.09](phases/P04/TASKS.md#task-p04-09) — Pin Apple survived reload. Three on shelf became one with two payments. · [REVIEW](evidence/p04/REVIEW.md) · [restock.png](evidence/p04/742f6105f373/restock.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
+- [P04.10](phases/P04/TASKS.md#task-p04-10) — An upgrade raised storage from 400 to 800 for 500 coins. · [REVIEW](evidence/p04/REVIEW.md) · [full-storage.png](evidence/p04/742f6105f373/full-storage.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
+- [P04.11](phases/P04/TASKS.md#task-p04-11) — The HUD and query updated after spending. The first purchase choice explicitly names the alternative. · [REVIEW](evidence/p04/REVIEW.md) · [store.png](evidence/p04/742f6105f373/store.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
+- [P04.12](phases/P04/TASKS.md#task-p04-12) — The three-item P03 shelf yielded one payment and two remaining. Migration retained the prior backup and farm identity. · [REVIEW](evidence/p04/REVIEW.md) · [rare.png](evidence/p04/742f6105f373/rare.png) · [browser.txt](evidence/p04/742f6105f373/browser.txt)
 - [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
 - [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
 - [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)

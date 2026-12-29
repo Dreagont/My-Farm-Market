@@ -1,3 +1,4 @@
+import { discover } from './chests';
 import { workPress, routeJuice } from './factory';
 import { ceilDiv } from '../core/numeric';
 import { efficiencyBps, elapsedWorkQ, utcMs } from '../core/time';
@@ -12,6 +13,10 @@ export type Mode = 'online' | 'offline';
 export function advanceTo(s: GameState, target: number, mode: Mode) {
   const events: (Event | Sale)[] = [];
   const h = s.header;
+  // Pre-P04 farms settle their absence with base prices and no discovery
+  // progress. Capture the baseline only when that legacy interval is complete.
+  const legacy = !s.family && s.world.maps.farm_home!.ownedPlotIds.length >= 2;
+  if (legacy && mode === 'online') discover(s);
   const rate = efficiencyBps(mode, 0);
   const service = serviceRate(s.store.tier, rate);
   const fields = [...s.fields].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -51,5 +56,6 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
     routeJuice(s);
     settle(s, start, end, service, events);
   }
+  if (legacy && mode === 'offline') discover(s);
   return events;
 }

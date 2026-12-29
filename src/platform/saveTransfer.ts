@@ -2,16 +2,20 @@ import { familyBays, pressId } from '../content/slices/familySlice';
 import { juice } from '../content/recipes';
 import { familyMap, frontier, variantFor } from '../content/world';
 import { z } from 'zod';
-import { balance } from '../content/catalog';
-import { family, sizes, stand, starter, storeLot } from '../content/foundation';
+import { balance, getCrop } from '../content/catalog';
+import { family, sizes, starter, storeLot } from '../content/foundation';
 import { CONTENT_VERSION, BALANCE_VERSION } from '../core/identity';
-import { cycleId } from '../core/ids';
+import { entityId } from '../core/ids';
 import { decodeInteger, encodeInteger } from '../core/numeric';
-import { RNG_VERSION } from '../core/rng';
+import { RNG_VERSION, drawBelow, periodStream } from '../core/rng';
 import { workAtLevel, seedLevel } from '../sim/seeds';
 import { count, locations, warehouseUsed } from '../sim/inventory';
 import { fieldId, firstPlot, storeId } from '../sim/newGame';
-import { serviceUnit, receiptLimit } from '../sim/retail';
+import { familyCrops } from '../content/crops';
+import { gate, fragments, rules, pick, periodAt, poolFor, createFamily } from '../sim/chests';
+import { orderKey } from '../sim/commands';
+import { demandSources, demandFor, warehouseCost, offers, supplies, policies, products, retailPrice } from '../sim/market';
+import { serviceRate, receiptLimit } from '../sim/retail';
 import { commandTypes, type GameState } from '../sim/state';
 
 export const maxBytes = 16 * 1024 * 1024;
@@ -43,7 +47,9 @@ const id = z
   .max(128)
   .regex(/^[a-zA-Z0-9:_-]+$/);
 const utc = uint.max(8640000000000000);
-const sku = z.literal(starter.id);
+const sku = z.enum(familyCrops);
+const product = z.enum([...familyCrops, 'apple_juice']);
+const demand = uint.refine((n) => [10000, 15000, 20000, 30000, 50000].includes(n));
 const base = {
   cycleId: id,
   cropId: sku,
@@ -57,7 +63,7 @@ const crop = z.discriminatedUnion('kind', [
   record({ kind: z.literal('empty') }),
   record({ kind: z.literal('growing'), ...base, progressQ: big }),
   record({ kind: z.literal('ripe'), ...base, lootTableSnapshotId: z.literal('clear') }),
-  record({ kind: z.literal('output_blocked'), cycleId: id }),
+  record({ kind: z.literal('output_blocked'), cycleId: id, cropId: sku.optional() }),
 ]);
 const sample = record({
   id,
@@ -67,6 +73,7 @@ const sample = record({
   double: z.boolean(),
 });
 const event = record({
+  sku: product.optional(),
   eventId: z.string().max(150),
   sourceOperationId: id,
   occurredAtUtc: utc,
@@ -81,6 +88,62 @@ const receipt = record({
   appliedAtUtc: utc,
   events: z.array(event).length(1),
 });
+const award = record({
+  index: uint,
+  roll: uint,
+  crop: sku,
+  rarity: id,
+  first: z.boolean(),
+  before: big,
+  after: big,
+  oldLevel: uint,
+  level: uint,
+  cursor: big,
+});
+const batch = record({
+  acknowledgement: receipt.optional(),
+  key: z.string().max(1024),
+  sequence: positive,
+  price: positive,
+  pool: z.string().max(200),
+  catalog: z.literal(rules.revision),
+  receipt,
+  rows: z.array(award).min(1).max(10),
+});
+const quantities = z.record(
+  z.string().refine((key) => familyCrops.some((c) => c === key)),
+  big,
+);
+const stock = z.record(
+  z.string().refine((key) => supplies.some((c) => c.id === key)),
+  positive,
+);
+const familyData = record({
+  rights: quantities,
+  eligible: quantities,
+  discoveries: quantities,
+  harvested: quantities,
+  sold: z.record(
+    z.string().refine((v) => products.includes(v)),
+    big,
+  ),
+  mastery: quantities,
+  appleGift: z.boolean(),
+  warehouse: uint.max(13600),
+  chest: record({ rng: stream, sequence: big, spent: big, archive: z.array(batch), unread: id.optional() }),
+  period: uint,
+  demandPool: z.array(product).max(products.length),
+  demand: z.record(
+    z.string().refine((v) => products.includes(v)),
+    demand,
+  ),
+  purchased: stock,
+  supplies: stock,
+  policy: z.enum(policies),
+  pins: z.array(product).max(products.length),
+  last: z.union([z.literal(''), product]),
+  fraction: big.refine((v) => v < 20n),
+});
 const same = (expected: readonly number[]) =>
   z
     .array(uint)
@@ -93,7 +156,7 @@ const home = record({
   layoutVersion: z.union([z.literal(1), z.literal(2)]),
   variant: z.enum(['willow', 'orchard']).optional(),
   ownedPlotIds: z.array(id).min(1).max(family.productionCapacity),
-  placements: record({ [firstPlot]: z.literal(fieldId) }),
+  placements: z.record(id, id),
   serviceBayAssignments: z.record(z.string(), id),
 });
 const schema = record({
@@ -104,6 +167,7 @@ const schema = record({
   rngVersion: z.literal(RNG_VERSION),
   exportedAtUtc: utc,
   save: record({
+    family: familyData.optional(),
     header: record({
       saveId: id,
       farmName: z
@@ -135,7 +199,7 @@ const schema = record({
       stacks: z
         .array(
           record({
-            sku: z.union([sku, z.literal('apple'), z.literal('apple_juice')]),
+            sku: product,
             qty: positive,
             place: z.enum(locations),
             owner: z.string().max(128),
@@ -158,10 +222,15 @@ const schema = record({
       }).optional(),
       pending: id.optional(),
     }).optional(),
-    fields: z.array(record({ id: z.literal(fieldId), level: positive, rng: stream, crop })).length(1),
+    fields: z
+      .array(
+        record({ id, building: z.enum(['field', 'orchard']).optional(), level: positive, rng: stream, crop }),
+      )
+      .min(1)
+      .max(24),
     store: record({
       id: z.literal(storeId),
-      tier: z.literal(stand.tier),
+      tier: uint.min(1).max(3),
       serviceQ: big,
       sales: z
         .array(
@@ -171,19 +240,20 @@ const schema = record({
             type: z.literal('RetailSaleRecorded'),
             occurredAtUtc: utc,
             targetId: z.literal(storeId),
-            sku: z.union([sku, z.literal('apple'), z.literal('apple_juice')]),
+            sku: product,
             qty: positive,
             unitPrice: positive,
             multiplier: uint.positive(),
             total: positive,
-            period: z.literal('base'),
+            period: z.string().max(20),
+            demandBps: demand.optional(),
           }),
         )
         .min(1)
         .max(receiptLimit)
         .optional(),
       lot: same(storeLot),
-      footprint: same(stand.footprint),
+      footprint: z.array(uint).length(2),
     }),
     employees: z.array(z.never()).max(0),
     automation: record({ autoBuyFeed: z.literal(false) }),
@@ -206,7 +276,7 @@ const schema = record({
 const prior = schema.shape.save.shape;
 const legacy = schema.extend({
   contentVersion: z.literal('3.0.0'),
-  save: schema.shape.save.omit({ seedBook: true }).extend({
+  save: schema.shape.save.omit({ seedBook: true, family: true }).extend({
     store: prior.store.omit({ sales: true }),
     automation: prior.automation.extend({ autoBuySeeds: z.literal(false) }),
     grants: prior.grants.extend({ 'grant.initial_carrot_seed': z.boolean() }),
@@ -217,13 +287,245 @@ const legacy = schema.extend({
 function invariant(valid: boolean) {
   if (!valid) throw new SaveInputError('The save contains inconsistent ownership or quantities.');
 }
+function validateFamily(s: GameState) {
+  const f = s.family ?? createFamily(s);
+  const p = s.press,
+    sold = s.stats.sold;
+  const sum = (totals: Record<string, bigint>) => Object.values(totals).reduce((a, b) => a + b, 0n);
+  invariant(
+    sum(f.harvested) === s.stats.harvested && sum(f.sold) === sold && sum(f.mastery) === s.stats.masteryXp,
+  );
+  for (const id of products) {
+    let sources = f.harvested[id] ?? 0n;
+    let sinks = count(s.inventory, undefined, id) + (f.sold[id] ?? 0n);
+    if (id === 'apple') {
+      sources += (f.appleGift ? 3n : 0n) + (p?.supplied ?? 0n);
+      sinks += juice.apples * (p?.batches ?? 0n);
+    }
+    if (id === 'apple_juice') {
+      sources = (p?.batches ?? 0n) * juice.output;
+      sinks += p?.batch?.output ?? 0n;
+    }
+    invariant(sources === sinks);
+  }
+  if (!s.family) {
+    invariant(
+      !s.receipts.some((r) =>
+        [
+          'OpenSeedChest',
+          'AcknowledgeChest',
+          'ClaimApple',
+          'UpgradeStore',
+          'SetPolicy',
+          'BuySupply',
+          'UpgradeWarehouse',
+          'PlaceBuilding',
+          'MoveBuilding',
+          'PackBuilding',
+          'PlaceStoredBuilding',
+        ].includes(r.events[0]!.type),
+      ),
+    );
+    return;
+  }
+  invariant((s.store.tier !== 1 || f.fraction === 0n) && (s.store.tier !== 2 || f.fraction % 4n === 0n));
+  invariant(
+    s.store.tier === 1 || sold >= BigInt(balance.storeTiers[s.store.tier - 1]!.unlock.split(' ').at(-1)!),
+  );
+  invariant(f.eligible.carrot === 0n && f.rights.carrot === undefined && !f.discoveries.carrot);
+  invariant(
+    !f.appleGift ||
+      (s.store.tier >= 2 &&
+        s.world.maps.farm_home!.ownedPlotIds.length >= 2 &&
+        !p?.supplied &&
+        f.rights.apple !== undefined),
+  );
+  for (const id of familyCrops) {
+    const start = f.eligible[id],
+      discovery = f.discoveries[id],
+      copies = fragments(s, id);
+    invariant((start !== undefined) === gate(s, id));
+    invariant(copies !== undefined || (!f.harvested[id] && !f.mastery[id]));
+    if (start === undefined) {
+      invariant(copies === undefined && discovery === undefined);
+      continue;
+    }
+    const finish = start + BigInt(rules.discoveryPaidUnits);
+    invariant(start <= sold && (sold < finish || copies !== undefined));
+    invariant(discovery === undefined || (discovery === finish && discovery <= sold && copies !== undefined));
+  }
+  invariant(f.eligible.apple === f.eligible.tomato);
+  for (const [crop, index] of [['tomato', 1], ['corn', 2]] as const) {
+    const start = f.eligible[crop];
+    if (start !== undefined) invariant(start >= BigInt(balance.storeTiers[index]!.unlock.split(' ').at(-1)!));
+  }
+  invariant(f.period === periodAt(s.header.simulatedThroughUtc) && Object.keys(f.demand).length <= 2);
+  invariant(new Set(f.pins).size === f.pins.length && (f.policy !== 'pinned' || f.pins.length > 0));
+  const possible = demandSources(s, true);
+  const pool = f.demandPool;
+  invariant(possible.filter((id) => pool.includes(id)).join(',') === pool.join(','));
+  invariant(!pool.includes('apple_juice') || pool.includes('apple'));
+  invariant(pool.every((id) => id === 'apple' || id === 'apple_juice' || pool.includes('carrot')));
+  const expected = demandFor(s.rng.seed, f.period, pool);
+  invariant(Object.keys(expected).length === Object.keys(f.demand).length);
+  for (const [sku, factor] of Object.entries(expected)) invariant(f.demand[sku] === factor);
+  const current = offers(s);
+  for (const [id, n] of Object.entries(f.purchased))
+    invariant(n === 1n && (f.supplies[id] ?? 0n) >= n && current.some((item) => item.id === id));
+
+  const consumed = new Set<string>();
+  for (const r of s.receipts) {
+    const e = r.events[0]!;
+    if (e.type !== 'BuySupply') continue;
+    const period = periodAt(r.appliedAtUtc);
+    const key = period + '/' + e.targetId;
+    invariant(e.qty === 1n && !consumed.has(key) && (f.supplies[e.targetId] ?? 0n) > 0n);
+    invariant(period !== f.period || f.purchased[e.targetId] === 1n);
+    consumed.add(key);
+  }
+
+  // Check each archived operation against its historical pool, including
+  // every rejection draw. No reroll or replay touches the stored stream.
+  const chest = f.chest,
+    rng = periodStream(s.rng.seed, 0n, 6);
+  const ids = new Set<string>(),
+    previous = new Map<string, bigint>();
+  const available = poolFor(s);
+  const archived = new Map<string, (typeof s.receipts)[number]>();
+  let spent = 0n,
+    rev = 0n;
+  for (const [i, b] of chest.archive.entries()) {
+    const r = b.receipt,
+      e = r.events[0]!,
+      n = b.rows.length;
+    invariant(
+      (n === 1 || n === 10) &&
+        b.sequence === BigInt(i + 1) &&
+        b.price === BigInt(n === 1 ? rules.single : rules.ten),
+    );
+    invariant(
+      !archived.has(r.commandId) &&
+        r.revision > rev &&
+        r.revision <= s.header.revision &&
+        r.appliedAtUtc <= s.header.simulatedThroughUtc &&
+        r.receiptId === 'receipt:' + r.commandId &&
+        e.type === 'OpenSeedChest' &&
+        e.sku === undefined &&
+        e.targetId === storeId &&
+        e.qty === BigInt(n) &&
+        e.sourceOperationId === r.commandId &&
+        e.eventId === 'command:' + r.commandId &&
+        e.occurredAtUtc === r.appliedAtUtc,
+    );
+    ids.add(r.commandId);
+    rev = r.revision;
+    spent += b.price;
+    archived.set(r.commandId, r);
+    const ack = b.acknowledgement;
+    if (ack) {
+      const event = ack.events[0]!;
+      invariant(
+        !archived.has(ack.commandId) &&
+          ack.revision > rev &&
+          ack.revision <= s.header.revision &&
+          ack.appliedAtUtc >= r.appliedAtUtc &&
+          ack.appliedAtUtc <= s.header.simulatedThroughUtc &&
+          ack.receiptId === 'receipt:' + ack.commandId &&
+          event.sourceOperationId === ack.commandId &&
+          event.eventId === 'command:' + ack.commandId &&
+          event.occurredAtUtc === ack.appliedAtUtc &&
+          event.type === 'AcknowledgeChest' &&
+          event.sku === undefined &&
+          event.targetId === storeId &&
+          event.qty === 1n,
+      );
+      rev = ack.revision;
+      archived.set(ack.commandId, ack);
+    } else invariant(i === chest.archive.length - 1 && chest.unread === r.commandId);
+    const parts = b.pool.split(',');
+    const pool = available.filter((a) => parts.includes(a.id + '=' + a.weight));
+    invariant(pool[0]?.id === 'carrot' && pool.map((a) => a.id + '=' + a.weight).join(',') === b.pool);
+    let epoch: unknown;
+    try {
+      epoch = JSON.parse(b.key)[1];
+    } catch {
+      invariant(false);
+    }
+    invariant(
+      typeof epoch === 'string' &&
+        b.key !== '' &&
+        orderKey({
+          saveId: s.header.saveId,
+          epoch,
+          sequence: String(i + 1),
+          catalog: b.catalog,
+          pool: b.pool,
+          count: n === 1 ? 1 : 10,
+          price: String(b.price),
+        }) === b.key,
+    );
+    const total = pool.reduce((n, c) => n + c.weight, 0);
+    const inOrder = new Set<string>();
+    for (const [index, row] of b.rows.entries()) {
+      const roll = pool.length === 1 ? 0 : drawBelow(rng, total);
+      const before = previous.get(row.crop);
+      invariant(
+        (!inOrder.has(row.crop) || row.before === before) &&
+          (!row.first || f.discoveries[row.crop] === undefined) &&
+          row.index === index + 1 &&
+          row.roll === roll &&
+          row.cursor === rng.draws &&
+          row.crop === pick(pool, roll) &&
+          row.rarity === getCrop(row.crop).rarity &&
+          row.level === seedLevel(row.after) &&
+          (row.first
+            ? row.crop !== 'carrot' &&
+              before === undefined &&
+              row.oldLevel === 0 &&
+              row.before === 0n &&
+              row.after === 0n
+            : row.oldLevel === seedLevel(row.before) &&
+              row.after === row.before + 1n &&
+              row.before >= (before ?? 0n)) &&
+          (fragments(s, row.crop) ?? -1n) >= row.after,
+      );
+      inOrder.add(row.crop);
+      previous.set(row.crop, row.after);
+    }
+  }
+  invariant(
+    chest.sequence === BigInt(ids.size) &&
+      chest.spent === spent &&
+      spent <= s.wallet.lifetimeSpending &&
+      rng.draws === chest.rng.draws &&
+      rng.words.every((w, i) => chest.rng.words[i] === w) &&
+      (chest.unread === undefined ||
+        (!chest.archive.at(-1)?.acknowledgement && chest.unread === chest.archive.at(-1)?.receipt.commandId)),
+  );
+  for (const r of s.receipts) {
+    const match = archived.get(r.commandId),
+      event = r.events[0]!;
+    invariant((event.type === 'OpenSeedChest' || event.type === 'AcknowledgeChest') === !!match);
+    if (match)
+      invariant(
+        event.sku === undefined &&
+          match.revision === r.revision &&
+          match.appliedAtUtc === r.appliedAtUtc &&
+          match.events[0]!.type === event.type &&
+          match.events[0]!.qty === event.qty,
+      );
+  }
+}
+
 function validate(s: GameState) {
   const h = s.header,
     map = s.world.maps.farm_home!,
     l = s.inventory;
   const owned = map.ownedPlotIds;
   invariant(
-    map.layoutRevision === s.world.layoutRevision && s.world.layoutRevision === BigInt(owned.length - 1),
+    map.layoutRevision === s.world.layoutRevision &&
+      map.layoutRevision <= h.revision &&
+      s.world.layoutRevision >= BigInt(owned.length - 1 + s.fields.length - 1 + s.store.tier - 1),
   );
   invariant(owned[0] === firstPlot && new Set(owned).size === owned.length);
   if (map.layoutVersion === 1) {
@@ -232,37 +534,88 @@ function validate(s: GameState) {
     map.variant = variantFor(s.rng.seed[0]);
   } else invariant(map.layoutVersion === 2 && map.variant === variantFor(s.rng.seed[0]));
   for (let i = 1; i < owned.length; i++) invariant(frontier(familyMap, owned.slice(0, i)).has(owned[i]!));
-  const field = s.fields[0]!,
-    c = field.crop;
-  invariant(field.level === 1n && s.rng.allocator.draws === 16n && field.rng.draws >= 12n);
+  const tier = balance.storeTiers[s.store.tier - 1]!;
+  if (!s.family) {
+    invariant(
+      s.fields.length === 1 &&
+        !s.fields[0]!.building &&
+        map.placements[firstPlot] === fieldId &&
+        s.store.tier === 1 &&
+        s.world.layoutRevision === BigInt(owned.length - 1),
+    );
+  }
+  const placements = Object.values(map.placements);
+  const ids = new Set(s.fields.map((f) => f.id));
+  invariant(
+    new Set(placements).size === placements.length &&
+      placements.every((v) => ids.has(v)) &&
+      Object.keys(map.placements).every((k) => owned.includes(k)),
+  );
+  invariant(s.rng.allocator.draws === 12n + 4n * BigInt(s.fields.length));
   invariant(!s.grants.golden || owned.length >= 2);
-  if (c.kind !== 'empty') invariant(h.sequence > 0n && c.cycleId === cycleId(h.sequence));
-  if (c.kind === 'growing' || c.kind === 'ripe') {
-    const level = c.seedSource === 'book' ? seedLevel(s.seedBook.carrotDuplicates) : 1;
-    // Earlier previews never awarded a duplicate during growth. Paid work is always level one.
+  const cycles = new Set<string>(),
+    blocked = new Map<string, string>();
+  for (const type of ['field', 'orchard'])
+    invariant(s.fields.filter((f) => (f.building ?? 'field') === type).length <= owned.length);
+  for (const [i, field] of s.fields.entries()) {
+    const c = field.crop;
+    invariant(
+      field.id === (i === 0 ? fieldId : entityId(BigInt(i + 3))) &&
+        field.level === 1n &&
+        field.rng.draws >= 12n,
+    );
+    if (i === 0) invariant((field.building ?? 'field') === 'field');
+    else invariant(!!field.building);
+    if (c.kind === 'empty') continue;
+    invariant(
+      placements.includes(field.id) &&
+        /^cycle:[1-9][0-9]*$/.test(c.cycleId) &&
+        BigInt(c.cycleId.slice(6)) <= h.sequence &&
+        !cycles.has(c.cycleId),
+    );
+    if (!s.family) invariant(c.cycleId === 'cycle:' + h.sequence);
+    cycles.add(c.cycleId);
+    const cropId = c.cropId ?? starter.id,
+      config = getCrop(cropId),
+      copies = fragments(s, cropId);
+    invariant(gate(s, cropId) && copies !== undefined && config.perennial === (field.building === 'orchard'));
+    if (c.kind === 'output_blocked') {
+      blocked.set(c.cycleId, cropId);
+      const pending = l.stacks.reduce(
+        (n, i) => n + (i.place === 'field.pendingOutput' && i.owner === c.cycleId ? i.qty : 0n),
+        0n,
+      );
+      invariant(
+        pending > 0n && pending <= BigInt(config.baseYield + Math.max(1, Math.floor(config.baseYield / 4))),
+      );
+      continue;
+    }
+    const level = c.seedSource === 'book' ? seedLevel(copies!) : 1;
+    if (!c.snapshot) invariant(c.cropId === starter.id && !s.family);
     c.snapshot ??= { seedLevel: level, fieldLevel: field.level };
     if (c.kind === 'growing' && c.watered) invariant(c.progressQ >= c.requiredQ / 10n);
-    invariant(c.snapshot.fieldLevel === field.level && c.snapshot.seedLevel <= level);
     invariant(
-      c.requiredQ === workAtLevel(c.snapshot.seedLevel) &&
-        c.yieldSnapshot === BigInt(starter.baseYield) &&
+      c.snapshot.fieldLevel === field.level &&
+        c.snapshot.seedLevel <= level &&
+        c.requiredQ === workAtLevel(c.snapshot.seedLevel, config.cycleSeconds) &&
+        c.yieldSnapshot === BigInt(config.baseYield) &&
         (c.kind === 'ripe' || c.progressQ < c.requiredQ),
     );
   }
   invariant(
-    s.store.serviceQ < serviceUnit &&
-      l.capacity === BigInt(balance.starting.storageCapacity) &&
-      l.shelfCapacity === BigInt(stand.shelfCapacity),
+    s.store.serviceQ < serviceRate(s.store.tier, 10000).unit &&
+      s.store.footprint.every((n, i) => tier.footprint[i] === n) &&
+      l.capacity === BigInt(balance.starting.storageCapacity) * 2n ** BigInt(s.family?.warehouse ?? 0) &&
+      l.shelfCapacity === BigInt(tier.shelfCapacity),
   );
   invariant(warehouseUsed(l) <= l.capacity && count(l, 'store.shelf') <= l.shelfCapacity);
-  invariant(count(l, undefined, starter.id) + s.stats.sold === s.stats.harvested);
+  validateFamily(s);
   const p = s.press,
     bays = map.serviceBayAssignments;
   invariant(bays.storeServiceLot === storeId && Object.keys(bays).length === (p ? 2 : 1));
   if (p) {
     invariant(familyBays.some((k) => bays[k] === p.id));
-    invariant(p.supplied <= 3n && count(l, undefined, 'apple') + juice.apples * p.batches === p.supplied);
-    invariant(count(l, undefined, 'apple_juice') + BigInt(!!p.batch) === p.batches);
+    invariant(p.supplied <= 3n);
     invariant(count(l, 'machine.pendingOutput') === BigInt(!!p.pending));
     const held = count(l, 'warehouse.reserved', 'apple');
     invariant(held === 0n || (held === juice.apples && !p.batch && !p.pending));
@@ -275,21 +628,18 @@ function validate(s: GameState) {
           b.requiredQ === juice.requiredQ &&
           b.progressQ < b.requiredQ,
       );
-  } else invariant(count(l) === count(l, undefined, starter.id));
-  const pending = count(l, 'field.pendingOutput');
-  invariant((c.kind === 'output_blocked') === pending > 0n && pending <= BigInt(starter.baseYield + 1));
+  }
   invariant(new Set(s.orders.map((o) => o.id)).size === s.orders.length);
   const samples = new Set<string>();
   for (const item of l.stacks) {
     const { sample, place, owner } = item;
-    if (item.sku !== starter.id) {
-      invariant(
-        !!p &&
-          !sample &&
-          ((place === 'warehouse.free' && !owner) ||
-            (item.sku === 'apple' && place === 'warehouse.reserved' && owner === p?.id) ||
-            (item.sku === 'apple_juice' && place === 'machine.pendingOutput' && owner === p?.pending)),
-      );
+    if (item.sku === 'apple_juice') invariant(!!p && !sample);
+    if (place === 'machine.pendingOutput') {
+      invariant(!!p?.pending && item.sku === 'apple_juice' && owner === p?.pending);
+      continue;
+    }
+    if (place === 'warehouse.reserved' && owner === p?.id) {
+      invariant(item.sku === 'apple' && !sample);
       continue;
     }
     if (sample) {
@@ -319,7 +669,7 @@ function validate(s: GameState) {
         invariant(owner === storeId);
         break;
       case 'field.pendingOutput':
-        invariant(c.kind === 'output_blocked' && owner === c.cycleId);
+        invariant(blocked.get(owner) === item.sku);
         break;
       case 'order.escrow':
         invariant(s.orders.some((o) => o.id === owner && o.sku === item.sku));
@@ -334,6 +684,16 @@ function validate(s: GameState) {
         order.quota,
     );
   const w = s.wallet;
+  // Prior versions may also have spent coins on consumable seeds.
+  let minimum = s.family?.chest.spent ?? 0n;
+  for (let i = 1; i < owned.length; i++) minimum += BigInt(balance.land.homePriceByOrdinal[i]!);
+  for (let i = 1; i < s.store.tier; i++) minimum += BigInt(balance.storeTiers[i]!.price);
+  for (const item of supplies) minimum += (s.family?.supplies[item.id] ?? 0n) * BigInt(item.price);
+  for (let i = 0; i < (s.family?.warehouse ?? 0); i++) {
+    minimum += warehouseCost(i);
+    invariant(minimum <= w.lifetimeSpending);
+  }
+  invariant(minimum <= w.lifetimeSpending);
   const sales = s.store.sales ?? [];
   let sequence = s.stats.sold - BigInt(sales.length),
     previousTime = -1,
@@ -347,7 +707,12 @@ function validate(s: GameState) {
         sale.occurredAtUtc <= h.simulatedThroughUtc &&
         sale.qty === 1n &&
         sale.total === sale.unitPrice &&
-        sale.unitPrice === BigInt(starter.salePrice) * BigInt(sale.multiplier) &&
+        (sale.period === 'base'
+          ? (sale.demandBps ?? 10000) === 10000
+          : sale.period === String(periodAt(sale.occurredAtUtc)) && sale.demandBps !== undefined) &&
+        (periodAt(sale.occurredAtUtc) !== s.family?.period ||
+          (sale.demandBps ?? 10000) === (s.family.demand[sale.sku] ?? 10000)) &&
+        sale.unitPrice === retailPrice(sale.sku, sale.multiplier, sale.demandBps ?? 10000) &&
         sizes.some((row) => [1, 2, 3, 6].some((f) => row[4] * f === sale.multiplier)),
     );
     previousTime = sale.occurredAtUtc;
@@ -372,11 +737,21 @@ function validate(s: GameState) {
         e.sourceOperationId === r.commandId &&
         e.eventId === 'command:' + r.commandId &&
         e.occurredAtUtc === r.appliedAtUtc &&
-        (e.type === 'PurchasePlot'
+        (e.type === 'PurchasePlot' || e.type === 'PlaceBuilding'
           ? owned.includes(e.targetId)
           : e.type === 'ReserveJuicer' || e.type === 'StartJuicer'
             ? e.targetId === p?.id && e.qty === juice.apples
-            : e.targetId === (e.type === 'StockShelf' ? storeId : fieldId)),
+            : e.type === 'UpgradeWarehouse'
+              ? e.targetId === 'warehouse'
+              : e.type === 'BuySupply'
+                ? supplies.some((item) => item.id === e.targetId)
+                : e.type === 'ClaimApple'
+                  ? e.targetId === 'apple' && s.family?.appleGift === true
+                  : ['StockShelf', 'SetPolicy', 'UpgradeStore', 'OpenSeedChest', 'AcknowledgeChest'].includes(
+                        e.type,
+                      )
+                    ? e.targetId === storeId
+                    : ids.has(e.targetId)),
     );
     prev = r.revision;
   }
@@ -408,10 +783,12 @@ export function importSave(text: string): GameState {
   invariant(s.grants['grant.initial_carrot_seed'] === (s.header.sequence === 0n));
   const active = s.fields[0]!.crop;
   invariant(!('seedSource' in active) || (active.seedSource !== 'book' && !active.snapshot));
-  invariant(!s.press && !('watered' in active));
+  invariant(!s.press && !('watered' in active) && (active.kind !== 'output_blocked' || !active.cropId));
   invariant(
-    !s.receipts.some((r) =>
-      ['CancelCrop', 'WaterField', 'ReserveJuicer', 'StartJuicer'].includes(r.events[0]!.type),
+    s.receipts.every(
+      (r) =>
+        !r.events[0]!.sku &&
+        ['Plant', 'Harvest', 'CollectPending', 'StockShelf', 'PurchasePlot'].includes(r.events[0]!.type),
     ),
   );
   const { carrotSeeds, galaxySeeds, ...stats } = s.stats;

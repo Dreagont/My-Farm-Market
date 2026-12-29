@@ -1,6 +1,7 @@
 import { toolIcon } from './toolIcon';
 import { cropName } from '../content/crops';
-import { stand, starter } from '../content/foundation';
+import { balance } from '../content/catalog';
+import { starter } from '../content/foundation';
 import { frontier, familyMap } from '../content/world';
 import { control, number, units } from './components/controls';
 import { describe, type Profile } from './SavePanel';
@@ -118,6 +119,12 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
       button('Confirm import', 'confirm', true, true);
       back();
     } else if (m.screen === 'play' && p) {
+      const stand = balance.storeTiers[p.tier - 1]!;
+      const first = p.fields[0]!;
+      const growingName = first.cropId ? cropName(first.cropId) : 'Carrot';
+      const growingLabel =
+        ({ Potato: 'Potatoes', Tomato: 'Tomatoes', Corn: 'Corn' } as Record<string, string>)[growingName] ??
+        growingName + 's';
       node('h2', p.name);
       const amount = node(
         'p',
@@ -129,7 +136,10 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
       amount.append(rank);
       const counts = node(
         'p',
-        'Available ' + number(p.available) + ' · On shelf: ' + number(p.shelf),
+        'Available ' +
+          number(p.goods.reduce((n, t) => n + t.available, 0n)) +
+          ' · On shelf: ' +
+          number(p.shelf),
         'counts',
       );
       const sold = document.createElement('span');
@@ -163,16 +173,19 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
           'warning',
         );
       const feedback = p.lastAction;
+      const goodsName = feedback?.sku ?? 'carrot';
+      const quantity = (qty: bigint) =>
+        goodsName === 'corn' || goodsName === 'apple_juice'
+          ? number(qty) + ' ' + cropName(goodsName).toLowerCase()
+          : qty !== 1n && ['potato', 'tomato'].includes(goodsName)
+            ? number(qty) + ' ' + goodsName + 'es'
+            : units(qty, goodsName);
       if (feedback?.type === 'Harvest')
-        node(
-          'p',
-          'Harvested ' + units(feedback.qty, 'carrot') + ' · ' + number(p.pending) + ' pending',
-          'feedback',
-        );
+        node('p', 'Harvested ' + quantity(feedback.qty) + ' · ' + number(p.pending) + ' pending', 'feedback');
       if (feedback?.type === 'CancelCrop') node('p', 'Crop cleared. Replant for free.', 'feedback');
       if (p.protected) node('p', 'Protected samples: ' + number(p.protected));
       if (feedback?.type === 'StockShelf')
-        node('p', 'Moved ' + units(feedback.qty, 'carrot') + ' to the shelf.', 'feedback');
+        node('p', 'Moved ' + quantity(feedback.qty) + ' to the shelf.', 'feedback');
       if (p.press) {
         const m = p.press;
         node(
@@ -193,7 +206,15 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
         else if (m.reserved) button('Start Juicer', 'start', write);
         else button('Reserve 3 apples', 'reserve', write && m.apples >= 3n);
       }
-      if (p.kind === 'empty')
+      if (p.plots > 1 || !first.plot)
+        node(
+          'p',
+          first.plot
+            ? 'Quick actions · ' + familyMap.sites.find((s) => s.id === first.plot)?.name
+            : 'Field stored · Use Build & land to restore it.',
+          'book',
+        );
+      if (p.kind === 'empty' && first.plot)
         button(
           'Plant carrots · ' + (p.price ? units(p.price, 'coin') : 'Free'),
           'plant',
@@ -203,11 +224,11 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
       if (p.kind === 'growing') {
         node(
           'p',
-          'Carrots ready in ' + units(p.seconds, 'second') + ' · Seed level ' + p.cycleLevel,
+          growingLabel + ' ready in ' + units(p.seconds, 'second') + ' · Seed level ' + p.cycleLevel,
           'growing',
         );
         const meter = document.createElement('progress');
-        meter.setAttribute('aria-label', 'Carrot growth stage');
+        meter.setAttribute('aria-label', growingName + ' growth stage');
         meter.max = 5;
         meter.value = p.stageIndex + 1;
         panel.append(meter);
@@ -223,7 +244,7 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
           confirm.setAttribute('aria-label', 'Cancel crop');
           const warning = document.createElement('p');
           warning.textContent =
-            'Discard this crop and all progress? No harvest or XP. Carrot stays unlocked.';
+            'Discard this crop and all progress? No harvest or XP. ' + growingName + ' stays unlocked.';
           const keep = control('Keep growing', '', () => confirm.close());
           confirm.append(
             warning,
@@ -256,9 +277,9 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
       title.textContent = stand.name + ' · ' + (p.shelf === p.shelfCapacity ? 'Full' : shelfState);
       const slots = document.createElement('div');
       slots.setAttribute('aria-hidden', 'true');
-      for (let i = 0; i < stand.shelfCapacity; i++) {
+      for (let i = 0; i < 10; i++) {
         const slot = document.createElement('i');
-        if (i < p.shelf) slot.className = 'filled';
+        if (BigInt(i) * p.shelfCapacity < p.shelf * 10n) slot.className = 'filled';
         slots.append(slot);
       }
       const hint = document.createElement('span');
@@ -266,6 +287,15 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
         ? 'Serving · 1 every ' + stand.rateDen + ' s · ' + number(p.revenue) + ' coins earned'
         : p.tutorial.action;
       shelf.append(title, slots, hint);
+      if (p.storeUpgrade?.ready)
+        node(
+          'p',
+          'Tier ' +
+            p.storeUpgrade.target.tier +
+            ' available in Inventory · ' +
+            units(p.storeUpgrade.target.price, 'coin'),
+          'book',
+        );
       const next = frontier(familyMap, p.owned).keys().next().value;
       if (next) {
         const target = () => panel.dataset.plot || next;
@@ -278,6 +308,18 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
         button('Buy plot · ' + units(p.land, 'coin'), 'buy', write && p.canBuy, false, () =>
           send('buy', target()),
         );
+        const quote = node(
+          'p',
+          p.placementError ||
+            'Plot ' +
+              (p.plots + 1) +
+              ' · ' +
+              (p.canBuy
+                ? units(p.cash - p.land, 'coin') + ' left'
+                : units(p.land - p.cash, 'coin') + ' short'),
+          'parcel-cost',
+        );
+        quote.hidden = label.hidden;
         const buy = panel.querySelector<HTMLButtonElement>('[data-action=buy]')!;
         buy.hidden = label.hidden;
         const reason = panel.querySelector<HTMLElement>('#why-buy');

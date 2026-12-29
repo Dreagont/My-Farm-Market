@@ -1,4 +1,5 @@
-import { stand } from '../../content/stores';
+import { balance } from '../../content/catalog';
+import type { Site } from '../../content/world';
 import { Container, Sprite } from 'pixi.js';
 import type { Bundle } from '../assets/BundleManager';
 import type { Materials } from '../world/Materials';
@@ -11,18 +12,42 @@ export function stallView(
   x: number,
   y: number,
   initial: Demand,
+  tier = 1,
+  sites: readonly Site[] = [],
 ) {
   const queue = new CustomerQueue(initial.sale);
   const { texture, animation } = bundle;
-  const goods = Array.from({ length: stand.shelfCapacity }, (_, i) => {
-    const food = parent.addChild(new Sprite(materials.get('carrot')));
-    food.position.set(x + 2 + (i % 5) * 7, y - 5 + Math.floor(i / 5) * 6);
-    food.zIndex = (y + 16) * 10000 + 3000 + i;
+  const stand = balance.storeTiers[tier - 1]!;
+  const racks = sites.filter((s) => s.id.startsWith('t' + tier + '.shelf.'));
+  const lane = sites.find((s) => s.id.startsWith('t' + tier + '.lane.'))?.box;
+  const tillX = lane ? lane.x * 16 + 8 : x + 40,
+    tillY = lane ? (lane.y + lane.h) * 16 : y + 16;
+  const furniture = (left: number, bottom: number) => {
+    for (const dy of [0, 8]) {
+      const shelf = parent.addChild(new Sprite(materials.get('plank', 32)));
+      shelf.position.set(left, bottom - 24 + dy);
+      shelf.zIndex = bottom * 10000 + dy + 100;
+    }
+  };
+  if (tier > 1) {
+    racks.forEach(({ box: b }) => furniture(b.x * 16, (b.y + b.h) * 16));
+    furniture(tillX - 8, tillY);
+  }
+  // Up to ten sample icons per fixture, never one sprite per inventory unit.
+  const goods = Array.from({ length: stand.shelfFixtures * 10 }, (_, i) => {
+    const b = racks[Math.floor(i / 10)]?.box;
+    const left = b ? b.x * 16 : x,
+      bottom = b ? (b.y + b.h) * 16 : y + 16;
+    const food = parent.addChild(new Sprite(texture('product.carrot.icon')));
+    food.position.set(left + (i % 5) * 6 - 2, bottom - 23 + Math.floor((i % 10) / 5) * 7);
+    food.scale.set(0.42);
+    food.zIndex = bottom * 10000 + 3000 + i;
     return food;
   });
   const till = parent.addChild(new Sprite(materials.get('register')));
-  till.position.set(x + 40, y + 2);
-  till.zIndex = (y + 16) * 10000 + 200;
+  till.position.set(tillX, tillY - 14);
+  till.zIndex = tillY * 10000 + 200;
+  const aisle = tillY + 18;
   const actor = () => {
     const body = parent.addChild(new Container());
     const shadow = body.addChild(new Sprite(texture('fx.contact_shadow')));
@@ -42,16 +67,26 @@ export function stallView(
   }
   const coin = parent.addChild(new Sprite(texture('ui.coin')));
   coin.scale.set(0.5);
-  coin.zIndex = (y + 62) * 10000;
+  coin.zIndex = (aisle + 28) * 10000;
   let stats = { phase: 'idle', basket: '', paid: '', visible: 0, limit: initial.limit };
   function draw(d: Demand, t: number, motion: boolean) {
     if (lastService !== d.serviceMs || !syncedAt) {
       lastService = d.serviceMs;
       syncedAt = t;
     }
-    const projected = { ...d, serviceMs: Math.max(0, d.serviceMs - Math.min(0.3, t - syncedAt) * 1000) };
+    const projected = {
+      ...d,
+      serviceDuration: stand.rateDen * 1000,
+      serviceMs: Math.max(0, d.serviceMs - Math.min(0.3, t - syncedAt) * 1000),
+    };
     const { buyer, progress, demand, coin: pop, age } = queue.sample(projected, t, motion);
-    goods.forEach((food, i) => (food.visible = i < d.shelf));
+    goods.forEach((food, i) => {
+      let slot = Math.floor((i * stand.shelfCapacity) / goods.length);
+      food.visible = slot < d.shelf;
+      if (!food.visible) return;
+      const item = d.goods?.find((g) => (slot -= Number(g.shelf)) < 0);
+      food.texture = texture('product.' + (item?.sku ?? 'carrot') + '.icon');
+    });
     const phase = progress < 0.38 ? 'enter' : progress < 0.58 ? 'browse' : progress < 0.86 ? 'walk' : 'wait';
     const frame = motion ? Math.floor(t * 8) : 0;
     resize(d.limit);
@@ -62,9 +97,9 @@ export function stallView(
       body.visible = i < visible;
       if (!body.visible) return;
       const head = i === 0;
-      const dx = Math.round(32 * Math.min(1, Math.max(0, (progress - 0.58) / 0.28)));
+      const dx = Math.round((tillX - x - 8) * Math.min(1, Math.max(0, (progress - 0.58) / 0.28)));
       const dy = Math.round(62 * Math.max(0, 1 - progress / 0.38));
-      body.position.set(x + 16 + (head ? dx : 0), y + 34 + (head ? dy : dy + i * 22));
+      body.position.set(x + 16 + (head ? dx : 0), aisle + (head ? dy : dy + i * 22));
       body.zIndex = body.y * 10000 + 500 + i;
       const pose =
         phase === 'enter'
@@ -81,7 +116,7 @@ export function stallView(
     coin.visible = pop;
     if (buyer && leaving) {
       const offset = motion ? Math.round((80 * Math.max(0, age - 0.55)) / 1.85) : 10;
-      leaving.body.position.set(x + 48, y + 34 + offset);
+      leaving.body.position.set(tillX + 8, aisle + offset);
       leaving.body.zIndex = leaving.body.y * 10000 + 600;
       leaving.sprite.texture = animation(
         'character.customer_hat',
@@ -89,7 +124,9 @@ export function stallView(
         frame,
       );
       leaving.bag.visible = true;
-      if (pop) coin.position.set(x + 48, y - 6 - Math.round(13 * (1 - (1 - age * 2) ** 3)));
+      leaving.bag.texture = texture('product.' + buyer.sku + '.icon');
+      leaving.bag.scale.set(0.5);
+      if (pop) coin.position.set(tillX + 8, tillY - 22 - Math.round(13 * (1 - (1 - age * 2) ** 3)));
     }
     stats = {
       phase: buyer ? (age < 0.55 ? 'checkout' : 'leave') : visible ? phase : 'idle',

@@ -1,26 +1,77 @@
+import { balance } from '../../content/catalog';
 import { sizes, stand } from '../../content/foundation';
-import { balance, getCrop } from '../../content/catalog';
 import { ceilDiv } from '../../core/numeric';
 import { workForDuration } from '../../core/time';
-import type { Event, GameState, Sale } from '../state';
+import { discover, fragments, periodAt, rules } from '../chests';
 import type { Stack } from '../inventory';
+import { retailPrice, rotate } from '../market';
+import type { Event, GameState, Sale } from '../state';
 
 export const serviceUnit = workForDuration(stand.rateDen * 1000);
 export const receiptLimit = 16;
+
 // Base owner-run demand and checkout have the same catalog rate.
 export function serviceRate(tier: number, efficiency: number) {
   const config = balance.storeTiers.find((item) => item.tier === tier);
   if (!config) throw Error('INVALID_TIER');
   return { unit: workForDuration(config.rateDen * 1000), speed: BigInt(efficiency) * BigInt(config.rateNum) };
 }
+
 export function multiplierFor(sample: Stack['sample']) {
   return sample
     ? sizes.find((r) => r[0] === sample.size)![4] * (sample.double ? 2 : 1) * (sample.golden ? 3 : 1)
     : 1;
 }
 
-// Settle in bulk per price lot. Only materialize the bounded receipt window,
-// deriving exact crossing times without scheduling a tick for every shopper.
+interface Candidate {
+  item: Stack;
+  demandBps: number;
+  multiplier: number;
+  unitPrice: bigint;
+}
+
+// Keep one economic stack per highest-priority SKU. Equal priority rotates
+// over SKU IDs, independent of the number of quality variants on the shelf.
+function rotation(s: GameState, shelf: Stack[]) {
+  const f = s.family;
+  let best = -1n;
+  const choices = new Map<string, Candidate>();
+  for (const item of shelf) {
+    if (!item.qty) continue;
+    const { sku } = item;
+    const demandBps = f?.demand[sku] ?? 10_000;
+    const multiplier = multiplierFor(item.sample);
+    const unitPrice = retailPrice(sku, multiplier, demandBps);
+    let score = 0n;
+    if (f?.policy === 'demand') score = BigInt(demandBps);
+    if (f?.policy === 'price') score = unitPrice;
+    if (f?.policy === 'pinned' && f.pins.includes(sku)) score = BigInt(f.pins.length - f.pins.indexOf(sku));
+    if (score < best) continue;
+    if (score > best) {
+      best = score;
+      choices.clear();
+    }
+    if (!choices.has(sku)) choices.set(sku, { item, demandBps, multiplier, unitPrice });
+  }
+  const last = f?.last ?? '';
+  const keys = [...choices.keys()].sort();
+  return [...keys.filter((id) => id > last), ...keys.filter((id) => id <= last)].map(
+    (id) => choices.get(id)!,
+  );
+}
+
+function limitByDiscovery(s: GameState, limit: bigint) {
+  if (!s.family) return limit;
+  for (const [id, baseline] of Object.entries(s.family.eligible)) {
+    if (fragments(s, id) !== undefined) continue;
+    const remaining = baseline + BigInt(rules.discoveryPaidUnits) - s.stats.sold;
+    if (remaining > 0n && remaining < limit) limit = remaining;
+  }
+  return limit;
+}
+
+// Integrate service once. Cut each run at stock, discovery or UTC pricing
+// boundaries. Empty time costs constant work even after long absences.
 export function settle(
   s: GameState,
   start: number,
@@ -31,43 +82,67 @@ export function settle(
   const initial = s.store.serviceQ;
   const credit = initial + BigInt(end - start) * speed;
   s.store.serviceQ = credit % unit;
-  let capacity = credit / unit,
-    served = 0n;
-  if (!capacity) return;
-  for (const stack of s.inventory.stacks) {
-    if (!capacity) break;
-    if (stack.place !== 'store.shelf' || stack.owner !== s.store.id) continue;
-    const qty = stack.qty < capacity ? stack.qty : capacity;
-    const multiplier = multiplierFor(stack.sample);
-    const unitPrice = BigInt(getCrop(stack.sku).salePrice) * BigInt(multiplier);
-    const total = unitPrice * qty;
-    stack.qty -= qty;
-    capacity -= qty;
-    s.wallet.coins += total;
-    s.wallet.lifetimeRetailRevenue += total;
-    const previous = s.stats.sold;
-    s.stats.sold += qty;
-    const sales = (s.store.sales ??= []);
-    const first = qty > receiptLimit ? qty - BigInt(receiptLimit) + 1n : 1n;
-    for (let i = first; i <= qty; i++) {
-      const id = 'retail:' + (previous + i);
-      sales.push({
+  const capacity = credit / unit;
+  const checkoutAt = (index: bigint) => start + Number(ceilDiv(index * unit - initial, speed));
+  const shelf = capacity
+    ? s.inventory.stacks.filter((i) => i.place === 'store.shelf' && i.owner === s.store.id)
+    : [];
+  let served = 0n;
+  while (served < capacity && shelf.length) {
+    const first = checkoutAt(served + 1n);
+    rotate(s, first);
+    const f = s.family;
+    const group = rotation(s, shelf);
+    if (!group.length) break;
+    const width = BigInt(group.length);
+    const through = Math.min(end, (periodAt(first) + 1) * 300_000 - 1);
+    const beforeRollover = (initial + BigInt(through - start) * speed) / unit - served;
+    let n = limitByDiscovery(s, beforeRollover);
+    for (const { item } of group) if (item.qty * width < n) n = item.qty * width;
+
+    // The bounded save trail records exact per-buyer timestamps regardless
+    // of chunk size. The output ledger can aggregate repeated rotations.
+    const at = (i: bigint) => group[Number((i - 1n) % width)]!;
+    const receipt = (i: bigint, qty: bigint): Sale => {
+      const { item, ...price } = at(i);
+      const id = 'retail:' + (s.stats.sold + i);
+      return {
         type: 'RetailSaleRecorded',
         eventId: id,
         sourceOperationId: id,
-        occurredAtUtc: start + Number(ceilDiv((served + i) * unit - initial, speed)),
+        occurredAtUtc: checkoutAt(served + i),
         targetId: s.store.id,
-        sku: stack.sku,
-        qty: 1n,
-        unitPrice,
-        multiplier,
-        total: unitPrice,
-        period: 'base',
-      });
+        sku: item.sku,
+        qty,
+        ...price,
+        total: price.unitPrice * qty,
+        period: f ? String(f.period) : 'base',
+      };
+    };
+    const sales = (s.store.sales ??= []);
+    const tail = BigInt(receiptLimit);
+    for (let i = n > tail ? n - tail + 1n : 1n; i <= n; i++) {
+      const sale = receipt(i, 1n);
+      sales.push(sale);
+      if (n <= tail) events.push(sale);
     }
     if (sales.length > receiptLimit) sales.splice(0, sales.length - receiptLimit);
-    served += qty;
-    events.push({ ...sales.at(-1)!, qty, total });
+    for (let i = n > width ? n - width + 1n : 1n; i <= n; i++) {
+      const qty = ceilDiv(i, width);
+      const { item, unitPrice } = at(i);
+      item.qty -= qty;
+      s.wallet.coins += unitPrice * qty;
+      s.wallet.lifetimeRetailRevenue += unitPrice * qty;
+      if (f) f.sold[item.sku] = (f.sold[item.sku] ?? 0n) + qty;
+      if (n > tail) events.push(receipt(i, qty));
+    }
+    s.stats.sold += n;
+    served += n;
+    if (f) {
+      f.last = at(n).item.sku;
+      discover(s);
+    }
   }
-  if (served) s.inventory.stacks = s.inventory.stacks.filter((x) => x.qty > 0n);
+  if (served) s.inventory.stacks = s.inventory.stacks.filter((i) => i.qty > 0n);
+  rotate(s, end);
 }

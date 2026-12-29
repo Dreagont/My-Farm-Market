@@ -1,26 +1,24 @@
-import { starter } from '../../content/crops';
+import { getCrop } from '../../content/catalog';
+import { fragments, gate } from '../chests';
 import { cycleId } from '../../core/ids';
-import { carrotWork, seedLevel } from '../seeds';
+import { workAtLevel, seedLevel } from '../seeds';
 import type { Field, GameState } from '../state';
 
 export function plant(s: GameState, field: Field, cropId: string) {
-  if (
-    field.crop.kind !== 'empty' ||
-    cropId !== starter.id ||
-    s.seedBook.starter !== cropId ||
-    starter.unlock !== 'initial'
-  )
-    throw Error('INVALID_CROP');
-  const copies = s.seedBook.carrotDuplicates;
+  const copies = fragments(s, cropId);
+  if (field.crop.kind !== 'empty' || !gate(s, cropId) || copies === undefined) throw Error('INVALID_CROP');
+  const crop = getCrop(cropId);
+  if (crop.perennial !== (field.building === 'orchard')) throw Error('INVALID_CROP');
+  const level = seedLevel(copies);
   field.crop = {
     kind: 'growing',
     cropId,
     cycleId: cycleId(++s.header.sequence),
     seedSource: 'book',
-    snapshot: { seedLevel: seedLevel(copies), fieldLevel: field.level },
-    requiredQ: carrotWork(copies),
+    snapshot: { seedLevel: level, fieldLevel: field.level },
+    requiredQ: workAtLevel(level, crop.cycleSeconds),
     progressQ: 0n,
-    yieldSnapshot: BigInt(starter.baseYield),
+    yieldSnapshot: BigInt(crop.baseYield),
   };
   return 1n;
 }

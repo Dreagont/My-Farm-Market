@@ -9,7 +9,7 @@ export function feedback(shell: HTMLElement, scene: WorldScene, initial: Farm, c
     press = initial.press?.state;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const active = new Set<HTMLElement>();
-  function travel(siteId: string, coin: boolean, qty: bigint) {
+  function travel(siteId: string, coin: boolean, qty: bigint, sku?: string) {
     const site = scene.map.sites.find((s) => s.id === siteId);
     const target = shell.querySelector(coin ? '.amount' : '.farm-tools button:nth-child(6)');
     const canvas = shell.querySelector('canvas[data-world]');
@@ -29,6 +29,11 @@ export function feedback(shell: HTMLElement, scene: WorldScene, initial: Farm, c
       const marker = document.createElement('span');
       marker.className = 'flight ' + (coin ? 'money' : 'produce');
       marker.setAttribute('aria-hidden', 'true');
+      if (!coin && sku) {
+        marker.className = 'flight money';
+        marker.style.backgroundImage =
+          'url("' + import.meta.env.BASE_URL + 'assets/sprites/product.' + sku + '.icon.png")';
+      }
       if (!k) marker.textContent = '+' + qty.toLocaleString('en-US');
       shell.append(marker);
       active.add(marker);
@@ -53,8 +58,10 @@ export function feedback(shell: HTMLElement, scene: WorldScene, initial: Farm, c
         action = p.lastAction?.eventId;
         if (p.lastAction) {
           const { type, qty } = p.lastAction;
-          cue(type);
-          if (animate && type === 'Harvest' && qty > p.pending) travel(p.fieldPlot, false, qty - p.pending);
+          if (type !== 'AcknowledgeChest') cue(type);
+          const field = p.fields.find((f) => f.id === p.lastAction?.targetId);
+          if (animate && type === 'Harvest' && field && field.kind !== 'output_blocked')
+            travel(field.plot, false, qty, p.lastAction.sku);
         }
       }
       if (p.sale?.eventId !== sale) {

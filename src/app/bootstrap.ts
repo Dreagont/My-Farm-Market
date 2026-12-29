@@ -105,6 +105,7 @@ export async function bootstrap(
     if (
       previous?.farm.saveId === next?.farm.saveId &&
       previous?.farm.plots === next?.farm.plots &&
+        previous?.farm.tier === next?.farm.tier &&
       previous?.farm.stage === next?.farm.stage
     )
       return;

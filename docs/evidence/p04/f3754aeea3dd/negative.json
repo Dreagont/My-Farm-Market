@@ -1,0 +1,84 @@
+{
+  "scope": "Local disposable-copy checks only; does not certify GitHub Actions or a live deployment.",
+  "utc": "2026-12-29T16:24:17.371Z",
+  "node": "v24.22.1",
+  "cases": [
+    "CF-P00.04-boundaries",
+    "CF-P00.05",
+    "CF-P00.08",
+    "CF-P00.09-local"
+  ],
+  "verdict": "PASS",
+  "records": [
+    {
+      "script": "typecheck",
+      "expected": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "build",
+      "expected": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "typecheck",
+      "expected": "REJECT",
+      "exitCode": 2
+    },
+    {
+      "script": "typecheck",
+      "expected": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "build",
+      "expected": "REJECT",
+      "exitCode": 2
+    },
+    {
+      "script": "build",
+      "expected": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "lint",
+      "expected": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "lint",
+      "expected": "REJECT",
+      "exitCode": 1
+    },
+    {
+      "script": "lint",
+      "expected": "REJECT",
+      "exitCode": 1
+    },
+    {
+      "script": "lint",
+      "expected": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "test:content",
+      "expected": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "test:content",
+      "expected": "REJECT",
+      "exitCode": 1
+    },
+    {
+      "script": "test:content",
+      "expected": "REJECT",
+      "exitCode": 1
+    },
+    {
+      "script": "test:content",
+      "expected": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

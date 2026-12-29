@@ -38,7 +38,7 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
     loaded = loadGame(disk);
   const ui = titleScreen(root, send);
   function render() {
-    const p = host.state ? farm(host.state) : undefined;
+    const p = host.state ? farm(host.state, host.epoch) : undefined;
     root.closest('.boot-shell')?.classList.toggle('compact', disk.compact);
 
     ui.draw({
@@ -114,21 +114,26 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
   }
   async function command(action: string, input?: string) {
     if (!host.state || !active || !host.writer || host.blocked) return;
-    const p = farm(host.state);
-    if (input && action !== 'buy' && action !== 'quantity' && action !== 'cancel') {
+    const p = farm(host.state, host.epoch);
+    let field = p.fields[0]!;
+    if (input && action !== 'command' && action !== 'buy' && action !== 'quantity' && action !== 'cancel') {
       const intent = JSON.parse(input) as Intent;
+      field = p.fields.find((f) => f.plot && f.id === intent.entity) ?? field;
       if (
         intent.action !== action ||
-        intent.entity !== (action === 'stock' ? p.storeId : p.fieldId) ||
-        (action === 'stock' ? intent.quantity !== String(p.stock) : intent.cycle !== p.cycleId)
+        intent.entity !== (action === 'stock' ? p.storeId : field.id) ||
+        (action === 'stock' ? intent.quantity !== String(p.stock) : intent.cycle !== field.cycleId)
       ) {
         warning = 'This place changed. Check the current action.';
         return;
       }
     }
-    const common = { commandId: crypto.randomUUID(), expectedRevision: p.revision, targetId: p.fieldId };
+    const common = { commandId: crypto.randomUUID(), expectedRevision: p.revision, targetId: field.id };
     let c: Command;
     switch (action) {
+      case 'command':
+        c = { ...JSON.parse(input!), commandId: common.commandId } as Command;
+        break;
       case 'plant':
         c = { ...common, type: 'Plant', payload: { cropId: starter.id } };
         break;
@@ -142,14 +147,14 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
         };
         break;
       case 'water':
-        c = { ...common, type: 'WaterField', payload: { cycleId: p.cycleId } };
+        c = { ...common, type: 'WaterField', payload: { cycleId: field.cycleId } };
         break;
       case 'harvest':
       case 'pending':
         c = {
           ...common,
           type: action === 'harvest' ? 'Harvest' : 'CollectPending',
-          payload: { cycleId: p.cycleId },
+          payload: { cycleId: field.cycleId },
         };
         break;
       case 'cancel':
@@ -182,7 +187,15 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
         CAPACITY_FULL: 'Storage is full. Stock the shelf first.',
         STALE_STATE: 'Your farm changed. Review the updated values and try again.',
         NOT_ENOUGH_MONEY: 'Earn more coins at the stall first.',
-        NOT_ENOUGH_ITEMS: 'Harvest more carrots before stocking the shelf.',
+        NOT_ENOUGH_ITEMS: 'Check available stock and reserved items.',
+        UNREAD_CHEST: 'Review your previous chest first.',
+        BUSY_FIELD: 'Clear the crop and collect pending goods before packing.',
+        OCCUPIED: 'Choose an empty plot.',
+        INVALID_PLOT: 'Select a connected plot inside Family Farm.',
+        PATH_BLOCKED: 'Keep the entrance and walking route clear.',
+        INVALID_CROP: 'Check the seed and building type before planting.',
+        USE_STORED: 'Place the matching building from the depot first.',
+        EXPIRED_OFFER: 'The offer changed. Review the new supplies.',
         READ_ONLY_TAB: 'Another tab controls this save. Request control to continue.',
       };
       warning = reasons[r.code] ?? 'The action is unavailable. Refresh your farm and try again.';

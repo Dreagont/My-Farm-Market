@@ -1,11 +1,11 @@
 {
   "bundles": {
     "shared.core": "atlases/shared.core.d2afbb6507865f2a.json",
-    "map.home": "atlases/map.home.687a9b83153d2db5.json",
+    "map.home": "atlases/map.home.f003416dc8df41d3.json",
     "map.market": "atlases/map.market.03078dcf455d713f.json",
     "map.ranch": "atlases/map.ranch.ad96c687da2cc2da.json",
     "fx.river": "atlases/fx.river.a01c019615e2e9be.json",
-    "content.crops": "atlases/content.crops.a85bd124b173fdba.json"
+    "content.crops": "atlases/content.crops.9fb3c2c8c990d631.json"
   },
   "aliases": {
     "character.avatar": {
@@ -1732,6 +1732,54 @@
         }
       ]
     },
+    "building.store_t2.front": {
+      "group": "map.home",
+      "keys": [
+        "building.store_t2.front#0"
+      ],
+      "pivot": [
+        64,
+        63
+      ],
+      "anchor": [
+        64,
+        63
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
+    "building.store_t3.front": {
+      "group": "map.home",
+      "keys": [
+        "building.store_t3.front#0"
+      ],
+      "pivot": [
+        112,
+        79
+      ],
+      "anchor": [
+        112,
+        79
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
     "fixture.warehouse_module": {
       "group": "map.home",
       "keys": [
@@ -2204,6 +2252,93 @@
         }
       ]
     },
+    "crop.apple.growth": {
+      "group": "content.crops",
+      "keys": [
+        "crop.apple.growth#0",
+        "crop.apple.growth#1",
+        "crop.apple.growth#2",
+        "crop.apple.growth#3",
+        "crop.apple.growth#4",
+        "crop.apple.growth#5",
+        "crop.apple.growth#6",
+        "crop.apple.growth#7"
+      ],
+      "pivot": [
+        16,
+        47
+      ],
+      "anchor": [
+        16,
+        47
+      ],
+      "states": [
+        {
+          "name": "seed",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "sprout",
+          "frames": [
+            1
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "growing",
+          "frames": [
+            2
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "mature",
+          "frames": [
+            3
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "ready",
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "fruit_regrow",
+          "frames": [
+            5
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "fruit_ready",
+          "frames": [
+            6
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "harvested",
+          "frames": [
+            7
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
     "crop.carrot.growth": {
       "group": "content.crops",
       "keys": [
@@ -2261,6 +2396,330 @@
           ],
           "fps": 1,
           "loop": false
+        }
+      ]
+    },
+    "crop.corn.growth": {
+      "group": "content.crops",
+      "keys": [
+        "crop.corn.growth#0",
+        "crop.corn.growth#1",
+        "crop.corn.growth#2",
+        "crop.corn.growth#3",
+        "crop.corn.growth#4"
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "anchor": [
+        8,
+        23
+      ],
+      "states": [
+        {
+          "name": "seed",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "sprout",
+          "frames": [
+            1
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "growing",
+          "frames": [
+            2
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "mature",
+          "frames": [
+            3
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "ready",
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "crop.potato.growth": {
+      "group": "content.crops",
+      "keys": [
+        "crop.potato.growth#0",
+        "crop.potato.growth#1",
+        "crop.potato.growth#2",
+        "crop.potato.growth#3",
+        "crop.potato.growth#4"
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "anchor": [
+        8,
+        23
+      ],
+      "states": [
+        {
+          "name": "seed",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "sprout",
+          "frames": [
+            1
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "growing",
+          "frames": [
+            2
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "mature",
+          "frames": [
+            3
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "ready",
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "crop.tomato.growth": {
+      "group": "content.crops",
+      "keys": [
+        "crop.tomato.growth#0",
+        "crop.tomato.growth#1",
+        "crop.tomato.growth#2",
+        "crop.tomato.growth#3",
+        "crop.tomato.growth#4"
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "anchor": [
+        8,
+        23
+      ],
+      "states": [
+        {
+          "name": "seed",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "sprout",
+          "frames": [
+            1
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "growing",
+          "frames": [
+            2
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "mature",
+          "frames": [
+            3
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "ready",
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "product.apple.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.apple.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
+    "product.apple_juice.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.apple_juice.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
+    "product.carrot.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.carrot.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
+    "product.corn.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.corn.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
+    "product.potato.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.potato.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
+    "product.tomato.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.tomato.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
         }
       ]
     }

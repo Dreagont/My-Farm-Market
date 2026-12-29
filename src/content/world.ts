@@ -131,8 +131,11 @@ export function district(
       [6, 12, 2, height - 12],
       [6, 12, 50, 4],
       [6, 42, 50, 2],
-      [54, 12, 2, height - 12],
-      [54, 26, width - 54, 3],
+      // The expanded terraces reach x=55. Bend the towpath at the
+      // crosswalk so that both public tiles continue beside the river.
+      [54, 12, 2, family ? height - 12 : 32],
+      ...(!family ? [[54, 42, 4, 2], [56, 42, 2, height - 42]] : []),
+      [54, 26, family ? width - 54 : 12, 3],
       ...(family
         ? [
             [6, 50, 36, 2],
@@ -167,7 +170,7 @@ export function district(
   } else if (animal) {
     d.walks = [
       [6, 64, 64, 4],
-      [66, 6, 4, 68],
+      [66, 6, 4, 66],
       [6, 4, 2, 74],
     ].map(rect);
     service('ranch.shop', 'Animal shop', ranch.animalShop, [69, 12]);
@@ -238,7 +241,7 @@ export function district(
       [29, 53],
       [41, 53],
     ] as const) {
-      if (!family && y > 41 && x < 54) continue;
+      if (!family && y > 41) continue;
       site('oak:' + x + ':' + y, 'Oak', { x, y, w: 1, h: 1 }, { x: x + 1, y }, 'tree');
     }
   }
@@ -309,6 +312,11 @@ export function district(
 export const familyMap = district('family', 'farm_home', 'willow');
 export function validateDistrict(map: District) {
   const plots = map.sites.filter((s) => s.type === 'plot');
+  const reserves = [...map.lots, ...map.glades, ...map.walks];
+  if (map.river) reserves.push(map.river);
+  if (map.bridge) reserves.push(map.bridge);
+  if (map.id !== 'market' && map.walks.some((walk) => map.blocks.some((block) => overlap(walk, block))))
+    throw Error('Public walkway obstructed');
   for (const { box: b, entry, id, type } of map.sites) {
     if (
       b.x < 0 ||
@@ -323,26 +331,32 @@ export function validateDistrict(map: District) {
       throw Error('Bounds ' + id);
     if (
       type === 'plot' &&
-      [...map.lots, ...map.glades, ...map.sites.filter((s) => s.id !== id).map((s) => s.box)].some((r) =>
-        overlap(r, b),
-      )
+      (reserves.some((r) => overlap(r, b)) ||
+        map.sites.some((s) => s.id !== id && overlap(s.box, b)))
     )
       throw Error('Overlap ' + id);
+    if (
+      type === 'plot' &&
+      (b.w !== parcels.footprint[0] ||
+        b.h !== parcels.footprint[1] ||
+        entry.x !== b.x + 2 ||
+        entry.y !== b.y + b.h ||
+        parsePlotId(id).mapId !== map.id)
+    )
+      throw Error('Invalid plot ' + id);
   }
-  if (plots.length) {
-    const ids = plots.map((p) => p.id);
-    if (ids.length !== (map.kind === 'family' ? 12 : 36) || new Set(ids).size !== ids.length)
-      throw Error('Capacity');
-    const visited = new Set([ids[0]!]);
-    for (let round = 0; round < plots.length; round++) {
-      for (const [a, b] of map.links) {
-        if (!ids.includes(a) || !ids.includes(b)) throw Error('Link');
-        if (visited.has(a) || visited.has(b)) {
-          visited.add(a);
-          visited.add(b);
-        }
-      }
-    }
-    if (visited.size !== plots.length) throw Error('Disconnected');
+  const capacity = map.id === 'market' ? 0 : map.kind === 'family' ? 12 : 36;
+  const neighbors = new Map(plots.map((p) => [p.id, new Set<string>()]));
+  if (plots.length !== capacity || neighbors.size !== capacity) throw Error('Capacity');
+  for (const [a, b] of map.links) {
+    const left = neighbors.get(a), right = neighbors.get(b);
+    if (!left || !right || a === b || left.has(b)) throw Error('Link');
+    left.add(b);
+    right.add(a);
+  }
+  if (capacity) {
+    const visited = new Set(['plot:' + map.id + ':0:0']);
+    for (const current of visited) for (const next of neighbors.get(current) ?? []) visited.add(next);
+    if (visited.size !== capacity) throw Error('Disconnected');
   }
 }

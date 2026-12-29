@@ -1,0 +1,31 @@
+{
+  "base": "http://127.0.0.1:4173/My-Farm-Market/",
+  "build": {
+    "buildId": "0.1.0-742f6105f373",
+    "schema": 1,
+    "content": "WEB_BALANCE_V3",
+    "stage": "family",
+    "root": "release"
+  },
+  "utc": "2026-12-29T16:32:50.423Z",
+  "browser": "161.0.8219.4",
+  "fixture": "fullFarm",
+  "coins": [
+    "13730",
+    "12650",
+    "12650",
+    "12530"
+  ],
+  "release": {
+    "size": 10,
+    "cursor": "22",
+    "plots": 12,
+    "tier": 3,
+    "sequence": "1",
+    "acknowledged": true
+  },
+  "preview": {
+    "sequence": "2"
+  },
+  "errors": []
+}

@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest';
-import { district, validateDistrict, frontier, mapsAt, variantFor } from '../../src/content/world';
-import { checkRoutes } from '../../src/content/walks';
+import { contains, district, validateDistrict, frontier, mapsAt, overlap, variantFor } from '../../src/content/world';
+import { checkRoutes, walkGrid } from '../../src/content/walks';
 import { BUSINESS_STAGES } from '../../src/core/identity';
 import { importSave, exportSave } from '../../src/platform/saveTransfer';
 import { prepare } from '../../src/sim/commands';
@@ -54,6 +54,44 @@ it('MAP-BEDS-01 rejects bounds, collisions, blocked bridge, isolated last ranch 
   expect(() => validateDistrict(ranch)).toThrow('Disconnected');
   ranch.blocks.push(ranch.bridge!);
   expect(() => checkRoutes(ranch)).toThrow();
+});
+
+it('MAP-BEDS-01 rejects a single-file approach, reversed duplicate link and reserved walkway', () => {
+  const d = district('family', 'farm_home', 'willow');
+  const plot = d.sites.find((p) => p.id === firstPlot)!;
+  const [a, b] = d.links[0]!;
+  d.links.push([b, a]);
+  expect(() => validateDistrict(d)).toThrow('Link');
+  d.links.pop();
+  d.walks.push({ ...plot.box });
+  expect(() => validateDistrict(d)).toThrow('Public walkway obstructed');
+  d.walks.pop();
+  d.blocks.push({ ...plot.entry, x: plot.entry.x + 1, w: 1, h: 1 });
+  expect(walkGrid(d).open(plot.entry.x, plot.entry.y)).toBe(true);
+  expect(() => checkRoutes(d)).toThrow('Narrow route');
+});
+
+it('P04.04 rasterized collision matches exact foot-box checks across all maps and Family upgrades', () => {
+  for (const v of ['willow', 'orchard'] as const) {
+    const maps = [
+      ...[1, 2, 3].map((tier) => district('family', 'farm_home', v, tier)),
+      district('growing', 'farm_home', v),
+      district('empire', 'farm_home', v),
+      district('empire', 'ranch', v),
+      district('empire', 'market', v, 9),
+    ];
+    for (const d of maps) {
+      validateDistrict(d);
+      checkRoutes(d);
+      const grid = walkGrid(d);
+      for (let y = 0; y < d.height; y++) for (let x = 0; x < d.width; x++) {
+        const water = d.river && contains(d.river, { x, y }) && !(d.bridge && contains(d.bridge, { x, y }));
+        const foot = { x: x + 0.25, y: y + 0.25, w: 0.5, h: 0.5 };
+        const canWalk = !water && !d.blocks.some((r) => overlap(r, foot));
+        if (grid.open(x, y) !== canWalk) throw Error('Collision mismatch at ' + d.id + '/' + x + '/' + y);
+      }
+    }
+  }
 });
 it.each([0, 1])(
   'binds legacy layout with seed %i once, preserving a growing cycle and all ownership',

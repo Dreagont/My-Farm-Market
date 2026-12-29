@@ -1,24 +1,26 @@
 import { operate, routeJuice } from './factory';
-import { familyMap, frontier } from '../content/world';
-import { balance } from '../content/catalog';
-import { starter } from '../content/foundation';
-import { parsePlotId } from '../core/ids';
+import { quotePlot, placement, type BuildingIntent } from './building/land';
+import { discover, quoteChest, rollBatch, type Order } from './chests';
+import { trade, type MarketIntent } from './market';
 import { decodeInteger, type Wallet } from '../core/numeric';
 import { cancelCrop, plant } from './farming';
-import { harvest } from './harvest';
-import { count, moveItems, warehouseUsed } from './inventory';
+import { harvest, clearHarvest } from './harvest';
+import { moveItems, warehouseUsed } from './inventory';
 import { advanceTo } from './scheduler';
 import type { GameState, Receipt } from './state';
 
 type Intent =
+  | BuildingIntent
+  | MarketIntent
+  | { type: 'OpenSeedChest'; payload: Order }
+  | { type: 'AcknowledgeChest'; payload: { sequence: string } }
   | { type: 'StartJuicer'; payload: { recipe: 'apple_juice' } }
   | { type: 'ReserveJuicer'; payload: { recipe: 'apple_juice' } }
   | { type: 'WaterField'; payload: { cycleId: string } }
   | { type: 'CancelCrop'; payload: { cycleId: string; confirmed: boolean } }
   | { type: 'Plant'; payload: { cropId: string } }
   | { type: 'Harvest' | 'CollectPending'; payload: { cycleId: string } }
-  | { type: 'PurchasePlot'; payload: { price: string } }
-  | { type: 'StockShelf'; payload: { sku: string; qty: string } };
+  | { type: 'PurchasePlot'; payload: { price: string } };
 export type Command = Intent & { commandId: string; expectedRevision: string; targetId: string };
 export interface Failure {
   ok: false;
@@ -43,34 +45,55 @@ function reduce(s: GameState, c: Command) {
     return operate(s, c.targetId, c.commandId, c.type === 'ReserveJuicer');
   }
   if (c.type === 'PurchasePlot') {
-    const home = s.world.maps.farm_home!;
-    const { id } = parsePlotId(c.targetId);
-    const plots = home.ownedPlotIds;
-    if (!frontier(familyMap, plots).has(id)) throw Error('INVALID_PLOT');
-    const price = balance.land.homePriceByOrdinal[plots.length]!;
-    if (c.payload.price !== price) throw Error('STALE_STATE');
+    const { area, price } = quotePlot(s, c.targetId);
+    if (c.payload.price !== String(price)) throw Error('STALE_STATE');
     spend(s.wallet, BigInt(price));
-    plots.push(id);
-    home.layoutRevision = ++s.world.layoutRevision;
-    if (plots.length === 2) s.grants.golden = true;
+    area.ownedPlotIds.push(c.targetId);
+    area.layoutRevision = ++s.world.layoutRevision;
+    if (area.kind === 'family' && area.ownedPlotIds.length === 2) s.grants.golden = true;
+    discover(s);
     return 1n;
   }
-  if (c.type === 'StockShelf') {
-    if (c.targetId !== s.store.id || c.payload.sku !== starter.id) throw Error('INVALID_TARGET');
-    const qty = decodeInteger(c.payload.qty);
-    if (!qty || count(l, 'warehouse.free', starter.id) < qty) throw Error('NOT_ENOUGH_ITEMS');
-    let left = qty;
-    for (const stack of [...l.stacks]) {
-      if (!left) break;
-      if (stack.place !== 'warehouse.free' || stack.sku !== starter.id) continue;
-      const n = left < stack.qty ? left : stack.qty;
-      moveItems(l, stack, { place: 'store.shelf', owner: s.store.id }, n, 'StockShelf');
-      left -= n;
+  switch (c.type) {
+    case 'PlaceBuilding':
+    case 'MoveBuilding':
+    case 'PackBuilding':
+    case 'PlaceStoredBuilding':
+      discover(s);
+      return placement(s, c);
+    case 'UpgradeStore':
+    case 'UpgradeWarehouse':
+    case 'ClaimApple':
+    case 'SetPolicy':
+    case 'BuySupply':
+    case 'StockShelf':
+      discover(s);
+      return trade(s, c, spend);
+    case 'AcknowledgeChest': {
+      const chest = s.family?.chest;
+      if (
+        Object.keys(c.payload).length !== 1 ||
+        c.targetId !== s.store.id ||
+        !chest?.unread ||
+        c.payload.sequence !== String(chest.sequence)
+      )
+        throw Error('STALE_STATE');
+      delete chest.unread;
+      return 1n;
     }
-    return qty;
+    case 'OpenSeedChest': {
+      const chest = discover(s).chest;
+      if (chest.unread) throw Error('UNREAD_CHEST');
+      const expected = quoteChest(s, c.payload.count, c.payload.epoch);
+      if (c.targetId !== s.store.id || !orderKey(c.payload) || orderKey(c.payload) !== orderKey(expected))
+        throw Error('STALE_STATE');
+      spend(s.wallet, BigInt(expected.price));
+      return BigInt(expected.count);
+    }
   }
   const field = s.fields.find((f) => f.id === c.targetId);
-  if (!field) throw Error('INVALID_TARGET');
+  if (!field || !Object.values(s.world.maps.farm_home!.placements).includes(field.id))
+    throw Error('INVALID_TARGET');
   if (c.type === 'Plant') return plant(s, field, c.payload.cropId);
   if (field.crop.kind === 'empty' || field.crop.cycleId !== c.payload.cycleId) throw Error('STALE_STATE');
   if (c.type === 'WaterField') {
@@ -98,12 +121,27 @@ function reduce(s: GameState, c: Command) {
   }
   if (!moved) throw Error('CAPACITY_FULL');
   if (!l.stacks.some((x) => x.place === 'field.pendingOutput' && x.owner === c.payload.cycleId))
-    field.crop = { kind: 'empty' };
+    clearHarvest(s, field, field.crop.cropId ?? 'carrot');
   return moved;
 }
 
+// The archive survives receipt eviction. Compare the actual quoted fields in a
+// stable order, independent of serialization order or the current writer.
+export function orderKey(order: Order) {
+  const { saveId, epoch, sequence, catalog, pool, count, price } = order;
+  if (Object.keys(order).length !== 7 || typeof epoch !== 'string' || !/^(0|[1-9]\d*)$/.test(epoch))
+    return '';
+  return JSON.stringify([saveId, epoch, sequence, catalog, pool, count, price]);
+}
+
 // A successful draft is private to the host until its IDB transaction completes.
-export function prepare(s: GameState, c: Command, utc: number, writer: boolean): Draft | Failure {
+export function prepare(
+  s: GameState,
+  c: Command,
+  utc: number,
+  writer: boolean,
+  epoch = '0',
+): Draft | Failure {
   const id = c?.commandId;
   const fail = (code: string) => failure(s, id, code);
   if (!writer) return fail('READ_ONLY_TAB');
@@ -114,12 +152,40 @@ export function prepare(s: GameState, c: Command, utc: number, writer: boolean):
     typeof c.targetId !== 'string'
   )
     return fail('INVALID_COMMAND');
-  const cached = s.receipts.find((r) => r.commandId === id);
-  if (cached) return { ok: true, state: s, receipt: cached, replayed: true };
   try {
+    const archived = s.family?.chest.archive.find((b) => b.receipt.commandId === id);
+    if (archived) {
+      if (c.type !== 'OpenSeedChest' || c.targetId !== s.store.id || orderKey(c.payload) !== archived.key)
+        return fail('COMMAND_CONFLICT');
+      return { ok: true, state: s, receipt: archived.receipt, replayed: true };
+    }
+    const acknowledged = s.family?.chest.archive.find((b) => b.acknowledgement?.commandId === id);
+    if (acknowledged) {
+      if (
+        c.type !== 'AcknowledgeChest' ||
+        c.targetId !== s.store.id ||
+        c.payload.sequence !== String(acknowledged.sequence) ||
+        Object.keys(c.payload).length !== 1
+      )
+        return fail('COMMAND_CONFLICT');
+      return { ok: true, state: s, receipt: acknowledged.acknowledgement!, replayed: true };
+    }
+    const cached = s.receipts.find((r) => r.commandId === id);
+    if (cached)
+      return cached.events[0]?.type === c.type && cached.events[0]?.targetId === c.targetId
+        ? { ok: true, state: s, receipt: cached, replayed: true }
+        : fail('COMMAND_CONFLICT');
+    if (c.type === 'OpenSeedChest' && c.payload.epoch !== epoch) return fail('READ_ONLY_TAB');
     if (decodeInteger(c.expectedRevision) !== s.header.revision) return fail('STALE_STATE');
     const state = structuredClone(s);
     advanceTo(state, utc, 'online');
+    const before = state.fields.find((f) => f.id === c.targetId)?.crop;
+    const sku =
+      c.type === 'StockShelf'
+        ? c.payload.sku
+        : c.type === 'Harvest' && before?.kind === 'ripe'
+          ? before.cropId
+          : undefined;
     const qty = reduce(state, c);
     routeJuice(state);
     const receipt: Receipt = {
@@ -134,10 +200,27 @@ export function prepare(s: GameState, c: Command, utc: number, writer: boolean):
           occurredAtUtc: state.header.simulatedThroughUtc,
           type: c.type,
           targetId: c.targetId,
+          ...(sku ? { sku } : {}),
           qty,
         },
       ],
     };
+    if (c.type === 'OpenSeedChest') {
+      const chest = state.family!.chest,
+        order = c.payload;
+      const rows = rollBatch(state, order);
+      chest.archive.push({
+        key: orderKey(order),
+        sequence: chest.sequence,
+        price: BigInt(order.price),
+        pool: order.pool,
+        catalog: order.catalog,
+        receipt,
+        rows,
+      });
+      chest.unread = id;
+    }
+    if (c.type === 'AcknowledgeChest') state.family!.chest.archive.at(-1)!.acknowledgement = receipt;
     state.receipts = [...state.receipts.slice(-511), receipt];
     return { ok: true, state, receipt, replayed: false };
   } catch (e) {

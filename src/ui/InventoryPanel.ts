@@ -1,13 +1,16 @@
 import { control, number, units } from './components/controls';
-import { cropName, starter } from '../content/crops';
-import { stand } from '../content/stores';
+import { balance } from '../content/catalog';
 import type { Farm } from './Hud';
 
 function line() {
   return document.createElement('p');
 }
 
-export function inventoryPanel(read: () => Farm, write: () => boolean, stock: (qty: string) => void) {
+export function inventoryPanel(
+  read: () => Farm,
+  write: () => boolean,
+  stock: (qty: string, sku: string) => void,
+) {
   const book = line(),
     warehouse = line(),
     shelf = line(),
@@ -17,10 +20,18 @@ export function inventoryPanel(read: () => Farm, write: () => boolean, stock: (q
   const label = document.createElement('label');
   const input = document.createElement('input');
   input.type = 'number';
+  input.setAttribute('aria-label', 'Quantity to display');
   input.min = '1';
   input.step = '1';
   input.value = String(read().stock || 1n);
-  label.append('Carrots to display ', input);
+  const select = document.createElement('select');
+  select.setAttribute('aria-label', 'Product');
+  for (const item of read().goods) select.append(new Option(item.name, item.sku));
+  select.onchange = () => {
+    input.value = '1';
+    update();
+  };
+  label.append(select, 'Quantity to display ', input);
   reason.id = 'stock-reason';
   reason.setAttribute('role', 'status');
   input.setAttribute('aria-describedby', reason.id);
@@ -29,14 +40,14 @@ export function inventoryPanel(read: () => Farm, write: () => boolean, stock: (q
     '',
     () => {
       update();
-      if (!transfer.disabled) stock(input.value);
+      if (!transfer.disabled) stock(input.value, select.value);
     },
     true,
     true,
   );
   const all = control('Fill shelf', '', () => {
     update();
-    if (!all.disabled) stock(String(read().stock));
+    if (!all.disabled) stock(input.max, select.value);
   });
   input.oninput = update;
   input.onkeydown = (e) => {
@@ -50,19 +61,23 @@ export function inventoryPanel(read: () => Farm, write: () => boolean, stock: (q
     lastWrite = false;
   function update() {
     const p = read();
-    if (p === prior && input.value === lastValue && lastWrite === write()) return;
+    if (p === prior && select.value + input.value === lastValue && lastWrite === write()) return;
     prior = p;
-    lastValue = input.value;
+    lastValue = select.value + input.value;
+    const item = p.goods.find((t) => t.sku === select.value)!;
+    const stand = balance.storeTiers[p.tier - 1]!;
+    const fit = p.shelfCapacity - p.shelf;
+    const stockable = item.available < fit ? item.available : fit;
+    const seed = p.seeds.find((t) => t.id === item.sku);
     lastWrite = write();
-    book.textContent =
-      cropName(starter.id) +
-      ' · Seed level ' +
-      p.seedLevel +
-      ' · Free to plant · ' +
-      number(p.masteryXp) +
-      ' mastery XP';
+    book.textContent = seed
+      ? seed.name +
+        (seed.owned
+          ? ' · Seed level ' + seed.level + ' · Free to plant · ' + number(seed.mastery) + ' mastery XP'
+          : ' · See Seed chests for unlocks')
+      : 'Apple Juice · Processed goods';
     warehouse.textContent =
-      'Warehouse · ' + number(p.used) + ' / ' + number(p.capacity) + ' · Available ' + number(p.available);
+      'Warehouse · ' + number(p.used) + ' / ' + number(p.capacity) + ' · Available ' + number(item.available);
     split.textContent =
       'Locked ' +
       number(p.locked) +
@@ -80,31 +95,35 @@ export function inventoryPanel(read: () => Farm, write: () => boolean, stock: (q
       number(p.shelf) +
       ' / ' +
       number(p.shelfCapacity) +
-      ' · Base ' +
-      units(starter.salePrice, 'coin') +
+      ' · ' +
+      number(item.shelf) +
+      ' ' +
+      item.name +
+      ' · Current ' +
+      units(item.price, 'coin') +
       ' each';
     account.textContent = 'Wallet · ' + p.coins + ' coins';
-    input.max = String(p.stock);
+    input.max = String(stockable);
     const unavailable = !write()
       ? 'Saving is unavailable. Check the farm panel.'
       : p.shelf === p.shelfCapacity
         ? 'Shelf full. Wait for a customer.'
-        : !p.available
+        : !item.available
           ? p.reserved
-            ? 'Reserved for an order. Harvest more carrots.'
+            ? 'Reserved for an order. Choose another product.'
             : p.locked
-              ? 'Locked stock stays in storage. Harvest more carrots.'
-              : 'Harvest carrots to fill the shelf.'
+              ? 'Locked stock stays in storage. Choose another product.'
+              : 'No free ' + item.name + ' in storage.'
           : '';
     const message =
       unavailable ||
       (!/^[1-9]\d*$/.test(input.value) || !input.validity.valid
-        ? 'Enter a whole number from 1 to ' + p.stock + '.'
+        ? 'Enter a whole number from 1 to ' + stockable + '.'
         : '');
     if (reason.textContent !== message) reason.textContent = message;
     transfer.disabled = !!message;
     all.disabled = !!unavailable;
-    all.textContent = 'Fill shelf · ' + number(p.stock);
+    all.textContent = 'Fill shelf · ' + number(stockable);
   }
   update();
   return { update, content: [book, warehouse, split, shelf, label, reason, transfer, all, account] };

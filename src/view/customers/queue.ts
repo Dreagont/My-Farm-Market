@@ -3,6 +3,8 @@ import type { Sale } from '../../sim/state';
 
 export type Demand = {
   shelf: number;
+  goods?: readonly { sku: string; shelf: bigint }[];
+  serviceDuration?: number;
   serviceMs: number;
   sale: Readonly<Sale> | undefined;
   limit: 0 | 8 | 16;
@@ -26,7 +28,7 @@ export class CustomerQueue {
     }
     const age = t - this.paidAt;
     const buyer = d.limit && this.paid && age < 2.4 ? this.paid : undefined;
-    const phase = 1 - d.serviceMs / (stand.rateDen * 1000);
+    const phase = 1 - d.serviceMs / (d.serviceDuration ?? stand.rateDen * 1000);
     return {
       buyer,
       age,

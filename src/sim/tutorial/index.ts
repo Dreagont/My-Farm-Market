@@ -6,9 +6,14 @@ import { balance } from '../../content/catalog';
 export function tutorial(s: GameState) {
   const l = s.inventory,
     field = s.fields[0]!.crop;
-  const pending = field.kind === 'output_blocked';
+  const pending = s.fields.some((f) => f.crop.kind === 'output_blocked');
+  const firstPlaced = Object.values(s.world.maps.farm_home!.placements).includes(s.fields[0]!.id);
+  const single =
+    s.fields.length === 1 &&
+    firstPlaced &&
+    (field.kind === 'empty' || field.cropId === 'carrot' || !field.cropId);
   const room = l.shelfCapacity - count(l, 'store.shelf');
-  const free = count(l, 'warehouse.free', s.seedBook.starter);
+  const free = count(l, 'warehouse.free');
   const paid = s.stats.sold > 0n;
   const plots = s.world.maps.farm_home!.ownedPlotIds.length;
   const completed = {
@@ -18,9 +23,13 @@ export function tutorial(s: GameState) {
   };
   const repair =
     pending && warehouseUsed(l) < l.capacity
-      ? 'Collect pending carrots'
+      ? single
+        ? 'Collect pending carrots'
+        : 'Collect pending goods in Build & land'
       : pending && !free
-        ? 'Free storage space for pending carrots'
+        ? single
+          ? 'Free storage space for pending carrots'
+          : 'Expand storage to collect pending goods'
         : pending && !room
           ? 'Wait for shelf space, then restock'
           : pending
@@ -32,12 +41,20 @@ export function tutorial(s: GameState) {
       ? 'Wait for the first checkout'
       : free && room
         ? 'Stock the shelf'
-        : field.kind === 'ripe'
-          ? 'Harvest carrots'
-          : field.kind === 'growing'
-            ? 'Wait for ripe carrots'
-            : 'Plant carrots for free');
+        : !firstPlaced
+          ? 'Place a field from Build & land'
+          : !single
+            ? s.fields.some((f) => f.crop.kind === 'ripe')
+              ? 'Harvest in Build & land'
+              : s.fields.some((f) => f.crop.kind === 'empty')
+                ? 'Choose seeds in Build & land'
+                : 'Check gardens in Build & land'
+            : field.kind === 'ripe'
+              ? 'Harvest carrots'
+              : field.kind === 'growing'
+                ? 'Wait for ripe carrots'
+                : 'Plant carrots for free');
   const target = BigInt(balance.land.homePriceByOrdinal[1]!);
-  const goal = paid && plots === 1 ? 'Plot 2 · ' + target + ' coins' : action;
+  const goal = paid && plots === 1 && firstPlaced ? 'Plot 2 · ' + target + ' coins' : action;
   return { completed, goal, action, repair };
 }

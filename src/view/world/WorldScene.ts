@@ -78,12 +78,13 @@ export function buildScene(
     lamps.push([x, y - 20]);
   };
   const beds = plots(map, grid, initial.owned);
-  const soil: { sprite: Sprite; frame: number }[] = [];
+  const soil: { sprite: Sprite; frame: number; plot: string }[] = [];
+  const markers = new Map<string, Sprite>();
+  const pending = new Map<string, Sprite>();
   const machines: { sprite: Sprite; bay: string }[] = [];
   const planted = new Map<string, Sprite[]>();
   const dirt = map.id === 'ranch' ? 'terrain.pasture_grass' : 'terrain.soil_dry';
   const store = map.sites.find((s) => s.id === 'store');
-  const first = beds[0]?.site;
   const family = map.kind === 'family';
   // A mask for the continuous walk surface, independent of the collision grid.
   function paving(x: number, y: number) {
@@ -151,7 +152,7 @@ export function buildScene(
           const glade = map.glades.some((r) => contains(r, p));
           if (bed?.status === 'owned') {
             const tile = make(chunk, texture(dirt, map.id === 'farm_home' ? noise % 5 : 0), X, Y);
-            if (bed.site === first && map.id === 'farm_home') soil.push({ sprite: tile, frame: noise % 5 });
+            if (map.id === 'farm_home') soil.push({ sprite: tile, frame: noise % 5, plot: bed.site.id });
           } else if (road) {
             if (shop || !family)
               make(
@@ -291,6 +292,9 @@ export function buildScene(
         for (let i = 0; i < nearby * nearby; i++)
           crops.push(actor(texture('crop.carrot.growth'), x, y, y + 96, site.id));
         planted.set(site.id, crops);
+        const flag = actor(mark, x + 40, y + 33, y + 92, site.id);
+        markers.set(site.id, flag);
+        pending.set(site.id, actor(texture('ui.lock'), x + 36, y + 36, y + 96, site.id, 1));
       }
     } else {
       for (const xx of [x, x + 80])
@@ -330,8 +334,16 @@ export function buildScene(
         cy = y + 12;
       const variant = 2 * ((b.x + b.y * 7) % 3);
       const trunk = actor(texture('environment.tree_oak', variant), cx - 24, cy - 63, cy, id);
-      const crown = make(crowns, texture('environment.tree_oak', variant + 1), trunk.x, trunk.y);
-      crown.zIndex = cy;
+      // The north treeline sits behind the expanding service lot and its roof.
+      const behindShop =
+        family && store && b.y < store.box.y && b.x >= store.box.x - 1 && b.x <= store.box.x + store.box.w;
+      const crown = make(
+        behindShop ? bodies : crowns,
+        texture('environment.tree_oak', variant + 1),
+        trunk.x,
+        trunk.y,
+      );
+      crown.zIndex = behindShop ? trunk.zIndex + 1 : cy;
       crowns.sortableChildren = true;
       shadows.contact(cx, cy, 26);
       shadows.cast(trunk.texture, cx, cy);
@@ -373,11 +385,13 @@ export function buildScene(
     }
     if (family) {
       if (id === 'store') {
-        const front = actor(texture('building.store_t1.front'), x, y - 48, y + 16, id);
+        const tile = texture('building.store_t' + (initial.tier ?? 1) + '.front');
+        const edge = y + (initial.tier === 3 ? 16 : initial.tier === 2 ? 0 : 16);
+        const front = actor(tile, x, edge - tile.height, edge, id);
         occluder(front);
-        shadows.contact(x + 32, y + 16, w);
-        shadows.cast(front.texture, x + 32, y + 16);
-        lamps.push([x + 8, y - 5], [x + 55, y - 5]);
+        shadows.contact(x + w / 2, edge, w);
+        shadows.cast(front.texture, x + w / 2, edge);
+        lamps.push([x + 8, edge - 18], [x + w - 9, edge - 18]);
       } else {
         const key = 'building.family_' + id;
         const body = actor(texture(key), x, y, y + h, id);
@@ -436,12 +450,20 @@ export function buildScene(
   }
   const stall =
     store && initial.retail
-      ? stallView(bodies, bundle, materials, store.box.x * 16, store.box.y * 16, initial.retail)
+      ? stallView(
+          bodies,
+          bundle,
+          materials,
+          store.box.x * 16,
+          store.box.y * 16,
+          initial.retail,
+          initial.tier,
+          map.sites,
+        )
       : null;
   let lastAction = initial.action?.eventId,
     started = -Infinity;
   const burst = Array.from({ length: 6 }, () => make(bodies, materials.get('carrot'), 0, 0));
-  const pending = make(bodies, texture('ui.lock'), 0, 0);
   const avatar = actor(texture('character.avatar'), 0, 0, 0, 'avatar', 1);
   const feet = shadows.contact(0, 0),
     cast = shadows.cast(avatar.texture, 0, 0);
@@ -517,8 +539,17 @@ export function buildScene(
     for (const glow of glows)
       glow.visible =
         !cull || overlap(visible, { x: glow.x - radius, y: glow.y - radius, w: radius * 2, h: radius * 2 });
-    for (const tile of soil)
-      tile.sprite.texture = texture(projection.watered ? 'terrain.soil_wet' : 'terrain.soil_dry', tile.frame);
+    const fields = new Map(projection.fields?.map((f) => [f.plot, f]));
+    for (const tile of soil) {
+      const field = fields.get(tile.plot);
+      tile.sprite.texture =
+        projection.fields && !field
+          ? texture('terrain.grass_base', tile.frame % 4)
+          : texture(
+              (field?.watered ?? projection.watered) ? 'terrain.soil_wet' : 'terrain.soil_dry',
+              tile.frame,
+            );
+    }
     for (const { sprite, bay } of machines) {
       const state = projection.press?.bay === bay ? projection.press.state : 'idle';
       sprite.texture = animation('machine.juicer.body', state, motion ? Math.floor(t * 8) : 0);
@@ -533,16 +564,16 @@ export function buildScene(
     const action = projection.action?.type;
     const harvest = fx && action === 'Harvest' && age < 0.3;
     const sow = fx && action === 'Plant' && age < 0.4;
-    const origin = beds.find((b) => b.site.id in projection.crops);
-    pending.visible = !!origin && projection.crops[origin.site.id] === 'output_blocked';
-    if (pending.visible && origin) {
-      const a = anchor(origin.site);
-      pending.position.set(a.x - 12, a.y - 12);
-      pending.zIndex = (a.y + 55) * 10000;
-    }
+    const target = projection.fields?.find((f) => f.id === projection.action?.targetId);
+    const origin = beds.find((b) => (target ? b.site.id === target.plot : b.site.id in projection.crops));
     burst.forEach((s, i) => {
       s.visible = !!harvest && !!origin;
       if (!s.visible || !origin) return;
+      const sku = projection.action?.sku;
+      if (sku) {
+        s.texture = texture('product.' + sku + '.icon');
+        s.scale.set(0.5);
+      }
       const a = anchor(origin.site),
         u = age / 0.3;
       s.position.set(
@@ -552,12 +583,19 @@ export function buildScene(
       s.zIndex = (a.y + 60) * 10000 + i;
       s.alpha = 1 - u * u;
     });
-    const side = camera.scale < 1 ? (high ? 3 : medium ? 2 : 1) : nearby;
+    const density = camera.scale < 1 ? (high ? 3 : medium ? 2 : 1) : nearby;
     for (const { site } of beds) {
       const crop = projection.crops[site.id];
       const list = planted.get(site.id);
       if (!list) continue;
+      const field = fields.get(site.id);
+      const orchard = field?.building === 'orchard';
+      const side = orchard ? Math.min(3, density) : density;
       const a = anchor(site);
+      const flag = markers.get(site.id)!;
+      flag.visible = !!projection.fields && (!field || (!!orchard && crop === 'empty'));
+      if (flag.visible) flag.texture = orchard ? texture('product.apple.icon') : materials.get('stake');
+      pending.get(site.id)!.visible = crop === 'output_blocked';
       const show =
         crop &&
         crop !== 'empty' &&
@@ -570,13 +608,15 @@ export function buildScene(
           return;
         }
         live++;
+        const stage = crop === 'growing' ? (field?.stageIndex ?? projection.stageIndex ?? 2) : 4;
+        s.texture = texture('crop.' + (field?.cropId || 'carrot') + '.growth', stage);
+        const foot = Math.round(a.y - 45 + ((Math.floor(k / side) + 0.88) * 90) / side);
         s.position.set(
-          Math.round(a.x - 52 + (((k % side) + 0.5) * 88) / side),
-          Math.round(a.y - 58 + ((Math.floor(k / side) + 0.5) * 84) / side),
+          Math.round(a.x - 44 + (((k % side) + 0.5) * 88) / side) - s.texture.width / 2,
+          foot - s.texture.height,
         );
-        s.zIndex = (s.y + 23) * 10000 + order.indexOf(site.id);
-        if (sow) s.y -= Math.round((1 - age / 0.4) * 9);
-        s.texture = texture('crop.carrot.growth', crop === 'growing' ? (projection.stageIndex ?? 2) : 4);
+        s.zIndex = foot * 10000 + order.indexOf(site.id);
+        if (sow && site === origin?.site) s.y -= Math.round((1 - age / 0.4) * 9);
       });
     }
     const foot = player.foot,

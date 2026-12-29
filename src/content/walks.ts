@@ -8,11 +8,18 @@ export function walkGrid(d: District) {
   const position = (i: number) => ({ x: i % w, y: Math.floor(i / w) });
   const inside = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h;
   const open = (x: number, y: number) => inside(x, y) && !!cells[y * w + x];
-  for (let i = 0; i < cells.length; i++) {
-    const p = position(i);
-    if (river && contains(river, p) && !(bridge && contains(bridge, p))) continue;
-    if (!d.blocks.some((r) => overlap(r, { x: p.x + 0.25, y: p.y + 0.25, w: 0.5, h: 0.5 }))) cells[i] = 1;
+  cells.fill(1);
+  if (river) {
+    for (let y = river.y; y < river.y + river.h; y++)
+      for (let x = river.x; x < river.x + river.w; x++)
+        if (inside(x, y) && !(bridge && contains(bridge, { x, y }))) cells[y * w + x] = 0;
   }
+  // Rasterize only cells touched by a collider. Inset bed edges still use
+  // the moving avatar's exact foot box, including fractional boundaries.
+  for (const r of d.blocks)
+    for (let y = Math.max(0, Math.floor(r.y)); y < Math.min(h, r.y + r.h); y++)
+      for (let x = Math.max(0, Math.floor(r.x)); x < Math.min(w, r.x + r.w); x++)
+        if (overlap(r, { x: x + 0.25, y: y + 0.25, w: 0.5, h: 0.5 })) cells[y * w + x] = 0;
   const neighbors = (i: number) => {
     const { x, y } = position(i);
     const result: number[] = [];
@@ -27,10 +34,28 @@ export function walkGrid(d: District) {
 export function checkRoutes(d: District) {
   const grid = walkGrid(d);
   const start = grid.index(d.spawn);
-  const visited = new Set([start]);
-  for (const current of visited) for (const n of grid.neighbors(current)) visited.add(n);
   if (!grid.cells[start]) throw Error('Spawn');
+  function flood(wide: boolean) {
+    const reached = new Set<number>();
+    const visit = (i: number) => {
+      if (reached.has(i)) return;
+      if (wide) {
+        const { x, y } = grid.position(i);
+        if (!grid.open(x + 1, y) || !grid.open(x, y + 1) || !grid.open(x + 1, y + 1)) return;
+      }
+      reached.add(i);
+    };
+    visit(start);
+    for (const current of reached) for (const n of grid.neighbors(current)) visit(n);
+    return reached;
+  }
+  const visited = flood(false);
   for (const site of d.sites) if (!visited.has(grid.index(site.entry))) throw Error('No route to ' + site.id);
+  if (d.id !== 'market') {
+    const wide = flood(true);
+    for (const site of d.sites)
+      if (site.type === 'plot' && !wide.has(grid.index(site.entry))) throw Error('Narrow route to ' + site.id);
+  }
   if (d.bridge) {
     const b = d.bridge;
     for (let y = b.y; y < b.y + b.h; y++)

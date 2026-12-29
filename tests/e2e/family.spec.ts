@@ -1,0 +1,362 @@
+import { expect, test, type Page } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+
+const button = (p: Page, name: string | RegExp) =>
+  p.getByRole('button', { name, exact: typeof name === 'string' });
+const root = 'docs/evidence/p04/' + (process.env.FAMILY_EVIDENCE || 'review') + '/';
+async function shot(p: Page, name: string) {
+  if (!process.env.FAMILY_EVIDENCE) return;
+  const path = root + name;
+  const world = p.locator('canvas[data-world]');
+  if (name === 'overview')
+    await expect.poll(() => world.evaluate((el) => JSON.parse(el.getAttribute('data-world')!).fit)).toBe(true);
+  if (!['raising', 'stagger'].includes(name)) {
+    await p.locator('dialog[open] img').evaluateAll((icons) =>
+      Promise.all(icons.map((icon) => (icon as HTMLImageElement).decode())),
+    );
+    await p.evaluate(() => new Promise<void>((done) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => done())),
+    ));
+  }
+  const meta = await world.evaluate((el) => {
+    const state = JSON.parse(el.getAttribute('data-world')!);
+    return {
+      build: document.querySelector('[data-testid=build-id]')?.textContent,
+      size: [innerWidth, innerHeight, devicePixelRatio],
+      preset: el.getAttribute('data-preset'),
+      camera: [state.x, state.y, state.z],
+      fit: state.fit,
+      ms: performance.now(),
+      visibleRows: [...document.querySelectorAll('.rewards li')].filter((li) => Number(getComputedStyle(li).opacity) > 0).length,
+      map: state.id,
+      selection: state.selection,
+    };
+  });
+  console.log(name, JSON.stringify(meta));
+  writeFileSync(path + '.json', JSON.stringify(meta, null, 2) + '\n');
+  await p.screenshot({ path: path + '.png' });
+}
+async function disk(p: Page) {
+  return p.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve) => {
+      const r = indexedDB.open('my-farm-market');
+      r.onsuccess = () => resolve(r.result);
+    });
+    const r = db.transaction('profiles').objectStore('profiles').get('main');
+    const text = await new Promise<string>((resolve) => {
+      r.onsuccess = () => resolve(r.result);
+    });
+    db.close();
+    return JSON.parse(text).save;
+  });
+}
+async function profileFullDistrict(p: Page) {
+  const canvas = p.locator('canvas[data-world]');
+  await button(p, 'Detail').click();
+  const before = await disk(p);
+  expect(Object.keys(before.world.maps.farm_home.placements)).toHaveLength(12);
+  const trace = await p.evaluateHandle(() => {
+    const t = {
+      last: 0,
+      raw: [] as number[],
+      long: [] as number[],
+      id: 0,
+      observer: null as PerformanceObserver | null,
+    };
+    if (PerformanceObserver.supportedEntryTypes.includes('longtask')) {
+      t.observer = new PerformanceObserver((list) =>
+        t.long.push(...list.getEntries().map((e) => e.duration)),
+      );
+      t.observer.observe({ type: 'longtask' });
+    }
+    const frame = (stamp: number) => {
+      if (t.last) t.raw.push(Math.round((stamp - t.last) * 1000) / 1000);
+      t.last = stamp;
+      t.id = requestAnimationFrame(frame);
+    };
+    t.id = requestAnimationFrame(frame);
+    return t;
+  });
+  const start = JSON.parse((await canvas.getAttribute('data-world'))!);
+  for (let i = 0; i < 4; i++) {
+    const a = i % 2 ? 200 : 940,
+      b = i % 2 ? 155 : 580;
+    await p.mouse.move(a, b);
+    await p.mouse.down({ button: 'middle' });
+    await p.mouse.move(1140 - a, 735 - b, { steps: 20 });
+    await p.mouse.up({ button: 'middle' });
+  }
+  for (let i = 0; i < 3; i++) {
+    await button(p, 'Build & land').click();
+    await button(p, /^Garden 1 · Field/).click();
+    await button(p, 'Move building').click();
+    await button(p, /^Garden 2 · Field/).click();
+    await expect(button(p, 'Confirm move')).toBeDisabled();
+    await expect(p.getByRole('dialog')).toContainText('Already occupied');
+    await button(p, 'Cancel').click();
+  }
+  const data = await trace.evaluate((t) => {
+    cancelAnimationFrame(t.id);
+    t.observer?.disconnect();
+    const ordered = t.raw.slice().sort((a, b) => a - b);
+    const pct = (f: number) => ordered[Math.ceil(ordered.length * f) - 1];
+    return {
+      browser: navigator.userAgent,
+      cores: navigator.hardwareConcurrency,
+      viewport: [innerWidth, innerHeight, devicePixelRatio],
+      build: document.querySelector('[data-testid=build-id]')?.textContent,
+      p50: pct(0.5),
+      p95: pct(0.95),
+      p99: pct(0.99),
+      max: ordered.at(-1),
+      elapsedMs: t.raw.reduce((n, v) => n + v, 0),
+      frameIntervalsMs: t.raw,
+      longTasksMs: t.long,
+    };
+  });
+  await trace.dispose();
+  const end = JSON.parse((await canvas.getAttribute('data-world'))!);
+  const after = await disk(p);
+  expect(after.wallet).toEqual(before.wallet);
+  expect(after.world.maps.farm_home.placements).toEqual(before.world.maps.farm_home.placements);
+  expect(after.receipts).toEqual(before.receipts);
+  writeFileSync(root + 'drag.json', JSON.stringify({ ...data, start, end }, null, 2) + '\n');
+  await button(p, 'Fit Map').click();
+}
+test('Family Farm · guaranteed first duplicate, seven paid units and the same crop after moving', async ({
+  page: p,
+}) => {
+  test.setTimeout(120000);
+  const errors: string[] = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  // Control only the initial seed. Growth, draws and settlement all use production code.
+  await p.addInitScript(() => {
+    const original = crypto.getRandomValues.bind(crypto);
+    Object.defineProperty(crypto, 'getRandomValues', {
+      value: (array: Uint32Array<ArrayBuffer>) => {
+        if (array instanceof Uint32Array && array.length === 4) {
+          array.set([8, 2, 3, 4]);
+          return array;
+        }
+        return original(array);
+      },
+    });
+  });
+  await p.clock.install();
+  await p.setViewportSize({ width: 1024, height: 768 });
+  await p.goto('./');
+  const click = async (name: string | RegExp) => button(p, name).click();
+  await click('New Farm');
+  await click('Confirm');
+  await p.locator('canvas[data-world]').waitFor();
+  await click('Plant carrots · Free');
+  const harvest = async () => {
+    await expect(button(p, 'Cancel crop')).toBeVisible();
+    for (let i = 0; i < 4; i++) await p.clock.fastForward(4000);
+    await click('Harvest');
+    await expect(button(p, 'Plant carrots · Free')).toBeVisible();
+  };
+  const stock = async (n: number) => {
+    await click('Inventory');
+    await p.getByRole('spinbutton').fill(String(n));
+    await click('Move to shelf');
+    await expect(p.getByRole('dialog')).toHaveCount(0);
+    await expect(p.locator('.farm-panel')).toContainText('Moved ' + n + ' carrot');
+  };
+  const sales = async (n: number) => {
+    for (let i = 0; i < n; i++) await p.clock.fastForward(5000);
+  };
+  await harvest();
+  await stock(3);
+  await sales(3);
+  await expect(p.locator('.farm-panel .amount')).toContainText('120 coins');
+  const land = button(p, 'Buy plot · 150 coins');
+  await expect(land).toBeDisabled();
+  await click('Seed chests');
+  await expect(p.locator('.odds')).toContainText('100 / 100 · 100%');
+  await expect(p.getByRole('dialog')).toContainText('no immediate speed gain');
+  await expect(p.getByRole('dialog')).toContainText('for plot 2');
+  await shot(p, 'first-choice');
+  await expect(button(p, 'Open 10 · 1,080 coins')).toBeDisabled();
+  await click('Open 1 · 120 coins');
+  await shot(p, 'fresh-quote');
+  await click('Confirm 1 · 120 coins');
+  await expect(p.locator('.rewards')).toContainText('1 / 2 fragments');
+  const first = await disk(p);
+  expect(first.wallet.coins).toBe('0');
+  expect(first.seedBook.carrotDuplicates).toBe('1');
+  expect(first.family.chest.unread).toBeTruthy();
+  await expect(p.locator('.animated')).toHaveCount(0);
+  await shot(p, 'duplicate');
+  await click('Close');
+  await expect.poll(async () => (await disk(p)).family.chest.unread).toBeUndefined();
+  await expect(button(p, 'Seed chests')).toBeFocused();
+  await click('Plant carrots · Free');
+  await expect(p.locator('.farm-panel')).toContainText('Seed level 1');
+  await harvest();
+  await stock(1);
+  await sales(1);
+  await expect(p.locator('.paid')).toContainText('Receipt #4');
+  await expect(land).toBeDisabled();
+  await stock(3);
+  await sales(3);
+  await expect(p.locator('.paid')).toContainText('Receipt #7');
+  await expect(land).toBeEnabled();
+  await land.click();
+  await expect(p.locator('.amount')).toContainText('2 plots');
+  await click('Plant carrots · Free');
+  await expect(button(p, 'Cancel crop')).toBeVisible();
+  const before = (await disk(p)).fields[0];
+  const move = async () => {
+    await click('Build & land');
+    await click(/^Garden 1 · Field/);
+    await expect(button(p, 'Pack building')).toBeDisabled();
+    await click('Move building');
+    await click(/^Garden \d+ · Open for building/);
+  };
+  await move();
+  await shot(p, 'placement');
+  await click('Cancel');
+  expect((await disk(p)).world.maps.farm_home.placements['plot:farm_home:0:0']).toBe(before.id);
+  await move();
+  await click('Confirm move');
+  await expect(p.getByRole('dialog')).toHaveCount(0);
+  const after = await disk(p);
+  expect(after.fields[0].crop.cycleId).toBe(before.crop.cycleId);
+  expect(after.world.maps.farm_home.placements['plot:farm_home:0:0']).toBeUndefined();
+  expect(after.wallet.coins).toBe('10');
+  await click('Build & land');
+  await click(/^Garden 1 · Open/);
+  await click('Build orchard · Free');
+  await click('Confirm build');
+  await expect(p.getByRole('dialog')).toHaveCount(0);
+  expect((await disk(p)).fields[1].building).toBe('orchard');
+  await click('Inventory');
+  await click('Store · Tier 1');
+  await shot(p, 'store');
+  await expect(button(p, 'Upgrade to Tier 2')).toBeDisabled();
+  expect(errors).toEqual([]);
+});
+
+test('CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduced motion', async ({
+  page: p,
+}) => {
+  test.setTimeout(120000);
+  const errors: string[] = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  const click = async (name: string | RegExp) => button(p, name).click();
+  await p.setViewportSize({ width: 1920, height: 1080 });
+  await p.goto('./');
+  const buffer = execFileSync(process.execPath, [
+    '--import',
+    'tsx',
+    '--input-type=module',
+    '-e',
+    "import {fullFarm} from './tests/fixtures/p04.ts';import {exportSave} from './src/platform/saveTransfer.ts';process.stdout.write(exportSave(fullFarm(),Date.now()))",
+  ]);
+  await p
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'family.json', mimeType: 'application/json', buffer });
+  await click('Confirm import');
+  await p.locator('canvas[data-world]').waitFor();
+  await click('Watch stall');
+  await shot(p, 'tier3');
+  await click('Fit Map');
+  await shot(p, 'overview');
+  await p.setViewportSize({ width: 1366, height: 768 });
+  if (process.env.FAMILY_EVIDENCE) await profileFullDistrict(p);
+  await click('Build & land');
+  await click(/^Garden 1 · Field/);
+  await click('Move building');
+  await click(/^Garden 2 · Field/);
+  await expect(button(p, 'Confirm move')).toBeDisabled();
+  await expect(p.getByRole('dialog')).toContainText('Already occupied');
+  await shot(p, 'blocked');
+  await click('Cancel');
+  await click('Inventory');
+  await click('Store · Tier 3');
+  await shot(p, 'market');
+  await expect(p.getByRole('dialog')).toContainText('Grand Opening');
+  const lastPin = button(p, 'Pin Apple Juice');
+  await lastPin.focus();
+  await expect(lastPin).toBeInViewport();
+  await shot(p, 'last-product');
+  await p.keyboard.press('Escape');
+  const key = async (name: string) => {
+    await button(p, name).focus();
+    await p.keyboard.press('Enter');
+  };
+  const open = async () => {
+    await key('Seed chests');
+    await key('Open 10 · 1,080 coins');
+    await key('Confirm 10 · 1,080 coins');
+    await expect(p.locator('.rewards li')).toHaveCount(10);
+  };
+  await p.evaluate(() => {
+    for (const event of ['animationstart', 'animationend'])
+      document.addEventListener(event, (e) => {
+        const a = e as AnimationEvent;
+        const node = a.target as HTMLElement;
+        if (node.closest('.chest-reveal')) {
+          const log = JSON.parse(document.body.dataset.timings ?? '[]');
+          log.push([a.animationName, event, Math.round(performance.now()), a.elapsedTime]);
+          document.body.dataset.timings = JSON.stringify(log);
+        }
+      });
+  });
+  await key('Settings');
+  await key('Sound · Off');
+  const initial = await disk(p);
+  await open();
+  const paid = await disk(p);
+  const rows = paid.family.chest.archive[0].rows;
+  expect(rows[9].rarity).toBe('Rare');
+  expect(paid.wallet.coins).toBe(String(BigInt(initial.wallet.coins) - 1080n));
+  await expect(p.locator('.rewards li').last()).toContainText('10. Apple · Rare');
+  if (process.env.FAMILY_EVIDENCE) {
+    await shot(p, 'raising');
+    await p.waitForFunction(
+      () =>
+        document.querySelector('.rewards li:nth-child(4)') &&
+        Number(getComputedStyle(document.querySelector('.rewards li:nth-child(4)')!).opacity) > 0,
+    );
+    await shot(p, 'stagger');
+  }
+  await expect(p.locator('.animated')).toHaveCount(0);
+  await shot(p, 'rare');
+  if (process.env.FAMILY_EVIDENCE) {
+    await p.setViewportSize({ width: 1024, height: 768 });
+    await shot(p, 'rare-compact');
+    await p.setViewportSize({ width: 1366, height: 768 });
+  }
+  const timing = await p.locator('body').getAttribute('data-timings');
+  expect(timing).toContain('crest');
+  if (process.env.FAMILY_EVIDENCE) writeFileSync(root + 'timing.json', timing!);
+  await p.reload();
+  await expect(button(p, 'New Farm')).toBeEnabled({ timeout: 30000 });
+  await click('Continue');
+  await expect(p.locator('.rewards li')).toHaveCount(10);
+  expect((await disk(p)).family.chest).toEqual(paid.family.chest);
+  await expect(button(p, 'Skip')).toHaveCount(0);
+  await p.keyboard.press('Escape');
+  await expect.poll(async () => (await disk(p)).family.chest.unread).toBeUndefined();
+  await key('Settings');
+  await key('Sound · On');
+  await open();
+  await p.keyboard.press('Escape');
+  await expect(p.locator('.rewards li')).toHaveCount(10);
+  const skipped = await disk(p);
+  await p.keyboard.press('Escape');
+  await expect.poll(async () => (await disk(p)).family.chest.unread).toBeUndefined();
+  const acknowledged = (await disk(p)).family.chest.archive;
+  expect(acknowledged[1].rows).toEqual(skipped.family.chest.archive[1].rows);
+  expect(acknowledged[1].key).toBe(skipped.family.chest.archive[1].key);
+  expect(acknowledged[1].acknowledgement).toBeTruthy();
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  await open();
+  await expect(button(p, 'Skip')).toHaveCount(0);
+  expect((await disk(p)).family.chest.archive).toHaveLength(3);
+  await shot(p, 'reduced');
+  expect(errors).toEqual([]);
+});

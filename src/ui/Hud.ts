@@ -1,3 +1,5 @@
+import { familyPanels } from './FamilyPanels';
+import { cropName } from '../content/crops';
 import { toolIcon } from './toolIcon';
 import { hintKey } from './profileScope';
 import { inventoryPanel } from './InventoryPanel';
@@ -8,7 +10,16 @@ import type { District, Site } from '../content/world';
 import { frontier } from '../content/world';
 
 export type Farm = ReturnType<typeof farm>;
-export type HudAction = 'fit' | 'detail' | 'follow' | 'interact' | 'quality' | 'watch' | 'focus' | 'map';
+export type HudAction =
+  | 'fit'
+  | 'detail'
+  | 'follow'
+  | 'interact'
+  | 'quality'
+  | 'watch'
+  | 'focus'
+  | 'map'
+  | 'command';
 const line = (text: string) => {
   const p = document.createElement('p');
   p.textContent = text;
@@ -25,6 +36,7 @@ export function hud(
   write: () => boolean,
   stock: (qty: string) => void,
   options: { limit: 0 | 8 | 16; effects: boolean; muted: boolean },
+  chime: () => void,
 ) {
   const header = document.createElement('header'),
     bar = document.createElement('nav');
@@ -58,17 +70,25 @@ export function hud(
   let current: Site | undefined;
   function description(s: Site) {
     const p = profile();
-    if (s.id === p.fieldPlot)
+    const field = p.fields.find((t) => t.plot === s.id);
+    if (field) {
+      const crop = field.cropId ? cropName(field.cropId) : '';
       return (
         s.name +
         ' · ' +
         {
-          empty: 'Plant carrots · Free',
-          growing: p.watered ? 'Carrots growing · Watered' : 'Water carrots · +10%',
-          ripe: 'Harvest carrots',
+          empty:
+            field.building === 'orchard'
+              ? 'Plant an apple tree'
+              : p.plots > 1
+                ? 'Choose seeds'
+                : 'Plant carrots · Free',
+          growing: crop + (field.watered ? ' growing · Watered' : ' · Water +10%'),
+          ripe: 'Harvest ' + crop,
           output_blocked: 'Collect pending goods',
-        }[p.kind]
+        }[field.kind]
       );
+    }
     if (s.type === 'plot') {
       if (p.owned.includes(s.id)) return s.name + ' · Owned land';
       const source = frontier(map, p.owned).get(s.id);
@@ -83,11 +103,14 @@ export function hud(
             ' first')
       );
     }
+    if (s.id === 'seed') return 'Seed kiosk · Chests & discovery';
+    if (s.id === 'equipment' || s.id === 'animal') return s.name + ' · Supply shop';
     if (s.id === 'store')
       return (
         s.name + ' · ' + (p.stock ? 'Stock ' + units(p.stock, 'carrot') : 'On shelf: ' + number(p.shelf))
       );
-    if (s.id === 'warehouse') return 'Warehouse · ' + units(p.available, 'carrot') + ' available';
+    if (s.id === 'warehouse')
+      return 'Warehouse · ' + number(p.used) + ' / ' + number(p.capacity) + ' spaces used';
     if (s.id === 'gate') return 'South gate · Terraces open at Grand Opening';
     return s.name + ' · Reserved service lot';
   }
@@ -99,28 +122,33 @@ export function hud(
     prompt.classList.toggle('context', !!s || !!message);
     interact.disabled = !s;
   }
-  const build = control('Build & land', '', () => {
-    const sites = map.sites.filter((s) => s.type !== 'tree' && s.type !== 'fixture');
-    dialog.open('Land & services', [
-      line(
-        'Gold coins mark plots linked to your land. Choose a place to inspect it. The southern terraces and river gardens open at Grand Opening.',
-      ),
-      ...sites.map((s) =>
-        control(description(s), '', () => {
-          dialog.modal.close();
-          act('focus', s.id);
-        }),
-      ),
-    ]);
-  });
+  const panels = familyPanels(
+    dialog,
+    map,
+    profile,
+    write,
+    (value) => act('command', value),
+    (id) => act('focus', id),
+    () => inventory.click(),
+    options,
+    preset === 'Low',
+    chime,
+  );
+  const build = control('Build & land', '', panels.build);
   let refreshInventory: (() => void) | undefined;
   const inventory = control('Inventory', '', () => {
-    const panel = inventoryPanel(profile, write, (qty) => {
+    const panel = inventoryPanel(profile, write, (qty, sku) => {
       dialog.modal.close();
-      stock(qty);
+      if (sku === 'carrot') stock(qty);
+      else panels.submit({ type: 'StockShelf', targetId: profile().storeId, payload: { sku, qty } });
     });
     refreshInventory = panel.update;
-    dialog.open('Inventory', panel.content);
+    dialog.modal.classList.remove('family-manager');
+    dialog.open('Inventory', [
+      control('Store · Tier ' + profile().tier, '', panels.shop),
+      control('Manage warehouse', '', panels.storage),
+      ...panel.content,
+    ]);
   });
   dialog.modal.addEventListener('close', () => {
     refreshInventory = undefined;
@@ -188,16 +216,29 @@ export function hud(
     control('Watch stall', '', () => act('watch', 'store')),
     inventory,
     build,
+    control('Seed chests', '', panels.seeds),
     settings,
     fold,
   );
-  const symbols = ['map', 'lens', 'target', 'hand', 'stall', 'bag', 'hammer', 'gear', 'panel'] as const;
+  const symbols = [
+    'map',
+    'lens',
+    'target',
+    'hand',
+    'stall',
+    'bag',
+    'hammer',
+    'chest',
+    'gear',
+    'panel',
+  ] as const;
   Array.from(bar.children).forEach((b, k) => b.prepend(toolIcon(symbols[k]!)));
   shell.append(header, bar, prompt);
   let previousMinute = -1;
   function update(z: number) {
     const p = profile();
-    if (dialog.modal.open) refreshInventory?.();
+    panels.update();
+    if (dialog.modal.open && !dialog.modal.classList.contains('family-manager')) refreshInventory?.();
     const minute = Math.floor(p.utc / 60000);
     if (minute !== previousMinute) {
       previousMinute = minute;
@@ -219,6 +260,8 @@ export function hud(
     refresh() {
       select(current);
     },
+    manage: panels.manage,
+    seeds: panels.seeds,
     inventory: () => inventory.click(),
     get modal() {
       return dialog.modal;

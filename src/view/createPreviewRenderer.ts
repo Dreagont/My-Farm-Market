@@ -115,6 +115,7 @@ export async function createPreviewRenderer(
         scene.player.walking,
         cosmetic,
         projection.stageIndex,
+        ...(projection.fields ?? []).map((f) => f.plot + f.stageIndex),
         projection.watered,
         projection.carrying,
         projection.press?.state,

@@ -18,9 +18,11 @@ export class FeedbackAudio {
     if (!ctx || ctx.state !== 'running' || this.voices.size >= 2 || document.hidden) return;
     const t = ctx.currentTime;
     if (t - this.last < 0.08) return;
-    const coin = kind === 'RetailSaleRecorded';
+    const coin = kind === 'RetailSaleRecorded' || kind === 'chime';
     const pitch = coin
-      ? 1570
+      ? kind === 'chime'
+        ? 2130
+        : 1570
       : kind === 'Harvest'
         ? 354
         : kind === 'StockShelf'
@@ -28,7 +30,7 @@ export class FeedbackAudio {
           : kind === 'Juice'
             ? 710
             : 240;
-    const duration = coin ? 0.18 : 0.12;
+    const duration = kind === 'chime' ? 0.36 : coin ? 0.18 : 0.12;
     const voice = ctx.createOscillator(),
       env = ctx.createGain();
     this.last = t;

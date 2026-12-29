@@ -5,13 +5,22 @@ import { route, type Grid } from '../navigation/route';
 import type { Crop } from '../renderer/WorldPipeline';
 
 export interface Projection {
+  tier?: number;
+  fields?: readonly {
+    plot: string;
+    id: string;
+    building: string;
+    cropId: string;
+    watered: boolean;
+    stageIndex: number;
+  }[];
   retail?: Demand;
   stageIndex?: number;
   press?: ReturnType<typeof pressView>;
   watered?: boolean;
   carrying?: boolean;
   occupiedBays?: readonly string[];
-  action?: { eventId: string; type: string } | undefined;
+  action?: { eventId: string; type: string; targetId?: string; sku?: string | undefined } | undefined;
   owned: readonly string[];
   crops: Readonly<Record<string, Crop>>;
 }

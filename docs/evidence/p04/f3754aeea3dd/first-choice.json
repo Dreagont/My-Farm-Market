@@ -1,0 +1,19 @@
+{
+  "build": "0.1.0-f3754aeea3dd",
+  "size": [
+    1024,
+    768,
+    1
+  ],
+  "preset": "Medium",
+  "camera": [
+    -89,
+    -34,
+    2
+  ],
+  "fit": false,
+  "ms": 32887,
+  "visibleRows": 0,
+  "map": "farm_home",
+  "selection": ""
+}

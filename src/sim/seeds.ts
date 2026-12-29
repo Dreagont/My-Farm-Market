@@ -13,7 +13,7 @@ export function carrotWork(duplicates: bigint) {
   return workAtLevel(seedLevel(duplicates));
 }
 
-export function workAtLevel(level: number) {
-  const bps = 10000 - (level - 1) * rules.workReductionBpsPerLevel;
-  return (workForDuration(starter.cycleSeconds * 1000) * BigInt(bps)) / 10000n;
+export function workAtLevel(level: number, seconds = starter.cycleSeconds) {
+  const bps = 10_000 - (level - 1) * rules.workReductionBpsPerLevel;
+  return (workForDuration(seconds * 1000) * BigInt(bps)) / 10_000n;
 }

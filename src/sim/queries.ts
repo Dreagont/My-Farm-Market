@@ -1,6 +1,10 @@
 import { pressView } from './factory';
 import { tutorial } from './tutorial';
-import { serviceUnit } from './retail';
+import { serviceRate } from './retail';
+import { cropName } from '../content/crops';
+import { poolFor, quoteChest, fragments } from './chests';
+import { products, nextTier, offers, retailPrice, warehouseCost } from './market';
+import { validateHome } from './building/land';
 import { growthStage } from './farming';
 import { count, warehouseUsed } from './inventory';
 import { seedLevel } from './seeds';
@@ -22,7 +26,46 @@ export function summary(s: GameState) {
     rank: rank(w.lifetimeRetailRevenue + w.lifetimeExportRevenue),
   });
 }
-export function farm(s: GameState) {
+const gateMessage: Record<string, string> = {
+  potato: 'Own two plots',
+  tomato: 'Upgrade to Tier 2',
+  apple: 'Upgrade to Tier 2',
+  corn: 'Upgrade to Tier 3',
+  strawberry: 'Sell five apples',
+  wheat: 'Complete the Restaurant tutorial',
+  watermelon: 'Reach Tier 4 and complete an export',
+  pumpkin: 'Reach Tier 4 and Carrot mastery 10',
+  pineapple: 'Reach Tier 5 and Route 2',
+  grape: 'Reach Tier 5 and Yield research 3',
+  mango: 'Reach Tier 6 and Route 3',
+  dragon_fruit: 'Reach Tier 6 and Rank 5',
+  star_fruit: 'Reach Tier 6 and deliver five Route 3 orders',
+  moon_melon: 'Reach Tier 6, mastery 50 and Route 3',
+  sunflower_king: 'Reach Tier 7 and Route 4',
+  galaxy_fruit: 'Reach Tier 9 and Route 8',
+};
+function fieldViews(s: GameState) {
+  const positions = new Map(
+    Object.entries(s.world.maps.farm_home!.placements).map(([plot, id]) => [id, plot]),
+  );
+  return s.fields.map((f) => {
+    const crop = f.crop;
+    return {
+      id: f.id,
+      plot: positions.get(f.id) ?? '',
+      building: f.building ?? 'field',
+      level: f.level,
+      cropId: crop.kind === 'empty' ? '' : (crop.cropId ?? 'carrot'),
+      kind: crop.kind,
+      cycleId: crop.kind === 'empty' ? '' : crop.cycleId,
+      watered: 'watered' in crop && !!crop.watered,
+      stageIndex: growthStage(crop),
+      cycleLevel: 'snapshot' in crop ? crop.snapshot?.seedLevel : undefined,
+      seconds: crop.kind === 'growing' ? ceilDiv(crop.requiredQ - crop.progressQ, 10000000n) : 0n,
+    };
+  });
+}
+export function farm(s: GameState, epoch = '0') {
   const f = s.fields[0]!,
     crop = f.crop,
     l = s.inventory;
@@ -32,20 +75,83 @@ export function farm(s: GameState) {
   const price = BigInt(balance.seedChests.productionCost);
   const plots = s.world.maps.farm_home!.ownedPlotIds.length;
   const home = s.world.maps.farm_home!;
-  const land = BigInt(balance.land.homePriceByOrdinal[plots] ?? 0);
+  const land = plots >= 12 ? 0n : BigInt(balance.land.homePriceByOrdinal[plots] ?? 0);
+  const family = s.family,
+    fields = fieldViews(s),
+    pool = poolFor(s);
+  const service = serviceRate(s.store.tier, 10000);
+  const level = family?.warehouse ?? 0;
+  let placementError = '';
+  try {
+    validateHome(s);
+  } catch {
+    placementError = 'A path or entrance is blocked. Choose another plot.';
+  }
   return Object.freeze({
     ...summary(s),
+    fields,
+    placementError,
+    cash: s.wallet.coins,
+    seeds: balance.crops.map(({ id, rarity }) => {
+      const copies = fragments(s, id),
+        entry = pool.find((p) => p.id === id);
+      const start = family?.eligible[id] ?? s.stats.sold;
+      return {
+        id,
+        name: cropName(id),
+        rarity,
+        reason: entry
+          ? ''
+          : gateMessage[id] +
+            (['potato', 'corn', 'apple', 'tomato'].includes(id) ? '.' : '. Available in a later update.'),
+        owned: copies !== undefined,
+        eligible: !!entry,
+        fragments: copies ?? 0n,
+        level: copies === undefined ? 0 : seedLevel(copies),
+        weight: entry?.weight ?? 0,
+        progress: copies === undefined ? s.stats.sold - start : 0n,
+        mastery: family?.mastery[id] ?? (id === 'carrot' ? s.stats.masteryXp : 0n),
+      };
+    }),
+    single: quoteChest(s, 1, epoch),
+    ten: quoteChest(s, 10, epoch),
+    unread: family?.chest.unread ? structuredClone(family.chest.archive.at(-1)) : undefined,
+    history: structuredClone(family?.chest.archive.slice(-5) ?? []),
+    appleGift: !!family?.appleGift || !!s.press?.supplied,
+    appleReady:
+      plots >= 2 &&
+      s.store.tier >= 2 &&
+      !family?.appleGift &&
+      !s.press?.supplied &&
+      warehouseUsed(l) + 3n <= l.capacity,
+    offers: offers(s),
+    policy: family?.policy ?? 'rotation',
+    pins: [...(family?.pins ?? [])],
+    goods: products.map((sku) => {
+      const demand = family?.demand[sku] ?? 10000;
+      return {
+        sku,
+        name: cropName(sku),
+        available: count(l, 'warehouse.free', sku),
+        shelf: count(l, 'store.shelf', sku),
+        demand,
+        price: retailPrice(sku, 1, demand),
+      };
+    }),
+    storeUpgrade: nextTier(s),
+    warehouseLevel: level,
+    warehousePrice: warehouseCost(level),
     tutorial: tutorial(s),
     sale: s.store.sales?.length ? Object.freeze({ ...s.store.sales.at(-1)! }) : undefined,
     revenue: s.wallet.lifetimeRetailRevenue,
-    serviceMs: Number((serviceUnit - s.store.serviceQ + 9999n) / 10000n),
+    serviceMs: Number(ceilDiv(service.unit - s.store.serviceQ, service.speed)),
     lastAction: s.receipts.length ? Object.freeze({ ...s.receipts.at(-1)!.events[0]! }) : undefined,
     saveId: s.header.saveId,
     stage: s.world.businessStage,
     variant: home.variant!,
     tier: s.store.tier,
     owned: [...home.ownedPlotIds],
-    fieldPlot: Object.keys(home.placements).find((k) => home.placements[k] === f.id)!,
+    fieldPlot: fields[0]!.plot,
     fieldId: f.id,
     storeId: s.store.id,
     press: pressView(s),
@@ -57,7 +163,7 @@ export function farm(s: GameState) {
     cycleId: crop.kind === 'empty' ? '' : crop.cycleId,
     price,
     seedLevel: seedLevel(s.seedBook.carrotDuplicates),
-    canPlant: s.seedBook.starter === 'carrot' && crop.kind === 'empty',
+    canPlant: !!fields[0]!.plot && s.seedBook.starter === 'carrot' && crop.kind === 'empty',
     seconds: crop.kind === 'growing' ? ceilDiv(crop.requiredQ - crop.progressQ, 10000000n) : 0n,
     available,
     locked: count(l, 'warehouse.locked'),
@@ -73,6 +179,6 @@ export function farm(s: GameState) {
     sold: s.stats.sold,
     plots,
     land,
-    canBuy: s.wallet.coins >= land,
+    canBuy: plots < 12 && land > 0n && s.wallet.coins >= land && !placementError,
   });
 }

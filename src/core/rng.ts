@@ -37,7 +37,7 @@ export function warm(words: Words): Stream {
 export function allocate(source: Stream) {
   return warm([nextU32(source), nextU32(source), nextU32(source), nextU32(source)]);
 }
-export function periodStream(seed: Words, period: bigint, tag: 1 | 2 | 3 | 4 | 5) {
+export function periodStream(seed: Words, period: bigint, tag: 1 | 2 | 3 | 4 | 5 | 6) {
   const lo = Number(period & 0xffffffffn),
     hi = Number((period >> 32n) & 0xffffffffn);
   return warm([

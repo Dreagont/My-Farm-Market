@@ -1,0 +1,174 @@
+[
+  {
+    "name": "full-storage",
+    "build": "0.1.0-742f6105f373",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "dpr": 1,
+    "map": "farm_home",
+    "preset": "Medium",
+    "camera": [
+      -89,
+      -34,
+      2
+    ],
+    "tier": 1,
+    "utc": 1800000000712,
+    "coins": "2400",
+    "revision": "1",
+    "placements": {
+      "plot:farm_home:0:0": "entity:1"
+    }
+  },
+  {
+    "name": "orchard-preview",
+    "build": "0.1.0-742f6105f373",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "dpr": 1,
+    "map": "farm_home",
+    "preset": "Medium",
+    "camera": [
+      -89,
+      -34,
+      2
+    ],
+    "tier": 1,
+    "utc": 1800000003986,
+    "coins": "1750",
+    "revision": "5",
+    "placements": {
+      "plot:farm_home:0:0": "entity:1"
+    },
+    "action": "PlaceStoredBuilding"
+  },
+  {
+    "name": "tier-two",
+    "build": "0.1.0-742f6105f373",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "dpr": 1,
+    "map": "farm_home",
+    "preset": "Medium",
+    "camera": [
+      0,
+      0,
+      2
+    ],
+    "tier": 2,
+    "utc": 1800000005314,
+    "coins": "1550",
+    "revision": "7",
+    "placements": {
+      "plot:farm_home:0:0": "entity:1",
+      "plot:farm_home:0:1": "entity:4"
+    },
+    "action": "UpgradeStore"
+  },
+  {
+    "name": "supply",
+    "build": "0.1.0-742f6105f373",
+    "size": {
+      "width": 1366,
+      "height": 768
+    },
+    "dpr": 1,
+    "map": "farm_home",
+    "preset": "Medium",
+    "camera": [
+      0,
+      0,
+      2
+    ],
+    "tier": 2,
+    "utc": 1800000008098,
+    "coins": "1350",
+    "revision": "11",
+    "placements": {
+      "plot:farm_home:0:0": "entity:1",
+      "plot:farm_home:0:1": "entity:4"
+    },
+    "action": "BuySupply"
+  },
+  {
+    "name": "restock",
+    "build": "0.1.0-742f6105f373",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "dpr": 1,
+    "map": "farm_home",
+    "preset": "Medium",
+    "camera": [
+      -160,
+      0,
+      2
+    ],
+    "tier": 3,
+    "utc": 1800000009618,
+    "coins": "550",
+    "revision": "12",
+    "placements": {
+      "plot:farm_home:0:0": "entity:1",
+      "plot:farm_home:0:1": "entity:4"
+    },
+    "action": "UpgradeStore"
+  },
+  {
+    "name": "stocked",
+    "build": "0.1.0-742f6105f373",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "dpr": 1,
+    "map": "farm_home",
+    "preset": "Medium",
+    "camera": [
+      -160,
+      0,
+      2
+    ],
+    "tier": 3,
+    "utc": 1800000011119,
+    "coins": "550",
+    "revision": "13",
+    "placements": {
+      "plot:farm_home:0:0": "entity:1",
+      "plot:farm_home:0:1": "entity:4"
+    },
+    "action": "StockShelf"
+  },
+  {
+    "name": "apple-sale",
+    "build": "0.1.0-742f6105f373",
+    "size": {
+      "width": 1366,
+      "height": 768
+    },
+    "dpr": 1,
+    "map": "farm_home",
+    "preset": "Medium",
+    "camera": [
+      0,
+      0,
+      2
+    ],
+    "tier": 3,
+    "utc": 1800000015372,
+    "coins": "870",
+    "revision": "14",
+    "placements": {
+      "plot:farm_home:0:0": "entity:1",
+      "plot:farm_home:0:1": "entity:4"
+    },
+    "action": "StockShelf"
+  }
+]

@@ -49,6 +49,7 @@ export function mapSession(
       return {
         retail: {
           ...presentation,
+          goods: latest.goods,
           shelf: Number(latest.shelf),
           serviceMs: latest.serviceMs,
           sale: latest.sale,
@@ -59,7 +60,9 @@ export function mapSession(
         carrying: latest.available > 0n,
         stageIndex: latest.stageIndex,
         owned: latest.owned,
-        crops: { [latest.fieldPlot]: latest.kind },
+        fields: latest.fields,
+        tier: latest.tier,
+        crops: Object.fromEntries(latest.fields.filter((f) => f.plot).map((f) => [f.plot, f.kind])),
       };
     },
     attach(scene, canvas) {
@@ -79,6 +82,9 @@ export function mapSession(
         () => profile().write,
         (quantity) => profile().send('quantity', quantity),
         presentation,
+        () => {
+          if (!presentation.muted) audio.play('chime');
+        },
       );
       const events = new AbortController(),
         options = { signal: events.signal };
@@ -116,6 +122,8 @@ export function mapSession(
           const name = map.sites.find((t) => t.id === next)?.name;
           buy.title = name ? 'Purchase ' + name : '';
           const label = panel.querySelector<HTMLElement>('.parcel-target');
+          const cost = panel.querySelector<HTMLElement>('.parcel-cost');
+          if (cost) cost.hidden = buy.hidden;
           if (label) {
             label.hidden = buy.hidden;
             label.textContent = buy.title;
@@ -128,7 +136,8 @@ export function mapSession(
         camera.restoreDetail({ x: player.foot.x, y: 195 });
         try {
           const data = JSON.parse(localStorage.getItem(key) ?? 'null') as
-            (Snapshot & { position?: { x: number; y: number } }) | null;
+            | (Snapshot & { position?: { x: number; y: number } })
+            | null;
           if (!data) return;
           const pos = data.position;
           if (pos && Number.isInteger(pos.x) && Number.isInteger(pos.y) && player.grid.open(pos.x, pos.y))
@@ -142,14 +151,20 @@ export function mapSession(
       function resolve(siteId: string): Intent | undefined {
         const { farm: f, write } = profile();
         if (!write || f.saveId !== p.saveId) return;
-        if (siteId === f.fieldPlot) {
+        const field = f.fields.find((item) => item.plot === siteId);
+        if (field) {
           const action = {
             empty: 'plant',
             ripe: 'harvest',
-            growing: f.watered ? 'inspect' : 'water',
+            growing: field.watered ? 'inspect' : 'water',
             output_blocked: 'pending',
-          }[f.kind];
-          return { entity: f.fieldId, cycle: f.cycleId, quantity: '1', action };
+          }[field.kind];
+          return {
+            entity: field.id,
+            cycle: field.cycleId,
+            quantity: '1',
+            action: action === 'plant' && (field.building === 'orchard' || f.plots > 1) ? 'inspect' : action,
+          };
         }
         if (siteId === 'store' && f.stock)
           return { entity: f.storeId, cycle: '', quantity: String(f.stock), action: 'stock' };
@@ -189,7 +204,8 @@ export function mapSession(
             if (!active) return;
             player.facing = 'up';
             if (intent.action === 'inventory') ui.inventory();
-            else if (intent.action !== 'inspect') profile().send(intent.action, JSON.stringify(intent));
+            else if (intent.action === 'inspect') ui.manage(site);
+            else profile().send(intent.action, JSON.stringify(intent));
             ui.select(site);
           },
           () => ui.select(site, 'This place changed. Select it again.'),
@@ -197,6 +213,10 @@ export function mapSession(
       }
       function act(action: HudAction, value?: string) {
         if (!active) return;
+        if (action === 'command') {
+          profile().send(action, value);
+          return;
+        }
         if (action === 'quality') {
           change(id, value);
           return;
@@ -298,7 +318,7 @@ export function mapSession(
           if (!active) return;
           const f = profile().farm;
           rewards.update(f, presentation.effects);
-          const state = [f.kind, f.watered, f.stock, f.plots, f.shelf].join('/');
+          const state = [f.kind, f.watered, f.stock, f.plots, f.shelf, f.revision].join('/');
           if (previous !== state) {
             select(scene.selection);
             previous = state;

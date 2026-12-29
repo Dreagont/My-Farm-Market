@@ -26,12 +26,13 @@ export interface ExpansionReceipt {
   placements: Record<string, { mapId: MapId; location: string }>;
 }
 export interface Field {
+  building?: 'field' | 'orchard' | undefined;
   id: string;
   level: bigint;
   rng: Stream;
   crop:
     | { kind: 'empty' }
-    | { kind: 'output_blocked'; cycleId: string }
+    | { kind: 'output_blocked'; cropId?: string | undefined; cycleId: string }
     | ({
         cycleId: string;
         cropId: string;
@@ -43,6 +44,17 @@ export interface Field {
       } & ({ kind: 'growing'; progressQ: bigint } | { kind: 'ripe'; lootTableSnapshotId: 'clear' }));
 }
 export const commandTypes = [
+  'PlaceBuilding',
+  'MoveBuilding',
+  'PackBuilding',
+  'PlaceStoredBuilding',
+  'UpgradeStore',
+  'UpgradeWarehouse',
+  'SetPolicy',
+  'BuySupply',
+  'OpenSeedChest',
+  'AcknowledgeChest',
+  'ClaimApple',
   'Plant',
   'WaterField',
   'ReserveJuicer',
@@ -54,6 +66,7 @@ export const commandTypes = [
   'CancelCrop',
 ] as const;
 export interface Event {
+  sku?: string | undefined;
   eventId: string;
   sourceOperationId: string;
   occurredAtUtc: number;
@@ -67,7 +80,8 @@ export interface Sale extends Event {
   unitPrice: bigint;
   multiplier: number;
   total: bigint;
-  period: 'base';
+  period: string;
+  demandBps?: number | undefined;
 }
 export interface Receipt {
   commandId: string;
@@ -76,7 +90,51 @@ export interface Receipt {
   appliedAtUtc: number;
   events: Event[];
 }
+export interface Reward {
+  index: number;
+  roll: number;
+  crop: string;
+  rarity: string;
+  first: boolean;
+  before: bigint;
+  after: bigint;
+  oldLevel: number;
+  level: number;
+  cursor: bigint;
+}
+export interface Batch {
+  key: string;
+  sequence: bigint;
+  price: bigint;
+  pool: string;
+  catalog: string;
+  receipt: Receipt;
+  rows: Reward[];
+  acknowledgement?: Receipt | undefined;
+}
+export interface Family {
+  // Carrot and Secret totals remain in seedBook for released saves.
+  rights: Record<string, bigint>;
+  eligible: Record<string, bigint>;
+  discoveries: Record<string, bigint>;
+  chest: { rng: Stream; sequence: bigint; spent: bigint; archive: Batch[]; unread?: string | undefined };
+  harvested: Record<string, bigint>;
+  sold: Record<string, bigint>;
+  mastery: Record<string, bigint>;
+  appleGift: boolean;
+  warehouse: number;
+  supplies: Record<string, bigint>;
+  period: number;
+  demandPool: string[];
+  demand: Record<string, number>;
+  purchased: Record<string, bigint>;
+  policy: string;
+  pins: string[];
+  last: string;
+  fraction: bigint;
+}
 export interface GameState {
+  family?: Family | undefined;
   press?: Press | undefined;
   header: {
     saveId: string;
