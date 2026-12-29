@@ -2,7 +2,11 @@
 
 My Farm Market targets desktop PC browsers only. It is an English-only single-player farming and supermarket game. The approved design grows one Family Farm into three persistent areas: Crop Farm, Animal Farm and Supermarket. See [START_HERE](START_HERE.md) for the task graph and [progress](docs/progress.md) for verified implementation status.
 
-The English preview includes the P15 render study and the permanent Carrot starter. [Plan 3.1.1](docs/decisions.md#scope-311) assigns paid chests and the authored world to later tasks. The root entry preserves the original Canvas demo; the new TypeScript/Pixi application is at `/My-Farm-Market/preview/`. A successful foundation build is not a completed game.
+The English preview at `/My-Farm-Market/preview/` includes the river study, the playable Family Farm and local saves. The root preserves the original Canvas demo. Paid chests and later districts follow the [3.1.1 plan](docs/decisions.md#scope-311).
+
+## Make the first sale
+
+Choose New Farm, confirm a name and plant free carrots. Let the crop grow for 15 seconds and click Harvest. Open Inventory and enter a quantity or fill the shelf. Use Watch stall to see the queue and checkout. One ordinary carrot pays 40 coins. Your next garden costs 150. Replanting stays free, even with an empty wallet.
 
 ## Run locally
 
@@ -13,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/My-Farm-Market/preview/`. The root demo is at `http://localhost:5173/My-Farm-Market/`. The preview shows the artifact's build ID, loading state and recoverable boot errors. P01 adds a local profile, an initial sale and IndexedDB saves.
+Open `http://localhost:5173/My-Farm-Market/preview/`. The root demo is at `http://localhost:5173/My-Farm-Market/`. The preview shows the artifact's build ID, loading state and recoverable boot errors.
 
 ## Verify a build
 

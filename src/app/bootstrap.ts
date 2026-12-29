@@ -1,3 +1,4 @@
+import { preferencePrefix } from '../ui/profileScope';
 import { mapSession, type Play } from './world';
 import { mapsAt } from '../content/world';
 import { isMapId, type MapId } from '../core/identity';
@@ -55,7 +56,7 @@ export async function bootstrap(
     post: select('bloom').value === 'On',
   });
   try {
-    if (localStorage.getItem('mfm.preview.quality') === 'Low') select('quality').value = 'Low';
+    if (localStorage.getItem(preferencePrefix + 'quality') === 'Low') select('quality').value = 'Low';
   } catch {
     /* Storage unavailable. */
   }
@@ -68,7 +69,7 @@ export async function bootstrap(
     if (toggle) {
       select('quality').value = select('quality').value === 'Medium' ? 'Low' : 'Medium';
       try {
-        localStorage.setItem('mfm.preview.quality', select('quality').value);
+        localStorage.setItem(preferencePrefix + 'quality', select('quality').value);
       } catch {
         /* Temporary preference. */
       }
@@ -110,7 +111,7 @@ export async function bootstrap(
     if (play) {
       let saved: unknown;
       try {
-        saved = localStorage.getItem('mfm.preview.last.' + play.farm.saveId);
+        saved = localStorage.getItem(preferencePrefix + 'last.' + play.farm.saveId);
       } catch {
         /* Use home. */
       }
@@ -169,7 +170,7 @@ export async function bootstrap(
     if (!renderer) return;
     if (event.target === select('quality')) {
       try {
-        localStorage.setItem('mfm.preview.quality', select('quality').value);
+        localStorage.setItem(preferencePrefix + 'quality', select('quality').value);
       } catch {
         /* Temporary preference. */
       }

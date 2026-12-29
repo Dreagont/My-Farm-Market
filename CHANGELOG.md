@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.1 · P03 · First retail loop · 2026-12-29
+
+- Plant free carrots, watch them mature, confirm a discarded crop and collect pending output after freeing warehouse space.
+- Stock a chosen quantity and watch a customer pay. Review the receipt and progress toward the second plot. Hide hints, reduce effects or hide shoppers without changing earnings.
+- Preserve earlier paid cycles and the original demo. [Review and replay](docs/evidence/P03_LOOP.md) covers save recovery, elapsed service, visuals and the isolated promotion rehearsal.
+
 ## 3.1.1 · P02 · Family Farm · 2026-12-29
 
 - Play the saved Family Farm in the desktop preview. Walk with WASD or click a destination. Select a garden or the stall and press E to walk there and interact.

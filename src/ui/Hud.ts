@@ -1,3 +1,4 @@
+import { hintKey } from './profileScope';
 import { inventoryPanel } from './InventoryPanel';
 import { control, units, number } from './components/controls';
 import { panelManager } from './PanelManager';
@@ -112,7 +113,7 @@ export function hud(
   });
   let hideHints = false;
   try {
-    hideHints = localStorage.getItem('mfm.hints') === 'off';
+    hideHints = localStorage.getItem(hintKey) === 'off';
   } catch {
     /* optional */
   }
@@ -134,7 +135,7 @@ export function hud(
       control(hideHints ? 'Show tutorial' : 'Skip tutorial', '', () => {
         hideHints = !hideHints;
         try {
-          localStorage.setItem('mfm.hints', hideHints ? 'off' : 'on');
+          localStorage.setItem(hintKey, hideHints ? 'off' : 'on');
         } catch {
           /* session only */
         }

@@ -6,17 +6,17 @@
 
 **62/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.13**
 
-Checkpoint P03 / [P03.12](phases/P03/TASKS.md#task-p03-12) · P03 on 0d8c2ab. One writer, preview only.
+Checkpoint P03 / [P03.13](phases/P03/TASKS.md#task-p03-13) · P03 on 0d8c2ab. Self-review, one writer. Root demo retained.
 
-- Build — 0.1.0-7ba1aa50393c
+- Build — 0.1.0-199fe0742c63
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
 - Schema — Preview schema 1, layout v2. Legacy data binds on read and persists on write.
 
 ## Next action
 
-Review P03.13 and continue P03 only.
+Verify the main artifact on Pages and record P03 closure only.
 
-Remaining — Hardware and independent slice review remain open for P16. Later district transactions and complete art follow the existing phase graph.
+Remaining — CI and exact live preview smoke required for P03.13. No root cutover.
 
 ## Changed
 
@@ -24,20 +24,22 @@ Remaining — Hardware and independent slice review remain open for P16. Later d
 - tests/
 - tools/qa/
 - docs/
+- README.md
 - CHANGELOG.md
-- vite.config.ts
+- .github/workflows/deploy.yml
 
 ## Decisions
 
-D311-A permanent crop rights, discovery and earned-coin chests. · D311-B authored parcels with independent links. D311-C preserve accepted history. · P02-A/B/C bind layout 2 on read, separate camera from ownership and isolate later-stage fixtures. · [Decision log](decisions.md)
+D311-A permanent rights, free replant. Preserve paid work and stable v2 layouts. · P03-A/B/C freeze level, project paid receipts and rehearse promotion in isolation. · [Decision log](decisions.md)
 
 ## Observed results
 
-- Same farm and starter, three stocked before catch-up, work and each receipt reconcile with the shelf and wallet after resume.
+- 39.725 s New Farm to one 40-coin receipt including Inventory and resize. Three stocked, two remain.
+- CF-P03.13 empty release, cancel, import, backup, demo and rollback passed.
 
 ## Defects and limits
 
-- Full occupancy SwiftShader timings exceed the desktop hardware target. Keep P16 device measurements open.
+- SwiftShader frame times above target. Independent visual and device review due at P16.
 
 ## Context
 

@@ -1,3 +1,4 @@
+import { releaseEntry } from './profileScope';
 export type BootPhase = 'loading' | 'ready' | 'error';
 
 export interface BootScreen {
@@ -14,11 +15,11 @@ export function createBootScreen(root: HTMLElement, buildId: string, onRetry: ()
   shell.className = 'boot-shell';
   shell.innerHTML = `
     <header class="boot-header">
-      <a class="wordmark" href="${import.meta.env.BASE_URL}" aria-label="My Farm Market — original demo">
+      <a class="wordmark" href="${import.meta.env.BASE_URL}${releaseEntry ? 'demo.html' : ''}" aria-label="My Farm Market — original demo">
         <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>MY FARM <strong>MARKET</strong></span>
       </a>
-      <span class="preview-label">PREVIEW V3</span>
+      <span class="preview-label">${releaseEntry ? 'V3' : 'PREVIEW V3'}</span>
     </header>
     <section class="boot-main" aria-labelledby="boot-title">
       <div class="boot-intro">
@@ -33,9 +34,9 @@ export function createBootScreen(root: HTMLElement, buildId: string, onRetry: ()
           <p class="boot-detail">Loading farm assets.</p>
           <div class="boot-progress" aria-hidden="true"><span></span></div>
           <button class="boot-retry" data-testid="boot-retry" type="button" hidden>Retry</button>
-          <p class="boot-scope" hidden>Preview build</p>
+          <p class="boot-scope" hidden>${releaseEntry ? 'Release build' : 'Preview build'}</p>
         </div>
-        <a class="demo-link" href="${import.meta.env.BASE_URL}">Open original demo <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" /></svg></a>
+        <a class="demo-link" href="${import.meta.env.BASE_URL}${releaseEntry ? 'demo.html' : ''}">Open original demo <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" /></svg></a>
       </div>
       <aside class="boot-art" aria-label="River scene study">
         <div class="boot-canvas-host"></div>
@@ -86,7 +87,7 @@ export function createBootScreen(root: HTMLElement, buildId: string, onRetry: ()
     setLoading(message) { setPhase('loading', 'Getting ready…', message); },
     setReady() { setPhase('ready', 'Ready', 'Graphics loaded.'); },
     setError(message) {
-      setPhase('error', 'Could not open preview', message);
+      setPhase('error', releaseEntry ? 'Could not open game' : 'Could not open preview', message);
       retry.focus({ preventScroll: true });
     },
     destroy() {

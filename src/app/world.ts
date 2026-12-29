@@ -1,3 +1,4 @@
+import { preferencePrefix } from '../ui/profileScope';
 import { district, frontier, mapsAt, type Site } from '../content/world';
 import type { MapId } from '../core/identity';
 import { keyboard } from '../platform/input/keyboard';
@@ -19,7 +20,7 @@ export function mapSession(
   const p = profile().farm;
   const presentation = { limit: (medium ? 16 : 8) as 0 | 8 | 16, effects: true };
   const map = district(p.stage, id, p.variant, p.tier);
-  const key = 'mfm.preview.mapViews.' + p.saveId + '.' + id;
+  const key = preferencePrefix + 'mapViews.' + p.saveId + '.' + id;
   return {
     map,
     snapshot() {
@@ -59,7 +60,7 @@ export function mapSession(
         if (text === lastSaved) return;
         try {
           localStorage.setItem(key, text);
-          localStorage.setItem('mfm.preview.last.' + p.saveId, id);
+          localStorage.setItem(preferencePrefix + 'last.' + p.saveId, id);
           lastSaved = text;
         } catch {
           /* Device preferences are optional. */

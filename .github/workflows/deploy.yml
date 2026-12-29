@@ -105,3 +105,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Verify live build, demo and local preview save in a fresh browser
         run: node tools/qa/smoke-profile.mjs https://dreagont.github.io/My-Farm-Market/
+      - name: Verify live fresh farm through checkout, receipt and reload
+        run: node tools/qa/loop-smoke.mjs https://dreagont.github.io/My-Farm-Market/

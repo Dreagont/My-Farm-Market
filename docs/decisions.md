@@ -96,3 +96,9 @@ Schema 1 uses a separate my-farm-market-preview database. The release name remai
 - **P02-A** Keep preview schema 1. Materialize the parcels v2 variant from the immutable seed on first read of a version-one map, then persist on the next successful write. Keep the same address, field, crop, pending output and ledger. Reject unknown versions or incompatible variants.
 - **P02-B** Resolve ownership through the authored graph. Share it across purchase validation, save reconstruction and the visible frontier. Store camera, selection and avatar cell as optional device preferences by save and map. A cancelled route has no economic effect. Only the simulation host commits.
 - **P02-C** Only Family is reachable in the current profile. Later district layouts use the actual registry and renderer in an unpublished test entry. Leave multi-map transactions, the remaining artwork, paid seed chests and hardware approval to their scheduled gates. [Review and measurements](evidence/P02_WORLD.md).
+
+## P03 · First sale · 2026-12-29
+
+- **P03-A** Add compatible snapshot metadata for crop work and retain the most recent 16 paid unit receipts. Older saves keep real aggregate counts. Never reconstruct sales from the last balance. Cancel by cycle ID and explicit confirmation.
+- **P03-B** Publish the T1 shopper projection after IndexedDB commit. Only elapsed service consumes shelf stock. Hiding hints, particles or the entire pool leaves the ledger unchanged.
+- **P03-C** Stage a separate root candidate in a private copy of dist. Keep the real root demo and preview. Separate databases, broadcast channels and local preferences by entry. Move saves between entries only by confirmed import. See [rehearsal](evidence/P03_LOOP.md).

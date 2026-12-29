@@ -4,6 +4,7 @@ Không có lựa chọn kỹ thuật nhỏ nào đang chờ người dùng chố
 
 | ID | Phát hiện / giới hạn | Tác động và việc tiếp theo | Nơi thực hiện |
 |---|---|---|---|
+| P03-ART | Customers reuse tinted character poses. SwiftShader p95 exceeded budget in the recorded walkthrough | Measure on target hardware and review the visual slice independently before any root cutover | P16 |
 | V3-RUNTIME | `index.html` vẫn là demo Canvas cũ, preview có nền simulation và lưu hồ sơ riêng | Không dùng demo làm bằng chứng cho multi-map, save, retail hoặc visual slice | P00–P03/P15–P19 và các phase chức năng |
 | V3-BALANCE-EARLY | Model cơ sở mở market khoảng 40:59–47:59, nhưng chiến lược Store Level sớm hợp lệ đạt 13:07 | 45–90 phút là novice target chưa hiệu chỉnh, không minimum. Mở rộng model về field level, crop mix và action latency, rồi playtest thật; không sửa giá/gate ngầm | P08/P09/P14 |
 | V3-BALANCE-LATE | Great Ranch 8–16 giờ, T9 và Galaxy chưa được mô hình toàn chuỗi xác minh | Thử portfolios 12/36/72, route milestones, level ROI, headcount và idle/active. Bảng supply-side chưa phải realized income | P09/P11/P14 |

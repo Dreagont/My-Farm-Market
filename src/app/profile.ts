@@ -1,3 +1,4 @@
+import { releaseEntry } from '../ui/profileScope';
 import { units } from '../ui/components/controls';
 import { anchor } from '../core/clock';
 import type { Words } from '../core/rng';
@@ -5,7 +6,7 @@ import type { Play } from './world';
 import type { Intent } from '../view/world/InteractionController';
 import { starter } from '../content/foundation';
 import { heartbeatMs } from '../platform/ownership';
-import { openDatabase, previewDatabase } from '../platform/save/database';
+import { openDatabase, previewDatabase, releaseDatabase } from '../platform/save/database';
 import { SaveCoordinator } from '../platform/save/saveCoordinator';
 import { importSave, maxBytes, SaveInputError } from '../platform/saveTransfer';
 import type { Command } from '../sim/commands';
@@ -17,10 +18,11 @@ import { loadGame } from './loadGame';
 
 const clock = { nowUtcMs: () => Date.now(), nowMonotonicMs: () => performance.now() };
 export async function mountProfile(root: HTMLElement, project: (play: Play | undefined) => void) {
-  const db = await openDatabase(previewDatabase);
+  const scope = releaseEntry ? releaseDatabase : previewDatabase;
+  const db = await openDatabase(scope);
   const owner = crypto.randomUUID();
   const host = new SaveCoordinator(db, owner, clock.nowUtcMs);
-  const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(previewDatabase);
+  const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(scope);
   let now = anchor(clock),
     screen: TitleModel['screen'] = 'home';
   let active = false,
