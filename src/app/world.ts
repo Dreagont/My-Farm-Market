@@ -199,7 +199,6 @@ export function mapSession(
           }
           const goal = { x: Math.floor(world.x / 16), y: Math.floor(world.y / 16) };
           if (!player.go(goal)) ui.select(undefined, 'No path here. Use the bridge to cross the river.');
-          else camera.follow = true;
         },
         wheel(point, pixels) {
           camera.wheel(point, pixels, matchMedia('(prefers-reduced-motion: reduce)').matches);

@@ -5,7 +5,8 @@ import { BUSINESS_STAGES } from '../../src/core/identity';
 import { importSave, exportSave } from '../../src/platform/saveTransfer';
 import { prepare } from '../../src/sim/commands';
 import { newGame, firstPlot } from '../../src/sim/newGame';
-import { plant } from '../fixtures/foundation';
+import { F21_HUGE_NUMBERS, plant } from '../fixtures/foundation';
+import { balance } from '../../src/content/catalog';
 it('CF-P02.01 F57 all stages and tiers retain addresses, full footprint access and distinct unlocks', () => {
   expect(() => district('family', 'market', 'willow')).toThrow('MAP_NOT_UNLOCKED');
   expect(() => district('growing', 'ranch', 'orchard')).toThrow();
@@ -76,3 +77,83 @@ it.each([0, 1])(
     expect(() => importSave(JSON.stringify(file))).toThrow();
   },
 );
+
+it('F57 checks zero, one and thirty-six compatible ranch placements without consuming home ownership', () => {
+  const m = district('growing', 'farm_home', 'orchard'),
+    crop = district('empire', 'farm_home', 'orchard'),
+    r = district('empire', 'ranch', 'orchard');
+  const ids = (d: typeof m) =>
+    d.sites
+      .filter((p) => p.type === 'plot')
+      .map((p) => p.id)
+      .sort();
+  expect(ids(m)).toEqual(ids(crop));
+  for (const count of [0, 1, 36]) {
+    const occupied = ids(m).slice(0, count);
+    const granted = ids(r).slice(0, Math.max(6, count));
+    expect(new Set([...granted, ...ids(crop)]).size).toBe(36 + Math.max(6, count));
+    for (let n = 1; n < granted.length; n++)
+      expect(frontier(r, granted.slice(0, n)).has(granted[n]!)).toBe(true);
+    for (const [i, former] of occupied.entries()) {
+      expect(ids(crop)).toContain(former);
+      expect(r.sites.find((s) => s.id === granted[i])?.box).toMatchObject({ w: 6, h: 6 });
+    }
+  }
+});
+
+it('buys all eleven linked Family neighbors through commands and preserves purchase order on reload', () => {
+  let s = F21_HUGE_NUMBERS();
+  const initial = s.wallet.coins;
+  const d = district('family', 'farm_home', 'orchard');
+  const purchase = (targetId: string, i: number) =>
+    prepare(
+      s,
+      {
+        type: 'PurchasePlot',
+        targetId,
+        commandId: 'land-' + i,
+        expectedRevision: String(s.header.revision),
+        payload: { price: balance.land.homePriceByOrdinal[i]! },
+      },
+      i,
+      true,
+    );
+  expect(purchase('plot:farm_home:2:3', 1)).toMatchObject({ ok: false, code: 'INVALID_PLOT' });
+  expect(purchase('plot:farm_home:0:4', 1)).toMatchObject({ ok: false, code: 'INVALID_PLOT' });
+  expect(s.wallet.coins).toBe(initial);
+  for (let i = 1; i < 12; i++) {
+    const ids = s.world.maps.farm_home!.ownedPlotIds;
+    const next = [...frontier(d, ids).keys()].at(-1)!;
+    const result = purchase(next, i);
+    if (!result.ok) throw Error(result.code);
+    expect(result.state.world.maps.farm_home!.ownedPlotIds).toEqual([...ids, next]);
+    s = result.state;
+    expect(importSave(exportSave(s, i))).toEqual(s);
+  }
+  expect(frontier(d, s.world.maps.farm_home!.ownedPlotIds).size).toBe(0);
+  expect(initial - s.wallet.coins).toBe(
+    balance.land.homePriceByOrdinal.slice(1, 12).reduce((sum, cost) => sum + BigInt(cost), 0n),
+  );
+  expect(s.receipts).toHaveLength(11);
+});
+
+it('COPY-EN-02 requires every Family service name and detects a missing English key', () => {
+  const d = district('family', 'farm_home', 'willow');
+  const actual = Object.fromEntries(d.sites.filter((s) => s.type === 'service').map((s) => [s.id, s.name]));
+  const expected = {
+    warehouse: 'Warehouse',
+    mega: 'Mega lot',
+    crane: 'Crane lot',
+    seed: 'Seed kiosk',
+    equipment: 'Equipment kiosk',
+    animal: 'Animal kiosk',
+    gate: 'South gate',
+    store: 'Farm stall',
+  };
+  const check = (names: Record<string, string>) =>
+    Object.entries(expected).every(([key, name]) => names[key] === name);
+  expect(actual).toEqual(expected);
+  expect(check(actual)).toBe(true);
+  delete actual.seed;
+  expect(check(actual)).toBe(false);
+});

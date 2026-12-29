@@ -143,3 +143,23 @@ it('imports strict 3.0.0 profiles without replay, refund, reroll or in-flight sp
   prior.contentVersion = '3.1.1';
   expect(() => importSave(JSON.stringify(prior))).toThrow();
 });
+
+it('P02 legacy IDB binding is durable once and preserves active cycle, authority and exact prior bytes',async()=>{
+ await a.dispatch(request,1);
+ const old=JSON.parse(a.durable!);
+ delete old.save.world.maps.farm_home.variant;
+ old.save.world.maps.farm_home.layoutVersion=1;
+ const raw=JSON.stringify(old);
+ await transact(db,['profiles'],'readwrite',async tx=>{tx.objectStore('profiles').put(raw,'main')});
+ await a.refresh();
+ expect(a.state!.world.maps.farm_home).toMatchObject({layoutVersion:2,variant:'orchard'});
+ expect((await snapshot(db)).main).toBe(raw);
+ await a.tick(++now+1,'online',true);
+ const disk=await snapshot(db);
+ const bound=JSON.parse(disk.main!).save;
+ expect(bound.world.maps.farm_home).toMatchObject({layoutVersion:2,variant:'orchard'});
+ expect(bound.fields[0].crop.cycleId).toBe(old.save.fields[0].crop.cycleId);
+ for(const key of ['wallet','inventory','seedBook','receipts','rng'])expect(bound[key]).toEqual(old.save[key]);
+ await a.refresh();
+ expect((await snapshot(db)).main).toBe(disk.main);
+});

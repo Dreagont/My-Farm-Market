@@ -8,7 +8,7 @@ export interface MapState {
   kind: 'family' | 'mixed' | 'crop' | 'animal' | 'supermarket';
   bounds: number[];
   layoutVersion: number;
-  variant?: Variant;
+  variant?: Variant | undefined;
   layoutRevision: bigint;
   ownedPlotIds: string[];
   placements: Record<string, string>;

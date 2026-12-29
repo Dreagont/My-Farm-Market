@@ -56,3 +56,7 @@ try {
 } finally {
   await browser.close();
 }
+
+// Check the published map and a single real command in a separate clean context.
+// The world smoke reads the same URL argument and the same approved artifact.
+await import('./world-smoke.mjs');

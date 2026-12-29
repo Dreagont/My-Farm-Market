@@ -96,7 +96,7 @@ export class CameraController {
     const u = Math.min(1, e.elapsed / 120);
     const z = e.start + (e.target - e.start) * (1 - (1 - u) ** 3);
     this.place(e.anchor, e.pointer, z);
-    if (z > this.fitScale + 0.001) this.detail = z;
+    if (u === 1 && z > this.fitScale + 0.001) this.detail = z;
     if (u === 1) this.easing = null;
   }
   snapshot(selection: string): Snapshot {

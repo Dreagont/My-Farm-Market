@@ -37,8 +37,7 @@ function reduce(s: GameState, c: Command) {
     const home = s.world.maps.farm_home!;
     const { id } = parsePlotId(c.targetId);
     const plots = home.ownedPlotIds;
-    if (!frontier(familyMap, plots).has(id))
-      throw Error('INVALID_PLOT');
+    if (!frontier(familyMap, plots).has(id)) throw Error('INVALID_PLOT');
     const price = balance.land.homePriceByOrdinal[plots.length]!;
     if (c.payload.price !== price) throw Error('STALE_STATE');
     spend(s.wallet, BigInt(price));

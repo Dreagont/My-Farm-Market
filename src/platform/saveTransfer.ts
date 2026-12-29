@@ -87,7 +87,7 @@ const home = record({
   bounds: same(family.maps[0]!.size),
   layoutRevision: big,
   layoutVersion: z.union([z.literal(1), z.literal(2)]),
-  variant: z.enum(['willow','orchard']).optional(),
+  variant: z.enum(['willow', 'orchard']).optional(),
   ownedPlotIds: z.array(id).min(1).max(family.productionCapacity),
   placements: record({ [firstPlot]: z.literal(fieldId) }),
   serviceBayAssignments: record({ storeServiceLot: z.literal(storeId) }),
@@ -188,19 +188,16 @@ function validate(s: GameState) {
     map.layoutRevision === s.world.layoutRevision && s.world.layoutRevision === BigInt(owned.length - 1),
   );
   invariant(owned[0] === firstPlot && new Set(owned).size === owned.length);
-  if(map.layoutVersion===1){
-    invariant(map.variant===undefined);
-    map.layoutVersion=2;
-    map.variant=variantFor(s.rng.seed[0]);
-  } else invariant(map.layoutVersion===2 && map.variant===variantFor(s.rng.seed[0]));
-  for(let i=1;i<owned.length;i++)
-    invariant(frontier(familyMap,owned.slice(0,i)).has(owned[i]!));
+  if (map.layoutVersion === 1) {
+    invariant(map.variant === undefined);
+    map.layoutVersion = 2;
+    map.variant = variantFor(s.rng.seed[0]);
+  } else invariant(map.layoutVersion === 2 && map.variant === variantFor(s.rng.seed[0]));
+  for (let i = 1; i < owned.length; i++) invariant(frontier(familyMap, owned.slice(0, i)).has(owned[i]!));
   const field = s.fields[0]!,
     c = field.crop;
   invariant(field.level === 1n && s.rng.allocator.draws === 16n && field.rng.draws >= 12n);
-  invariant(
-    !s.grants.golden || owned.length >= 2,
-  );
+  invariant(!s.grants.golden || owned.length >= 2);
   if (c.kind !== 'empty') invariant(h.sequence > 0n && c.cycleId === cycleId(h.sequence));
   if (c.kind === 'growing' || c.kind === 'ripe')
     invariant(
@@ -305,10 +302,9 @@ export function importSave(text: string): GameState {
   )
     throw new FutureSaveError('This save requires a newer version. Keep the original file.');
   const result = schema.safeParse(parsed);
-  if (result.success) return validate(result.data.save as GameState);
+  if (result.success) return validate(result.data.save);
   const old = legacy.safeParse(parsed);
-  if (!old.success)
-    throw new SaveInputError('Unsupported or damaged save. Choose another export.');
+  if (!old.success) throw new SaveInputError('Unsupported or damaged save. Choose another export.');
   const s = old.data.save;
   invariant(s.grants['grant.initial_carrot_seed'] === (s.header.sequence === 0n));
   const active = s.fields[0]!.crop;
@@ -316,7 +312,6 @@ export function importSave(text: string): GameState {
   const { carrotSeeds, galaxySeeds, ...stats } = s.stats;
   return validate({
     ...s,
-    world:s.world as GameState["world"],
     seedBook: { starter: 'carrot', carrotDuplicates: carrotSeeds, galaxyCopies: galaxySeeds },
     automation: { autoBuyFeed: s.automation.autoBuyFeed },
     grants: { golden: s.grants.golden },

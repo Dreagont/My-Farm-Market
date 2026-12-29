@@ -211,7 +211,7 @@ export function buildScene(
     const stall = id === 'store';
     const awning = stall || ['seed', 'equipment', 'animal'].includes(id);
     const span = w;
-    const left = x + (w - span) / 2;
+    const left = x;
     const bottom = stall ? y + 16 : y + h - 4;
     if (!stall) {
       for (let j = y; j < y + h - 16; j += 16) actor(materials.get('plank', w), x, j, bottom, id);
@@ -325,8 +325,12 @@ export function buildScene(
         lastWater = frame;
       }
     }
-    root.position.set(camera.x, camera.y);
-    root.scale.set(camera.scale);
+    // Pixi rounds backing dimensions to device pixels. Compensate for a
+    // fractional last pixel so the CSS transform in the input bridge is exact.
+    const sx = app.screen.width / camera.width,
+      sy = app.screen.height / camera.height;
+    root.position.set(camera.x * sx, camera.y * sy);
+    root.scale.set(camera.scale * sx, camera.scale * sy);
   }
   function dispose() {
     player.cancel();
