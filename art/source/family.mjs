@@ -24,7 +24,7 @@ const random = (seed) => (max) => {
   return Math.floor((seed / 4294967296) * max);
 };
 const leaf = ['#102e3e', '#114442', '#146051', '#187954', '#3b9a48', '#75bb39', '#acdc42', '#dcf572'];
-const grass = ['#609835', '#82b638', '#a1ce42', '#abd745', '#c1e458', '#dfef82'];
+const grass = ['#41883a', '#6fb348', '#93c948', '#a6d74c', '#bfe968', '#dfef82'];
 const white = ['#265242', '#44853c', '#ffba22', '#fffacb', '#ffffff'];
 const pink = ['#245446', '#508b38', '#ffc947', '#ff81a7', '#ffd4dd'];
 const stone = ['#484967', '#646482', '#89869a', '#b6abba', '#e0d5c8', '#fff1d6'];
@@ -225,7 +225,8 @@ for (const side of ['w', 'e'])
         segment = t >> 2;
       for (let z = 0; z < 16; z++) {
         const offset = segment * 16 + z;
-        const edge = 7 + Math.round(2 * Math.sin(offset * 0.1) + 1.2 * Math.sin(offset * 0.3));
+        const phase = side === 'w' ? 0 : 2.3;
+        const edge = 6 + Math.round(3 * Math.sin(offset*Math.PI/32+phase) + 1.6 * Math.sin(offset*Math.PI/8+phase));
         for (let x = 0; x <= edge + 4; x++) {
           const v = x - edge,
             ridge = (offset + Math.floor(x / 3)) % 7;
@@ -422,7 +423,18 @@ add(
     for (const x of [2, 57]) beam(b, x, 25, 6, 38);
     for (let k = 0; k < 8; k++) beam(b, 5 + k * 7, 34, 8, 22, 2);
     stripe(b, 0, 16, 64, 24, mint);
-    sign(b, 19, 6);
+    // A carved plaque with brass studs, leaf sprigs and a string of flag bunting.
+    for (const x of [3,12,42,51]) {
+      beam(b,x,14,9,4,2);
+      for(let j=0;j<5;j++) b.box(x+j,17+j,9-2*j,1,(x===12 || x===42)?'#f4ad35':'#e45832');
+    }
+    beam(b,16,7,32,17,3);
+    sign(b, 19, 4);
+    for(const x of [17,44]){
+      b.box(x,11,3,3,wood[1]);
+      b.box(x,11,2,2,wood[6]);
+      b.stamp(x-3,18,['..34..','..2334','43221.','.321..'],leaf);
+    }
     for (const x of [4, 52]) lamp(b, x, 39);
     beam(b, 0, 50, 64, 14);
     beam(b, 1, 49, 62, 5, 4);
@@ -438,8 +450,34 @@ add(
   64,
   3,
   (b, t) => {
-    // The module occupies the blocked half of a 4-tile bay. Vacant bays are potting benches.
-    const { box } = b;
+    // Vacant footprints use nonproductive courtyard furnishings.
+    const { box,oval } = b;
+    if(t===0){
+      // Fieldstone trough with an irregular evergreen hedge.
+      for(let j=0;j<3;j++)for(let k=0;k<5;k++){
+        const x=8+k*10,z=45+j*6;
+        box(x,z,10,7,stone[0]); box(x+1,z,9,5,stone[2]);box(x+1,z,8,2,stone[4]);
+      }
+      for(const [x,z,r] of [[17,41,10],[47,43,10],[36,37,11],[25,34,12],[32,45,10]]) bough(b,x,z,r,3,random(x*128+z));
+      for(const [x,z] of [[11,40],[24,27],[37,41],[43,34]])bloom(b,x,z,white);
+      tuft(b,10,57,leaf.slice(1));tuft(b,47,55,leaf.slice(1));
+      return;
+    }
+    if(t===1){
+      // Stacked firewood and a braced empty crate on a low work platform.
+      beam(b,8,53,48,10,2);
+      for(let j=0;j<3;j++)for(let k=0;k<3-j;k++){
+        const x=14+k*9+j*5,z=51-j*7;
+        beam(b,x,z-5,20,10,2);
+        oval(x,z,5,5,wood[0]); oval(x,z,4,4,wood[4]); oval(x,z,3,3,wood[6]); oval(x,z,2,2,wood[3]);box(x,z-1,2,2,wood[5]);
+      }
+      beam(b,36,35,19,23,3);
+      for(const x of [39,43,47,51]) box(x,37,1,19,wood[1]);
+      for(let j=0;j<14;j++) {box(38+j,52-j,3,5,wood[1]); box(38+j,52-j,3,3,wood[5]);}
+      beam(b,35,33,21,6,4);beam(b,35,54,21,5,3);
+      bough(b,12,57,6,3,random(786));
+      return;
+    }
     for (const x of [9, 49]) beam(b, x, 36, 6, 28);
     beam(b, 9, 40, 46, 14, 2);
     for (let j = 0; j < 3; j++) beam(b, 8, 48 + j * 4, 48, 5, 3);
@@ -492,9 +530,15 @@ add(
       box(x + 5, 54, 10, 3, m[0]);
       box(x + 8, 55, 5, 5, m[1]);
     }
-    beam(b, 24, 5, 15, 11);
-    box(27, 8, 9, 5, [m[1], leaf[5], leaf[6], leaf[5], leaf[6], y[2], a[1], water[5]][t]);
-    if (t === 6) b.stamp(29, 7, ['.33.33', '.33.33', '..333.', '.33.33', '.33.33'], y);
+    beam(b,21,2,22,15,3);
+    box(23,4,18,10,wood[0]);
+    const tint=[m[2],leaf[6],leaf[6],leaf[6],leaf[6],y[2],a[2],water[5]][t];
+    if (t>0 && t<5) {
+      for(let j=0;j<4;j++) box(25+j*4,6,3,6,j<t?tint:leaf[1]);
+    }else{
+      const symbol=t===7?['......1','.....11','1...11.','11.11..','.111...','..1....']:t===6?['11...11','.11.11.','..111..','..111..','.11.11.','11...11']:t===5?['..111..','..111..','..111..','.......','..111..','..111..']:['.11111.','11...11','11...11','11...11','11...11','.11111.'];
+      b.stamp(28,6,symbol,[wood[0],tint]);
+    }
     if (t === 7) {
       box(26, 49, 10, 14, i[0]);
       box(28, 46, 6, 5, wood[2]);

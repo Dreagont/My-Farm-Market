@@ -1,0 +1,105 @@
+{
+  "buildId": "0.1.0-e41d0595c09c",
+  "seed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "fx": "per case",
+  "results": [
+    {
+      "preset": "Low",
+      "muted": true,
+      "reduced": true,
+      "effects": false,
+      "harvest": "4",
+      "matchedHeadless": true,
+      "limit": 0,
+      "observed": {
+        "phase": "idle",
+        "basket": "",
+        "paid": "",
+        "visible": 0,
+        "limit": 0
+      },
+      "coins": "160",
+      "sold": "4",
+      "receipts": [
+        "retail:1",
+        "retail:2",
+        "retail:3",
+        "retail:4"
+      ],
+      "stockUtc": 1798555845006,
+      "paidUtc": [
+        1798555848559,
+        1798555853559,
+        1798555858559,
+        1798555863559
+      ]
+    },
+    {
+      "preset": "Medium",
+      "muted": false,
+      "reduced": false,
+      "effects": true,
+      "harvest": "4",
+      "matchedHeadless": true,
+      "limit": 8,
+      "observed": {
+        "phase": "enter",
+        "basket": "",
+        "paid": "",
+        "visible": 4,
+        "limit": 8
+      },
+      "coins": "160",
+      "sold": "4",
+      "receipts": [
+        "retail:1",
+        "retail:2",
+        "retail:3",
+        "retail:4"
+      ],
+      "stockUtc": 1798555865324,
+      "paidUtc": [
+        1798555869819,
+        1798555874819,
+        1798555879819,
+        1798555884819
+      ]
+    },
+    {
+      "preset": "Ultra",
+      "muted": false,
+      "reduced": false,
+      "effects": true,
+      "harvest": "4",
+      "matchedHeadless": true,
+      "limit": 16,
+      "observed": {
+        "phase": "enter",
+        "basket": "",
+        "paid": "",
+        "visible": 4,
+        "limit": 16
+      },
+      "coins": "160",
+      "sold": "4",
+      "receipts": [
+        "retail:1",
+        "retail:2",
+        "retail:3",
+        "retail:4"
+      ],
+      "stockUtc": 1798555886827,
+      "paidUtc": [
+        1798555891200,
+        1798555896200,
+        1798555901200,
+        1798555906200
+      ]
+    }
+  ]
+}

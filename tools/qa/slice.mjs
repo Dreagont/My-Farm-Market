@@ -63,6 +63,7 @@ const shot = async (name, delay = 180) => {
     ms: Date.now() - initial,
     viewport: p.viewportSize(),
     scale,
+    sky: await world.getAttribute('data-sky'),
     view: v,
     variant: state.world.maps.farm_home.variant,
     seed: state.rng.seed,
@@ -288,6 +289,11 @@ try {
   await p.keyboard.press('e');
   await button('Harvest').waitFor({ timeout: 28000 });
   await shot('comparison-ready');
+  await set('Light · Day');
+  await p.waitForSelector('canvas[data-sky=Dusk][data-world]');
+  await set('Light · Dusk');
+  await p.waitForSelector('canvas[data-sky=Night][data-world]');
+  await shot('night-play');
   assert.deepEqual(errors, []);
 } finally {
   writeFileSync(dir + 'play.json', JSON.stringify(log));

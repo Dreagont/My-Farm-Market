@@ -1,3 +1,4 @@
+import { toolIcon } from './toolIcon';
 import { cropName } from '../content/crops';
 import { stand, starter } from '../content/foundation';
 import { frontier, familyMap } from '../content/world';
@@ -79,6 +80,8 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
         hint.id = 'why-' + action;
         b.setAttribute('aria-describedby', hint.id);
       }
+      if (m.screen === 'play' && primary)
+        b.prepend(toolIcon(action === 'water' ? 'drop' : action === 'stock' ? 'bag' : 'carrot'));
       panel.append(b);
     }
     function back() {
@@ -116,19 +119,22 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
       back();
     } else if (m.screen === 'play' && p) {
       node('h2', p.name);
-      node(
+      const amount = node(
         'p',
-        p.coins +
-          (p.coins === '1' ? ' coin · ' : ' coins · ') +
-          units(p.plots, 'plot') +
-          ' · Rank ' +
-          number(p.rank),
+        p.coins + (p.coins === '1' ? ' coin · ' : ' coins · ') + units(p.plots, 'plot'),
         'amount',
       );
-      node(
+      const rank = document.createElement('span');
+      rank.textContent = 'Rank ' + number(p.rank);
+      amount.append(rank);
+      const counts = node(
         'p',
-        'Available ' + number(p.available) + ' · On shelf: ' + number(p.shelf) + ' · Sold: ' + number(p.sold),
+        'Available ' + number(p.available) + ' · On shelf: ' + number(p.shelf),
+        'counts',
       );
+      const sold = document.createElement('span');
+      sold.textContent = 'Sold: ' + number(p.sold);
+      counts.append(sold);
       if (p.sale) {
         const sale = p.sale;
         node(
@@ -180,7 +186,7 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
             ' held · ' +
             number(m.juice) +
             ' juice',
-          'book',
+          'book machine ' + m.state,
         );
         if (m.state === 'running') node('p', units(m.remaining, 'second') + ' left');
         else if (m.state === 'blocked') node('p', 'Make room for 1 juice by stocking carrots.');

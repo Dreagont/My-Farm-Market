@@ -15,6 +15,9 @@ test('P16 settings preserve projection, keyboard focus and one-less purchase rej
   await btn('Confirm import').click();
   const world = p.locator('canvas[data-world]');
   await world.waitFor();
+  await btn('Hide HUD').click();
+  await expect(btn('Reserve 3 apples')).toBeHidden();
+  await btn('Show HUD').click();
   await expect(btn('Buy plot · 150 coins')).toBeDisabled();
   await expect(btn('Reserve 3 apples')).toBeDisabled();
   for (const [from, to] of [

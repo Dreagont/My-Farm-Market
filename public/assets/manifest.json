@@ -1,10 +1,10 @@
 {
   "bundles": {
-    "shared.core": "atlases/shared.core.693835a881c525fc.json",
-    "map.home": "atlases/map.home.005b21079714ed17.json",
+    "shared.core": "atlases/shared.core.d2afbb6507865f2a.json",
+    "map.home": "atlases/map.home.687a9b83153d2db5.json",
     "map.market": "atlases/map.market.03078dcf455d713f.json",
     "map.ranch": "atlases/map.ranch.ad96c687da2cc2da.json",
-    "fx.river": "atlases/fx.river.88da166fbe5b5fbd.json",
+    "fx.river": "atlases/fx.river.a01c019615e2e9be.json",
     "content.crops": "atlases/content.crops.a85bd124b173fdba.json"
   },
   "aliases": {

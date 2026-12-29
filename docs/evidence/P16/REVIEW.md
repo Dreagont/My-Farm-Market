@@ -1,10 +1,12 @@
-# Family Farm • candidate 0.1.0-6b46c3077d57
+# Family Farm • first candidate 0.1.0-6b46c3077d57
+
+**Independent verdict on 02e205e · REVISE.** This page preserves the first submission. The reviewer identified the missing and restored planting action. See [the revision](REVISION.md) for the follow-up and current decision.
 
 Single-writer self-review, 29 December 2026. The independent visual decision is **pending**. Keep P16.11 in review, P16.12 closed to publication and P04 closed. This is an automated PC playthrough of the built preview with manual inspection of the images. There was no human playtest or independent sign-off.
 
 ## Open first
 
-[Style master](../../../references/approved/ART_STYLE_MASTER.png) • [Endgame reference](../../../references/approved/FARM_ENDGAME_REFERENCE.png) • [Native sheet](native.png) • [Source review](art.md) • [File identities and sequences](0.1.0-6b46c3077d57/manifest.json)
+[Style master](../../../references/approved/ART_STYLE_MASTER.png) • [Endgame reference](../../../references/approved/FARM_ENDGAME_REFERENCE.png) • [Native sheet](native-first.png) • [Source review](art.md) • [File identities and sequences](0.1.0-6b46c3077d57/manifest.json)
 
 | View | Before | Candidate and observation |
 | --- | --- | --- |

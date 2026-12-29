@@ -1,0 +1,434 @@
+{
+  "buildId": "0.1.0-e41d0595c09c",
+  "started": "2026-12-29T14:50:27.282Z",
+  "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "strips": [
+    [
+      "field-cycle",
+      "seed watering sprout leaves mature ready harvest carry",
+      4,
+      262,
+      288,
+      272,
+      490
+    ],
+    [
+      "market-motion",
+      "queue browse till checkout leave",
+      5,
+      244,
+      435,
+      210,
+      0
+    ],
+    [
+      "press-motion",
+      "idle reserved running running-next juice starved blocked",
+      7,
+      166,
+      206,
+      926,
+      18
+    ],
+    [
+      "bridge-motion",
+      "river crossing crossing-next east",
+      4,
+      300,
+      402,
+      1744,
+      650
+    ],
+    [
+      "steps",
+      "starter walk stride approach seed watering harvest carry",
+      8,
+      112,
+      92,
+      0,
+      0
+    ]
+  ],
+  "files": [
+    {
+      "path": "approach.png",
+      "bytes": 440192,
+      "sha256": "e62f0cce8fccace7dc51ca9f1a28982827b1e43ea0e394f8ec037f634e1844b6"
+    },
+    {
+      "path": "blocked.png",
+      "bytes": 456858,
+      "sha256": "4c8a77124714268aa027030b9a022a7f76b206645f89bc0dec930afe644ac22b"
+    },
+    {
+      "path": "bridge-motion.png",
+      "bytes": 301185,
+      "sha256": "10b728662177e10baff5e6cd34888d53a3a0708785fe27252b5242ce141eff90"
+    },
+    {
+      "path": "browse.png",
+      "bytes": 374965,
+      "sha256": "5792024a7749f4b446d0b5db2014849b691337a44b78f97806db7120bb81475c"
+    },
+    {
+      "path": "browser.txt",
+      "bytes": 5938,
+      "sha256": "a62f2b919c7d1ac132d8835b807270f02364517b1c7401eeead53da4dd0c48cb"
+    },
+    {
+      "path": "carry.png",
+      "bytes": 422097,
+      "sha256": "bc7339175ff21e8607ff239e8f9d45fa48c6d2093280c435e505b0779220f18a"
+    },
+    {
+      "path": "checkout.png",
+      "bytes": 374730,
+      "sha256": "ddbe2fc8ce677fa8ec00d963f71317abc74a8694b42fc5e98b65248e28bfe74c"
+    },
+    {
+      "path": "compact.png",
+      "bytes": 234615,
+      "sha256": "3ca95da020fc24b6ea631d0d61ba57bb7c95e09262f9cde2c843af038a0dd50a"
+    },
+    {
+      "path": "comparison-ready.png",
+      "bytes": 423813,
+      "sha256": "d8d471693e3c4e2a9369928de1a32866d3a56c4ba84aa676e731e1086c6eef19"
+    },
+    {
+      "path": "comparison.png",
+      "bytes": 486083,
+      "sha256": "d52c3b4f31e2ad36edf512b2d5f4584b03812521677fc505e7c18e05dc5f7ee8"
+    },
+    {
+      "path": "crossing-next.png",
+      "bytes": 760477,
+      "sha256": "d33742e829ef972a592e93ca3ec97d72b1f21c3441776539e0d47a5104d7348e"
+    },
+    {
+      "path": "crossing.png",
+      "bytes": 759871,
+      "sha256": "dc67daff7e82db52064a887aee8f22b51037a4138dedef7ee6afe46bb5034b59"
+    },
+    {
+      "path": "device/Night.png",
+      "bytes": 302616,
+      "sha256": "a80f2d53f3fdceca9ba985d9607e54b4e52a893e6654e705a02ecbc21656a8b9"
+    },
+    {
+      "path": "device/Rain.png",
+      "bytes": 264689,
+      "sha256": "ccded30622c52c6151c19e84949bcbe2bd5f28b5d0f2d3d5dd056d30b9c8ac49"
+    },
+    {
+      "path": "device/bridge-High.png",
+      "bytes": 455136,
+      "sha256": "5c4c24e9421fc6c4dd2d85da1d25b1312fad6287c7c148198e51064ff3ab4fbe"
+    },
+    {
+      "path": "device/device.json",
+      "bytes": 222650,
+      "sha256": "ebc75f4402c80d646759c6b79acc4446285791cc201bd0952ac7dcfcbfe0e67f"
+    },
+    {
+      "path": "device/full-High.png",
+      "bytes": 766012,
+      "sha256": "954cc6b094cbb698558ff486e6d354fd6c1e14da3919ca755f679d5f90e083bb"
+    },
+    {
+      "path": "device/layer-base.png",
+      "bytes": 154017,
+      "sha256": "c1e904349c86de2965bae6baeb63711b2f3bc04adfb2dc384ba3aa7af94c84eb"
+    },
+    {
+      "path": "device/layer-bloom.png",
+      "bytes": 19522,
+      "sha256": "41f1618fc1da1ffe7db50c1e390837f386074e171f26afb3f299abd1cfa1f433"
+    },
+    {
+      "path": "device/layer-final.png",
+      "bytes": 513790,
+      "sha256": "0d3bc2346cd4f9b7912b30f7d10b7bd549686fe94ba5ce987d995186192799b8"
+    },
+    {
+      "path": "device/layer-light.png",
+      "bytes": 244167,
+      "sha256": "6ea87876cfcb4f911582dc0b884f551c7e16c3d22c32a6444d99f48f4060d30f"
+    },
+    {
+      "path": "device/layer-shadow.png",
+      "bytes": 49810,
+      "sha256": "e50ee7f8d21accdacc9c0b2bfac665ae3b059adab6c44acc2f9dcab753783289"
+    },
+    {
+      "path": "east.png",
+      "bytes": 759949,
+      "sha256": "0fb3de5186f9b03dba8c7d2ea946be89db17b4727d506bdf9ab73e1f3a0a5743"
+    },
+    {
+      "path": "expansion.png",
+      "bytes": 1161459,
+      "sha256": "a63d941863791b8277c66de124c53b4b104a667346ae7ef312307ab96646dad0"
+    },
+    {
+      "path": "field-cycle.png",
+      "bytes": 282642,
+      "sha256": "26cdec26e0f13ce3edd53b6b18f43e756e7260cfa4da53fbf21b5afb8901072c"
+    },
+    {
+      "path": "fit.png",
+      "bytes": 742320,
+      "sha256": "07430520da414a8cd5cdfd70151bd460233a8c4ed4d85f30a96df35b4b53cfca"
+    },
+    {
+      "path": "harvest.png",
+      "bytes": 422362,
+      "sha256": "3873138ff71b84ffe3194815a3c2caeb99f25646954320844a2d254684f53d83"
+    },
+    {
+      "path": "high.png",
+      "bytes": 449236,
+      "sha256": "9a69b78c976f18f0489e568d88d6f77a343cd036fd7844c64e621d59e1cba592"
+    },
+    {
+      "path": "idle.png",
+      "bytes": 444430,
+      "sha256": "4e31ec9b739a93f6d70a0e45b757bc0582a7e504caedba581a770098d8bbb138"
+    },
+    {
+      "path": "inventory.png",
+      "bytes": 298829,
+      "sha256": "64c034ea7acbb5a48476a1b99aa6294458098046fdf74b0d2a0ee9b307c4ff7d"
+    },
+    {
+      "path": "juice.png",
+      "bytes": 446909,
+      "sha256": "881a48c3ff9a2cea8d3f221d2a4bdeda0e040fe0d29db56401ad4a831d4a1aa6"
+    },
+    {
+      "path": "leave.png",
+      "bytes": 372654,
+      "sha256": "2a61d3e9de1b49e00216f92088ba7341647de10ac46abe08a4bd94d403e6150d"
+    },
+    {
+      "path": "leaves.png",
+      "bytes": 428268,
+      "sha256": "05d9b1c8976477002e1f2a93526dbab29d4264a64ea9f1ca5ae3b9cb7e5e1a1f"
+    },
+    {
+      "path": "market-motion.png",
+      "bytes": 377343,
+      "sha256": "94e26ecad5eafc5baa2b75b326b46444d0f0e5ee89dad402eb2cac348fda8f6e"
+    },
+    {
+      "path": "mature.png",
+      "bytes": 428818,
+      "sha256": "a279468b6034c19bc2c3da92b3d2d787e2e24ad9fb03b9da69dce62c328fb5a6"
+    },
+    {
+      "path": "night-play.png",
+      "bytes": 260678,
+      "sha256": "da08387d7e246afc2aad603e19e19707438fe45ce2837c92f8613dca95450b40"
+    },
+    {
+      "path": "orchard-1x.png",
+      "bytes": 663080,
+      "sha256": "060dfed3d470521faafeb4a95f42679ecec6250ba35f0342f5e255b73c99c1ad"
+    },
+    {
+      "path": "orchard-2x.png",
+      "bytes": 380455,
+      "sha256": "898f094423cc2f8adada18f600393ce265f0a0f08c9dcb29cc9561edb893c62a"
+    },
+    {
+      "path": "orchard-3x.png",
+      "bytes": 230004,
+      "sha256": "17d51eb84a6c6e4c2edfe25a8ee64bc537d81ab216ac20cbd2e8d1b00f4122d7"
+    },
+    {
+      "path": "orchard-compact-fit.png",
+      "bytes": 727131,
+      "sha256": "c71e882ae4845b49f1305591abb00829432c15c66c36818b691932097e4f5e3f"
+    },
+    {
+      "path": "orchard-compact.png",
+      "bytes": 324611,
+      "sha256": "4e580bce6a77263c5a51cde35467a3e054a8855a5dead62c70ec8024c491ea0d"
+    },
+    {
+      "path": "orchard-folded.png",
+      "bytes": 377509,
+      "sha256": "d2121a1c6843ef02f2c6c1159635b9fe4589f6349baab6c4dabbd218c8d2609e"
+    },
+    {
+      "path": "orchard-wide-fit.png",
+      "bytes": 1159591,
+      "sha256": "ed895447ff1eea4448a46235cf1b40e7240b9347b922bd34c69bdfc9022bc4af"
+    },
+    {
+      "path": "orchard-wide.png",
+      "bytes": 908303,
+      "sha256": "d76c9e9e6e4e402e6a625aa57400d96f40df3a372b61c50b1d22b824ff628189"
+    },
+    {
+      "path": "parity.json",
+      "bytes": 1967,
+      "sha256": "f67c9f4269b6e202fee348613949ce02fcb54614a0577c88c364b5f4c4422e25"
+    },
+    {
+      "path": "play.json",
+      "bytes": 76489,
+      "sha256": "164d52959d85fb9a220331cce51718527cebaea3809d001deb412545c36ec599"
+    },
+    {
+      "path": "press-motion.png",
+      "bytes": 142658,
+      "sha256": "b42c9c99b8d4477e046781f52fa82549b76ac4d216a4f2be9c94e9f7f721b9f6"
+    },
+    {
+      "path": "queue.png",
+      "bytes": 375128,
+      "sha256": "d9c1521cd0a2d3b23a9ae3e78e26951c93ac29f30a4c84759e53bf14a8ca3e65"
+    },
+    {
+      "path": "ready.png",
+      "bytes": 424308,
+      "sha256": "4fd92ed9d257e81a6a1210332a309d328b99543829ff45b05716ca7c7f1de29b"
+    },
+    {
+      "path": "reserved.png",
+      "bytes": 443758,
+      "sha256": "1a0e6685113113d0c3e5a095c6bc0cac87d7ec304d80f2ad85119f51692648e3"
+    },
+    {
+      "path": "resumed.png",
+      "bytes": 771096,
+      "sha256": "3e3b315fcceed454eaca841d4a41c9f56212d31fe53b2204f4e213eefed87395"
+    },
+    {
+      "path": "review-a.png",
+      "bytes": 487435,
+      "sha256": "c48c27706e1b8024908043b1ca0162625e33b223081ac35880be55d089d912f4"
+    },
+    {
+      "path": "review-b.png",
+      "bytes": 486029,
+      "sha256": "a6273582293402dddc630eb9885820349c1811e626b68d3e2f497082d21c5f95"
+    },
+    {
+      "path": "river.png",
+      "bytes": 759870,
+      "sha256": "b3042669b0e7bee59e1fffcc995cb494a7dae779ced390bd8d5dc15194a239bd"
+    },
+    {
+      "path": "running-next.png",
+      "bytes": 446845,
+      "sha256": "69426b037b9cc8b4082332780823372d26c3319d52cd07109047f314fdd392ba"
+    },
+    {
+      "path": "running-resumed.png",
+      "bytes": 457027,
+      "sha256": "a0eeed702776b42c01d86514191cacd043382a111c566b8877c5b264d6bf694a"
+    },
+    {
+      "path": "running.png",
+      "bytes": 446821,
+      "sha256": "72a3cb0667e2f8a424f17340cf569829b93392b2aa3995176615611d2e3fad9a"
+    },
+    {
+      "path": "seed.png",
+      "bytes": 423233,
+      "sha256": "49d66c5fc4e029ed9274265f581d30e769f6be4a7efc21cdf92e47df4e18a046"
+    },
+    {
+      "path": "sprout.png",
+      "bytes": 426767,
+      "sha256": "8b1dfc13d2514573faead3ef6f79f84e06103e08ecbe5cbd45766728edf5a24a"
+    },
+    {
+      "path": "starter.png",
+      "bytes": 486029,
+      "sha256": "a6273582293402dddc630eb9885820349c1811e626b68d3e2f497082d21c5f95"
+    },
+    {
+      "path": "starved.png",
+      "bytes": 448854,
+      "sha256": "007cb7e6b4a5ae0f7cafedc2e79499303dfb5fce5efd6422bfb996354b147158"
+    },
+    {
+      "path": "steps.png",
+      "bytes": 44595,
+      "sha256": "519a6358ee845ce8217313533054ce07ef6e2a59e030ee65ce6d5415a103d0eb"
+    },
+    {
+      "path": "stride.png",
+      "bytes": 461906,
+      "sha256": "9a4dbbe7e590af1ba6d683d0f620677f9b094936434a2ebc122d8a334f27313b"
+    },
+    {
+      "path": "till.png",
+      "bytes": 374927,
+      "sha256": "4b25c37a8826e7344d2840e55cf3d2271e08f32174d93ee86c19a1b3925a4651"
+    },
+    {
+      "path": "walk.png",
+      "bytes": 461843,
+      "sha256": "4e40e876f34e66a467d66cc9ec8e4c82dcd3c665919b596a2a48c8efb34c8098"
+    },
+    {
+      "path": "watering.png",
+      "bytes": 425677,
+      "sha256": "650e2c24a44d97e63ed0a51dd4479b29d304c86a103314d6d7652f47a6fdfa9f"
+    },
+    {
+      "path": "wide-fit.png",
+      "bytes": 1169357,
+      "sha256": "d49882ccbbc973b3a04c3bd2da63f0b93a680368195b525d21b3f9db2fbfc8b0"
+    },
+    {
+      "path": "willow-1x.png",
+      "bytes": 663364,
+      "sha256": "d8af74724b53c95a2dd19c9396722be4336142e4abd74a0109b4e8368942ed24"
+    },
+    {
+      "path": "willow-2x.png",
+      "bytes": 380455,
+      "sha256": "898f094423cc2f8adada18f600393ce265f0a0f08c9dcb29cc9561edb893c62a"
+    },
+    {
+      "path": "willow-3x.png",
+      "bytes": 230004,
+      "sha256": "17d51eb84a6c6e4c2edfe25a8ee64bc537d81ab216ac20cbd2e8d1b00f4122d7"
+    },
+    {
+      "path": "willow-compact-fit.png",
+      "bytes": 727081,
+      "sha256": "0daac2ac5432ffdc21a9c48722e98739ac85bd695e6721be17759b1d631ef194"
+    },
+    {
+      "path": "willow-compact.png",
+      "bytes": 324611,
+      "sha256": "4e580bce6a77263c5a51cde35467a3e054a8855a5dead62c70ec8024c491ea0d"
+    },
+    {
+      "path": "willow-folded.png",
+      "bytes": 377509,
+      "sha256": "d2121a1c6843ef02f2c6c1159635b9fe4589f6349baab6c4dabbd218c8d2609e"
+    },
+    {
+      "path": "willow-wide-fit.png",
+      "bytes": 1160468,
+      "sha256": "1fd9db42aab5fbe33c74138046e9afa3f743459e936bf9be68017435e8d2f1ea"
+    },
+    {
+      "path": "willow-wide.png",
+      "bytes": 908493,
+      "sha256": "cc069248c724ace146ac39b5e28f0df54a970a2bec9556f1ba3c0d177741a6e6"
+    },
+    {
+      "path": "zoom.json",
+      "bytes": 3535,
+      "sha256": "8f6f5f428f4dc97efcb0313505922718d72f658b5ab04d120fcf6f4a76e5978e"
+    }
+  ]
+}

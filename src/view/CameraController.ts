@@ -17,6 +17,8 @@ export class CameraController {
   width = 1;
   height = 1;
   resolution = 1;
+  // Show the extra strip behind the floating HUD without centering the player under it.
+  overscan = 0;
   private easing: { pointer: Point; anchor: Point; start: number; target: number; elapsed: number } | null =
     null;
   constructor(

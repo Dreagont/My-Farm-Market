@@ -1,12 +1,75 @@
-import { Texture } from 'pixi.js';
+import { Rectangle, Texture } from 'pixi.js';
 // Native repeating trim for variable-sized service pads, signs and survey stakes.
 // Each generated surface is shared for one scene and released with it.
 export class Materials {
   private cache = new Map<string, Texture>();
+  private patches: Texture[] = [];
+  // One seamless 16-by-16 tile repeat. Sample in world pixels so each patch
+  // continues through the next tile, even across a chunk or a plot boundary.
+  meadow(x: number, y: number) {
+    if (!this.patches.length) {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 256;
+      const c = canvas.getContext('2d')!;
+      const period = Math.PI / 128;
+      let seed = 431;
+      const random = (n: number) => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return Math.floor((seed / 4294967296) * n);
+      };
+      const tones = ['#32815382', '#3a8f537c', '#509e504d', '#40874116', '#cbe34433', '#dff16b59'];
+      for (let j = 0; j < 256; j++)
+        for (let k = 0; k < 256; k += 2) {
+          const u = k * period,
+            v = j * period;
+          const point =
+            Math.sin(3 * u + Math.sin(5 * v)) +
+            Math.sin(4 * v + 2 * u) +
+            0.72 * Math.cos(6 * u - 8 * v) +
+            0.42 * Math.sin(17 * u + 9 * v) +
+            0.19 * Math.sin(32 * v - u * 11) +
+            random(5) * 0.066;
+          c.fillStyle =
+            tones[
+              point < -2.2 ? 0 : point < -1.5 ? 1 : point < -0.55 ? 2 : point < 0.6 ? 3 : point < 1.7 ? 4 : 5
+            ]!;
+          c.fillRect(k, j, 2, 1);
+        }
+      for (let n = 0; n < 87; n++) {
+        const u = random(256),
+          v = random(256);
+        for (let j = 0; j < 2 + random(4); j++) {
+          const ox = u + random(12),
+            oy = v + random(8);
+          c.fillStyle = j % 2 ? '#537f32aa' : '#78a538cc';
+          c.fillRect(ox, oy, 3, 1);
+          c.fillRect(ox - 1, oy - 1, 1, 1);
+          c.fillStyle = j % 2 ? '#d2e564' : '#b2dc4d';
+          c.fillRect(ox + 1, oy - 1, 2, 1);
+          c.fillRect(ox + 2, oy - 2, 1, 1);
+          if (j === 1 && n % 3 === 1) {
+            c.fillStyle = '#fff799';
+            c.fillRect(ox, oy - 2, 2, 2);
+          }
+        }
+      }
+      const bank = Texture.from(canvas, true);
+      bank.source.scaleMode = 'nearest';
+      this.cache.set('meadow', bank);
+      for (let i = 0; i < 256; i++)
+        this.patches.push(
+          new Texture({ source: bank.source, frame: new Rectangle((i % 16) * 16, (i >> 4) * 16, 16, 16) }),
+        );
+    }
+    return this.patches[(y % 16) * 16 + (x % 16)]!;
+  }
   get(
     name:
       | 'carrot'
       | 'register'
+      | 'arrow'
+      | 'reeds'
+      | 'pebbles'
       | 'awning'
       | 'counter'
       | 'roof'
@@ -114,12 +177,52 @@ export class Materials {
           paint('fff29a', i, 2, 2, 1);
           paint('72ae37', i + 1, 0, 2, 2);
         }
+    } else if (name === 'arrow') {
+      paint(dark, 4, 2, 17, 11);
+      paint('ad562b', 5, 3, 16, 9);
+      paint('eb9c39', 5, 3, 15, 6);
+      paint('ffd466', 6, 3, 13, 2);
+      for (let j = 0; j < 6; j++) {
+        paint(dark, j, 7 - j, 1, 2 * j + 1);
+        if (j > 0) paint('ea9f36', j, 8 - j, 1, j * 2 - 1);
+      }
+      paint('fff8cd', 6, 7, 10, 1);
+      paint('fff8cd', 6, 6, 2, 3);
+      paint(dark, 17, 6, 2, 2);
+    } else if (name === 'pebbles') {
+      for (const [x, y, r] of [
+        [8, 7, 5],
+        [4, 11, 3],
+        [12, 13, 2],
+      ] as const) {
+        paint('176677', x - r, y - 1, r * 2, 4);
+        paint('495065', x - r, y - 3, r * 2, 5);
+        paint('98918a', x - r + 1, y - 4, 2 * r - 2, 5);
+        paint('dfcda8', x - r + 1, y - 4, r, 3);
+        paint('ffefcb', x - r + 2, y - 4, r, 1);
+        paint('88ecde', x - r + 1, y + 3, r + 1, 1);
+      }
+    } else if (name === 'reeds') {
+      paint('156359', 0, 12, 15, 3);
+      for (let i = 0; i < 5; i++) {
+        const x = 2 + 3 * i,
+          y = i % 2 === 0 ? 4 + i : 1 + i;
+        paint('185644', x - 1, y, 2, 14 - y);
+        paint('83bf38', x, y, 1, 12 - y);
+        paint('cfde58', x - 1, y + 2, 1, 3);
+        if (i % 2) {
+          paint('813e29', x - 1, y - 1, 2, 4);
+          paint('fdb452', x - 1, y - 1, 1, 2);
+        }
+      }
+      paint('84f3db', 6, 14, 8, 1);
     } else if (name === 'stake') {
-      paint(dark, 5, 3, 6, 13);
-      paint('cd8946', 6, 3, 3, 12);
-      paint(dark, 2, 1, 12, 9);
-      paint('ffe374', 3, 2, 10, 6);
-      paint('fffaac', 4, 2, 8, 2);
+      paint('698b39', 5, 13, 8, 2);
+      paint(dark, 6, 5, 4, 10);
+      paint('de9944', 7, 5, 2, 9);
+      paint(dark, 4, 4, 8, 5);
+      paint('ffd552', 5, 5, 6, 3);
+      paint('fff9ac', 5, 5, 6, 1);
     } else if (name === 'dot') {
       paint('ad7549', 4, 8, 8, 3);
       paint('c49566', 3, 6, 10, 3);
@@ -161,6 +264,8 @@ export class Materials {
     return [...this.cache.values()].reduce((sum, t) => sum + t.width * t.height * 4, 0);
   }
   destroy() {
+    this.patches.forEach((tile) => tile.destroy(false));
+    this.patches.length = 0;
     for (const t of this.cache.values()) t.destroy(true);
     this.cache.clear();
   }

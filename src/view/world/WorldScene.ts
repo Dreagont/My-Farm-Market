@@ -171,9 +171,32 @@ export function buildScene(
             }
           } else {
             make(chunk, texture('terrain.grass_base', noise % 4), X, Y);
-            if (family && ((x >= 17 && x < 23 && y === 10) || (x >= 2 && x <= 4 && y === 11))) {
-              make(chunk, materials.get('wheat'), X, Y + (noise % 4));
-              continue;
+            if (family) {
+              make(chunk, materials.meadow(x, y), X, Y);
+              // An apron of low flowers guides the eye from the crossroads to the shop.
+              const market = (x === 8 || x === 11) && y >= 7 && y <= 11;
+              const knoll = x >= 16 && x <= 23 && y >= 8 && y <= 11;
+              if (market || knoll) {
+                if (
+                  (market && (y !== 9 || x !== 11) && (y !== 8 || x !== 8)) ||
+                  (noise % 5 === 0 && y < 11 && x > 21)
+                ) {
+                  make(chunk, texture('environment.bush', noise % 4), X - 4, Y - 3);
+                  if (y % 2 || !market)
+                    make(
+                      chunk,
+                      texture(
+                        noise % 2 ? 'environment.flowers_pink' : 'environment.flowers_white',
+                        (noise >> 3) % 4,
+                      ),
+                      X - 1,
+                      Y,
+                    );
+                } else if ((y === 9 && x >= 18 && x <= 21) || (y === 10 && x >= 17 && x <= 20)) {
+                  make(chunk, materials.get('wheat'), X + (noise % 6) - 2, Y + (noise % 8) - 4);
+                }
+                continue;
+              }
             }
             if (glade || bed?.status === 'available') continue;
             if (bed) {
@@ -189,12 +212,22 @@ export function buildScene(
                 x === bed.site.box.x + 5 ||
                 y === bed.site.box.y + 5)
             ) {
-              if (noise % 4 === 0) make(chunk, texture('environment.flowers_white', (noise >> 3) % 4), X, Y);
+              if (noise % 11 === 0)
+                make(
+                  chunk,
+                  texture(
+                    noise % 2 ? 'environment.flowers_white' : 'environment.flowers_pink',
+                    (noise >> 3) % 4,
+                  ),
+                  X,
+                  Y,
+                );
               continue;
             }
-            if ((grove || bed) && (noise >> 3) % 5 === 0)
+            const cluster = noiseAt(Math.floor(x / 3), Math.floor(y / 3)) % 5 < 2;
+            if ((grove || (bed && cluster)) && (noise >> 3) % 4 === 0)
               make(chunk, texture('environment.bush', noise % 4), X - 4, Y);
-            else if (noise % (grove ? 3 : verge ? 5 : 11) === 0)
+            else if (noise % (grove ? 4 : cluster ? (verge ? 3 : 5) : 29) === 0)
               make(
                 chunk,
                 texture(noise % 5 < 2 ? 'environment.flowers_pink' : 'environment.flowers_white', noise % 4),
@@ -205,6 +238,24 @@ export function buildScene(
         }
       watch(chunk, { x: left * 16, y: top * 16, w: 256, h: 256 }, chunk.children.length);
     }
+  if (family && map.river) {
+    for (let y = 1; y < map.height - 1; y++) {
+      if (map.bridge && y >= map.bridge.y - 1 && y <= map.bridge.y + map.bridge.h) continue;
+      for (const west of [false, true]) {
+        const n = noiseAt(west ? 57 : 62, y);
+        if (n % 5 > 1) continue;
+        const bank = (map.river.x + (west ? 0 : map.river.w)) * 16;
+        const dx = west ? 1 : -1;
+        make(
+          deck,
+          materials.get(n % 5 === 0 ? 'pebbles' : 'reeds'),
+          bank - 8 + dx * (4 + (n % 6)),
+          y * 16 - 6,
+        );
+        if (n % 3 === 0) make(deck, materials.get('reeds'), bank - 8 + dx * 2, y * 16 + 4);
+      }
+    }
+  }
   if (map.bridge) {
     const b = map.bridge;
     for (let x = b.x * 16; x < (b.x + b.w) * 16; x += 16) {
@@ -259,7 +310,8 @@ export function buildScene(
           watch(dot, { x: dot.x, y: dot.y, w: 16, h: 16 });
         }
       }
-      const icon = make(lot, texture(trail ? 'ui.coin' : 'ui.lock'), x + 36, y + 35);
+      const icon = make(lot, texture(trail ? 'ui.coin' : 'ui.lock'), x + 42, y + 42);
+      icon.scale.set(0.5);
       if (!trail) {
         icon.alpha = 0.68;
         icon.tint = 0xb6dbac;
@@ -302,7 +354,12 @@ export function buildScene(
       if (id.startsWith('home.proc.')) {
         const active = initial.press?.bay === id || initial.occupiedBays?.includes(id);
         const module = actor(
-          active ? texture('machine.juicer.body') : texture('fixture.warehouse_module', (b.x + b.y) % 3),
+          active
+            ? texture('machine.juicer.body')
+            : texture(
+                'fixture.warehouse_module',
+                (Math.floor(b.x / 4) + (b.y === 4 ? 0 : 2) + Math.floor(b.x / 20)) % 3,
+              ),
           x - 8,
           y - 32,
           y + 32,
@@ -369,7 +426,14 @@ export function buildScene(
     shadows.contact(x + w / 2, bottom + 2, w);
     lamp(stall ? x - 6 : x + 8, y + h);
   }
-  if (store && map.id === 'farm_home') lamp(15 * 16, 12 * 16);
+  if (store && map.id === 'farm_home') {
+    lamp(15 * 16, 12 * 16);
+    if (family) {
+      actor(materials.get('arrow', 24), 15 * 16 - 18, 12 * 16 - 18, 12 * 16, 'sign', 1);
+      make(ground, texture('environment.bush', 3), 15 * 16 - 17, 12 * 16 - 10);
+      make(ground, texture('environment.flowers_pink', 2), 15 * 16 - 10, 12 * 16 - 7);
+    }
+  }
   const stall =
     store && initial.retail
       ? stallView(bodies, bundle, materials, store.box.x * 16, store.box.y * 16, initial.retail)
@@ -437,7 +501,7 @@ export function buildScene(
   const bounds = () => ({
     x: -camera.x / camera.scale - 64,
     y: -camera.y / camera.scale - 64,
-    w: camera.width / camera.scale + 128,
+    w: (camera.width + camera.overscan) / camera.scale + 128,
     h: camera.height / camera.scale + 128,
   });
   function draw(t: number, cull = true) {
@@ -554,7 +618,7 @@ export function buildScene(
     }
     // Pixi rounds backing dimensions to device pixels. Compensate for a
     // fractional last pixel so the CSS transform in the input bridge is exact.
-    const sx = app.screen.width / camera.width,
+    const sx = app.screen.width / (camera.width + camera.overscan),
       sy = app.screen.height / camera.height;
     root.position.set(camera.x * sx, camera.y * sy);
     root.scale.set(camera.scale * sx, camera.scale * sy);

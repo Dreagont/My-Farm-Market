@@ -6,9 +6,9 @@
 
 **73/268 VERIFIED hoặc DEPLOYED. Tiếp theo P16.11**
 
-Checkpoint P16 / [P16.11](phases/P16/TASKS.md#task-p16-11) · Local PC development candidate, one writer. Independent visual decision pending.
+Checkpoint P16 / [P16.11](phases/P16/TASKS.md#task-p16-11) · Local PC second submission. Independent reviewer returned REVISE on 02e205e. Decision pending on this build.
 
-- Build — 0.1.0-6b46c3077d57
+- Build — 0.1.0-e41d0595c09c
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
 - Schema — Preview schema 1 and layout v2. Optional press and watered state. Root unchanged.
 
@@ -16,7 +16,7 @@ Checkpoint P16 / [P16.11](phases/P16/TASKS.md#task-p16-11) · Local PC developme
 
 P16.11 independent visual review. Correct any findings here. P16.12 requires acceptance and a full root CI, Pages and live save-isolation check.
 
-Remaining — Review both references, full captures and CF-P16.11. No independent approval, root change or live verification for this candidate.
+Remaining — Reviewer identified the missing planting action and its restoration in the first submission. Review both references and revised full captures, motion and hardware evidence. No independent approval or root change.
 
 ## Changed
 
@@ -32,21 +32,21 @@ Remaining — Review both references, full captures and CF-P16.11. No independen
 
 ## Decisions
 
-P16-A Keep the 16 px world and existing simulation. Native detail follows committed outcomes. · P16-B Only an isolated import supplies an installed machine and apples. Preserve zero-cost permanent Carrot. · P16-C Hold root, release promotion and further content until independent acceptance. · [Decision log](decisions.md)
+P16-A Keep the 16 px world and existing simulation. Native detail follows committed outcomes. · P16-B Only an isolated import supplies an installed machine and apples. Preserve zero-cost permanent Carrot. · P16-C Hold root, release promotion and further content until independent acceptance. · P16-D Revise the native surfaces, marker scale, real shelf projection and compact HUD. Retain parcel geometry, receipts and saves. · [Decision log](decisions.md)
 
 ## Observed results
 
 - Fresh save harvested four at zero and sold four for 160. A 150-coin plot left 10.
 - 90 runtime, 37 browser and 79 documentation tests passed. Production build, lint, content, atlas repack and negative checks passed.
-- RTX 5070 Ti Laptop gameplay p95 7.5 ms over 60.5 seconds, corrected High and Ultra density traces 7.1 and 7.3 ms.
+- RTX 5070 Ti Laptop gameplay p95 7.9 ms over 60.5 seconds. High and Ultra scene p95 7.2 and 7.1 ms over 60 seconds each.
 
 ## Defects and limits
 
-- One 97.4 ms gameplay interval. Repeated bench silhouettes, small press cues, coin scale and wide-to-compact camera framing need review.
+- Seven gameplay intervals over 16.7 ms, maximum 73.2 ms. Repeating meadow and service patterns, straight channel and two customer costumes remain visible.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) · [OVERVIEW](phases/P16/OVERVIEW.md) · [TEST_PLAN](phases/P16/TEST_PLAN.md) · [REVIEW](evidence/P16/REVIEW.md) · [release](release.md)
+[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) · [OVERVIEW](phases/P16/OVERVIEW.md) · [TEST_PLAN](phases/P16/TEST_PLAN.md) · [REVIEW](evidence/P16/REVIEW.md) · [release](release.md) · [REVISION](evidence/P16/REVISION.md)
 
 ## Blocked
 
@@ -117,13 +117,13 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P15.10](phases/P15/TASKS.md#task-p15-10) — English title, profile, recovery, save transfer and live selectors with explicit en-US. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [compact.png](evidence/p15/compact.png) · [recovery.png](evidence/p15/recovery.png) · [sampling.json](evidence/p15/sampling.json)
 - [P15.11](phases/P15/TASKS.md#task-p15-11) — Lease counts, bounded pooled targets, generation guards and context recovery. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png) · [profile.json](evidence/p15/profile.json)
 - [P15.12](phases/P15/TASKS.md#task-p15-12) — Twenty DPR and zoom samples, a walk sequence, trace and ownership review. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [nearest.png](evidence/p15/nearest.png) · [linear-reject.png](evidence/p15/linear-reject.png) · [walk.png](evidence/p15/walk.png) · [profile.json](evidence/p15/profile.json) · [sampling.json](evidence/p15/sampling.json)
-- [P16.01](phases/P16/TASKS.md#task-p16-01) — Both layouts, a real fresh loop and separate legal machine fixture use one registry. · [REVIEW](evidence/P16/REVIEW.md) · [orchard-wide-fit.png](evidence/P16/0.1.0-6b46c3077d57/orchard-wide-fit.png) · [manifest.json](evidence/P16/0.1.0-6b46c3077d57/manifest.json) · [play.json](evidence/P16/0.1.0-6b46c3077d57/play.json) · [parity.json](evidence/P16/0.1.0-6b46c3077d57/parity.json)
-- [P16.02](phases/P16/TASKS.md#task-p16-02) — Click, keyboard and endpoint interaction drove planting, watering, harvesting and carry. · [REVIEW](evidence/P16/REVIEW.md) · [steps.png](evidence/P16/0.1.0-6b46c3077d57/steps.png) · [manifest.json](evidence/P16/0.1.0-6b46c3077d57/manifest.json) · [play.json](evidence/P16/0.1.0-6b46c3077d57/play.json) · [parity.json](evidence/P16/0.1.0-6b46c3077d57/parity.json)
-- [P16.03](phases/P16/TASKS.md#task-p16-03) — One unit left the shelf for 40 coins, with a visible departure. Four sales netted 160. · [REVIEW](evidence/P16/REVIEW.md) · [market-motion.png](evidence/P16/0.1.0-6b46c3077d57/market-motion.png) · [manifest.json](evidence/P16/0.1.0-6b46c3077d57/manifest.json) · [play.json](evidence/P16/0.1.0-6b46c3077d57/play.json) · [parity.json](evidence/P16/0.1.0-6b46c3077d57/parity.json)
-- [P16.04](phases/P16/TASKS.md#task-p16-04) — Unwatered work completes at 15000 ms. Optional watering adds 10 percent once. Replant remains free. · [REVIEW](evidence/P16/REVIEW.md) · [field-cycle.png](evidence/P16/0.1.0-6b46c3077d57/field-cycle.png) · [manifest.json](evidence/P16/0.1.0-6b46c3077d57/manifest.json) · [play.json](evidence/P16/0.1.0-6b46c3077d57/play.json) · [parity.json](evidence/P16/0.1.0-6b46c3077d57/parity.json)
-- [P16.05](phases/P16/TASKS.md#task-p16-05) — Real route to the opposite bank and unchanged oak occlusion test passed. · [REVIEW](evidence/P16/REVIEW.md) · [bridge-motion.png](evidence/P16/0.1.0-6b46c3077d57/bridge-motion.png) · [manifest.json](evidence/P16/0.1.0-6b46c3077d57/manifest.json) · [play.json](evidence/P16/0.1.0-6b46c3077d57/play.json) · [parity.json](evidence/P16/0.1.0-6b46c3077d57/parity.json)
-- [P16.06](phases/P16/TASKS.md#task-p16-06) — Three reserved apples consumed once at start. Running state resumes. The frozen recipe gives one juice. · [REVIEW](evidence/P16/REVIEW.md) · [press-motion.png](evidence/P16/0.1.0-6b46c3077d57/press-motion.png) · [manifest.json](evidence/P16/0.1.0-6b46c3077d57/manifest.json) · [play.json](evidence/P16/0.1.0-6b46c3077d57/play.json) · [parity.json](evidence/P16/0.1.0-6b46c3077d57/parity.json)
-- [P16.07](phases/P16/TASKS.md#task-p16-07) — Fit, E, inventory, stock, expansion, reload, resizing, error and keyboard cases passed. · [REVIEW](evidence/P16/REVIEW.md) · [compact.png](evidence/P16/0.1.0-6b46c3077d57/compact.png) · [manifest.json](evidence/P16/0.1.0-6b46c3077d57/manifest.json) · [play.json](evidence/P16/0.1.0-6b46c3077d57/play.json) · [parity.json](evidence/P16/0.1.0-6b46c3077d57/parity.json)
-- [P16.08](phases/P16/TASKS.md#task-p16-08) — The same ripe cycle through four sales yielded 160 coins with and without feedback. · [REVIEW](evidence/P16/REVIEW.md) · [checkout.png](evidence/P16/0.1.0-6b46c3077d57/checkout.png) · [manifest.json](evidence/P16/0.1.0-6b46c3077d57/manifest.json) · [play.json](evidence/P16/0.1.0-6b46c3077d57/play.json) · [parity.json](evidence/P16/0.1.0-6b46c3077d57/parity.json)
-- [P16.09](phases/P16/TASKS.md#task-p16-09) — Real WebGL rendering used physical NVIDIA hardware. The corrected High and Ultra density projections measured p95 7.1 and 7.3 ms. · [REVIEW](evidence/P16/REVIEW.md) · [layer-final.png](evidence/P16/0.1.0-6b46c3077d57/device/layer-final.png) · [manifest.json](evidence/P16/0.1.0-6b46c3077d57/manifest.json) · [play.json](evidence/P16/0.1.0-6b46c3077d57/play.json) · [parity.json](evidence/P16/0.1.0-6b46c3077d57/parity.json)
-- [P16.10](phases/P16/TASKS.md#task-p16-10) — Production IDB retained growth, sales, imports, backup identity and pending output. · [REVIEW](evidence/P16/REVIEW.md) · [blocked.png](evidence/P16/0.1.0-6b46c3077d57/blocked.png) · [manifest.json](evidence/P16/0.1.0-6b46c3077d57/manifest.json) · [play.json](evidence/P16/0.1.0-6b46c3077d57/play.json) · [parity.json](evidence/P16/0.1.0-6b46c3077d57/parity.json)
+- [P16.01](phases/P16/TASKS.md#task-p16-01) — Both layouts, a real fresh loop and separate legal machine fixture use one registry. · [REVISION](evidence/P16/REVISION.md) · [orchard-wide-fit.png](evidence/P16/0.1.0-e41d0595c09c/orchard-wide-fit.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
+- [P16.02](phases/P16/TASKS.md#task-p16-02) — Click, keyboard and endpoint interaction drove planting, watering, harvesting and carry. · [REVISION](evidence/P16/REVISION.md) · [steps.png](evidence/P16/0.1.0-e41d0595c09c/steps.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
+- [P16.03](phases/P16/TASKS.md#task-p16-03) — One unit left the shelf for 40 coins, with a visible departure. Four sales netted 160. · [REVISION](evidence/P16/REVISION.md) · [market-motion.png](evidence/P16/0.1.0-e41d0595c09c/market-motion.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
+- [P16.04](phases/P16/TASKS.md#task-p16-04) — Unwatered work completes at 15000 ms. Optional watering adds 10 percent once. Replant remains free. · [REVISION](evidence/P16/REVISION.md) · [field-cycle.png](evidence/P16/0.1.0-e41d0595c09c/field-cycle.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
+- [P16.05](phases/P16/TASKS.md#task-p16-05) — Real route to the opposite bank and unchanged oak occlusion test passed. · [REVISION](evidence/P16/REVISION.md) · [bridge-motion.png](evidence/P16/0.1.0-e41d0595c09c/bridge-motion.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
+- [P16.06](phases/P16/TASKS.md#task-p16-06) — Three reserved apples consumed once at start. Running state resumes. The frozen recipe gives one juice. · [REVISION](evidence/P16/REVISION.md) · [press-motion.png](evidence/P16/0.1.0-e41d0595c09c/press-motion.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
+- [P16.07](phases/P16/TASKS.md#task-p16-07) — Fit, E, inventory, stock, expansion, reload, resizing, error and keyboard cases passed. · [REVISION](evidence/P16/REVISION.md) · [compact.png](evidence/P16/0.1.0-e41d0595c09c/compact.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
+- [P16.08](phases/P16/TASKS.md#task-p16-08) — The same ripe cycle through four sales yielded 160 coins with and without feedback. · [REVISION](evidence/P16/REVISION.md) · [checkout.png](evidence/P16/0.1.0-e41d0595c09c/checkout.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
+- [P16.09](phases/P16/TASKS.md#task-p16-09) — WebGL used physical NVIDIA hardware. High and Ultra density scenes measured p95 7.2 and 7.1 ms. Medium gameplay measured 7.9 ms p95. · [REVISION](evidence/P16/REVISION.md) · [layer-final.png](evidence/P16/0.1.0-e41d0595c09c/device/layer-final.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
+- [P16.10](phases/P16/TASKS.md#task-p16-10) — Production IDB retained growth, sales, imports, backup identity and pending output. · [REVISION](evidence/P16/REVISION.md) · [blocked.png](evidence/P16/0.1.0-e41d0595c09c/blocked.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)

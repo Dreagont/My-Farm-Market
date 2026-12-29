@@ -1,3 +1,4 @@
+import { toolIcon } from './toolIcon';
 import { hintKey } from './profileScope';
 import { inventoryPanel } from './InventoryPanel';
 import { control, units, number } from './components/controls';
@@ -38,7 +39,17 @@ export function hud(
     prompt = line('');
   prompt.className = 'farm-prompt';
   prompt.setAttribute('role', 'status');
-  header.append(name, objective, scale);
+  const clock = document.createElement('time');
+  clock.title = 'Local time';
+  clock.setAttribute('aria-label', 'Local time');
+  header.append(name, objective, clock, scale);
+  const fold = control('Hide HUD', '', () => {
+    const closed = shell.classList.toggle('folded');
+    fold.textContent = closed ? 'Show HUD' : 'Hide HUD';
+    fold.prepend(toolIcon('panel'));
+    fold.setAttribute('aria-expanded', String(!closed));
+  });
+  fold.setAttribute('aria-expanded', 'true');
   const button = (label: string, action: HudAction, hint: string) => {
     const b = control(label, '', () => act(action));
     b.title = hint;
@@ -85,6 +96,7 @@ export function hud(
     current = s;
     const text = message ?? (s ? description(s) : 'WASD  Move    ·    Click  Walk    ·    Wheel  Zoom');
     if (prompt.textContent !== text) prompt.textContent = text;
+    prompt.classList.toggle('context', !!s || !!message);
     interact.disabled = !s;
   }
   const build = control('Build & land', '', () => {
@@ -177,11 +189,24 @@ export function hud(
     inventory,
     build,
     settings,
+    fold,
   );
+  const symbols = ['map', 'lens', 'target', 'hand', 'stall', 'bag', 'hammer', 'gear', 'panel'] as const;
+  Array.from(bar.children).forEach((b, k) => b.prepend(toolIcon(symbols[k]!)));
   shell.append(header, bar, prompt);
+  let previousMinute = -1;
   function update(z: number) {
     const p = profile();
     if (dialog.modal.open) refreshInventory?.();
+    const minute = Math.floor(p.utc / 60000);
+    if (minute !== previousMinute) {
+      previousMinute = minute;
+      const t = new Date(p.utc);
+      clock.textContent =
+        String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0');
+      clock.dateTime = clock.textContent;
+    }
+    if (!write() && shell.classList.contains('folded')) fold.click();
     const goal = hideHints ? 'Wallet' : p.tutorial.goal;
     const text = goal;
     if (objective.textContent !== text) objective.textContent = text;
@@ -200,6 +225,7 @@ export function hud(
     },
     dispose() {
       dialog.dispose();
+      shell.classList.remove('folded');
       header.remove();
       bar.remove();
       prompt.remove();

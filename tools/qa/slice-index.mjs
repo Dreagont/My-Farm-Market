@@ -33,11 +33,12 @@ assert.throws(
   /Missing willow-compact/,
 );
 requireCaptures(log);
+// Region origins in 2× world pixels, independent of the available HUD width.
 const strips = [
-  ['field-cycle', 'seed watering sprout leaves mature ready harvest carry', 4, 262, 288, 272, 94],
-  ['market-motion', 'queue browse till checkout leave', 5, 244, 435, 56, 0],
-  ['press-motion', 'idle reserved running running-next juice starved blocked', 7, 166, 206, 421, 18],
-  ['bridge-motion', 'river crossing crossing-next east', 4, 300, 402, 1260, 298],
+  ['field-cycle', 'seed watering sprout leaves mature ready harvest carry', 4, 262, 288, 272, 490],
+  ['market-motion', 'queue browse till checkout leave', 5, 244, 435, 210, 0],
+  ['press-motion', 'idle reserved running running-next juice starved blocked', 7, 166, 206, 926, 18],
+  ['bridge-motion', 'river crossing crossing-next east', 4, 300, 402, 1744, 650],
   ['steps', 'starter walk stride approach seed watering harvest carry', 8, 112, 92, 0, 0],
 ];
 for (const [key, sequence, columns, width, height, x, y] of strips) {
@@ -45,8 +46,9 @@ for (const [key, sequence, columns, width, height, x, y] of strips) {
   const strip = new PNG({ width: columns * width, height: height * Math.ceil(names.length / columns) });
   for (const [k, name] of names.entries()) {
     const { view: v } = log.frames.find((f) => f.name === name);
-    const ax = key === 'steps' ? Math.round(v.x + v.z * v.foot.x) - 56 : x;
-    const ay = key === 'steps' ? Math.round(v.y + v.z * v.foot.y) - 65 : y;
+    if (key !== 'steps') assert.equal(v.z, 2, name);
+    const ax = key === 'steps' ? Math.round(v.x + v.z * v.foot.x) - 56 : v.x + x;
+    const ay = key === 'steps' ? Math.round(v.y + v.z * v.foot.y) - 65 : v.y + y;
     const image = PNG.sync.read(readFileSync(dir + name + '.png'));
     PNG.bitblt(image, strip, ax, ay, width, height, (k % columns) * width, Math.floor(k / columns) * height);
   }

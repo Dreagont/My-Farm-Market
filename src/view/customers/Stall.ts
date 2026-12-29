@@ -16,8 +16,8 @@ export function stallView(
   const { texture, animation } = bundle;
   const goods = Array.from({ length: stand.shelfCapacity }, (_, i) => {
     const food = parent.addChild(new Sprite(materials.get('carrot')));
-    food.position.set(x + 1 + (i % 5) * 5, y + 2 + Math.floor(i / 5) * 4);
-    food.zIndex = (y + 16) * 10000 + 100 + i;
+    food.position.set(x + 2 + (i % 5) * 7, y - 5 + Math.floor(i / 5) * 6);
+    food.zIndex = (y + 16) * 10000 + 3000 + i;
     return food;
   });
   const till = parent.addChild(new Sprite(materials.get('register')));
@@ -41,6 +41,7 @@ export function stallView(
     while (line.length < limit) line.push(actor());
   }
   const coin = parent.addChild(new Sprite(texture('ui.coin')));
+  coin.scale.set(0.5);
   coin.zIndex = (y + 62) * 10000;
   let stats = { phase: 'idle', basket: '', paid: '', visible: 0, limit: initial.limit };
   function draw(d: Demand, t: number, motion: boolean) {
@@ -88,7 +89,7 @@ export function stallView(
         frame,
       );
       leaving.bag.visible = true;
-      if (pop) coin.position.set(x + 34, y - 7 - Math.round(13 * (1 - (1 - age * 2) ** 3)));
+      if (pop) coin.position.set(x + 48, y - 6 - Math.round(13 * (1 - (1 - age * 2) ** 3)));
     }
     stats = {
       phase: buyer ? (age < 0.55 ? 'checkout' : 'leave') : visible ? phase : 'idle',

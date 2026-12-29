@@ -51,8 +51,10 @@ export async function createPreviewRenderer(
       r = Math.min(cap, window.devicePixelRatio);
     if (w < 1 || h < 1) return;
     const c = scene.camera;
-    if (c.width !== w || c.height !== h || c.resolution !== r) {
-      app.renderer.resize(w, h, r);
+    const full = Math.max(w, host.parentElement?.clientWidth ?? w);
+    if (c.width !== w || c.height !== h || c.resolution !== r || full - w !== c.overscan) {
+      app.renderer.resize(full, h, r);
+      c.overscan = full - w;
       c.resize(w, h, r);
     }
   }
@@ -90,7 +92,7 @@ export async function createPreviewRenderer(
       const flow =
         river &&
         c.x + (river.x + river.w) * 16 * c.scale >= -64 * c.scale &&
-        c.x + river.x * 16 * c.scale <= c.width + 64 * c.scale;
+        c.x + river.x * 16 * c.scale <= c.width + c.overscan + 64 * c.scale;
       const cosmetic = reduce.matches
         ? 0
         : flow
@@ -98,6 +100,7 @@ export async function createPreviewRenderer(
           : Number(time % 4000 > 3750);
       const signature = [
         c.width,
+        c.overscan,
         c.height,
         c.resolution,
         c.x,
