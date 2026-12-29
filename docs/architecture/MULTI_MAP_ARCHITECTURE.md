@@ -57,7 +57,7 @@ interface WorldState {
 | `platform/save` | CAS commit cả hồ sơ, backup và report | Lưu từng map vào các transaction độc lập |
 | `view/maps` | MapViewController, scene factory, renderer lifecycle, camera preferences | Giữ inventory mirror có quyền ghi |
 | `view/assets` | Bundle/refcount, preload, eviction, context recovery | Cấp quyền mở map chỉ vì tải bundle xong |
-| `ui/navigation` | Tabs, deep links, warnings, keyboard/mobile focus | Thay businessStage trực tiếp |
+| `ui/navigation` | Tabs, deep links, warnings, keyboard focus and mouse routing | Thay businessStage trực tiếp |
 
 Không thêm worker riêng cho mỗi map. Scheduler duy nhất lập sự kiện cho **mọi entity đủ quyền**, dùng timestamp, priority và stable entity ID. Event sản xuất tham chiếu entity ID; lookup location lúc hiển thị để thông báo theo đúng nơi sau migration. Queue dựng lại từ state không được nhân event cùng operationId.
 
@@ -91,7 +91,7 @@ Trong lúc thu hoạch/bán/chế biến/Rush/mutation, map switch không thêm,
 
 ## 6. Input, quản lý từ xa và điều hướng tới lỗi
 
-Desktop dùng map bar; phím `1/2/3` chọn tab đang hiện theo thứ tự business navigation, không xử lý khi input hoặc modal giữ focus. Stage 1 chỉ có Family Farm; Stage 2 Supermarket/Mixed Farm; Stage 3 Supermarket/Crop Farm/Animal Farm. Mobile dùng cùng ba đích với hit area theo UI_DESIGN_SYSTEM; không cần giả lập phím E. Thứ tự tab UI không đổi map ID.
+Desktop dùng map bar; phím `1/2/3` chọn tab đang hiện theo thứ tự business navigation, không xử lý khi input hoặc modal giữ focus. Stage 1 chỉ có Family Farm; Stage 2 Supermarket/Mixed Farm; Stage 3 Supermarket/Crop Farm/Animal Farm. Khi resize vẫn giữ thứ tự focus, thao tác chuột và hit area theo UI_DESIGN_SYSTEM. Thứ tự tab UI không đổi map ID.
 
 Walk-to trước hành động tại chỗ là input presentation. Khi dispatch, command mang stable target/cycle và engine kiểm quyền, trạng thái, tồn và tiền; không đọc camera/activeMapId/sprite position. Remote management sau khi mở quyền gọi cùng command và cùng lỗi. UI không cấp automation bằng cách gọi lặp Harvest từ map summary. Công cụ chưa mua vẫn chưa hoạt động khi xem remote overview.
 

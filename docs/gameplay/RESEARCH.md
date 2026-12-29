@@ -1,6 +1,6 @@
 # Mua bằng RP, xem trước và hoàn điểm
 
-P08.11, P09.13–P09.14 và P10.15. Đọc [ba lựa chọn sau chuyến đầu](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-7.4), [chín node, năm tiện ích và respec](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-7.11) và [giao diện desktop/mobile](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-8.17).
+P08.11, P09.13–P09.14 và P10.15. Đọc [ba lựa chọn sau chuyến đầu](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-7.4), [chín node, năm tiện ích và respec](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-7.11) và [giao diện desktop co giãn](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-8.17).
 
 ## Chứng minh 10 RP đầu tiên có ích
 

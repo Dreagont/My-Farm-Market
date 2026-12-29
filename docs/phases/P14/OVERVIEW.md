@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P13](../P13/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
 ## Design intent
@@ -34,7 +36,7 @@ Chạy các nhánh người mới và endgame trên ma trận. Ghi tách emulati
 
 ## Performance and constraints
 
-Đo p95 desktop 16.7 ms, mobile 33.3 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.
+Đo p95 desktop 16.7 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.
 
 - Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
 - Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
@@ -48,7 +50,7 @@ Tất cả 15 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_O
 - Kiểm tra lịch sử schema, artifact và phạm vi 1.0. Candidate → ma trận → sửa → chạy lại → HTTPS/buildId → diễn tập phục hồi.
 - Chạy từng schema đã phát hành, tương lai và hỏng. Rollback chỉ khi tương thích, nếu không thử hotfix.
 - Chạy các nhánh người mới và endgame trên ma trận. Ghi tách emulation, người thật, môi trường chưa có.
-- Đo p95 desktop 16.7 ms, mobile 33.3 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.
+- Đo p95 desktop 16.7 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.
 - All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
 
 ## Resume

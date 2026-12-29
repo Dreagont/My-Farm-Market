@@ -4,7 +4,7 @@
 
 Post effects chỉ áp world; HUD, panel, số tiền, focus ring và thông báo HTML đứng ngoài. Base sprites giữ nearest sampling và silhouette pixel. Không áp fullscreen blur hoặc bloom toàn cảnh. Bloom mịn chỉ nằm trên emissive mask riêng, không thay chi tiết sprite bằng vùng sáng.
 
-| Effect | Inputs / asset | Implementation / ordering | Tần suất và cost | Preset / mobile | Acceptance |
+| Effect | Inputs / asset | Implementation / ordering | Tần suất và cost | Preset / desktop fallback | Acceptance |
 |---|---|---|---|---|---|
 | Controlled color grading | `uWorldTint`, exposure, saturation clamp | Một color transform không sampling lân cận sau lighting; LUT đơn giản tùy profile | Uniform khi thời tiết đổi, tối đa một world pass | Low palette tint, Medium+ shader nếu cần | Cỏ emerald, đất nâu, hàng đỏ/vàng vẫn tách; UI không đổi màu |
 | Selective bloom | Emissive mask của đèn, mutation hiếm, sign | Downsample mask → horizontal/vertical bounded blur → additive composite | Mask 1/4 resolution Medium/High, 1/2 Ultra; chỉ vùng có emitter | Low authored glow sprite; Medium ít emitter | Không bloom grass/ivory text; sprite gốc vẫn sắc |

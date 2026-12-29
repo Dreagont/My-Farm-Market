@@ -10,9 +10,14 @@
 | BLOCKED | Lý do cụ thể, cách gỡ hoặc điều kiện thử lại, tiếp tục việc độc lập |
 | DEPLOYED | Đủ VERIFIED và có workflow thành công, URL thật, build ID khớp và smoke trên bản live |
 
-Khi đủ thông tin, chuyển theo thứ tự từ PLANNED tới VERIFIED. Từ mọi bước có thể về IN_PROGRESS để sửa hoặc BLOCKED nếu không tiến được. Gỡ blocker bằng cách kiểm lại phần thiếu và quay về trạng thái đúng. Ghi riêng tình trạng deploy của phase. Theo walkthrough P00, mốc đổi root P03 và phát hành P14, phải có bằng chứng live khi đóng các phase đó và khi xác minh P03.13, P14.13.
+Khi đủ thông tin, chuyển theo thứ tự từ PLANNED tới VERIFIED. Từ mọi bước có thể về IN_PROGRESS để sửa hoặc BLOCKED nếu không tiến được. Gỡ blocker bằng cách kiểm lại phần thiếu và quay về trạng thái đúng. Ghi riêng tình trạng deploy của phase. Theo walkthrough P00, preview P03, đổi root P16.12 và phát hành P14, phải có bằng chứng live khi đóng các phase đó và khi xác minh P03.13, P16.12, P14.13.
 
 ## Cổng từng task
+
+Từ P15, áp dụng [WEB 3.1.0](../design/UI_DESIGN_SYSTEM.md#english) cho mọi thay đổi có nội dung hoặc tương tác với người chơi. Giữ bằng chứng P00/P01 theo đúng thời điểm đã kiểm.
+
+- [ ] Kiểm tiếng Anh trên màn thực và nhãn trợ năng, cả trạng thái lỗi, loading và phục hồi. Chạy COPY-EN-01/02 theo phần đã mở, lưu bằng chứng và danh sách phần chưa tới phase.
+- [ ] Kiểm chuột, điều hướng bàn phím, focus, resize và menu trên desktop PC. Chụp và xem các kích thước bị ảnh hưởng. Dùng ngân sách desktop, giữ parity và ràng buộc save.
 
 - [ ] Thay đổi có thật trong code hoặc deliverable đúng loại được thẻ task canonical yêu cầu. Module, input/output, trường thay đổi, contract và quyền quyết định khớp nguồn.
 - [ ] Đúng trải nghiệm và cơ chế, giữ ràng buộc, không còn mock trái phép. Kiểm thay đổi ngoài ý muốn trong diff, thử ca CF và điều kiện lỗi.

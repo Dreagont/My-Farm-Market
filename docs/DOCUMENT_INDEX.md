@@ -42,6 +42,7 @@
 |---|---|
 | [MASTER_EXECUTION_PROMPT.md](../MASTER_EXECUTION_PROMPT.md) | Hand-authored contract, evidence or operating guide |
 | [MY_FARM_MARKET_GDD.md](../MY_FARM_MARKET_GDD.md) | Hand-authored contract, evidence or operating guide |
+| [MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md) | Hand-authored contract, evidence or operating guide |
 | [RESUME_PROMPT.md](../RESUME_PROMPT.md) | Hand-authored contract, evidence or operating guide |
 | [START_HERE.md](../START_HERE.md) | Hand-authored contract, evidence or operating guide |
 | [docs/DOCUMENT_INDEX.md](DOCUMENT_INDEX.md) | Hand-authored contract, evidence or operating guide |

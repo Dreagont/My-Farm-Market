@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "baseline": {
     "commit": "e9fab5b",
     "masterVersion": "2.0.1",
@@ -152,9 +152,9 @@
       ],
       "flow": "Authoritative map registry → activeMapId → acquire bundle → mount one scene → camera/input → command. Inactive maps remain in the one simulation; presentation leases do not own gameplay.",
       "save": "Camera và path tạm không tạo giao dịch. Mất context không reset save hoặc nhân lệnh pending.",
-      "ui": "Thử chạm khi pan, pinch, modal, textbox, resize. So Y-sort, hitbox và điểm đứng tại cầu, shop, bến.",
+      "ui": "Thử click, kéo nút giữa, wheel zoom, modal, textbox, resize. So Y-sort, hitbox và điểm đứng tại cầu, shop, bến.",
       "perf": "Profile culling khi zoom, DPR, bounds và khi đổi scene. Không giảm tốc di chuyển để giả khoảng cách.",
-      "spec": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "spec": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "codes": [
         "F00_NEW"
       ],
@@ -188,13 +188,13 @@
         "P02.11",
         "P02.12"
       ],
-      "experience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
-      "intent": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "experience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
+      "intent": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "acceptance": [
-        "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+        "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
         "Authoritative map registry → activeMapId → acquire bundle → mount one scene → camera/input → command. Inactive maps remain in the one simulation; presentation leases do not own gameplay.",
         "Camera và path tạm không tạo giao dịch. Mất context không reset save hoặc nhân lệnh pending.",
-        "Thử chạm khi pan, pinch, modal, textbox, resize. So Y-sort, hitbox và điểm đứng tại cầu, shop, bến.",
+        "Thử click, kéo nút giữa, wheel zoom, modal, textbox, resize. So Y-sort, hitbox và điểm đứng tại cầu, shop, bến.",
         "Profile culling khi zoom, DPR, bounds và khi đổi scene. Không giảm tốc di chuyển để giả khoảng cách.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
@@ -213,7 +213,7 @@
       ],
       "flow": "Kiểm tra quyền gieo, kho và target. Plant → cycle → Harvest → storage → StockShelf → sale → wallet → receipt → NPC.",
       "save": "Giữ cycleId, quyền gieo, kệ và remainder qua reload. Thử crash sau sale. Tách DB preview và release.",
-      "ui": "Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Đi và chạm thật từ F00 tới sale.",
+      "ui": "Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Dùng phím và click thật từ F00 tới sale.",
       "perf": "So 30/60/120 FPS, NPC 0/8/16 và không FX. Đo sale đầu bằng thời gian thực. Không hạ duration để bù UI.",
       "spec": "Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.",
       "codes": [
@@ -266,7 +266,7 @@
         "Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.",
         "Kiểm tra quyền gieo, kho và target. Plant → cycle → Harvest → storage → StockShelf → sale → wallet → receipt → NPC.",
         "Giữ cycleId, quyền gieo, kệ và remainder qua reload. Thử crash sau sale. Tách DB preview và release.",
-        "Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Đi và chạm thật từ F00 tới sale.",
+        "Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Dùng phím và click thật từ F00 tới sale.",
         "So 30/60/120 FPS, NPC 0/8/16 và không FX. Đo sale đầu bằng thời gian thực. Không hạ duration để bù UI.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
@@ -942,16 +942,16 @@
       ]
     },
     {
-      "title": "P13 · Hoàn thiện mỹ thuật, âm thanh và mobile",
+      "title": "P13 · Hoàn thiện mỹ thuật, âm thanh và UI desktop",
       "id": "P13",
       "deps": [
         "P19"
       ],
       "flow": "Kiểm tra manifest, layer, pool và accessibility. State/receipt → atlas, pose, feedback, audio → trả actor về pool.",
       "save": "Setting âm, reduced motion và lựa chọn quan trọng tồn tại qua reload. So state trước và sau tắt shader/FX.",
-      "ui": "Chụp mới, giữa, cuối, mưa, đêm và Rush. So safe area, text, keyboard, thói quen một tay, nhận biết khi mute.",
+      "ui": "Chụp mới, giữa, cuối, mưa, đêm và Rush. So menu khi resize, chữ tiếng Anh, focus bàn phím, chuột, nhận biết khi mute.",
       "perf": "Đo sau 100 lượt và 30 phút. Tối ưu atlas/culling theo profile, không xóa nội dung hoặc làm sai feedback.",
-      "spec": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "spec": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "codes": [
         "F00_NEW",
         "F01_EARLY_STORE",
@@ -1004,13 +1004,13 @@
         "P13.13",
         "P13.14"
       ],
-      "experience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
-      "intent": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "experience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
+      "intent": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "acceptance": [
-        "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+        "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
         "Kiểm tra manifest, layer, pool và accessibility. State/receipt → atlas, pose, feedback, audio → trả actor về pool.",
         "Setting âm, reduced motion và lựa chọn quan trọng tồn tại qua reload. So state trước và sau tắt shader/FX.",
-        "Chụp mới, giữa, cuối, mưa, đêm và Rush. So safe area, text, keyboard, thói quen một tay, nhận biết khi mute.",
+        "Chụp mới, giữa, cuối, mưa, đêm và Rush. So menu khi resize, chữ tiếng Anh, focus bàn phím, chuột, nhận biết khi mute.",
         "Đo sau 100 lượt và 30 phút. Tối ưu atlas/culling theo profile, không xóa nội dung hoặc làm sai feedback.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
@@ -1029,7 +1029,7 @@
       "flow": "Kiểm tra lịch sử schema, artifact và phạm vi 1.0. Candidate → ma trận → sửa → chạy lại → HTTPS/buildId → diễn tập phục hồi.",
       "save": "Chạy từng schema đã phát hành, tương lai và hỏng. Rollback chỉ khi tương thích, nếu không thử hotfix.",
       "ui": "Chạy các nhánh người mới và endgame trên ma trận. Ghi tách emulation, người thật, môi trường chưa có.",
-      "perf": "Đo p95 desktop 16.7 ms, mobile 33.3 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.",
+      "perf": "Đo p95 desktop 16.7 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.",
       "spec": "Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.",
       "codes": [
         "NUM_BIGINT_01",
@@ -1194,7 +1194,7 @@
         "Kiểm tra lịch sử schema, artifact và phạm vi 1.0. Candidate → ma trận → sửa → chạy lại → HTTPS/buildId → diễn tập phục hồi.",
         "Chạy từng schema đã phát hành, tương lai và hỏng. Rollback chỉ khi tương thích, nếu không thử hotfix.",
         "Chạy các nhánh người mới và endgame trên ma trận. Ghi tách emulation, người thật, môi trường chưa có.",
-        "Đo p95 desktop 16.7 ms, mobile 33.3 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.",
+        "Đo p95 desktop 16.7 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
       "constraints": [
@@ -1228,7 +1228,7 @@
       "intent": "Thiết lập ngôn ngữ hình ảnh và pipeline thật trước khi làm world và sản xuất hàng loạt.",
       "flow": "Đọc hợp đồng docs/design/ASSET_PIPELINE.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
       "save": "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
-      "ui": "Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
+      "ui": "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
       "perf": "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
       "spec": "Thiết lập ngôn ngữ hình ảnh và pipeline thật trước khi làm world và sản xuất hàng loạt.",
       "constraints": [
@@ -1240,7 +1240,7 @@
         "Thiết lập ngôn ngữ hình ảnh và pipeline thật trước khi làm world và sản xuất hàng loạt.",
         "Đọc hợp đồng docs/design/ASSET_PIPELINE.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
         "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
-        "Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
+        "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
         "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
@@ -1271,7 +1271,7 @@
       "intent": "Một Family Farm nhỏ chứng minh game đọc được, đẹp, chơi được và tiếp tục phát triển trên architecture thật.",
       "flow": "Đọc hợp đồng docs/design/VISUAL_VERTICAL_SLICE.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
       "save": "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
-      "ui": "Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
+      "ui": "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
       "perf": "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
       "spec": "Một Family Farm nhỏ chứng minh game đọc được, đẹp, chơi được và tiếp tục phát triển trên architecture thật.",
       "constraints": [
@@ -1283,7 +1283,7 @@
         "Một Family Farm nhỏ chứng minh game đọc được, đẹp, chơi được và tiếp tục phát triển trên architecture thật.",
         "Đọc hợp đồng docs/design/VISUAL_VERTICAL_SLICE.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
         "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
-        "Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
+        "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
         "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
@@ -1314,7 +1314,7 @@
       "intent": "Mở siêu thị riêng mà toàn bộ tài sản Family Farm giữ nguyên; người chơi hiểu lợi ích của map mới.",
       "flow": "Đọc hợp đồng docs/gameplay/BUSINESS_EXPANSION.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
       "save": "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
-      "ui": "Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
+      "ui": "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
       "perf": "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
       "spec": "Mở siêu thị riêng mà toàn bộ tài sản Family Farm giữ nguyên; người chơi hiểu lợi ích của map mới.",
       "constraints": [
@@ -1326,7 +1326,7 @@
         "Mở siêu thị riêng mà toàn bộ tài sản Family Farm giữ nguyên; người chơi hiểu lợi ích của map mới.",
         "Đọc hợp đồng docs/gameplay/BUSINESS_EXPANSION.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
         "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
-        "Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
+        "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
         "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
@@ -1357,7 +1357,7 @@
       "intent": "Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng tới 72 ô mà không bắt bán/tháo tài sản.",
       "flow": "Đọc hợp đồng docs/architecture/MAP_MIGRATION.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
       "save": "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
-      "ui": "Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
+      "ui": "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
       "perf": "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
       "spec": "Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng tới 72 ô mà không bắt bán/tháo tài sản.",
       "constraints": [
@@ -1369,7 +1369,7 @@
         "Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng tới 72 ô mà không bắt bán/tháo tài sản.",
         "Đọc hợp đồng docs/architecture/MAP_MIGRATION.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
         "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
-        "Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
+        "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
         "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
@@ -1400,7 +1400,7 @@
       "intent": "Bốn preset tạo cảnh sống động và giữ mọi tín hiệu gameplay; hoạt động kinh tế giống nhau ở mọi preset.",
       "flow": "Đọc hợp đồng docs/design/RENDERING_ARCHITECTURE.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
       "save": "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
-      "ui": "Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
+      "ui": "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
       "perf": "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
       "spec": "Bốn preset tạo cảnh sống động và giữ mọi tín hiệu gameplay; hoạt động kinh tế giống nhau ở mọi preset.",
       "constraints": [
@@ -1412,7 +1412,7 @@
         "Bốn preset tạo cảnh sống động và giữ mọi tín hiệu gameplay; hoạt động kinh tế giống nhau ở mọi preset.",
         "Đọc hợp đồng docs/design/RENDERING_ARCHITECTURE.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.",
         "Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.",
-        "Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
+        "Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.",
         "Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.",
         "All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay."
       ],
@@ -2450,7 +2450,7 @@
       ],
       "counterfactual": "Chuyển fixture sang Stage 1 khi market chưa mở → switch bị từ chối; đổi footprint ra ngoài bounds → validator bắt lỗi.",
       "designIntent": "Bảo đảm stage 1 chỉ có Family Farm; registry hỗ trợ 12/36/36+36 đúng stage, retail không chiếm production slot.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2488,7 +2488,7 @@
       ],
       "counterfactual": "Đi từ sau ra trước tán → đổi thứ tự vẽ theo chân, HUD luôn trên.",
       "designIntent": "Bảo đảm uI nằm ngoài post-processing; background-only scene không được coi là map có state.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2504,7 +2504,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.02 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2528,7 +2528,7 @@
       ],
       "counterfactual": "Đổi ô sát cạnh thành chỉ chạm góc → mất viền mua được.",
       "designIntent": "Thực hiện Vẽ ô đã mua, ô khóa, viền liền cạnh mua được và footprint để bảo vệ trải nghiệm của P02.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2566,7 +2566,7 @@
       ],
       "counterfactual": "Đi và đứng yên cùng elapsed → kinh tế như nhau.",
       "designIntent": "Thực hiện Tạo player presentation và input state; tách vị trí nhìn thấy khỏi giao dịch để bảo vệ trải nghiệm của P02.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2582,7 +2582,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.04 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2606,7 +2606,7 @@
       ],
       "counterfactual": "Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu.",
       "designIntent": "Thực hiện Walkability grid, A*, path endpoint tương tác và hủy đường cũ để bảo vệ trải nghiệm của P02.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2622,7 +2622,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.05 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2645,7 +2645,7 @@
       ],
       "counterfactual": "Gõ W/E trong textbox → player đứng yên.",
       "designIntent": "Thực hiện PC: WASD, click đi, E, Esc, cuộn zoom; xử lý focus trong textbox để bảo vệ trải nghiệm của P02.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2661,7 +2661,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.06 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2675,16 +2675,16 @@
       ],
       "source": "docs/design/UI_DESIGN_SYSTEM.md",
       "sourceKey": "8.4",
-      "legacyStatus": "retained",
-      "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Mobile: tap/drag/pinch theo ngưỡng mục 8; pointer capture và cancel",
+      "legacyStatus": "updated",
+      "mappingReason": "WEB 3.1.0 · Chuyển hợp đồng input sang phân loại click, kéo và hủy chuột trên PC.",
+      "implementation": "Phân biệt click trái, kéo nút giữa và wheel zoom theo §8, capture chuột và hủy khi blur/resize",
       "acceptance": "Kéo map không mua đất hoặc thu nhầm",
       "tests": [
         "UI-01"
       ],
-      "counterfactual": "Hủy pointer sau pinch → không phát tap lúc thả ngón cuối.",
-      "designIntent": "Thực hiện Mobile: tap/drag/pinch theo ngưỡng mục 8; pointer capture và cancel để bảo vệ trải nghiệm của P02.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "counterfactual": "Resize khi kéo hoặc mất capture → thả chuột không phát lệnh, click mới chỉ thực hiện một lần.",
+      "designIntent": "Thực hiện Phân biệt click trái, kéo nút giữa và wheel zoom theo §8, capture chuột và hủy khi blur/resize để bảo vệ trải nghiệm của P02.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2692,7 +2692,7 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Hủy pointer sau pinch → không phát tap lúc thả ngón cuối."
+        "Không bỏ ca đối chứng: Resize khi kéo hoặc mất capture → thả chuột không phát lệnh, click mới chỉ thực hiện một lần."
       ],
       "regression": [
         "UI-01"
@@ -2700,7 +2700,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.07 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2723,7 +2723,7 @@
       ],
       "counterfactual": "Đổi map rồi resize → camera riêng được phục hồi và target world đúng; camera không phát giao dịch.",
       "designIntent": "Bảo đảm quay lại map khôi phục camera/zoom/selection hợp lệ mà không reset simulation.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2739,7 +2739,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.08 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2763,7 +2763,7 @@
       ],
       "counterfactual": "Xóa mục tiêu lúc đang đi → không thực hiện lệnh tới ID cũ.",
       "designIntent": "Thực hiện Interaction target registry, highlight, prompt và kiểm tra lại khi tới nơi để bảo vệ trải nghiệm của P02.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2795,15 +2795,16 @@
       "sourceKey": "8.6",
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "HUD shell: tiền, mục tiêu, kho, xây, thiết lập; panel stack HTML",
-      "acceptance": "Canvas không nhận click phía sau panel",
+      "implementation": "HUD shell: tiền, mục tiêu, kho, xây, thiết lập; panel stack HTML. Review English HUD, shortcut hints, tooltips and accessible names.",
+      "acceptance": "Canvas không nhận click phía sau panel. Mouse and keyboard reach readable English controls after resize.",
       "tests": [
         "UI-04",
-        "UI-06"
+        "UI-06",
+        "COPY-EN-02"
       ],
       "counterfactual": "Cuộn modal trên vị trí ruộng → không zoom hoặc tương tác world.",
       "designIntent": "Thực hiện HUD shell: tiền, mục tiêu, kho, xây, thiết lập; panel stack HTML để bảo vệ trải nghiệm của P02.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2815,12 +2816,14 @@
       ],
       "regression": [
         "UI-04",
-        "UI-06"
+        "UI-06",
+        "COPY-EN-02"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.10 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2842,9 +2845,9 @@
       "tests": [
         "UI-02"
       ],
-      "counterfactual": "Mờ mái và hiện mái tại cùng điểm chạm → hitbox không đổi.",
+      "counterfactual": "Mờ mái và hiện mái tại cùng điểm click → hitbox không đổi.",
       "designIntent": "Thực hiện Chế độ che khuất: mờ mái/cây khi player phía sau, hitbox không thay đổi để bảo vệ trải nghiệm của P02.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2852,7 +2855,7 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Mờ mái và hiện mái tại cùng điểm chạm → hitbox không đổi."
+        "Không bỏ ca đối chứng: Mờ mái và hiện mái tại cùng điểm click → hitbox không đổi."
       ],
       "regression": [
         "UI-02"
@@ -2886,7 +2889,7 @@
       ],
       "counterfactual": "Mất context khi pan → khôi phục camera và state, không tạo farm mới.",
       "designIntent": "Bảo đảm unload map dừng animation/pathfinding/audio cosmetic; simulation vẫn tiếp tục, khôi phục không NewGame.",
-      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.",
+      "expectedExperience": "Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -2905,7 +2908,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.12 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -2919,10 +2922,11 @@
       "sourceKey": "5.3",
       "legacyStatus": "updated",
       "mappingReason": "Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.",
-      "implementation": "Config carrot/seed/Tier1 và validator lấy WEB_BALANCE_V3, không giữ DEFAULT_V2 như nguồn thẩm quyền.",
-      "acceptance": "4 carrot/15s, giá cơ sở 40 và gieo lại 10 theo V3; mọi con số giữ version và kiểm được bằng ledger.",
+      "implementation": "Config carrot/seed/Tier1 và validator lấy WEB_BALANCE_V3, không giữ DEFAULT_V2 như nguồn thẩm quyền. Map stable carrot, seed and store IDs to English display labels.",
+      "acceptance": "4 carrot/15s, giá cơ sở 40 và gieo lại 10 theo V3; mọi con số giữ version và kiểm được bằng ledger. No raw IDs or missing English names in the first catalog.",
       "tests": [
-        "11.6"
+        "11.6",
+        "COPY-EN-02"
       ],
       "counterfactual": "Đặt duration bằng 0 trong fixture → validator bắt đúng carrot.",
       "designIntent": "Bảo đảm 4 carrot/15s, giá cơ sở 40 và gieo lại 10 theo V3; mọi con số giữ version và kiểm được bằng ledger.",
@@ -2937,11 +2941,13 @@
         "Không làm sai phép đối chứng: Đặt duration bằng 0 trong fixture → validator bắt đúng carrot."
       ],
       "regression": [
-        "11.6"
+        "11.6",
+        "COPY-EN-02"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.01 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.01 và ca hồi quy.",
+        "Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -3134,7 +3140,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.06 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -3213,7 +3219,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.08 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -3229,10 +3235,11 @@
       "sourceKey": "8.20",
       "legacyStatus": "updated",
       "mappingReason": "Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.",
-      "implementation": "Lần bán đầu, lifetime stats và mục tiêu mua plot 2; mục tiêu kinh doanh dựa trên action/event.",
-      "acceptance": "Plot mới có giá theo V3; không giữ plot 3 như lần mua đất đầu.",
+      "implementation": "Lần bán đầu, lifetime stats và mục tiêu mua plot 2; mục tiêu kinh doanh dựa trên action/event. Write English first-sale instructions.",
+      "acceptance": "Plot mới có giá theo V3; không giữ plot 3 như lần mua đất đầu. English prompts track the real sale receipt.",
       "tests": [
-        "WEB-02"
+        "WEB-02",
+        "COPY-EN-02"
       ],
       "counterfactual": "Chờ lâu mà chưa bán → mục tiêu sale chưa hoàn thành.",
       "designIntent": "Bảo đảm plot mới có giá theo V3; không giữ plot 3 như lần mua đất đầu.",
@@ -3247,11 +3254,13 @@
         "Không làm sai phép đối chứng: Chờ lâu mà chưa bán → mục tiêu sale chưa hoàn thành."
       ],
       "regression": [
-        "WEB-02"
+        "WEB-02",
+        "COPY-EN-02"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.09 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.09 và ca hồi quy.",
+        "Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -3308,7 +3317,7 @@
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
       "implementation": "Thêm animation tối thiểu gieo/lớn/chín/thu, kệ và sale feedback",
-      "acceptance": "Chín/trống/dang bán dễ đọc ở mobile",
+      "acceptance": "Chín/trống/dang bán dễ đọc khi thu gọn cửa sổ PC",
       "tests": [
         "UI-07"
       ],
@@ -3330,7 +3339,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.11 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -3456,7 +3465,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.01 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -3495,7 +3504,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.02 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -3536,7 +3545,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.03 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -3689,7 +3698,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.07 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -3764,7 +3773,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P04.09 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -3995,7 +4004,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.03 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -4034,7 +4043,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.04 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -4185,7 +4194,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.08 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -4224,7 +4233,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.09 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -4305,7 +4314,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.11 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -4613,7 +4622,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P06.07 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -4766,7 +4775,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P06.11 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -4918,7 +4927,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P07.03 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -5269,7 +5278,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P07.12 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -5313,7 +5322,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P07.13 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -5699,7 +5708,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P08.07 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -5856,7 +5865,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P08.11 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -5950,10 +5959,11 @@
       "sourceKey": "8.20",
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Nối tutorial graph mục 8 với mọi action/grant/source fallback",
-      "acceptance": "Skip hint không skip quyền mở và quà còn hợp lệ",
+      "implementation": "Nối tutorial graph mục 8 với mọi action/grant/source fallback. Review English tutorial objectives, dialogue and fallback hints.",
+      "acceptance": "Skip hint không skip quyền mở và quà còn hợp lệ. Each active step has English guidance and a usable recovery path.",
       "tests": [
-        "11.8"
+        "11.8",
+        "COPY-EN-02"
       ],
       "counterfactual": "Bỏ hint và hoàn thành sớm một nhánh → quyền mở theo hành động, không softlock.",
       "designIntent": "Thực hiện Nối tutorial graph mục 8 với mọi action/grant/source fallback để bảo vệ trải nghiệm của P08.",
@@ -5968,11 +5978,13 @@
         "Không bỏ ca đối chứng: Bỏ hint và hoàn thành sớm một nhánh → quyền mở theo hành động, không softlock."
       ],
       "regression": [
-        "11.8"
+        "11.8",
+        "COPY-EN-02"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P08.14 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P08.14 và ca hồi quy.",
+        "Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -6313,7 +6325,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P09.07 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -6627,7 +6639,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P09.15 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -7296,7 +7308,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P10.16 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -7333,7 +7345,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P11.01 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -7378,7 +7390,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P11.02 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "successors": [
@@ -7462,7 +7474,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P11.04 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
         "Label each result as component fixture, locked-preview UI or actual campaign sequence; link deferred campaign integration to P11.02/P11 and final P14.02/P14.03."
       ],
       "requiresVisual": true,
@@ -7583,7 +7595,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P11.07 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -7601,10 +7613,11 @@
       "sourceKey": "7.2",
       "legacyStatus": "split",
       "mappingReason": "Retain implementation/content scope; make component evidence explicit and assign real late-tier/route campaign integration to P11.02 and the P11 gate to avoid a semantic dependency loop.",
-      "implementation": "Implement routes 4–10 catalog, requirement evaluation, milestone logic and shared-dock vehicles/scenes. Prove route-4 eligibility rules at the Tier 6 boundary with valid component cases; later routes remain correctly locked in a normal save until their genuine progression predicates are met.",
-      "acceptance": "Mỗi tuyến có yêu cầu 5 chuyến và đơn mốc thật; vẫn quay lại tuyến cũ được Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress.",
+      "implementation": "Implement routes 4–10 catalog, requirement evaluation, milestone logic and shared-dock vehicles/scenes. Prove route-4 eligibility rules at the Tier 6 boundary with valid component cases; later routes remain correctly locked in a normal save until their genuine progression predicates are met. Check translated route, order and item names.",
+      "acceptance": "Mỗi tuyến có yêu cầu 5 chuyến và đơn mốc thật; vẫn quay lại tuyến cũ được Component gate: verify catalog/source availability, locked previews and schema-valid isolated fixtures only. Actual late-tier campaign unlocks and routes 4–10 integration are verified by P11.02 and the P11 phase gate; fixture flags never count as player progress. English names match catalog IDs.",
       "tests": [
-        "EXP-14"
+        "EXP-14",
+        "COPY-EN-02"
       ],
       "counterfactual": "Five deliveries without the route milestone must not unlock the next route. A fixture-provided Tier 9 flag must not be copied into an actual player save or count as evidence that routes 4–10 were earned.",
       "designIntent": "Thực hiện Mở tuyến 4–10 và các phương tiện/cảnh giao dùng chung bến để bảo vệ trải nghiệm của P11.",
@@ -7620,13 +7633,15 @@
         "Do not omit the counterfactual: Five deliveries without the route milestone must not unlock the next route. A fixture-provided Tier 9 flag must not be copied into an actual player save or count as evidence that routes 4–10 were earned."
       ],
       "regression": [
-        "EXP-14"
+        "EXP-14",
+        "COPY-EN-02"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P11.08 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
-        "Label each result as component fixture, locked-preview UI or actual campaign sequence; link deferred campaign integration to P11.02/P11 and final P14.02/P14.03."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "Label each result as component fixture, locked-preview UI or actual campaign sequence; link deferred campaign integration to P11.02/P11 and final P14.02/P14.03.",
+        "Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false,
@@ -7789,7 +7804,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P11.12 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -7829,7 +7844,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P11.13 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8141,7 +8156,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P12.06 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8294,7 +8309,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P12.10 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8350,13 +8365,13 @@
       "sourceKey": "9.10",
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Giới hạn log lịch sử, tổng hợp kỳ cũ và hiển thị ngày theo locale",
+      "implementation": "Giới hạn log lịch sử, tổng hợp kỳ cũ và hiển thị ngày theo locale en-US",
       "acceptance": "Save không tăng vô hạn theo số notification",
       "tests": [
         "QUEST-ROLL-01"
       ],
       "counterfactual": "Tăng lịch sử qua nhiều kỳ → gộp log không xóa earned entitlement.",
-      "designIntent": "Thực hiện Giới hạn log lịch sử, tổng hợp kỳ cũ và hiển thị ngày theo locale để bảo vệ trải nghiệm của P12.",
+      "designIntent": "Thực hiện Giới hạn log lịch sử, tổng hợp kỳ cũ và hiển thị ngày theo locale en-US để bảo vệ trải nghiệm của P12.",
       "expectedExperience": "Thời tiết, sự kiện và nhiệm vụ bổ sung nhịp chơi mà không khóa tiến trình chính.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -8373,7 +8388,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P12.12 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8412,7 +8427,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P12.13 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8433,7 +8448,7 @@
       ],
       "counterfactual": "Xóa một frame ready khỏi manifest thử → phát hiện đúng contentId và state.",
       "designIntent": "Thực hiện Rà manifest theo từng contentId và mọi trạng thái để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8471,7 +8486,7 @@
       ],
       "counterfactual": "Pan ở các zoom qua bờ sông và cầu → không hở đường ghép, hit vẫn đúng.",
       "designIntent": "Thực hiện Hoàn thiện tileset đất, đường, bờ, cầu, nước, hàng rào và trang trí để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8487,7 +8502,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.02 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8510,7 +8525,7 @@
       ],
       "counterfactual": "Đổi sản lượng và preset cùng cây hiếm → giữ dấu chín, tối đa 49 cây minh họa mỗi ruộng gần.",
       "designIntent": "Thực hiện 17 giống có đủ giai đoạn và lớp size/mutation; tối đa 49 cây minh họa mỗi ruộng gần để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8548,7 +8563,7 @@
       ],
       "counterfactual": "Bỏ nhãn màu và đối chiếu từng tier/máy/loài → còn phân biệt bằng hình và icon.",
       "designIntent": "Bảo đảm silhouette và trạng thái phân biệt được; pixel density thống nhất và license đầy đủ.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8564,7 +8579,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.04 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8587,7 +8602,7 @@
       ],
       "counterfactual": "Sau 100 lượt, về cảnh nhẹ → actor/pool không tăng vô hạn.",
       "designIntent": "Thực hiện Player có 4 hướng, đi/đứng/tưới/thu/mang; NPC và xe dùng pool để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8603,7 +8618,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.05 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8626,7 +8641,7 @@
       ],
       "counterfactual": "Chuyển starved↔blocked với màu bị loại → đọc được bằng biểu tượng và lý do.",
       "designIntent": "Thực hiện Máy phân biệt idle/running/starved/blocked/ready bằng biểu tượng để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8642,7 +8657,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.06 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8665,7 +8680,7 @@
       ],
       "counterfactual": "Tắt shader trong mưa và ban đêm → vẫn đọc world, cùng tiến trình thu.",
       "designIntent": "Thực hiện Nước, gió, ngày đêm, đèn và bóng có preset thấp để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8703,7 +8718,7 @@
       ],
       "counterfactual": "Mute rồi ẩn/hiện tab → không dồn âm và còn feedback bằng hình.",
       "designIntent": "Thực hiện SFX, ambience và nhạc gốc nếu có; lưu license và nhóm âm lượng để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8739,7 +8754,7 @@
       ],
       "counterfactual": "Bỏ chứng từ nguồn một track thử → không đưa track đó vào artifact.",
       "designIntent": "Thực hiện Mặc định dùng Sound plugin khi tạo nhạc/âm thanh gốc; không tải nhạc bảo hộ để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8766,17 +8781,19 @@
       "deps": [],
       "source": "docs/design/UI_DESIGN_SYSTEM.md",
       "sourceKey": "8.6",
-      "legacyStatus": "retained",
-      "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Safe area, vùng chạm 44 CSS px, thao tác một tay phía dưới và panel responsive",
-      "acceptance": "Nút quan trọng không nằm dưới notch hoặc thanh cử chỉ",
+      "legacyStatus": "updated",
+      "mappingReason": "WEB 3.1.0 · Giữ responsive và thay nghiệm thu bằng resize cửa sổ desktop và bàn phím.",
+      "implementation": "Giữ panel responsive, nút chính 44 CSS px, menu và focus khi resize cửa sổ desktop qua 1280 px. Inspect each management panel during live desktop resize.",
+      "acceptance": "Tại 1024×768, 1366×768 và 1920×1080, menu tiếng Anh đọc rõ, CTA và lỗi truy cập được bằng chuột và bàn phím. Visible actions, scrolling and focus survive resize.",
       "tests": [
         "UI-05",
-        "UI-06"
+        "UI-06",
+        "VIS-V3-12",
+        "VIS-V3-13"
       ],
-      "counterfactual": "Xoay ngang và bật bàn phím ở panel dài → còn CTA, không chạm nhầm.",
-      "designIntent": "Thực hiện Safe area, vùng chạm 44 CSS px, thao tác một tay phía dưới và panel responsive để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "counterfactual": "Resize khi đang gõ ở panel dài → còn CTA, giữ focus, cuộn không zoom world.",
+      "designIntent": "Thực hiện Giữ panel responsive, nút chính 44 CSS px, menu và focus khi resize cửa sổ desktop qua 1280 px để bảo vệ trải nghiệm của P13.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8784,16 +8801,19 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Xoay ngang và bật bàn phím ở panel dài → còn CTA, không chạm nhầm."
+        "Không bỏ ca đối chứng: Resize khi đang gõ ở panel dài → còn CTA, giữ focus, cuộn không zoom world."
       ],
       "regression": [
         "UI-05",
-        "UI-06"
+        "UI-06",
+        "VIS-V3-12",
+        "VIS-V3-13"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.10 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "Record VIS-V3-12, VIS-V3-13 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8809,16 +8829,19 @@
       "sourceKey": "8.4",
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Keyboard focus, Esc/Back, giảm chuyển động, mute, format số và text overflow",
-      "acceptance": "Hoàn thành vòng chơi cốt lõi không cần âm thanh hoặc chỉ phân biệt màu",
+      "implementation": "Keyboard focus, Esc/Back, giảm chuyển động, mute, format số và text overflow. Audit all English copy including dialog, catalog labels, errors and accessible names.",
+      "acceptance": "Hoàn thành vòng chơi cốt lõi không cần âm thanh hoặc chỉ phân biệt màu. No missing, mixed or clipped game text in either browser locale.",
       "tests": [
         "UI-03",
         "UI-04",
-        "UI-07"
+        "UI-07",
+        "COPY-EN-01",
+        "COPY-EN-02",
+        "VIS-V3-15"
       ],
-      "counterfactual": "Dùng phím và tắt tiếng/chuyển động → vẫn hoàn thành loop, focus trở về.",
+      "counterfactual": "Dùng phím và tắt tiếng/chuyển động → vẫn hoàn thành loop, focus trở về. Remove an English label in an isolated fixture. Coverage must fail even if the UI falls back silently.",
       "designIntent": "Thực hiện Keyboard focus, Esc/Back, giảm chuyển động, mute, format số và text overflow để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8831,12 +8854,16 @@
       "regression": [
         "UI-03",
         "UI-04",
-        "UI-07"
+        "UI-07",
+        "COPY-EN-01",
+        "COPY-EN-02",
+        "VIS-V3-15"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.11 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.",
+        "Record COPY-EN-01, COPY-EN-02, VIS-V3-15 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8860,7 +8887,7 @@
       ],
       "counterfactual": "Cho Rush, record và VIP trùng lúc → không mất hoặc che lựa chọn.",
       "designIntent": "Thực hiện Gộp feedback thường, ưu tiên kỷ lục, bảo vệ lựa chọn chờ khỏi toast che để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8899,7 +8926,7 @@
       "sourceKey": "11.10",
       "legacyStatus": "updated",
       "mappingReason": "Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.",
-      "implementation": "Chụp new/developed Family, marketT 4/T9, mixed 36, crop 36, ranch 36, night, rain, Rush, Low/Ultra trên mobile/desktop.",
+      "implementation": "Chụp new/developed Family, market T4/T9, mixed 36, crop 36, ranch 36, night, rain, Rush, Low/Ultra trên desktop rộng và thu gọn.",
       "acceptance": "Mỗi ảnh gắn build/camera/viewport, đã mở và nhận xét; không lấy concept làm screenshot gameplay.",
       "tests": [
         "UI-05",
@@ -8907,7 +8934,7 @@
       ],
       "counterfactual": "Giữ seed/camera khi đổi viewport và preset → đọc ảnh mới, ghi clipping và chụp lại sau sửa.",
       "designIntent": "Bảo đảm mỗi ảnh gắn build/camera/viewport, đã mở và nhận xét; không lấy concept làm screenshot gameplay.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8924,7 +8951,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.13 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8945,7 +8972,7 @@
       ],
       "counterfactual": "Dùng production bundle từ profile sạch → không mở được debug/grant từ UI.",
       "designIntent": "Thực hiện Loại menu debug, chỉnh giờ và nút cấp quà khỏi bản release để bảo vệ trải nghiệm của P13.",
-      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.",
+      "expectedExperience": "Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -8961,7 +8988,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.14 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -8975,10 +9002,12 @@
       "sourceKey": "11.1",
       "legacyStatus": "retained",
       "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Chạy ma trận mục 11; phân loại blocker/major/minor",
-      "acceptance": "Mỗi ca có build, môi trường, kết quả và bằng chứng",
+      "implementation": "Chạy ma trận mục 11; phân loại blocker/major/minor. Reconcile the full English copy inventory against the release candidate.",
+      "acceptance": "Mỗi ca có build, môi trường, kết quả và bằng chứng. All reachable English flows pass on desktop.",
       "tests": [
-        "11.13"
+        "11.13",
+        "COPY-EN-01",
+        "COPY-EN-02"
       ],
       "counterfactual": "Bỏ một ca chặn release khỏi biên bản → không thể kết luận sẵn sàng.",
       "designIntent": "Thực hiện Chạy ma trận mục 11; phân loại blocker/major/minor để bảo vệ trải nghiệm của P14.",
@@ -8993,11 +9022,14 @@
         "Không bỏ ca đối chứng: Bỏ một ca chặn release khỏi biên bản → không thể kết luận sẵn sàng."
       ],
       "regression": [
-        "11.13"
+        "11.13",
+        "COPY-EN-01",
+        "COPY-EN-02"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P14.01 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P14.01 và ca hồi quy.",
+        "Record COPY-EN-01, COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -9121,16 +9153,18 @@
       "deps": [],
       "source": "docs/testing/VISUAL_QA.md",
       "sourceKey": "11.10",
-      "legacyStatus": "retained",
-      "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Kiểm tra Chromium/Firefox/WebKit và các thiết bị thật có sẵn",
-      "acceptance": "Môi trường chưa đo được ghi rõ",
+      "legacyStatus": "updated",
+      "mappingReason": "WEB 3.1.0 · Kiểm engine và cấu hình desktop PC với giao diện tiếng Anh.",
+      "implementation": "Kiểm tra Chromium/Firefox/WebKit và các PC thật có sẵn. Repeat the English flows under en-US and vi-VN browser preferences on desktop.",
+      "acceptance": "Môi trường chưa đo được ghi rõ. No locale-dependent copy, save, formatting or input regression.",
       "tests": [
         "WEB-02",
-        "UI-01"
+        "UI-01",
+        "COPY-EN-01",
+        "COPY-EN-02"
       ],
-      "counterfactual": "Cùng save và viewport trên ba engine → ghi sai khác, tách thiết bị thật.",
-      "designIntent": "Thực hiện Kiểm tra Chromium/Firefox/WebKit và các thiết bị thật có sẵn để bảo vệ trải nghiệm của P14.",
+      "counterfactual": "Cùng save và viewport trên ba engine → ghi sai khác, ghi rõ PC thật và cấu hình.",
+      "designIntent": "Thực hiện Kiểm tra Chromium/Firefox/WebKit và các PC thật có sẵn để bảo vệ trải nghiệm của P14.",
       "expectedExperience": "Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -9139,15 +9173,18 @@
       ],
       "forbidden": [
         "Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.",
-        "Không bỏ ca đối chứng: Cùng save và viewport trên ba engine → ghi sai khác, tách thiết bị thật."
+        "Không bỏ ca đối chứng: Cùng save và viewport trên ba engine → ghi sai khác, ghi rõ PC thật và cấu hình."
       ],
       "regression": [
         "WEB-02",
-        "UI-01"
+        "UI-01",
+        "COPY-EN-01",
+        "COPY-EN-02"
       ],
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
-        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P14.05 và ca hồi quy."
+        "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P14.05 và ca hồi quy.",
+        "Record COPY-EN-01, COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": false,
       "requiresIndependentReview": false
@@ -9161,15 +9198,15 @@
       ],
       "source": "docs/testing/PERFORMANCE.md",
       "sourceKey": "11.11",
-      "legacyStatus": "retained",
-      "mappingReason": "Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.",
-      "implementation": "Mục tiêu frame time p95: desktop 16.7 ms, mobile 33.3 ms; theo dõi bộ nhớ 30 phút",
+      "legacyStatus": "updated",
+      "mappingReason": "WEB 3.1.0 · Giữ nguyên ngân sách desktop và kiểm bộ nhớ dài hạn.",
+      "implementation": "Mục tiêu frame time p95: desktop 16.7 ms; theo dõi bộ nhớ 30 phút",
       "acceptance": "Ghi preset, viewport, thiết bị, kịch bản; không ghi FPS ước đoán",
       "tests": [
         "VIEW-02"
       ],
       "counterfactual": "So cảnh nhẹ và nặng trên cùng preset → lưu mẫu p95 và diễn biến bộ nhớ 30 phút.",
-      "designIntent": "Thực hiện Mục tiêu frame time p95: desktop 16.7 ms, mobile 33.3 ms; theo dõi bộ nhớ 30 phút để bảo vệ trải nghiệm của P14.",
+      "designIntent": "Thực hiện Mục tiêu frame time p95: desktop 16.7 ms; theo dõi bộ nhớ 30 phút để bảo vệ trải nghiệm của P14.",
       "expectedExperience": "Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
@@ -9264,7 +9301,7 @@
       "evidence": [
         "Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.",
         "Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P14.08 và ca hồi quy.",
-        "Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
+        "Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -9578,7 +9615,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.01.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -9618,7 +9655,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.02.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -9697,7 +9734,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.04.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -9737,7 +9774,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.05.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -9817,7 +9854,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.07.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -9857,7 +9894,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.08.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -9897,7 +9934,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.09.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -9905,19 +9942,19 @@
     {
       "id": "P15.10",
       "phase": "P15",
-      "module": "`src/ui/tokens.css` · `src/ui/components/`",
+      "module": "`src/ui/tokens.css` · `src/ui/components/` · preview/profile UI and smoke tests",
       "deps": [
         "P15.02",
         "P15.06"
       ],
-      "implementation": "Build UI tokens and reusable controls for navy panels, ivory text, gold accents, original pixel icons and keyboard/mobile focus.",
-      "acceptance": "Important targets reach 44 CSS px, Vietnamese text is readable, and controls have complete interaction states.",
+      "implementation": "Build UI tokens and reusable controls for navy panels, ivory text, gold accents, original pixel icons and visible keyboard focus and mouse support. Inventory and translate existing preview bootstrap, profile, title, save/import and recovery text to English. Update tests/e2e/profile.spec.ts and tools/qa/smoke-profile.mjs in the same change.",
+      "acceptance": "Important targets reach 44 CSS px, English text is readable, and controls have complete interaction states. Verify lang=en, English create/continue/recovery labels, en-US formatting and a Unicode farm name after save/reload. Preserve schema, IndexedDB namespaces and canonical IDs.",
       "source": "docs/design/UI_DESIGN_SYSTEM.md",
       "sourceKey": null,
       "legacyStatus": "new",
       "mappingReason": "Yêu cầu mới V3; thêm task riêng để có dependency và evidence kiểm được.",
-      "designIntent": "Thiết lập ngôn ngữ hình ảnh và pipeline thật trước khi làm world và sản xuất hàng loạt. Task outcome: Important targets reach 44 CSS px, Vietnamese text is readable, and controls have complete interaction states.",
-      "expectedExperience": "Important targets reach 44 CSS px, Vietnamese text is readable, and controls have complete interaction states.",
+      "designIntent": "Thiết lập ngôn ngữ hình ảnh và pipeline thật trước khi làm world và sản xuất hàng loạt. Task outcome: Important targets reach 44 CSS px, English text is readable, and controls have complete interaction states.",
+      "expectedExperience": "Important targets reach 44 CSS px, English text is readable, and controls have complete interaction states.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -9929,18 +9966,21 @@
       "tests": [
         "UI-03",
         "UI-04",
-        "VIS-V3-15"
+        "VIS-V3-15",
+        "COPY-EN-01"
       ],
-      "counterfactual": "Open a panel and type W or E: the player remains still; a disabled command explains its actual reason.",
+      "counterfactual": "Open a panel and type W or E: the player remains still; a disabled command explains its actual reason. Switch browser preferences to vi-VN. All game copy stays English and a Unicode farm name survives reload.",
       "regression": [
         "UI-03",
         "UI-04",
-        "VIS-V3-15"
+        "VIS-V3-15",
+        "COPY-EN-01"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.10.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
+        "Record COPY-EN-01 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10027,7 +10067,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.12.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10065,7 +10105,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.01.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10107,7 +10147,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.02.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10147,7 +10187,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.03.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10160,13 +10200,13 @@
         "P16.02"
       ],
       "implementation": "Produce and connect one complete carrot visual lifecycle: empty, planted, growing, ready and harvested.",
-      "acceptance": "Ready and empty states are readable on mobile; cycle ID, yield and save state remain correct.",
+      "acceptance": "Ready and empty states are readable in a resized desktop window; cycle ID, yield and save state remain correct.",
       "source": "docs/design/ASSET_MANIFEST.md",
       "sourceKey": null,
       "legacyStatus": "new",
       "mappingReason": "Yêu cầu mới V3; thêm task riêng để có dependency và evidence kiểm được.",
-      "designIntent": "Một Family Farm nhỏ chứng minh game đọc được, đẹp, chơi được và tiếp tục phát triển trên architecture thật. Task outcome: Ready and empty states are readable on mobile; cycle ID, yield and save state remain correct.",
-      "expectedExperience": "Ready and empty states are readable on mobile; cycle ID, yield and save state remain correct.",
+      "designIntent": "Một Family Farm nhỏ chứng minh game đọc được, đẹp, chơi được và tiếp tục phát triển trên architecture thật. Task outcome: Ready and empty states are readable in a resized desktop window; cycle ID, yield and save state remain correct.",
+      "expectedExperience": "Ready and empty states are readable in a resized desktop window; cycle ID, yield and save state remain correct.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -10187,7 +10227,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.04.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10227,7 +10267,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.05.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10269,7 +10309,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.06.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10282,8 +10322,8 @@
         "P16.03",
         "P16.06"
       ],
-      "implementation": "Connect the HUD and one interaction panel to selectors and commands, including loading, error, disabled, desktop/mobile and keyboard behavior.",
-      "acceptance": "A player completes the loop through real UI; modal focus and camera input do not interfere.",
+      "implementation": "Connect the HUD and one interaction panel to selectors and commands, including loading, error, disabled, desktop resizing, mouse and keyboard behavior. Walk the first loop in English, including focus and errors.",
+      "acceptance": "A player completes the loop through real UI; modal focus and camera input do not interfere. The English UI stays readable through desktop resizing.",
       "source": "docs/design/SCREEN_SPECIFICATIONS.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -10302,19 +10342,24 @@
         "UI-03",
         "UI-04",
         "UI-05",
-        "VIS-V3-15"
+        "VIS-V3-15",
+        "COPY-EN-01",
+        "COPY-EN-02"
       ],
       "counterfactual": "Reduce the wallet to one less than a quote: both UI and command handler reject the purchase consistently.",
       "regression": [
         "UI-03",
         "UI-04",
         "UI-05",
-        "VIS-V3-15"
+        "VIS-V3-15",
+        "COPY-EN-01",
+        "COPY-EN-02"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.07.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
+        "Record COPY-EN-01, COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10355,7 +10400,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.08.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10396,7 +10441,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.09.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10449,7 +10494,7 @@
         "P16.09",
         "P16.10"
       ],
-      "implementation": "Play the loop and inspect desktop/mobile captures against both approved references; evaluate animation, input, game feel and frame timing.",
+      "implementation": "Play the loop and inspect wide and compact desktop captures against both approved references; evaluate animation, input, game feel and frame timing.",
       "acceptance": "Record concrete observations about pixels, lighting, readability and interaction, alongside actual device and timing evidence.",
       "source": "docs/design/VISUAL_VERTICAL_SLICE.md",
       "sourceKey": null,
@@ -10481,7 +10526,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.11.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10493,8 +10538,8 @@
       "deps": [
         "P16.11"
       ],
-      "implementation": "Run an independent slice review, freeze the accepted visual grammar and record defects/regressions before mass production. After the independent slice gate passes, perform the already-authorized root promotion and verify the live build while preserving the demo and save-transfer rules.",
-      "acceptance": "A missing visual gate blocks dependent content work; independent work may continue only where the dependency graph permits. Actual root cutover belongs here, after visual approval, with live build/save evidence; this future task does not deploy during the design revision.",
+      "implementation": "Run an independent slice review, freeze the accepted visual grammar and record defects/regressions before mass production. After the independent slice gate passes, perform the already-authorized root promotion and verify the live build while preserving the demo and save-transfer rules. Verify the English entry and matching live smoke at cutover.",
+      "acceptance": "A missing visual gate blocks dependent content work; independent work may continue only where the dependency graph permits. Actual root cutover belongs here, after visual approval, with live build/save evidence; this future task does not deploy during the design revision. The promoted game reports lang=en and preserves English profile flows.",
       "source": "docs/rules/REVIEW_WORKFLOW.md",
       "sourceKey": null,
       "legacyStatus": "new",
@@ -10513,19 +10558,22 @@
         "VIS-V3-01",
         "WEB-02",
         "WEB-01",
-        "SAVE-03"
+        "SAVE-03",
+        "COPY-EN-01"
       ],
-      "counterfactual": "Remove a required mobile capture or its build identity: the gate remains unverified until the correct evidence is inspected.",
+      "counterfactual": "Remove a required compact desktop capture or its build identity: the gate remains unverified until the correct evidence is inspected.",
       "regression": [
         "VIS-V3-01",
         "WEB-02",
         "WEB-01",
-        "SAVE-03"
+        "SAVE-03",
+        "COPY-EN-01"
       ],
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.12.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.",
+        "Record COPY-EN-01 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": true,
@@ -10564,7 +10612,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.01.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10604,7 +10652,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.02.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10742,7 +10790,7 @@
       "deps": [
         "P17.04"
       ],
-      "implementation": "Implement stage-aware map tabs, one-click shortcuts, mobile navigation and per-map camera, zoom and selection.",
+      "implementation": "Implement stage-aware map tabs, one-click shortcuts, keyboard navigation and per-map camera, zoom and selection.",
       "acceptance": "Only one scene is active; the page does not reload and inactive farming and retail continue. Warm switching targets 200–400 ms.",
       "source": "docs/architecture/MULTI_MAP_ARCHITECTURE.md",
       "sourceKey": null,
@@ -10774,7 +10822,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.06.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10816,7 +10864,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.07.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10856,7 +10904,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.08.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10896,7 +10944,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.09.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10939,7 +10987,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.10.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -10983,7 +11031,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.11.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11075,7 +11123,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.01.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11202,7 +11250,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.04.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11242,7 +11290,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.05.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11256,13 +11304,13 @@
         "P18.04"
       ],
       "implementation": "Build the ranch layout with 36 slots, accessible pens, feeding/collection points, pond, shop, silos and decoration zones.",
-      "acceptance": "Every pen remains interactable within bounds; the mobile scene stays readable at overview zoom.",
+      "acceptance": "Every pen remains interactable within bounds; the resized desktop scene stays readable at overview zoom.",
       "source": "docs/design/WORLD_DESIGN.md",
       "sourceKey": null,
       "legacyStatus": "new",
       "mappingReason": "Yêu cầu mới V3; thêm task riêng để có dependency và evidence kiểm được.",
-      "designIntent": "Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng tới 72 ô mà không bắt bán/tháo tài sản. Task outcome: Every pen remains interactable within bounds; the mobile scene stays readable at overview zoom.",
-      "expectedExperience": "Every pen remains interactable within bounds; the mobile scene stays readable at overview zoom.",
+      "designIntent": "Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng tới 72 ô mà không bắt bán/tháo tài sản. Task outcome: Every pen remains interactable within bounds; the resized desktop scene stays readable at overview zoom.",
+      "expectedExperience": "Every pen remains interactable within bounds; the resized desktop scene stays readable at overview zoom.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -11283,7 +11331,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.06.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11325,7 +11373,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.07.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11417,7 +11465,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.09.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11457,7 +11505,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.10.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11611,7 +11659,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P19.01.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11651,7 +11699,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P19.02.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11664,13 +11712,13 @@
         "P19.02"
       ],
       "implementation": "Implement directional, contact, tree canopy and ground shadows plus the chosen ambient-occlusion approximation.",
-      "acceptance": "Shadow direction, length, sorting and footprint agree; caches and mobile fallbacks are explicit.",
+      "acceptance": "Shadow direction, length, sorting and footprint agree; caches and desktop GPU fallbacks are explicit.",
       "source": "docs/design/SHADOWS.md",
       "sourceKey": null,
       "legacyStatus": "new",
       "mappingReason": "Yêu cầu mới V3; thêm task riêng để có dependency và evidence kiểm được.",
-      "designIntent": "Bốn preset tạo cảnh sống động và giữ mọi tín hiệu gameplay; hoạt động kinh tế giống nhau ở mọi preset. Task outcome: Shadow direction, length, sorting and footprint agree; caches and mobile fallbacks are explicit.",
-      "expectedExperience": "Shadow direction, length, sorting and footprint agree; caches and mobile fallbacks are explicit.",
+      "designIntent": "Bốn preset tạo cảnh sống động và giữ mọi tín hiệu gameplay; hoạt động kinh tế giống nhau ở mọi preset. Task outcome: Shadow direction, length, sorting and footprint agree; caches and desktop GPU fallbacks are explicit.",
+      "expectedExperience": "Shadow direction, length, sorting and footprint agree; caches and desktop GPU fallbacks are explicit.",
       "constraints": [
         "Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.",
         "Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.",
@@ -11691,7 +11739,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P19.03.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11733,7 +11781,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P19.04.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11775,7 +11823,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P19.05.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11816,7 +11864,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P19.06.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11903,7 +11951,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P19.08.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -11990,7 +12038,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P19.10.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -12052,7 +12100,7 @@
       "deps": [
         "P19.11"
       ],
-      "implementation": "Independently review the full scene, preset and desktop/mobile matrix; fix and rerun issues before P13 polish.",
+      "implementation": "Independently review the full scene, preset and desktop resize matrix; fix and rerun issues before P13 polish.",
       "acceptance": "Each required case has inspected artifacts or an explicit blocker; build success alone does not certify visuals or performance.",
       "source": "docs/testing/VISUAL_QA.md",
       "sourceKey": null,
@@ -12086,7 +12134,7 @@
         "VIS-V3-15",
         "VIS-V3-16"
       ],
-      "counterfactual": "Delete the mobile evidence from a review: the gate remains incomplete, and desktop captures cannot substitute for it.",
+      "counterfactual": "Remove the resized desktop evidence. The review stays incomplete even when full-window captures are present.",
       "regression": [
         "VIS-V3-01",
         "VIS-V3-02",
@@ -12108,7 +12156,7 @@
       "evidence": [
         "Record build, schema, content version, seed, setup, commands, expected/actual and CF-P19.12.",
         "Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.",
-        "Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
+        "Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes."
       ],
       "requiresVisual": true,
       "requiresIndependentReview": false
@@ -12945,7 +12993,7 @@
         "P17.10",
         "P18.09"
       ],
-      "acceptance": "One-click desktop/mobile navigation preserves camera/selection and contextual targets; routine management works remotely.",
+      "acceptance": "One-click desktop/keyboard navigation preserves camera/selection and contextual targets; routine management works remotely.",
       "status": "SPECIFIED_NOT_RUNTIME_VERIFIED"
     },
     {
@@ -13252,7 +13300,58 @@
         "P00.12",
         "P14.15"
       ],
-      "acceptance": "Start and resume prompts are actionable; documentation completion remains distinct from planned gameplay; Git changes preserve history and this revision does not deploy.",
+      "acceptance": "Start and resume prompts are actionable; documentation completion remains distinct from planned gameplay; Git changes preserve history and this plan leaves automatic publication intact.",
+      "status": "SPECIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "V3-28",
+      "title": "Desktop PC browser only",
+      "documents": [
+        "MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md",
+        "docs/design/UI_DESIGN_SYSTEM.md",
+        "docs/design/PERFORMANCE_BUDGET.md",
+        "docs/testing/VISUAL_QA.md",
+        "docs/testing/PERFORMANCE.md"
+      ],
+      "tasks": [
+        "P15.10",
+        "P02.06",
+        "P02.07",
+        "P02.08",
+        "P16.11",
+        "P19.12",
+        "P13.10",
+        "P13.13",
+        "P14.05",
+        "P14.06"
+      ],
+      "acceptance": "Keyboard, mouse, focus, readable menus and window resizing pass the desktop matrix. Retain p95 ≤16.7 ms and save integrity.",
+      "status": "SPECIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "V3-29",
+      "title": "English-only game",
+      "documents": [
+        "MY_FARM_MARKET_GDD.md",
+        "docs/design/UI_DESIGN_SYSTEM.md",
+        "docs/testing/V3_TEST_CASES.md",
+        "docs/testing/E2E_TESTS.md",
+        "docs/rules/DEFINITION_OF_DONE.md"
+      ],
+      "tasks": [
+        "P02.10",
+        "P03.01",
+        "P03.09",
+        "P08.14",
+        "P11.08",
+        "P13.11",
+        "P14.01",
+        "P14.05",
+        "P15.10",
+        "P16.07",
+        "P16.12"
+      ],
+      "acceptance": "COPY-EN-01/02 verify English UI, accessible names, tutorial, item and crop labels, dialogue, errors and recovery. Use en-US regardless of browser preferences and preserve Unicode names.",
       "status": "SPECIFIED_NOT_RUNTIME_VERIFIED"
     }
   ],
@@ -13324,7 +13423,9 @@
     "PERF-V3-08",
     "PERF-V3-09",
     "PERF-V3-10",
-    "PERF-V3-11"
+    "PERF-V3-11",
+    "COPY-EN-01",
+    "COPY-EN-02"
   ],
   "v3FixtureIds": [
     "F50_STAGE1_READY",
@@ -13333,5 +13434,16 @@
     "F53_STAGE3_EMPIRE",
     "F54_MIGRATION_FAULTS",
     "F55_MAP_SWITCH_RACE"
-  ]
+  ],
+  "webScope": {
+    "platform": "desktop-pc-browser",
+    "input": [
+      "keyboard",
+      "mouse"
+    ],
+    "language": "en",
+    "locale": "en-US",
+    "contract": "docs/design/UI_DESIGN_SYSTEM.md",
+    "gate": "English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets."
+  }
 }

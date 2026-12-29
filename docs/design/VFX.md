@@ -8,7 +8,7 @@ Layer order is terrain, water/underwater effects, ground shadows, Y-sorted bodie
 
 ## Effect specifications
 
-| Effect / asset inputs | Method, render order and update | Budget / preset / mobile fallback | Acceptance |
+| Effect / asset inputs | Method, render order and update | Budget / preset / desktop GPU fallback | Acceptance |
 |---|---|---|---|
 | Grass sway — original grass clusters, root pivot, wind phase | Quantized 0–1 px top displacement or 3 authored frames; roots fixed; terrain detail layer at 8–12 Hz. | Low static; Medium visible near clusters only; High/Ultra visible chunks with one phase field. | Grass roots do not slide; no whole-ground rubber distortion or shimmering outline. |
 | Crop leaf motion — crop upper mask and visual wind | Rotate or offset upper leaf cluster up to 1 px Medium or 2 px High/Ultra around base; 8–12 Hz, before attached mutation effects. | Low static; 9/16/25/36 crop sprites per nearby visible plot by preset; far plots use authored static clusters. | Crop identity, readiness and selected outline stay clear; disabled motion leaves growth unchanged. |

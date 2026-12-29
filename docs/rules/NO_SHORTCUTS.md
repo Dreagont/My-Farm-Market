@@ -48,7 +48,7 @@ Gặp khác biệt, giữ input nhỏ nhất tái hiện được, timestamp ho�
 | Staff or tractors animate but do no work | Disable their policy while keeping visuals; measure the correct production/restocking bottleneck and match activity to real work. |
 | One concept image used as the entire playable scene | Inspect manifest asset IDs, independent sprites, layers, collision and per-entity state; moving one entity changes its own representation. |
 | Flat water or removed mandatory effects presented as optimization | Repeat the same preset, fixture and required feature coverage before/after. Keep effect acceptance and economic parity. |
-| Claim visual approval from build output | Open current-build desktop/mobile captures, record concrete observations and inspect motion; missing evidence keeps the task unverified. |
+| Claim visual approval from build output | Open current-build wide and resized desktop captures, record concrete observations and inspect motion; missing evidence keeps the task unverified. |
 | Duplicate inventory for a truck animation | Track one batch across source, storage, reservations, processing, shelves and escrow. Presentation creates no additional location balance. |
 
 Task cards contain explicit design intent, experience, implementation, constraints, forbidden shortcuts, acceptance, counterfactuals, regressions and evidence. Check the source contract, not just whether the final number looks plausible.

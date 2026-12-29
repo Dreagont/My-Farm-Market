@@ -4,6 +4,8 @@
 
 Baseline audited: commit e9fab5b, Master Plan 2.0.1/GDD 2.1, 15 phases, 208 tasks, 89 Test IDs và 29 Fixture IDs. Toàn bộ 208 task IDs vẫn tồn tại; không có task cũ bị xóa. Những bảng dưới phân biệt giữ cơ chế, cập nhật và tách một phần sớm. Các thông số lịch sử chỉ là provenance, không phải runtime V3.
 
+WEB 3.1.0 · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Phase changes
 
 | Phase ID | V3 dependency | Ý nghĩa |
@@ -11,7 +13,7 @@ Baseline audited: commit e9fab5b, Master Plan 2.0.1/GDD 2.1, 15 phases, 208 task
 | [P00](phases/P00/OVERVIEW.md) | — | Một checkout sạch khởi động và có đường kiểm chứng build; công việc cũ được giữ nguyên. |
 | [P01](phases/P01/OVERVIEW.md) | P00 | Một hồ sơ giữ tài sản và tiến trình chính xác qua reload, lỗi lưu và nhiều tab. |
 | [P15](phases/P15/OVERVIEW.md) | P01 | Thiết lập ngôn ngữ hình ảnh và pipeline thật trước khi làm world và sản xuất hàng loạt. |
-| [P02](phases/P02/OVERVIEW.md) | P01 · P15 | Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile. |
+| [P02](phases/P02/OVERVIEW.md) | P01 · P15 | Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop PC. |
 | [P03](phases/P03/OVERVIEW.md) | P01 · P02 | Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật. |
 | [P16](phases/P16/OVERVIEW.md) | P03 | Một Family Farm nhỏ chứng minh game đọc được, đẹp, chơi được và tiếp tục phát triển trên architecture thật. |
 | [P04](phases/P04/OVERVIEW.md) | P16 | Dùng lợi nhuận mở Family Farm và lựa chọn giống/công trình trong 12 ô dùng chung. |
@@ -26,7 +28,7 @@ Baseline audited: commit e9fab5b, Master Plan 2.0.1/GDD 2.1, 15 phases, 208 task
 | [P11](phases/P11/OVERVIEW.md) | P10 | Ba map có đủ 72 ô sản xuất, 7 loài, 17 cây, 9 tier và 10 tuyến với progression vô hạn. |
 | [P12](phases/P12/OVERVIEW.md) | P11 | Thời tiết, sự kiện và nhiệm vụ bổ sung nhịp chơi mà không khóa tiến trình chính. |
 | [P19](phases/P19/OVERVIEW.md) | P12 | Bốn preset tạo cảnh sống động và giữ mọi tín hiệu gameplay; hoạt động kinh tế giống nhau ở mọi preset. |
-| [P13](phases/P13/OVERVIEW.md) | P19 | Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán. |
+| [P13](phases/P13/OVERVIEW.md) | P19 | Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán. |
 | [P14](phases/P14/OVERVIEW.md) | P13 | Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build. |
 
 ## Every original task
@@ -65,7 +67,7 @@ Baseline audited: commit e9fab5b, Master Plan 2.0.1/GDD 2.1, 15 phases, 208 task
 | P02.04 | [P02.04](phases/P02/TASKS.md#task-p02-04) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [WORLD_DESIGN](design/WORLD_DESIGN.md) |
 | P02.05 | [P02.05](phases/P02/TASKS.md#task-p02-05) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [WORLD_DESIGN](design/WORLD_DESIGN.md) |
 | P02.06 | [P02.06](phases/P02/TASKS.md#task-p02-06) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) |
-| P02.07 | [P02.07](phases/P02/TASKS.md#task-p02-07) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) |
+| P02.07 | [P02.07](phases/P02/TASKS.md#task-p02-07) | updated | WEB 3.1.0 · Chuyển hợp đồng input sang phân loại click, kéo và hủy chuột trên PC. | [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) |
 | P02.08 | [P02.08](phases/P02/TASKS.md#task-p02-08) | updated | Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết. | [MULTI_MAP_ARCHITECTURE](architecture/MULTI_MAP_ARCHITECTURE.md) |
 | P02.09 | [P02.09](phases/P02/TASKS.md#task-p02-09) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [WORLD_DESIGN](design/WORLD_DESIGN.md) |
 | P02.10 | [P02.10](phases/P02/TASKS.md#task-p02-10) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) |
@@ -221,7 +223,7 @@ Baseline audited: commit e9fab5b, Master Plan 2.0.1/GDD 2.1, 15 phases, 208 task
 | P13.07 | [P13.07](phases/P13/TASKS.md#task-p13-07) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [VFX](design/VFX.md) |
 | P13.08 | [P13.08](phases/P13/TASKS.md#task-p13-08) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [AUDIO](design/AUDIO.md) |
 | P13.09 | [P13.09](phases/P13/TASKS.md#task-p13-09) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [AUDIO](design/AUDIO.md) |
-| P13.10 | [P13.10](phases/P13/TASKS.md#task-p13-10) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) |
+| P13.10 | [P13.10](phases/P13/TASKS.md#task-p13-10) | updated | WEB 3.1.0 · Giữ responsive và thay nghiệm thu bằng resize cửa sổ desktop và bàn phím. | [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) |
 | P13.11 | [P13.11](phases/P13/TASKS.md#task-p13-11) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) |
 | P13.12 | [P13.12](phases/P13/TASKS.md#task-p13-12) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [ANIMATION](design/ANIMATION.md) |
 | P13.13 | [P13.13](phases/P13/TASKS.md#task-p13-13) | updated | Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết. | [VISUAL_QA](testing/VISUAL_QA.md) |
@@ -230,8 +232,8 @@ Baseline audited: commit e9fab5b, Master Plan 2.0.1/GDD 2.1, 15 phases, 208 task
 | P14.02 | [P14.02](phases/P14/TASKS.md#task-p14-02) | updated | Retain the V2 ID while separating first-30 goals from the later V3 business expansions and post-expansion Export/Research milestones. | [FIRST_30_MINUTES](economy/FIRST_30_MINUTES.md) |
 | P14.03 | [P14.03](phases/P14/TASKS.md#task-p14-03) | updated | Retain the V2 ID while separating first-30 goals from the later V3 business expansions and post-expansion Export/Research milestones. | [BALANCE](economy/BALANCE.md) |
 | P14.04 | [P14.04](phases/P14/TASKS.md#task-p14-04) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [ECONOMY_FORMULAS](economy/ECONOMY_FORMULAS.md) |
-| P14.05 | [P14.05](phases/P14/TASKS.md#task-p14-05) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [VISUAL_QA](testing/VISUAL_QA.md) |
-| P14.06 | [P14.06](phases/P14/TASKS.md#task-p14-06) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [PERFORMANCE](testing/PERFORMANCE.md) |
+| P14.05 | [P14.05](phases/P14/TASKS.md#task-p14-05) | updated | WEB 3.1.0 · Kiểm engine và cấu hình desktop PC với giao diện tiếng Anh. | [VISUAL_QA](testing/VISUAL_QA.md) |
+| P14.06 | [P14.06](phases/P14/TASKS.md#task-p14-06) | updated | WEB 3.1.0 · Giữ nguyên ngân sách desktop và kiểm bộ nhớ dài hạn. | [PERFORMANCE](testing/PERFORMANCE.md) |
 | P14.07 | [P14.07](phases/P14/TASKS.md#task-p14-07) | updated | Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết. | [PERFORMANCE](testing/PERFORMANCE.md) |
 | P14.08 | [P14.08](phases/P14/TASKS.md#task-p14-08) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) |
 | P14.09 | [P14.09](phases/P14/TASKS.md#task-p14-09) | retained | Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3. | [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) |
@@ -255,21 +257,21 @@ Baseline audited: commit e9fab5b, Master Plan 2.0.1/GDD 2.1, 15 phases, 208 task
 | [P15.07](phases/P15/TASKS.md#task-p15-07) | Sorting anchors and material order are explicit; selective bloom preserves the pixel grid and UI text. | [RENDERING_ARCHITECTURE](design/RENDERING_ARCHITECTURE.md) |
 | [P15.08](phases/P15/TASKS.md#task-p15-08) | Every light and shadow has masks, update frequency, cost and a Low-preset fallback. | [LIGHTING](design/LIGHTING.md) |
 | [P15.09](phases/P15/TASKS.md#task-p15-09) | Bridge shadows, shore alignment and crisp pixels work; advanced channels are assigned to P19. | [WATER_SHADER](design/WATER_SHADER.md) |
-| [P15.10](phases/P15/TASKS.md#task-p15-10) | Important targets reach 44 CSS px, Vietnamese text is readable, and controls have complete interaction states. | [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) |
+| [P15.10](phases/P15/TASKS.md#task-p15-10) | Important targets reach 44 CSS px, English text is readable, and controls have complete interaction states. Verify lang=en, English create/continue/recovery labels, en-US formatting and a Unicode farm name after save/reload. Preserve schema, IndexedDB namespaces and canonical IDs. | [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) |
 | [P15.11](phases/P15/TASKS.md#task-p15-11) | Releasing one map does not destroy a shared texture still in use; unused map resources can leave GPU memory. | [MULTI_MAP_ARCHITECTURE](architecture/MULTI_MAP_ARCHITECTURE.md) |
 | [P15.12](phases/P15/TASKS.md#task-p15-12) | The reviewer inspects references, captures and resource counters; a technical scene is not claimed as a gameplay slice. | [VISUAL_TARGET](design/VISUAL_TARGET.md) |
 | [P16.01](phases/P16/TASKS.md#task-p16-01) | The slice contains shop, field, river, bridge, nature and production building; fixture assumptions are documented separately from fresh-save playtesting. | [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) |
 | [P16.02](phases/P16/TASKS.md#task-p16-02) | Character scale, feet, sorting and carried resources remain readable at normal zoom. | [ANIMATION](design/ANIMATION.md) |
 | [P16.03](phases/P16/TASKS.md#task-p16-03) | A sale consumes an actual product; presentation pools of 0, 8 or 16 customers produce the same economic result. | [CUSTOMERS](gameplay/CUSTOMERS.md) |
-| [P16.04](phases/P16/TASKS.md#task-p16-04) | Ready and empty states are readable on mobile; cycle ID, yield and save state remain correct. | [ASSET_MANIFEST](design/ASSET_MANIFEST.md) |
+| [P16.04](phases/P16/TASKS.md#task-p16-04) | Ready and empty states are readable in a resized desktop window; cycle ID, yield and save state remain correct. | [ASSET_MANIFEST](design/ASSET_MANIFEST.md) |
 | [P16.05](phases/P16/TASKS.md#task-p16-05) | Bridge navigation, collision and visual bounds agree; camera movement reveals no tile seams. | [WORLD_DESIGN](design/WORLD_DESIGN.md) |
 | [P16.06](phases/P16/TASKS.md#task-p16-06) | Inputs are consumed once and output is granted once; animation reflects idle, running, starved and blocked state. | [PROCESSING](gameplay/PROCESSING.md) |
-| [P16.07](phases/P16/TASKS.md#task-p16-07) | A player completes the loop through real UI; modal focus and camera input do not interfere. | [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) |
+| [P16.07](phases/P16/TASKS.md#task-p16-07) | A player completes the loop through real UI; modal focus and camera input do not interfere. The English UI stays readable through desktop resizing. | [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) |
 | [P16.08](phases/P16/TASKS.md#task-p16-08) | Disabling motion or sound preserves all rewards and still communicates results through readable text or icons. | [GAME_FEEL](design/GAME_FEEL.md) |
 | [P16.09](phases/P16/TASKS.md#task-p16-09) | The slice demonstrates the intended visual quality without losing pixel silhouettes or readable text. | [RENDERING_ARCHITECTURE](design/RENDERING_ARCHITECTURE.md) |
 | [P16.10](phases/P16/TASKS.md#task-p16-10) | Growth, retail and pending machine output survive reload; no separate temporary save system is used. | [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) |
 | [P16.11](phases/P16/TASKS.md#task-p16-11) | Record concrete observations about pixels, lighting, readability and interaction, alongside actual device and timing evidence. | [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) |
-| [P16.12](phases/P16/TASKS.md#task-p16-12) | A missing visual gate blocks dependent content work; independent work may continue only where the dependency graph permits. Actual root cutover belongs here, after visual approval, with live build/save evidence; this future task does not deploy during the design revision. | [REVIEW_WORKFLOW](rules/REVIEW_WORKFLOW.md) |
+| [P16.12](phases/P16/TASKS.md#task-p16-12) | A missing visual gate blocks dependent content work; independent work may continue only where the dependency graph permits. Actual root cutover belongs here, after visual approval, with live build/save evidence; this future task does not deploy during the design revision. The promoted game reports lang=en and preserves English profile flows. | [REVIEW_WORKFLOW](rules/REVIEW_WORKFLOW.md) |
 | [P17.01](phases/P17/TASKS.md#task-p17-01) | Every unmet requirement has a reason; alternative legal farm layouts can qualify without filler purchases. | [BUSINESS_EXPANSION](gameplay/BUSINESS_EXPANSION.md) |
 | [P17.02](phases/P17/TASKS.md#task-p17-02) | Preview does not mutate state; its quote records revision and content version, benefits and exact cost. | [MAP_MIGRATION](architecture/MAP_MIGRATION.md) |
 | [P17.03](phases/P17/TASKS.md#task-p17-03) | The transaction commits once or preserves the complete previous state; repeated command IDs never charge twice. | [MAP_MIGRATION](architecture/MAP_MIGRATION.md) |
@@ -287,7 +289,7 @@ Baseline audited: commit e9fab5b, Master Plan 2.0.1/GDD 2.1, 15 phases, 208 task
 | [P18.03](phases/P18/TASKS.md#task-p18-03) | Every asset, progress remainder, pending output, contract and setting remains present exactly once. | [MAP_MIGRATION](architecture/MAP_MIGRATION.md) |
 | [P18.04](phases/P18/TASKS.md#task-p18-04) | Animal decisions have explicit costs, benefits and recovery; animals do not die because the player was offline. | [ANIMAL_FARM_DESIGN](gameplay/ANIMAL_FARM_DESIGN.md) |
 | [P18.05](phases/P18/TASKS.md#task-p18-05) | The farm remains separate from retail; Mega has its own footprint and all 17 crops retain their later unlock paths. | [CROP_FARM_DESIGN](gameplay/CROP_FARM_DESIGN.md) |
-| [P18.06](phases/P18/TASKS.md#task-p18-06) | Every pen remains interactable within bounds; the mobile scene stays readable at overview zoom. | [WORLD_DESIGN](design/WORLD_DESIGN.md) |
+| [P18.06](phases/P18/TASKS.md#task-p18-06) | Every pen remains interactable within bounds; the resized desktop scene stays readable at overview zoom. | [WORLD_DESIGN](design/WORLD_DESIGN.md) |
 | [P18.07](phases/P18/TASKS.md#task-p18-07) | Great Ranch retains Tier 6. Tier 7 requires Stage 3, the real route 4 gate and its separate 50m cost; P11.02 owns Tier 7–9 completion. | [SUPERMARKET_DESIGN](gameplay/SUPERMARKET_DESIGN.md) |
 | [P18.08](phases/P18/TASKS.md#task-p18-08) | Internal logistics have no newly invented travel latency; cosmetic truck movement does not duplicate stock. | [SHARED_ECONOMY](architecture/SHARED_ECONOMY.md) |
 | [P18.09](phases/P18/TASKS.md#task-p18-09) | Switching during harvest, sales, processing, Rush or mutation does not lose commands or valid selection. | [MULTI_MAP_ARCHITECTURE](architecture/MULTI_MAP_ARCHITECTURE.md) |
@@ -296,7 +298,7 @@ Baseline audited: commit e9fab5b, Master Plan 2.0.1/GDD 2.1, 15 phases, 208 task
 | [P18.12](phases/P18/TASKS.md#task-p18-12) | Compare the complete authoritative snapshot, RNG and remainders; full long-offline verification remains assigned to P10. | [V3_TEST_CASES](testing/V3_TEST_CASES.md) |
 | [P19.01](phases/P19/TASKS.md#task-p19-01) | Every preset preserves pixel readability and gameplay; required presentation features match its contract. | [GRAPHICS_PRESETS](design/GRAPHICS_PRESETS.md) |
 | [P19.02](phases/P19/TASKS.md#task-p19-02) | Material masks, uniforms and ordering preserve warm/cool contrast, silhouettes and readable UI. | [LIGHTING](design/LIGHTING.md) |
-| [P19.03](phases/P19/TASKS.md#task-p19-03) | Shadow direction, length, sorting and footprint agree; caches and mobile fallbacks are explicit. | [SHADOWS](design/SHADOWS.md) |
+| [P19.03](phases/P19/TASKS.md#task-p19-03) | Shadow direction, length, sorting and footprint agree; caches and desktop GPU fallbacks are explicit. | [SHADOWS](design/SHADOWS.md) |
 | [P19.04](phases/P19/TASKS.md#task-p19-04) | Masks, inputs, uniforms, order and backend support are explicit; the final composition remains crisp. | [WATER_SHADER](design/WATER_SHADER.md) |
 | [P19.05](phases/P19/TASKS.md#task-p19-05) | Pools, culling and particle budgets are enforced while weather simulation remains independent. | [VFX](design/VFX.md) |
 | [P19.06](phases/P19/TASKS.md#task-p19-06) | World pixels remain defined and DOM UI stays outside effects; important highlights do not obscure actions or rare-item indicators. | [POST_PROCESSING](design/POST_PROCESSING.md) |

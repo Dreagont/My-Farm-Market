@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Setup
 
 Đọc hợp đồng docs/architecture/MAP_MIGRATION.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.
@@ -57,15 +59,15 @@ Dùng [F50_STAGE1_READY](../../testing/V3_TEST_CASES.md#L15) · [F51_STAGE2_MIXE
 | [SIM-MAP-09](../../testing/V3_TEST_CASES.md#L74) |  Máy/pen/shelf chạy, source event đến ở giây 10  /  Unload map giây 9, dựng lại giây 11; control không unload  /  Event giây 10 xử lý một lần; unload không xóa scheduler/receiver; view mới không start lại cycle  /  P17 P18 P19  | P17 · P18 · P19 |
 | [MAP-01](../../testing/V3_TEST_CASES.md#L28) |  F53, warm đủ 3 bundles, resource baseline sau 10 switch đầu  /  Chuyển 100 lần home→market→ranch cách nhau 0,4 giây; advance cùng 120 giây ở nhánh control  /  Cùng economy; chỉ 1 active scene/ticker; listeners/subscriptions về baseline; retained resources không tăng theo số switch; heap/GPU trong budget đã đo  /  P17 P18 P19 P14  | P17 · P18 · P19 · P14 |
 | [MAP-07](../../testing/V3_TEST_CASES.md#L34) |  Mỗi map có asset/save hợp lệ, camera/selection khác nhau  /  Save/reload lần lượt ở home, market, ranch  /  Phục hồi map cuối nếu đã mở; stage/owned/entity/ledger giữ nguyên. Setting lỗi chỉ về view hợp lệ, không NewGame  /  P17 P18 P14  | P17 · P18 · P14 |
-| [MAP-08](../../testing/V3_TEST_CASES.md#L35) |  Ba camera/zoom/selection khác nhau, desktop và viewport 360 px  /  Switch quay lại, resize, focus notification đến entity đã migration  /  Khôi phục từng map, clamp bounds/zoom; selection resolve bằng ID; hit test dùng cùng matrix với ảnh; focus không nằm sau panel  /  P02 P17 P18  | P02 · P17 · P18 |
+| [MAP-08](../../testing/V3_TEST_CASES.md#L35) |  Ba camera/zoom/selection khác nhau, desktop 1920×1080 → 1024×768 → 1366×768  /  Switch quay lại, resize, focus notification đến entity đã migration  /  Khôi phục từng map, clamp bounds/zoom; selection resolve bằng ID; hit test dùng cùng matrix với ảnh; focus không nằm sau panel  /  P02 P17 P18  | P02 · P17 · P18 |
 | [MAP-09](../../testing/V3_TEST_CASES.md#L36) |  Đếm global/scene handlers, panel subscriptions và dispatch calls  /  Mount/dispose cùng map 20 lần; mỗi lần mở/đóng panel 5 lần; click một nút  /  Một ý định/command; disposed scene không giữ listener/ticker/audio/path job; unsubscribe idempotent  /  P02 P17 P18 P19  | P02 · P17 · P18 · P19 |
 | [MAP-10](../../testing/V3_TEST_CASES.md#L37) |  F55 và fault bundle market; Stage 2/3 đã commit  /  Request home→market→ranch, cho market load về sau; thử cancel/retry  /  Ranch thắng token; late bundle được release; lỗi asset không rollback stage/fee; host tiếp tục sim, không tạo MapState giả  /  P15 P17 P18 P19  | P15 · P17 · P18 · P19 |
 | [MIG-10](../../testing/V3_TEST_CASES.md#L52) |  Warehouse used = cap, kệ đầy, escrow có hàng  /  Mở rộng trong lúc kho đầy  /  Không cần chỗ tạm để chuyển; free/reserved/locked/shelf/escrow bằng trước; không hủy tài nguyên ẩn  /  P17 P18  | P17 · P18 |
 | [SIM-MAP-04](../../testing/V3_TEST_CASES.md#L69) |  Visible 0–60 s, hidden 60–600 s, visible 600–660 s  /  Một browser hidden thật, một headless replay; đổi map trước/sau hide  /  Cùng global work efficiency/economy; inactive view không áp 70% riêng; không bỏ hoặc đếm hai lần đoạn visibility  /  P10 P18  | P10 · P18 |
 | [VIS-V3-04](../../testing/VISUAL_QA.md#L28) |  Load Tier 9 market with its default 72 shelves and 12 checkouts; inspect zoomed out, walking scale, shop management and maximum legal floor enlargement.  /  The 78×48 exterior and 74×42 interior fit the 128×112 map; every shelf and queue remains reachable; parking, export and service blocks do not overlap; congestion is readable without drawing one actor per economic customer.  /  P18  | P18 |
-| [PERF-V3-01](../../testing/PERFORMANCE.md#L21) |  Simulate 36 crop cells and 36 animal cells across three maps with production, retail, processing and export at high levels; render each active map in turn.  /  Every map advances with the same exact ledger results regardless of view; frame and simulation timings are measured separately; only one rendered map exists; aggregate quantities do not create proportional sprites or work per item.  /  P18  | P18 |
-| [PERF-V3-03](../../testing/PERFORMANCE.md#L23) |  Fill the ranch with 36 pens and exercise every animal animation, habitat, feed and collection indicator.  /  Animal actors stay within 12/24/48/72 preset caps; invisible actors do not keep individual tickers; product output is independent of displayed population; p95 and animation cost are recorded.  /  P18  | P18 |
-| [PERF-V3-08](../../testing/PERFORMANCE.md#L28) |  Switch among the three maps 100 times, including rapid repeated clicks, slow asset loads, load failure, cancel and reverse navigation.  /  Latest request alone mounts; stale completions release their leases; warm-switch latency is measured; shared atlas ownership remains valid; scene count returns to one and repeated-switch memory plateaus.  /  P18  | P18 |
+| [PERF-V3-01](../../testing/PERFORMANCE.md#L23) |  Simulate 36 crop cells and 36 animal cells across three maps with production, retail, processing and export at high levels; render each active map in turn.  /  Every map advances with the same exact ledger results regardless of view; frame and simulation timings are measured separately; only one rendered map exists; aggregate quantities do not create proportional sprites or work per item.  /  P18  | P18 |
+| [PERF-V3-03](../../testing/PERFORMANCE.md#L25) |  Fill the ranch with 36 pens and exercise every animal animation, habitat, feed and collection indicator.  /  Animal actors stay within 12/24/48/72 preset caps; invisible actors do not keep individual tickers; product output is independent of displayed population; p95 and animation cost are recorded.  /  P18  | P18 |
+| [PERF-V3-08](../../testing/PERFORMANCE.md#L30) |  Switch among the three maps 100 times, including rapid repeated clicks, slow asset loads, load failure, cancel and reverse navigation.  /  Latest request alone mounts; stale completions release their leases; warm-switch latency is measured; shared atlas ownership remains valid; scene count returns to one and repeated-switch memory plateaus.  /  P18  | P18 |
 
 ## Counterfactuals
 
@@ -86,7 +88,7 @@ Dùng [F50_STAGE1_READY](../../testing/V3_TEST_CASES.md#L15) · [F51_STAGE2_MIXE
 
 ## Regression and recording
 
-Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
+Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
 
 Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.
 

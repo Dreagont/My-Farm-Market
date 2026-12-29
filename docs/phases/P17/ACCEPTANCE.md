@@ -4,12 +4,14 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Phase outcomes
 
 - Mở siêu thị riêng mà toàn bộ tài sản Family Farm giữ nguyên; người chơi hiểu lợi ích của map mới.
 - Đọc hợp đồng docs/gameplay/BUSINESS_EXPANSION.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.
 - Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.
-- Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
+- Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
 - Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.
 - All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
 

@@ -28,6 +28,7 @@ function main([action='check',arg,...extra]) {
   const p=m.phases.get(t.phase)
   console.log(p.title,'·',db.tasks[t.id].status,report.todo.includes(t.id)?'· eligible':'· check prerequisites')
   console.log('Read docs/phases/'+p.id+'/{OVERVIEW,TASKS,ACCEPTANCE,TEST_PLAN,REVIEW_CHECKLIST}.md and '+t.source)
+  if(!['P00','P01'].includes(p.id)) console.log('WEB',m.data.version,m.data.webScope.gate,m.data.webScope.contract)
   console.log('Phase gates:',p.deps.map(id=>id+' '+db.phases[id].status).join(', ')||'none')
   console.log('Task dependencies:',t.deps.map(id=>id+' '+db.tasks[id].status).join(', ')||'none')
   for(const [title,value] of [['Intent',t.designIntent],['Experience',t.expectedExperience],['Implementation',t.implementation],['Hard constraints',t.constraints.join('\n')],['Forbidden shortcuts',t.forbidden.join('\n')],['Acceptance',t.acceptance],['CF-'+t.id,t.counterfactual],['Regression',t.regression.join(', ')],['Evidence',t.evidence.join('\n')]]) console.log('\n'+title+':\n'+value)

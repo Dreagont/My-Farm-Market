@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
 <a id="task-p17-01"></a>
@@ -40,7 +42,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.01.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -82,7 +84,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.02.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -225,7 +227,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Expected experience:** Only one scene is active; the page does not reload and inactive farming and retail continue. Warm switching targets 200–400 ms.
 
-**Required implementation:** Implement stage-aware map tabs, one-click shortcuts, mobile navigation and per-map camera, zoom and selection.
+**Required implementation:** Implement stage-aware map tabs, one-click shortcuts, keyboard navigation and per-map camera, zoom and selection.
 
 **Hard constraints**
 
@@ -247,7 +249,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.06.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -289,7 +291,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.07.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -331,7 +333,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.08.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -373,7 +375,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.09.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -415,7 +417,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.10.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -457,7 +459,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P17.11.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 

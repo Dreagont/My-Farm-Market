@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Setup
 
 Kiểm tra quyền gieo, kho và target. Plant → cycle → Harvest → storage → StockShelf → sale → wallet → receipt → NPC.
@@ -26,6 +28,7 @@ Dùng [F00_NEW](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2782) · [F01_EAR
 | [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2967) |  Tắt âm/giảm chuyển động rồi Rush/Mega/kỷ lục  /  Mọi thông tin và phần thưởng vẫn đủ; hình không nháy mạnh  | — |
 | [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2885) |  Inject fail trước/sau transaction quan trọng  /  Nhận state trước hoặc sau trọn vẹn; không ví mới+đơn cũ  /  P01/P08  | P01 · P08 |
 | [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957) |  Mở `/My-Farm-Market/`, refresh, mở preview và asset  /  JS/font/atlas/worker/audio không 404; không dùng base path nhầm  | — |
+| [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98) |  Danh mục và màn chơi đã mở, tên dài, 10²¹, biến thể, tutorial và command bị từ chối  /  Đối chiếu key, literal, accessible name và ảnh desktop đã mở với bản tiếng Anh đã duyệt. Thử thiếu key và đổi locale trình duyệt  /  Chỉ có tiếng Anh cho UI, cây, vật phẩm, dialog, hướng dẫn, thông báo và lý do lỗi. Không lộ key hoặc placeholder. Thiếu bản dịch phải làm test thất bại, giữ số chính xác và state  /  P02 P03 P16 P08 P11 P13 P14  | P02 · P03 · P16 · P08 · P11 · P13 · P14 |
 | [MAP-03](../../testing/V3_TEST_CASES.md#L30) |  Stage2 hợp lệ, shelf4 carrot, ghi unit price và retail rate từ WEB_BALANCE_V3; tắt nguồn tiếp hàng  /  Chuyển active view quanh bốn sale đầu, so nhánh không switch cùng mốc; expected timeline tính tay từ rate đã ghi  /  Đúng4 món bán và4×unitPrice coin; cùng receipt times/remainders giữa hai nhánh; không sửa tier/rate production để dựng fixture  /  P03 P17  | P03 · P17 |
 | [LOG-04](../../testing/V3_TEST_CASES.md#L83) |  Shelf/warehouse rỗng, production tắt, Rush và NPC visual cao  /  Advance 5 phút online rồi switch/skip FX  /  Bán 0, retail revenue 0; không tiền từ NPC/event/truck animation; HUD nêu thiếu hàng và nguồn sửa thực  /  P03 P05 P17 P18  | P03 · P05 · P17 · P18 |
 
@@ -49,7 +52,7 @@ Dùng [F00_NEW](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2782) · [F01_EAR
 
 ## Regression and recording
 
-Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Đi và chạm thật từ F00 tới sale.
+Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Dùng phím và click thật từ F00 tới sale.
 
 So 30/60/120 FPS, NPC 0/8/16 và không FX. Đo sale đầu bằng thời gian thực. Không hạ duration để bù UI.
 

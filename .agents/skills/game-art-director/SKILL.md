@@ -45,7 +45,7 @@ Define or review My Farm Market visual direction, palette, hierarchy and style c
 ## Quality and verification
 
 - Inspect both approved originals and current-build captures; report any unavailable material.
-- Check desktop/mobile, normal/overview zoom and representative night/rain conditions when affected.
+- Check desktop, normal/overview zoom and representative night/rain conditions when affected.
 - State measured facts, approximate interpretations and unverified conclusions separately.
 - Keep implementation, inspected visual evidence, measured performance and design targets distinct. A documentation check cannot certify gameplay.
 

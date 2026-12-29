@@ -40,4 +40,4 @@ Giá, giờ, nhiệm vụ delivery, cần câu, kính thiên văn, số ô vẽ 
 
 [20 prompts](REFERENCE_GENERATION_PROMPTS.md) quy định từng concept. Mỗi concept ghi map/stage, mục tiêu, phiên bản prompt và review; runtime screenshot thêm build, fixture, camera, zoom, preset, viewport, DPR và người mở xem. Chụp cùng vị trí logic, không crop để che lỗi. So màu/silhouette/lớp; latency/animation dùng video. Không dùng một chỉ số giống ảnh giữa hai bố cục khác nhau để chứng minh nghệ thuật.
 
-P16 phải có scene nhỏ chạy thật, ảnh desktop/mobile và review độc lập. Scene chưa đạt thì sửa mẫu trước khi làm toàn bộ 17 crop hoặc chín store tier. State/simulation độc lập visual approval vẫn tiếp tục. Cả hai ảnh gốc đang có; các concept V3 mới và toàn bộ runtime visual evidence vẫn chưa tạo.
+P16 phải có scene nhỏ chạy thật, ảnh desktop rộng và thu gọn và review độc lập. Scene chưa đạt thì sửa mẫu trước khi làm toàn bộ 17 crop hoặc chín store tier. State/simulation độc lập visual approval vẫn tiếp tục. Cả hai ảnh gốc đang có; các concept V3 mới và toàn bộ runtime visual evidence vẫn chưa tạo.

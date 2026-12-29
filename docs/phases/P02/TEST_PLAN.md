@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Setup
 
 Authoritative map registry → activeMapId → acquire bundle → mount one scene → camera/input → command. Inactive maps remain in the one simulation; presentation leases do not own gameplay.
@@ -20,14 +22,15 @@ Dùng [F00_NEW](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2782) · [F50_STA
 | [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962) |  Zoom 0.5/1/2/4, pan, resize rồi chọn cùng ô  /  Hit đúng ID ô; panel hiện đúng đối tượng  | — |
 | [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805) |  Cùng seed/commands, render 30/60/120 FPS  /  Ví, hàng, đơn, record và RNG giống nhau  /  P01, mọi lần sửa scheduler  | P01 |
 | [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963) |  Mở input số rồi giữ W/E/Space  /  Không đi/tương tác world; không gửi nhiều giao dịch do repeat  | — |
-| [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2961) |  Mobile tap ruộng, drag camera, pinch rồi tap  /  Không mua/thu nhầm từ gesture đã thành drag/pinch  | — |
+| [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2961) |  Click ruộng, kéo camera, cuộn zoom, blur hoặc resize giữa lúc kéo rồi click lại  /  Không mua/thu nhầm từ drag đã hủy, click tiếp theo chỉ gửi một lần  | — |
 | [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2809) |  Hai command revision cũ cùng tiêu một số dư  /  Chỉ giao dịch hợp lệ đầu tiên thành công  /  P01  | P01 |
 | [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) |  Tab tới nút, mở modal, đóng Esc  /  Focus không mất và quay đúng nút; không click xuyên  | — |
 | [UI-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2966) |  Cuộn kho dài khi world phía sau  /  Panel cuộn, camera không zoom/pan theo  | — |
+| [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98) |  Danh mục và màn chơi đã mở, tên dài, 10²¹, biến thể, tutorial và command bị từ chối  /  Đối chiếu key, literal, accessible name và ảnh desktop đã mở với bản tiếng Anh đã duyệt. Thử thiếu key và đổi locale trình duyệt  /  Chỉ có tiếng Anh cho UI, cây, vật phẩm, dialog, hướng dẫn, thông báo và lý do lỗi. Không lộ key hoặc placeholder. Thiếu bản dịch phải làm test thất bại, giữ số chính xác và state  /  P02 P03 P16 P08 P11 P13 P14  | P02 · P03 · P16 · P08 · P11 · P13 · P14 |
 | [SIM-MAP-03](../../testing/V3_TEST_CASES.md#L68) |  F53, cùng commands/mode  /  Chạy headless và renderer đầy đủ  /  EconomicProjection bằng nhau; NPC không đi tới quầy cũng không hủy transaction  /  P01 P17 P18  | P01 · P17 · P18 |
 | [SIM-MAP-08](../../testing/V3_TEST_CASES.md#L73) |  Market/ranch state hợp lệ nhưng chưa tải bundle  /  Advance/query/remote manage qua command đúng quyền  /  Vẫn sản xuất/bán/giao; query không đợi GPU; load sau dựng view từ state hiện tại, không replay sản lượng cũ  /  P17 P18  | P17 · P18 |
 | [SIM-MAP-09](../../testing/V3_TEST_CASES.md#L74) |  Máy/pen/shelf chạy, source event đến ở giây 10  /  Unload map giây 9, dựng lại giây 11; control không unload  /  Event giây 10 xử lý một lần; unload không xóa scheduler/receiver; view mới không start lại cycle  /  P17 P18 P19  | P17 · P18 · P19 |
-| [MAP-08](../../testing/V3_TEST_CASES.md#L35) |  Ba camera/zoom/selection khác nhau, desktop và viewport 360 px  /  Switch quay lại, resize, focus notification đến entity đã migration  /  Khôi phục từng map, clamp bounds/zoom; selection resolve bằng ID; hit test dùng cùng matrix với ảnh; focus không nằm sau panel  /  P02 P17 P18  | P02 · P17 · P18 |
+| [MAP-08](../../testing/V3_TEST_CASES.md#L35) |  Ba camera/zoom/selection khác nhau, desktop 1920×1080 → 1024×768 → 1366×768  /  Switch quay lại, resize, focus notification đến entity đã migration  /  Khôi phục từng map, clamp bounds/zoom; selection resolve bằng ID; hit test dùng cùng matrix với ảnh; focus không nằm sau panel  /  P02 P17 P18  | P02 · P17 · P18 |
 | [MAP-09](../../testing/V3_TEST_CASES.md#L36) |  Đếm global/scene handlers, panel subscriptions và dispatch calls  /  Mount/dispose cùng map 20 lần; mỗi lần mở/đóng panel 5 lần; click một nút  /  Một ý định/command; disposed scene không giữ listener/ticker/audio/path job; unsubscribe idempotent  /  P02 P17 P18 P19  | P02 · P17 · P18 · P19 |
 | [SIM-MAP-02](../../testing/V3_TEST_CASES.md#L67) |  Cùng timeline 600 giây và command timestamps  /  Render 30/60/120 FPS, thêm frame jitter  /  Qty/coin/RP/work/RNG/remainders bằng nhau; không dùng delta frame cho economic update  /  P01 P02 P18  | P01 · P02 · P18 |
 
@@ -41,16 +44,16 @@ Dùng [F00_NEW](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2782) · [F50_STA
 | [P02.04](TASKS.md#task-p02-04) | Đi và đứng yên cùng elapsed → kinh tế như nhau. |
 | [P02.05](TASKS.md#task-p02-05) | Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu. |
 | [P02.06](TASKS.md#task-p02-06) | Gõ W/E trong textbox → player đứng yên. |
-| [P02.07](TASKS.md#task-p02-07) | Hủy pointer sau pinch → không phát tap lúc thả ngón cuối. |
+| [P02.07](TASKS.md#task-p02-07) | Resize khi kéo hoặc mất capture → thả chuột không phát lệnh, click mới chỉ thực hiện một lần. |
 | [P02.08](TASKS.md#task-p02-08) | Đổi map rồi resize → camera riêng được phục hồi và target world đúng; camera không phát giao dịch. |
 | [P02.09](TASKS.md#task-p02-09) | Xóa mục tiêu lúc đang đi → không thực hiện lệnh tới ID cũ. |
 | [P02.10](TASKS.md#task-p02-10) | Cuộn modal trên vị trí ruộng → không zoom hoặc tương tác world. |
-| [P02.11](TASKS.md#task-p02-11) | Mờ mái và hiện mái tại cùng điểm chạm → hitbox không đổi. |
+| [P02.11](TASKS.md#task-p02-11) | Mờ mái và hiện mái tại cùng điểm click → hitbox không đổi. |
 | [P02.12](TASKS.md#task-p02-12) | Mất context khi pan → khôi phục camera và state, không tạo farm mới. |
 
 ## Regression and recording
 
-Thử chạm khi pan, pinch, modal, textbox, resize. So Y-sort, hitbox và điểm đứng tại cầu, shop, bến.
+Thử click, kéo nút giữa, wheel zoom, modal, textbox, resize. So Y-sort, hitbox và điểm đứng tại cầu, shop, bến.
 
 Profile culling khi zoom, DPR, bounds và khi đổi scene. Không giảm tốc di chuyển để giả khoảng cách.
 

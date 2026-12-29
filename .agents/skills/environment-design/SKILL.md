@@ -33,7 +33,7 @@ Design or validate tile coordinates, map composition, footprints, navigation and
 2. Lay out bounds, production cells, buildings, paths, river crossings, spawns and decoration zones with coordinates.
 3. Check current and future expansion boundaries while preserving the identity of farm_home.
 4. Validate collision, route connectivity, reachable interaction points and camera limits for full layouts.
-5. Inspect new/full map compositions at desktop/mobile overview and normal zoom.
+5. Inspect new/full map compositions at desktop overview and normal zoom.
 
 ## Common mistakes
 

@@ -22,7 +22,7 @@ Walk 4 frame/hướng, cơ sở 120 ms/frame. Idle 2 frame/400 ms tùy loài. C�
 
 ## Camera, sampling và xuất
 
-Texture source dùng nearest; không tạo mipmap làm mờ sprite. Renderer world anti-alias off; CSS canvas `image-rendering: pixelated`. Zoom nguyên/camera snap phải cho pixel đều. Pinch/fit ở scale phân số vẫn nearest nhưng pixel có thể rộng không đều; không hứa pixel-perfect mọi zoom. Kết thúc gesture snap về scale nguyên khi gần trong 5%; fit overview giữ toàn map và dùng LOD.
+Texture source dùng nearest; không tạo mipmap làm mờ sprite. Renderer world anti-alias off; CSS canvas `image-rendering: pixelated`. Zoom nguyên/camera snap phải cho pixel đều. Wheel zoom/fit ở scale phân số vẫn nearest nhưng pixel có thể rộng không đều; không hứa pixel-perfect mọi zoom. Kết thúc zoom snap về scale nguyên khi gần trong 5%; fit overview giữ toàn map và dùng LOD.
 
 Camera logic dùng số thực; render translation có thể snap theo output grid mà không sửa logic/state. Pointer dùng đúng ma trận cuối đã vẽ. HUD/HTML ngoài world filter. Production asset không thay bằng geometry debug.
 
@@ -33,7 +33,7 @@ Atlas mặc định 1024×1024, tối đa 2048×2048 nếu profile chấp nhận
 1. Mở native 1×, nearest 2×, đặt cạnh sprite khác; so density/silhouette/pivot/hướng sáng/ramp.
 2. Kiểm frameRect trong ảnh, alpha/bounds/padding, mép atlas khi pan/zoom.
 3. Chạy ready/running/blocked và bốn hướng, ngắt animation; kiểm foot sliding.
-4. Đặt trên grass/soil/path/water, ngày/đêm/mưa. Grayscale so value; icon đọc trên mobile.
+4. Đặt trên grass/soil/path/water, ngày/đêm/mưa. Grayscale so value; icon đọc khi thu nhỏ cửa sổ PC.
 5. Chạy manifest validator. `planned` chưa có file hợp lệ cho tài liệu; build có nội dung enabled thiếu asset approved phải fail.
 6. Lưu ảnh native/runtime, nguồn, license và người duyệt; không đổi acceptance để hợp thức hóa kết quả.
 

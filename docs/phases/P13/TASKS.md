@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
 <a id="task-p13-01"></a>
@@ -16,7 +18,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Thực hiện Rà manifest theo từng contentId và mọi trạng thái để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
 **Required implementation:** Rà manifest theo từng contentId và mọi trạng thái
 
@@ -58,7 +60,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Thực hiện Hoàn thiện tileset đất, đường, bờ, cầu, nước, hàng rào và trang trí để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
 **Required implementation:** Hoàn thiện tileset đất, đường, bờ, cầu, nước, hàng rào và trang trí
 
@@ -83,7 +85,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.02 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -101,7 +103,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Thực hiện 17 giống có đủ giai đoạn và lớp size/mutation; tối đa 49 cây minh họa mỗi ruộng gần để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
 **Required implementation:** 17 giống có đủ giai đoạn và lớp size/mutation; tối đa 49 cây minh họa mỗi ruộng gần
 
@@ -143,7 +145,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Bảo đảm silhouette và trạng thái phân biệt được; pixel density thống nhất và license đầy đủ.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
 **Required implementation:** Hoàn thiện 9 tier retail, 6 máy, 7 loài+golden_hen, shop, vehicles và atlas riêng từng map.
 
@@ -168,7 +170,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.04 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -186,7 +188,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Thực hiện Player có 4 hướng, đi/đứng/tưới/thu/mang; NPC và xe dùng pool để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
 **Required implementation:** Player có 4 hướng, đi/đứng/tưới/thu/mang; NPC và xe dùng pool
 
@@ -211,7 +213,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.05 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -229,7 +231,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Thực hiện Máy phân biệt idle/running/starved/blocked/ready bằng biểu tượng để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
 **Required implementation:** Máy phân biệt idle/running/starved/blocked/ready bằng biểu tượng
 
@@ -254,7 +256,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.06 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -272,7 +274,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Thực hiện Nước, gió, ngày đêm, đèn và bóng có preset thấp để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
 **Required implementation:** Nước, gió, ngày đêm, đèn và bóng có preset thấp
 
@@ -314,7 +316,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Thực hiện SFX, ambience và nhạc gốc nếu có; lưu license và nhóm âm lượng để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
 **Required implementation:** SFX, ambience và nhạc gốc nếu có; lưu license và nhóm âm lượng
 
@@ -356,7 +358,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Thực hiện Mặc định dùng Sound plugin khi tạo nhạc/âm thanh gốc; không tải nhạc bảo hộ để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
 **Required implementation:** Mặc định dùng Sound plugin khi tạo nhạc/âm thanh gốc; không tải nhạc bảo hộ
 
@@ -394,13 +396,13 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Dependencies:** —; cần các cổng phase [P19](../P19/OVERVIEW.md).
 
-**Source:** [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
+**Source:** [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · **V2→V3:** updated — WEB 3.1.0 · Giữ responsive và thay nghiệm thu bằng resize cửa sổ desktop và bàn phím.
 
-**Design intent:** Thực hiện Safe area, vùng chạm 44 CSS px, thao tác một tay phía dưới và panel responsive để bảo vệ trải nghiệm của P13.
+**Design intent:** Thực hiện Giữ panel responsive, nút chính 44 CSS px, menu và focus khi resize cửa sổ desktop qua 1280 px để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
-**Required implementation:** Safe area, vùng chạm 44 CSS px, thao tác một tay phía dưới và panel responsive
+**Required implementation:** Giữ panel responsive, nút chính 44 CSS px, menu và focus khi resize cửa sổ desktop qua 1280 px. Inspect each management panel during live desktop resize.
 
 **Hard constraints**
 
@@ -411,19 +413,20 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 **Forbidden shortcuts**
 
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
-- Không bỏ ca đối chứng: Xoay ngang và bật bàn phím ở panel dài → còn CTA, không chạm nhầm.
+- Không bỏ ca đối chứng: Resize khi đang gõ ở panel dài → còn CTA, giữ focus, cuộn không zoom world.
 
-**Acceptance criteria:** Nút quan trọng không nằm dưới notch hoặc thanh cử chỉ
+**Acceptance criteria:** Tại 1024×768, 1366×768 và 1920×1080, menu tiếng Anh đọc rõ, CTA và lỗi truy cập được bằng chuột và bàn phím. Visible actions, scrolling and focus survive resize.
 
-**Counterfactual tests · CF-P13.10:** Xoay ngang và bật bàn phím ở panel dài → còn CTA, không chạm nhầm.
+**Counterfactual tests · CF-P13.10:** Resize khi đang gõ ở panel dài → còn CTA, giữ focus, cuộn không zoom world.
 
-**Regression tests:** [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965) · [UI-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2966)
+**Regression tests:** [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965) · [UI-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2966) · [VIS-V3-12](../../testing/VISUAL_QA.md#L36) · [VIS-V3-13](../../testing/VISUAL_QA.md#L37)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.10 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Record VIS-V3-12, VIS-V3-13 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -441,9 +444,9 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Thực hiện Keyboard focus, Esc/Back, giảm chuyển động, mute, format số và text overflow để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
-**Required implementation:** Keyboard focus, Esc/Back, giảm chuyển động, mute, format số và text overflow
+**Required implementation:** Keyboard focus, Esc/Back, giảm chuyển động, mute, format số và text overflow. Audit all English copy including dialog, catalog labels, errors and accessible names.
 
 **Hard constraints**
 
@@ -456,17 +459,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
 - Không bỏ ca đối chứng: Dùng phím và tắt tiếng/chuyển động → vẫn hoàn thành loop, focus trở về.
 
-**Acceptance criteria:** Hoàn thành vòng chơi cốt lõi không cần âm thanh hoặc chỉ phân biệt màu
+**Acceptance criteria:** Hoàn thành vòng chơi cốt lõi không cần âm thanh hoặc chỉ phân biệt màu. No missing, mixed or clipped game text in either browser locale.
 
-**Counterfactual tests · CF-P13.11:** Dùng phím và tắt tiếng/chuyển động → vẫn hoàn thành loop, focus trở về.
+**Counterfactual tests · CF-P13.11:** Dùng phím và tắt tiếng/chuyển động → vẫn hoàn thành loop, focus trở về. Remove an English label in an isolated fixture. Coverage must fail even if the UI falls back silently.
 
-**Regression tests:** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963) · [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) · [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2967)
+**Regression tests:** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963) · [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) · [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2967) · [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98) · [VIS-V3-15](../../testing/VISUAL_QA.md#L39)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.11 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Record COPY-EN-01, COPY-EN-02, VIS-V3-15 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -484,7 +488,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Thực hiện Gộp feedback thường, ưu tiên kỷ lục, bảo vệ lựa chọn chờ khỏi toast che để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
 **Required implementation:** Gộp feedback thường, ưu tiên kỷ lục, bảo vệ lựa chọn chờ khỏi toast che
 
@@ -526,9 +530,9 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Bảo đảm mỗi ảnh gắn build/camera/viewport, đã mở và nhận xét; không lấy concept làm screenshot gameplay.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
-**Required implementation:** Chụp new/developed Family, marketT 4/T9, mixed 36, crop 36, ranch 36, night, rain, Rush, Low/Ultra trên mobile/desktop.
+**Required implementation:** Chụp new/developed Family, market T4/T9, mixed 36, crop 36, ranch 36, night, rain, Rush, Low/Ultra trên desktop rộng và thu gọn.
 
 **Hard constraints**
 
@@ -551,7 +555,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.13 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -569,7 +573,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Design intent:** Thực hiện Loại menu debug, chỉnh giờ và nút cấp quà khỏi bản release để bảo vệ trải nghiệm của P13.
 
-**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác mobile hoàn chỉnh, dễ đọc và nhất quán.
+**Expected experience:** Từng map có hình ảnh, âm thanh và thao tác bàn phím và chuột hoàn chỉnh, dễ đọc và nhất quán.
 
 **Required implementation:** Loại menu debug, chỉnh giờ và nút cấp quà khỏi bản release
 
@@ -594,7 +598,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P13.14 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 

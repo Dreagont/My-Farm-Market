@@ -1,19 +1,21 @@
-# Bắt đầu My Farm Market V3.0
+# Bắt đầu My Farm Market V3.1.0
+
+**WEB V3.1.0 sau P01** áp dụng [hợp đồng giao diện](docs/design/UI_DESIGN_SYSTEM.md#english) cho mọi task còn lại. Game chỉ dùng tiếng Anh (en-US), kể cả hướng dẫn, nhãn cây/vật phẩm, hội thoại, trợ năng và lỗi. Chỉ hỗ trợ trình duyệt desktop PC, bàn phím và chuột. Kiểm resize, menu, focus, save và hiệu năng desktop. Tài liệu có thể dùng tiếng Việt. P00/P01 đã DEPLOYED, 26/268 tại mốc sửa kế hoạch. P15.01 đủ điều kiện trước P02, luôn kiểm lại status khi tiếp tục.
 
 Mở đúng checkout của repo trong Codex và dùng nguyên [MASTER_EXECUTION_PROMPT.md](MASTER_EXECUTION_PROMPT.md) để giao quá trình triển khai toàn game. Khi phiên bị ngắt, dùng [RESUME_PROMPT.md](RESUME_PROMPT.md). File trong repo không tự chạy agent hoặc tự tiếp tục một phiên đã hết quota.
 
 ## Hiện trạng cần hiểu trước
 
-Revision V3 đã chốt ba business stage, map state, migration, economy, art/render/UI, project skills và workflow. Game trong [index.html](index.html) vẫn là demo cũ. Task gameplay đang PLANNED; các báo cáo validator và economy model không biến chúng thành VERIFIED. Không deploy trong đợt chỉnh sửa thiết kế này.
+Root vẫn là demo cũ. Preview P01 đã có profile và lưu dữ liệu. [Quyết định V3.1.0](docs/decisions.md#scope-310) chỉ sửa kế hoạch sau P01. Bản đang chạy chưa chuyển sang tiếng Anh.
 
 ## Tìm việc kế
 
-Công cụ dùng Node.js có ESM và `node:test`, không cần npm package cho phần tài liệu. Runtime đã dùng cho revision được ghi trong [báo cáo](docs/V3_REVISION_REPORT.md). P00 phải chốt runtime/dependency cho app và CI theo môi trường thực khi bắt đầu code.
+Công cụ dùng Node.js có ESM và `node:test`, không cần npm package cho phần tài liệu. Runtime đã dùng cho revision được ghi trong [báo cáo](docs/V3_REVISION_REPORT.md). Xem .nvmrc và package.json cho runtime/dependency đã chốt.
 
 ```sh
 node tools/validation/run.mjs check
 node tools/validation/run.mjs status
-node tools/validation/run.mjs context P00.01
+node tools/validation/run.mjs context P15.01
 ```
 
 Thay ID bằng task hiện tại do status trả về. Nếu output là phase gate, đọc phần đóng cổng còn thiếu. Đọc [AGENTS.md](AGENTS.md), [Document Index](docs/DOCUMENT_INDEX.md), [Phase Index](docs/phases/PHASE_INDEX.md) và [progress](docs/progress.md). [CLI README](tools/validation/README.md) giải thích source, sync và evidence.

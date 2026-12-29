@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Setup
 
 First implement catalog/source rules and locked previews, using declared legal fixtures for component tests. Then P11.02 starts from legitimately reached Stage 3 / Tier 6, earns route 4, upgrades the store and verifies routes 4–10 in normal progression. Component gates do not claim a completed campaign.
@@ -29,12 +31,13 @@ Dùng [F20_FULL_FARM](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2788) · [F
 | [PROG-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2833) |  Chi tiêu lớn, hoàn tiền, nhận quà  /  Rank doanh thu không giảm; quà/refund không làm rank tăng  /  P09  | P09 |
 | [NUM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2810) |  Ví 10²⁴, trừ 1 rồi export/import  /  Còn đúng 10²⁴−1  /  P01/P09  | P01 · P09 |
 | [NUM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2811) |  Mua 10/100/Max cấp so với mua từng cấp  /  Tổng giá, level và tiền dư bằng nhau  /  P09  | P09 |
-| [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965) |  Mở export ở 360 px, qty 10²¹ và tên dài  /  Không tràn ngang, đầy đủ CTA, xem được số nguyên đầy đủ  | — |
+| [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965) |  Mở export ở 1024 × 768, qty 10²¹ và tên dài  /  Không tràn ngang, đầy đủ CTA, xem được số nguyên đầy đủ  | — |
 | [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2968) |  Kệ trống/máy thiếu hàng/kho đầy/xe chưa về  /  Mỗi trạng thái có lý do và một action sửa được  | — |
 | [SAVE-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2888) |  Migration mọi schema đã phát hành  /  Dữ liệu kinh tế/ID giữ đúng, backup trước migration  /  P14  | P14 |
 | [OFF-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2882) |  Mutation pile lớn sau nhiều ngày  /  Tất cả qty được bảo vệ; record exact không bịa cân từng món  /  P10/P11  | P10 · P11 |
 | [VIEW-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2971) |  Spawn/destroy NPC/particles liên tục 30 phút  /  Không tăng đối tượng sống vô hạn; ngân sách render giữ giới hạn  | — |
 | [NUM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2812) |  Đi qua mọi mốc yield và sau level 1.000  /  Yield tăng đơn điệu, đúng mốc neo, không 0/NaN  /  P09/P11  | P09 · P11 |
+| [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98) |  Danh mục và màn chơi đã mở, tên dài, 10²¹, biến thể, tutorial và command bị từ chối  /  Đối chiếu key, literal, accessible name và ảnh desktop đã mở với bản tiếng Anh đã duyệt. Thử thiếu key và đổi locale trình duyệt  /  Chỉ có tiếng Anh cho UI, cây, vật phẩm, dialog, hướng dẫn, thông báo và lý do lỗi. Không lộ key hoặc placeholder. Thiếu bản dịch phải làm test thất bại, giữ số chính xác và state  /  P02 P03 P16 P08 P11 P13 P14  | P02 · P03 · P16 · P08 · P11 · P13 · P14 |
 
 ## Counterfactuals
 

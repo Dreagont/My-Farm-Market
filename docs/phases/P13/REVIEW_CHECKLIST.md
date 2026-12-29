@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Đọc yêu cầu gốc, source contract, diff và artifacts thật; không dựa riêng vào tóm tắt người viết. Theo [review workflow](../../rules/REVIEW_WORKFLOW.md).
 
 ## Scope and evidence
@@ -25,8 +27,8 @@
 - [ ] [P13.07](TASKS.md#task-p13-07) — Tắt shader trong mưa và ban đêm → vẫn đọc world, cùng tiến trình thu.
 - [ ] [P13.08](TASKS.md#task-p13-08) — Mute rồi ẩn/hiện tab → không dồn âm và còn feedback bằng hình.
 - [ ] [P13.09](TASKS.md#task-p13-09) — Bỏ chứng từ nguồn một track thử → không đưa track đó vào artifact.
-- [ ] [P13.10](TASKS.md#task-p13-10) — Xoay ngang và bật bàn phím ở panel dài → còn CTA, không chạm nhầm.
-- [ ] [P13.11](TASKS.md#task-p13-11) — Dùng phím và tắt tiếng/chuyển động → vẫn hoàn thành loop, focus trở về.
+- [ ] [P13.10](TASKS.md#task-p13-10) — Resize khi đang gõ ở panel dài → còn CTA, giữ focus, cuộn không zoom world.
+- [ ] [P13.11](TASKS.md#task-p13-11) — Dùng phím và tắt tiếng/chuyển động → vẫn hoàn thành loop, focus trở về. Remove an English label in an isolated fixture. Coverage must fail even if the UI falls back silently.
 - [ ] [P13.12](TASKS.md#task-p13-12) — Cho Rush, record và VIP trùng lúc → không mất hoặc che lựa chọn.
 - [ ] [P13.13](TASKS.md#task-p13-13) — Giữ seed/camera khi đổi viewport và preset → đọc ảnh mới, ghi clipping và chụp lại sau sửa.
 - [ ] [P13.14](TASKS.md#task-p13-14) — Dùng production bundle từ profile sạch → không mở được debug/grant từ UI.

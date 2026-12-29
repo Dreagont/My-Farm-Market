@@ -1,6 +1,6 @@
 # Hệ thống lệnh, truy vấn và phản hồi
 
-Dùng cho P01.05, mọi nút hoặc automation thay đổi kinh tế và mọi selector. Đọc [API và domain event](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-2.6), [payload cùng điều kiện từng lệnh](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-2.7), [bảng lỗi và chế độ chuyển một phần](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-2.8), [quy trình commit](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.1) và [thông báo tiếng Việt](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-8.19).
+Dùng cho P01.05, mọi nút hoặc automation thay đổi kinh tế và mọi selector. Đọc [API và domain event](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-2.6), [payload cùng điều kiện từng lệnh](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-2.7), [bảng lỗi và chế độ chuyển một phần](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-2.8), [quy trình commit](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.1) và [thông báo tiếng Anh](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-8.19).
 
 ## Gửi ý định qua một đường duy nhất
 

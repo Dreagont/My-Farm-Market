@@ -1,6 +1,6 @@
 # Screen Specifications V3
 
-Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/Success/ReadOnly, focus và responsive contract trong [UI Design System](UI_DESIGN_SYSTEM.md). Mọi acceptance phải được kiểm trên desktop/mobile, với reduced motion và cùng DTO ở các map; ảnh phải được mở xem trước VERIFIED. Bảng dưới bổ sung trạng thái riêng; không được bỏ common states khi nối API. Tên command mới là contract dự kiến cần đăng ký discriminated union, payload, quyền, idempotency và test trước khi nối nút. Nếu code đặt tên khác, ghi mapping tường minh trong COMMAND_SYSTEM, không mở API sửa state tổng quát.
+Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/Success/ReadOnly, focus và responsive contract trong [UI Design System](UI_DESIGN_SYSTEM.md). Mọi acceptance phải được kiểm trên desktop rộng và thu gọn, với reduced motion và cùng DTO ở các map; ảnh phải được mở xem trước VERIFIED. Bảng dưới bổ sung trạng thái riêng; không được bỏ common states khi nối API. Tên command mới là contract dự kiến cần đăng ký discriminated union, payload, quyền, idempotency và test trước khi nối nút. Nếu code đặt tên khác, ghi mapping tường minh trong COMMAND_SYSTEM, không mở API sửa state tổng quát.
 
 ## UI-V3-01 · HUD
 
@@ -9,7 +9,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** WalletSummary, TutorialGoal, StorageWarning, SaveStatus; không cộng lại delta animation.
 - **Command:** Mở panel/view intent; action nhúng vẫn qua command tương ứng.
 - **States / recovery:** Kho/objective trống có hướng gieo; loading không hiện số 0 giả; save lỗi ghim; feature khóa không chiếm HUD.
-- **Responsive / accessibility:** `HUD` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `HUD` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Sau thu kho tăng, tiền chỉ tăng khi sale; save lỗi còn thấy sau toast; không che luống đầu.
 
 
@@ -20,8 +20,8 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** UnlockedMaps, MapViewStatus, per-map device preferences.
 - **Command:** View intent switchTo; không có command kinh tế.
 - **States / recovery:** Map locked hiện gate ở overview; loading giữ map cũ; lỗi Retry/Return; read-only vẫn chuyển xem.
-- **Responsive / accessibility:** `HUD` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
-- **Acceptance:** 100 switches không duplicate listener, không reset sim; shortcut 1/2/3 và touch hoạt động.
+- **Responsive / accessibility:** `HUD` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
+- **Acceptance:** 100 switches không duplicate listener, không reset sim; shortcut 1/2/3 và click hoạt động.
 
 
 ## UI-V3-03 · Business Overview
@@ -31,7 +31,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** GlobalRates, ledger window, SourceStatus, capacity/ETA assumptions.
 - **Command:** SetAutomation/SetReservePolicy qua dispatcher; switchTo chỉ view.
 - **States / recovery:** Không nguồn hiển thị cách tạo; thiếu history ghi chưa đủ dữ liệu; stale refresh, không dự báo thu chắc chắn.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Cùng số ở mọi map; diagnosis tách production/restock/checkout/export thay vì gợi nâng vô nghĩa.
 
 
@@ -42,7 +42,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** StorageSummary, ReservationOwners, PendingSources.
 - **Command:** UpgradeBuilding; ReceivePending hoặc chuyển location theo command chuẩn.
 - **States / recovery:** Trống dẫn harvest; full nêu exact thiếu; reserved không bán; load lỗi giữ selection; cap nhỏ hơn output cảnh báo.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Không cộng reserved hai lần, nhận partial đúng, kho shared dù mở ở ranch.
 
 
@@ -53,7 +53,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** InventoryLocations, available/reserved/protected partitions, records.
 - **Command:** StockShelf, DepositOrder, SetItemLock, PlaceStoredBuilding, ReceivePending.
 - **States / recovery:** Filter rỗng có Clear; protected bulk disabled; không đủ chỗ giữ item tại nguồn; load/pending theo common contract.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Một item có một location; bán tất cả thường không chọn mẫu hiếm/locked; giữ scroll sau drilldown.
 
 
@@ -64,8 +64,8 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** CropCatalog, unlocks, seed stock, period offer and quota.
 - **Command:** BuySeed, ClaimGrant; không tự mua giá chuẩn khi ưu đãi thiếu.
 - **States / recovery:** Ít giống có hướng unlock; offer expired refresh; không tiền disabled exact shortfall; loading không reroll.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
-- **Acceptance:** Giữ Legendary quota theo crop/period, reload không refill; đọc tên tiếng Việt và perennial fee rõ.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
+- **Acceptance:** Giữ Legendary quota theo crop/period, reload không refill; đọc tên tiếng Anh và perennial fee rõ.
 
 
 ## UI-V3-07 · Animal Shop
@@ -75,7 +75,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** AnimalCatalog, PenSlots, FeedInventory, species unlock/variant conditions.
 - **Command:** BuyAnimal/PlaceBuilding, BuyFeed, UpgradeAnimalVariant.
 - **States / recovery:** Không pen trống dẫn land; insufficient feed/money rõ; locked species có gate; lỗi giữ lựa chọn.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Goat giữ nguyên, pig/truffle thêm rõ; variant không tạo family hoặc inventory copy.
 
 
@@ -86,7 +86,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** ToolCatalog, ownership, compatible entity IDs.
 - **Command:** BuyEquipment, SetAutomation; purchase không tự bật auto-buy.
 - **States / recovery:** Chưa có target chỉ xem; thiếu tiền/gate disabled; save failure không hiện owned; empty hướng dẫn nguồn.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Một tool mua có tác dụng thật; sprite tractor không được coi là automation verified.
 
 
@@ -97,7 +97,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** PlacementQuote, map kind, owned plots/service bays, reachability.
 - **Command:** PlaceBuilding, MoveBuilding, PackBuilding, PlaceStoredBuilding.
 - **States / recovery:** Không slot dẫn buy land; invalid highlight lý do; active cycle không pack thường; stale rebuild preview.
-- **Responsive / accessibility:** `Inspector` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Inspector` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Không đè entity hoặc chặn route; expansion migration không bắt PackBuilding trước.
 
 
@@ -108,7 +108,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** StoreStats, ShelfLedger, checkout/restock/demand capacities.
 - **Command:** UpgradeBuilding, ApplyStoreLayout, SetStorePolicy.
 - **States / recovery:** Chưa mở market vẫn quản sạp; kệ rỗng dẫn kho; insufficient fee/gate; loading giữ tier cũ.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** T4..T9 floor khác thật; nâng production không hứa revenue tăng nếu checkout nghẽn.
 
 
@@ -119,7 +119,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** EmployeeRoster, role capacity, workload and budget DTO.
 - **Command:** HireEmployee, AssignEmployee, UpgradeEmployee.
 - **States / recovery:** Không nhân viên giải thích thuê; slot full/locked disabled; người idle nêu thiếu work; lỗi không tạo employee.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Cashier/restocker capacity thật; inactive market vẫn có kết quả; animation không là nguồn work.
 
 
@@ -130,7 +130,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** ShelfById, eligible freeInventory, reservation policy.
 - **Command:** StockShelf, SetShelfProduct, SetRestockPolicy.
 - **States / recovery:** Trống/không hàng/đang reserved phân biệt; category mismatch nêu; full chỉ up_to rõ; pending khóa nút.
-- **Responsive / accessibility:** `Inspector` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Inspector` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Trừ kho cộng kệ cùng receipt, protected không bị rút, đổi assignment giữ/chuyển hàng an toàn.
 
 
@@ -141,7 +141,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** CheckoutLaneDTO, QueueSummary, EmployeeRoster.
 - **Command:** AssignEmployee, UpgradeCheckoutLane.
 - **States / recovery:** Chưa mở lane ghi tier; thiếu worker hướng hire; queue empty không bịa sales; failure giữ assignment.
-- **Responsive / accessibility:** `Inspector` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Inspector` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Thêm lane có giới hạn tier, không dùng NPC count làm doanh thu; queues hợp geometry.
 
 
@@ -152,7 +152,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** MachineDTO, RecipeCatalog, available ingredients, pending location.
 - **Command:** SetMachineRecipe, StartMachineBatch, SetAutomation, ReceivePending.
 - **States / recovery:** No recipe/input/blocked phân biệt; thiếu materials không claim; output full có link warehouse; loading/pending chung.
-- **Responsive / accessibility:** `Inspector` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Inspector` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Đổi recipe không hủy batch cũ; map switch/reload không trừ input hai lần.
 
 
@@ -163,7 +163,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** PenDTO, FeedPolicy, HabitatEffects, output history.
 - **Command:** FeedAnimal, SetPenFeedPolicy, BuyHabitatUpgrade, SetAutomation, ReceivePending.
 - **States / recovery:** Hết feed chỉ dừng, không death; full output giữ pending; locked habitat nêu gate; error không mất feed.
-- **Responsive / accessibility:** `Inspector` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Inspector` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Loại feed/habitat tạo lựa chọn thật; preview phân biệt cycle snapshot và thay đổi tương lai.
 
 
@@ -174,7 +174,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** AutomationPolicies, tool ownership, resource budget.
 - **Command:** SetAutomation, SetReservePolicy, SetAutoBuyBudget.
 - **States / recovery:** No tool dẫn equipment; nguồn không tương thích disabled; thiếu tiền nguyên liệu là trạng thái, không tự chi.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Remote automation không yêu cầu xem map, không lấy item locked; off giữ batch đã chạy.
 
 
@@ -185,7 +185,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** ContractSnapshots, reservations, route milestones, transport availability.
 - **Command:** AcceptOrder, SetExportAllocation, DepositOrder, CancelOrder, DispatchOrder.
 - **States / recovery:** No source ETA blocked; offer expired refresh; vehicle busy giữ Ready; cancel full trả pending; empty offers có explanation.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Quota không tăng sau accept; receipt trước xe; auto-dispatch không nhận lại cùng reward.
 
 
@@ -196,7 +196,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** ResearchCatalog, current levels, RP, unmet dependencies.
 - **Command:** BuyResearch.
 - **States / recovery:** No RP dẫn export; capped node không thu RP; missing gate cụ thể; stale quote refresh.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Production effect không viết sai là thu nhập; layout không tràn số lớn.
 
 
@@ -207,7 +207,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** CollectionIndex, exact representatives, protected stacks, historical records.
 - **Command:** SetItemLock, SetShowcaseItem, SellSample sau confirmation.
 - **States / recovery:** Unseen silhouette; no filtered items Clear; locked sale disabled; không slot/cap giữ nguồn; pending theo common contract.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Bán mẫu không xóa historical record; không reroll weight khi mở stack; trophy không giả còn sở hữu.
 
 
@@ -218,7 +218,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** UpgradeQuote, exact balance, diminishing/throughput terms.
 - **Command:** UpgradeBuilding hoặc chuyên biệt theo target, cùng quote validation.
 - **States / recovery:** No affordable levels disabled exact thiếu; target removed mở depot; stale quote không tự mua.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Max dùng tổng giá thật, không Number overflow; không cap tiền hoặc level tùy ý.
 
 
@@ -229,7 +229,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** ExpansionPreviewDTO with quote/layoutRevision, gates, placements, capacity.
 - **Command:** Query PreviewExpansion; command ExpandBusiness.
 - **States / recovery:** Missing gate/cost/capacity cụ thể; load error Retry; in progress hiện transaction state; stale quote yêu cầu confirm mới.
-- **Responsive / accessibility:** `Confirm` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Confirm` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Không yêu cầu harvest/sell animals; cả 36 pen có preview đúng; full inventory không mất pending.
 
 
@@ -240,7 +240,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** BusinessExpanded receipt, migration report, granted Rush state.
 - **Command:** View acknowledgement only; không grant/reward hoặc stage mutation.
 - **States / recovery:** Absent receipt không chạy; reload lấy report bền; reduced motion thẻ tĩnh; failed transaction không celebrate.
-- **Responsive / accessibility:** `Report` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Report` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Skip/reload/double click không nhân Rush/vốn/animal, camera ở map hợp lệ.
 
 
@@ -251,7 +251,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** AchievementCounters, grant ledger, historical records.
 - **Command:** ClaimGrant.
 - **States / recovery:** No earned có mục tiêu kế; claimed disabled; save error giữ pending/error; không có leaderboard giả.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Grant một lần, map change không claim lại, text phân biệt earned/claimed.
 
 
@@ -262,7 +262,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** QuestPeriodIDs, eligible catalog, counters, grant receipts.
 - **Command:** ClaimGrant; contribution quest dùng explicit contribution command.
 - **States / recovery:** Không task khả thi không sinh; expired hiện tổng kết/quyền claim cũ theo luật; load/error/disabled theo common contract.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Timezone đổi không reset period; event visual không là bằng chứng quest.
 
 
@@ -273,19 +273,19 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** CatchupProgress, committed OfflineSummary, source blocked diagnostics.
 - **Command:** Pause/resume catchup tại checkpoint; close report chỉ view.
 - **States / recovery:** No production giải thích automation/input; storage failure recovery; gameplay actions disabled trong catch-up.
-- **Responsive / accessibility:** `Report` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Report` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Không cap ngày, không claim lại khi mở report, gross không nhầm với net.
 
 
 ## UI-V3-26 · Settings
 
-- **Layout:** `Manager`. Graphics/audio/accessibility/input/numbers/language tabs, preview safe.
+- **Layout:** `Manager`. Graphics/audio/accessibility/input/numbers tabs. English is fixed across browser locales. Preview changes safely.
 - **Interaction flow:** Change preference → apply view transaction → retain previous if failure.
 - **Data source:** DeviceSettings, capabilities, current backend/preset.
 - **Command:** Preference update; không economic command.
 - **States / recovery:** Unsupported preset có reason; failed shader giữ preset cũ; reset settings confirmation; loading theo common contract.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
-- **Acceptance:** Low/Ultra/reduced motion/mute không đổi economy, chữ tiếng Việt không lỗi.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
+- **Acceptance:** Low/Ultra/reduced motion/mute không đổi economy, chữ tiếng Anh không lỗi.
 
 
 ## UI-V3-27 · Save Management
@@ -295,7 +295,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** SaveMetadata, validation result, recovery snapshots, writer ownership.
 - **Command:** ImportSave/RestoreBackup/ResetGame theo save protocol; export read-only.
 - **States / recovery:** No valid save có newgame/recover; parse/quota/write error giữ bản cũ; read-only disable mutations.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Không merge hai ví; export không upload; reset không ẩn trong nút đơn.
 
 
@@ -306,7 +306,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** MegaCycleDTO, exact weight, historical record, locked output snapshot.
 - **Command:** FeedMega, WaterMega, HarvestMega, ResolveMega.
 - **States / recovery:** Empty needs seed; không đủ dinh dưỡng thì chỉ cho chọn lượng đang có; pending resolution ghim sau reload; archive full nếu có giới hạn liên quan.
-- **Responsive / accessibility:** `Inspector` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Inspector` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** Không plant cây hai khi pending; weight tăng vượt visual cap, không đổi giá theo frame cuối.
 
 
@@ -317,7 +317,7 @@ Mỗi màn kế thừa đầy đủ Loading/Empty/Ready/Pending/Disabled/Error/S
 - **Data source:** EventSchedulerDTO, offers, tickets, market demand.
 - **Command:** CallRush, BuyTruckOffer, ChooseVIPOffer, ContributeEvent theo loại.
 - **States / recovery:** Unavailable gates rõ; không lộ kết quả RNG tương lai; expired refresh; race-savefail không tiêu vé/stock hai lần.
-- **Responsive / accessibility:** `Manager` theo breakpoint; touch 44 px, keyboard/focus/labels, text thay màu/âm. Virtualize list dài; CTA và lỗi còn thấy khi bàn phím mobile mở.
+- **Responsive / accessibility:** `Manager` theo breakpoint; nút chính 44 px, chuột, focus bàn phím và nhãn tiếng Anh thay màu/âm. Virtualize list dài, giữ CTA và lỗi khi resize.
 - **Acceptance:** VIP kho hoặc một kệ đủ 2 cùng SKU; bỏ VIP không block export; Rush 30 s/60 s giữ đúng thời gian thực.
 
 

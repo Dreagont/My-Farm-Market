@@ -5,7 +5,7 @@
 | Tầng | Đầu vào được phép | Sản phẩm giao cho tầng khác | Dấu hiệu sai cần chặn trong review |
 |---|---|---|---|
 | `core` | Không phụ thuộc tầng dự án khác | ID, phép tính nguyên, PRNG, UTC/work, hàng đợi | `numeric` đọc ví toàn cục, `time` đọc giờ giữa công thức |
-| `content` | `core` | Catalog đã validate, schema, config `WEB_BALANCE_V3`, chuỗi tiếng Việt | Lookup tự thay ID thiếu bằng carrot, dịch thuật chứa điều kiện unlock |
+| `content` | `core` | Catalog đã validate, schema, config `WEB_BALANCE_V3`, chuỗi tiếng Anh | Lookup tự thay ID thiếu bằng carrot, dịch thuật chứa điều kiện unlock |
 | `sim` | `core` và `content` | State, command, engine, selector chỉ đọc, sự kiện và delta | Import IDB, DOM, Pixi, gọi phát âm thanh hoặc lấy RNG từ particle |
 | `platform` | API công khai của sim cho phần liên quan | Clock và lifecycle, codec/save, lease, worker, âm thanh | Ghi save thẳng từ worker, tự điều chỉnh loot trong deserialize |
 | `view` | Snapshot, API công khai và ý định người chơi | Pixi scene, camera, điều hướng, đích tương tác, pool | Sprite tự sửa `GameState`, NPC biến mất làm hủy doanh thu |

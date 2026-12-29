@@ -54,7 +54,7 @@ Golden Hen conversion is a paid once-per-pen operation after its gate. If a cycl
 
 ## 6. UI, animation and operations
 
-Pen panel shows species/variant, Animal/Habitat/Mastery levels, feed policy, available versus reserved feed, next-batch exact input/output, current snapshotted batch, work ETA, pending quantity, allow-partial, auto-feed, budget and bottleneck. Empty, hungry, disabled, blocked, running and completed states each have text/icon support independent of color. Mobile prioritizes feed/collect and places advanced batch controls in a sheet.
+Pen panel shows species/variant, Animal/Habitat/Mastery levels, feed policy, available versus reserved feed, next-batch exact input/output, current snapshotted batch, work ETA, pending quantity, allow-partial, auto-feed, budget and bottleneck. Empty, hungry, disabled, blocked, running and completed states each have text/icon support independent of color. Compact desktop windows keep feed and collect visible while advanced batch controls scroll inside the panel.
 
 Global production overview can select pens by species/status and apply a previewed feed/policy change. Notifications deduplicate starvation/blockage by pen, link to the current map/entity, and resolve when fixed. An offline report sums actual output/feed spent and blocked duration. It does not credit theoretical maximum production.
 
@@ -64,4 +64,4 @@ Animal visuals roam only inside a cosmetic pen region; they do not run authorita
 
 Test all seven species, feed SKUs, six-whole-batch premium example, small-batch floor warning, habitat purchase/replay, Golden Hen deferred conversion, blocked output, feed budget at UTC boundary, and exact replay while the ranch is unloaded. Test36 busy pens through the expansion with locked items/full inventory/active export and fault injection at every persistence boundary. Use the [V3 matrix](../testing/V3_TEST_MATRIX.md) and [detailed cases](../testing/V3_TEST_CASES.md).
 
-Visual acceptance requires reviewed screenshots/short captures of feeding/collection, no-feed/blocked status, day/rain/night, maximum active ranch, zoomed-out species silhouettes and mobile panel readability. Performance acceptance identifies device/build/preset and shows stable memory through repeated map switching. Documentation alone verifies none of those runtime outcomes.
+Visual acceptance requires reviewed screenshots/short captures of feeding/collection, no-feed/blocked status, day/rain/night, maximum active ranch, zoomed-out species silhouettes and resized desktop panel readability. Performance acceptance identifies device/build/preset and shows stable memory through repeated map switching. Documentation alone verifies none of those runtime outcomes.

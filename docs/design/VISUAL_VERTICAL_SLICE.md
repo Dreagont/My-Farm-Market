@@ -15,7 +15,7 @@ Slice dùng vùng Family Farm thật trong world 64×56, crop r0c0, sạp T1 tr�
 | Store/customer | T1, shelf depletion, một NPC mua minh họa sale thật | Không có hàng thì không có sale; ledger đối chiếu |
 | Machine | Một máy có idle/running/starved/blocked/ready | Fixture hợp lệ, input/output conservation |
 | Environment | Tiles, đường, cây/hoa, sông, cầu, collision | Screenshot daytime và route đi qua cầu |
-| UI | HUD navy/ivory/gold, inventory hoặc field panel, keyboard/touch | Desktop/mobile, loading/error/disabled/focus |
+| UI | HUD navy/ivory/gold, inventory hoặc field panel, keyboard/mouse | Desktop resize, loading/error/disabled/focus |
 | Feedback | Harvest burst, item collection, coin pop/travel | Receipt trước animation; muted/reduced-motion parity |
 | Lighting/shadows | Directional warm light, cool shade, contact/cast masks | Debug base/light/shadow và final |
 | Water | Depth, surface flow, ripple, glint, bridge shadow | Shader capability/compile log, mask debug và video |
@@ -29,7 +29,7 @@ Slice dùng vùng Family Farm thật trong world 64×56, crop r0c0, sạp T1 tr�
 - Reviewer mở hai approved references và runtime images; đánh giá palette, square pixels, density, silhouette, light/shadow/water và hierarchy. Ghi sai khác, không dùng số lượng asset làm tiêu chí.
 - Mọi production asset trong slice có source/export/license/pivot/states và approval record; không emoji/rectangle/concept background thay sprite.
 - Một người không đọc code phải thấy “thu được hàng, bán mới được tiền”. Nội bộ quan sát hoặc người chơi thật phải ghi nhãn chính xác; không gọi automation replay là playtest.
-- 1366×768 desktop và360×800 mobile-emulation: world đọc được, panel có CTA, touch 44 px, dấu tiếng Việt đầy đủ. Thêm mobile hardware khi có; thiếu thiết bị ghi giới hạn.
+- Mở ảnh 1366×768 và 1920×1080, thu cửa sổ còn 1024×768 rồi khôi phục. Kiểm world, menu, CTA 44 px, focus và chữ tiếng Anh trong HUD, dialog, lỗi và hướng dẫn. Chạy COPY-EN-01/02 trên slice.
 - Render off và reduced motion chạy cùng timeline/commands cho cùng state. Một local light/water target được unload/remount không đổi production.
 - Frame-time/GPU trace trên máy đang có, tối thiểu 60s; so với budget. Chưa đo thì performance chưa verified. P16 không cần toàn map endgame để đóng gate nhưng phải có định nghĩa benchmark P19/P14.
 

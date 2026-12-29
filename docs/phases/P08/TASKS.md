@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
 <a id="task-p08-01"></a>
@@ -293,7 +295,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P08.07 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -462,7 +464,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P08.11 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -566,7 +568,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Expected experience:** Sau Grand Opening, người chơi giao xuất khẩu và mua nghiên cứu đầu tiên bằng thành quả sản xuất.
 
-**Required implementation:** Nối tutorial graph mục 8 với mọi action/grant/source fallback
+**Required implementation:** Nối tutorial graph mục 8 với mọi action/grant/source fallback. Review English tutorial objectives, dialogue and fallback hints.
 
 **Hard constraints**
 
@@ -579,16 +581,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
 - Không bỏ ca đối chứng: Bỏ hint và hoàn thành sớm một nhánh → quyền mở theo hành động, không softlock.
 
-**Acceptance criteria:** Skip hint không skip quyền mở và quà còn hợp lệ
+**Acceptance criteria:** Skip hint không skip quyền mở và quà còn hợp lệ. Each active step has English guidance and a usable recovery path.
 
 **Counterfactual tests · CF-P08.14:** Bỏ hint và hoàn thành sớm một nhánh → quyền mở theo hành động, không softlock.
 
-**Regression tests:** [§11.8](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2936)
+**Regression tests:** [§11.8](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2936) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P08.14 và ca hồi quy.
+- Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 

@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 **Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
 ## Design intent
@@ -30,7 +32,7 @@ Giữ cycleId, quyền gieo, kệ và remainder qua reload. Thử crash sau sale
 
 ## Interaction and visual review
 
-Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Đi và chạm thật từ F00 tới sale.
+Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Dùng phím và click thật từ F00 tới sale.
 
 ## Performance and constraints
 
@@ -47,7 +49,7 @@ Tất cả 13 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_O
 - Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 - Kiểm tra quyền gieo, kho và target. Plant → cycle → Harvest → storage → StockShelf → sale → wallet → receipt → NPC.
 - Giữ cycleId, quyền gieo, kệ và remainder qua reload. Thử crash sau sale. Tách DB preview và release.
-- Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Đi và chạm thật từ F00 tới sale.
+- Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Dùng phím và click thật từ F00 tới sale.
 - So 30/60/120 FPS, NPC 0/8/16 và không FX. Đo sale đầu bằng thời gian thực. Không hạ duration để bù UI.
 - All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
 

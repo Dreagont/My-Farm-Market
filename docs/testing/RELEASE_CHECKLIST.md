@@ -4,8 +4,10 @@
 
 ## Trước khi thay bản đang phục vụ
 
-- [ ] P00 ghi HEAD, diff, nguồn Pages, quyền và cách xem lại demo. Build sạch theo lockfile, kiểm root demo và preview dưới `/My-Farm-Market/`, một cơ chế deploy. Không ghi đè demo trước khi walkthrough P03 đạt.
-- [ ] P03 chạy WEB-01..04 theo chức năng đã có. Bản mới lên root khi đã bán, reload và tiếp tục. Demo còn đường tham khảo. DB release riêng, chuyển save preview chỉ qua export/import có xác nhận.
+- [ ] P14 xác minh [COPY-EN-01/02](V3_TEST_CASES.md), lang=en và nội dung tiếng Anh trên tất cả luồng, kể cả lỗi. Đính kèm ảnh đã xem, thao tác chuột, bàn phím, resize và số đo desktop PC. Kiểm lại reload với tên Unicode, import và recovery.
+
+- [ ] P00 ghi HEAD, diff, nguồn Pages, quyền và cách xem lại demo. Build sạch theo lockfile, kiểm root demo và preview dưới `/My-Farm-Market/`, một cơ chế deploy. Không ghi đè demo trước gate P16.12.
+- [ ] P03 chạy WEB-01..04 theo chức năng đã có. P03.13 chỉ chuẩn bị artifact preview sau khi đã bán, reload và tiếp tục. Chỉ đổi root tại P16.12 sau Visual Vertical Slice và kiểm tiếng Anh. Demo còn đường tham khảo. DB release riêng, chuyển save preview chỉ qua export/import có xác nhận.
 - [ ] P14 lập ma trận [§11](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-11) theo từng ID, build, môi trường và kết quả. Đính kèm [báo cáo chơi](GAMEPLAY_QA.md), [QA ảnh](VISUAL_QA.md), [số đo](PERFORMANCE.md) và thiết bị chưa thử. Ghi rõ người thật, automation và mô phỏng.
 - [ ] Đối chiếu content đang bật với [phạm vi 1.0](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-0.5). Thử đường mở từ số 0 tới Research, farm giữa kỳ và farm kín còn nâng cấp. Rà asset, âm gốc, license, settings, reduced motion, mute, base path, loại debug, lỗi trắng màn và quyền xuất dữ liệu cục bộ. Không gửi save/telemetry ra ngoài.
 - [ ] Kiểm schema đã phát hành, bản hỏng, bản mới hơn, rollback, quota, ownership, WebGL, asset lỗi, đóng giữa commit và 1/7/30 ngày vắng. Lưu kết quả từng nhánh. Không phát hành khi có thể mất save, âm hoặc nhân hàng/tiền/RP, tiêu đồ khóa, kẹt tiến độ, thiếu nội dung chính hoặc crash trong phạm vi hỗ trợ. Áp dụng đủ [§11.13](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-11.13).

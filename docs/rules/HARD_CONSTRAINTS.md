@@ -4,9 +4,9 @@
 
 ## Phạm vi và mốc bàn giao
 
-- Bản web single-player có một hồ sơ với ba Business Stages: Family Farm12 ô dùng chung, Mixed Farm36 ô dùng chung, rồi Crop Farm36 + Animal Farm36; supermarket có footprint riêng, tiến triển lâu dài và không rebirth. Giữ pixel art top-down 2D, điều khiển PC/mobile, mọi hệ thống mở qua chơi. Sáu người mỗi server, 3D Roblox, Robux, tài khoản, cloud save, máy chủ và giao hàng tự lái nằm ngoài phạm vi bản web 1.0. [Quyết định chuyển thể](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-1.2).
+- Bản web single-player có một hồ sơ với ba Business Stages: Family Farm12 ô dùng chung, Mixed Farm36 ô dùng chung, rồi Crop Farm36 + Animal Farm36; supermarket có footprint riêng, tiến triển lâu dài và không rebirth. Giữ pixel art top-down 2D, chỉ trình duyệt desktop PC, bàn phím và chuột, toàn bộ nội dung cho người chơi bằng tiếng Anh, mọi hệ thống mở qua chơi. Sáu người mỗi server, 3D Roblox, Robux, tài khoản, cloud save, máy chủ và giao hàng tự lái nằm ngoài phạm vi bản web 1.0. [Quyết định chuyển thể](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-1.2).
 - **MVP** nếu dùng trong trao đổi chỉ mô tả mốc có thể chơi sớm. P03 phải có trồng, thu, bày, bán, lưu và quay lại. P08 phải có vòng chơi đầu đến xuất khẩu và nghiên cứu. P09–P10 mới có mốc giữa game và tính bù đầy đủ. Không dừng ở các mốc này khi được giao triển khai toàn bộ V3.
-- **Bản 1.0** giữ đủ [phạm vi §0.5](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-0.5), [mốc §1.3](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-1.3) và [ma trận chủ sở hữu](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-10). P11 đủ nội dung, P12 nối lịch và sự kiện, P13 hoàn thiện hình ảnh, âm thanh và mobile. P14 kiểm khả năng mở thật, tương thích save, phát hành và phục hồi. Không chuyển phần còn thiếu bắt buộc thành roadmap.
+- **Bản 1.0** giữ đủ [phạm vi §0.5](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-0.5), [mốc §1.3](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-1.3) và [ma trận chủ sở hữu](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-10). P11 đủ nội dung, P12 nối lịch và sự kiện, P13 hoàn thiện hình ảnh, âm thanh và giao diện desktop. P14 kiểm khả năng mở thật, tương thích save, phát hành và phục hồi. Không chuyển phần còn thiếu bắt buộc thành roadmap.
 - Giữ stable ID khi cơ chế còn phù hợp. Thay đổi V3 được ghi trong [mapping](../V2_TO_V3_MAPPING.md); cập nhật canonical task source, dependency, fixture và acceptance cùng nhau. Không hạ cổng để hợp thức hóa lỗi. Khi một bước bị chặn, ghi rõ phụ thuộc nào không thể đi tiếp và làm phần độc lập trong phạm vi.
 
 ## Công nghệ và nguồn quyết định
@@ -14,7 +14,7 @@
 | Ràng buộc | Cách nhận ra vi phạm |
 |---|---|
 | [Stack web](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-2.1) dùng TypeScript strict, Vite, npm kèm lockfile, PixiJS 8 ưu tiên WebGL, HTML/CSS cho UI, IndexedDB và Web Worker khi tính bù dài | Thay engine, cần backend chạy liên tục, dùng DB preview làm DB release, hoặc CI kéo phiên bản trôi nổi |
-| [Một host và import một chiều](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-2.2) cho PC/mobile | DOM giữ ví riêng, sprite quyết định thu hoạch, sim phụ thuộc renderer hoặc đọc IndexedDB trực tiếp |
+| [Một host và import một chiều](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-2.2) cho desktop PC | DOM giữ ví riêng, sprite quyết định thu hoạch, sim phụ thuộc renderer hoặc đọc IndexedDB trực tiếp |
 | [Lệnh và giao dịch](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.1) xác thực lại trong engine, receipt sau commit cho lệnh kinh tế | Dùng số tiền từ UI, callback âm thanh cấp quà, tab mất quyền vẫn ghi, hoặc báo lưu khi chỉ mới `put` |
 | [Dữ liệu và bất biến](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.11) bảo toàn từng SKU, tiền, RP, ID và phần dư | Chuyển lượng lớn qua Number, reserve đếm hai lần, đồ khóa bị tự bán, tự tiêu hoặc pending bị xóa khi đầy |
 | [Lưu và migration](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-4.3) dùng một writer, backup trước thay, codec theo schema, giữ version và quyền đã nhận | Reset farm khi thiếu ID, gộp hai ví, dùng giá mới cho mẻ hoặc đơn đã chốt, lùi schema âm thầm |

@@ -4,12 +4,14 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Phase outcomes
 
 - Thiết lập ngôn ngữ hình ảnh và pipeline thật trước khi làm world và sản xuất hàng loạt.
 - Đọc hợp đồng docs/design/ASSET_PIPELINE.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.
 - Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.
-- Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
+- Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
 - Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.
 - All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
 
@@ -26,7 +28,7 @@
 | [P15.07](TASKS.md#task-p15-07) | Sorting anchors and material order are explicit; selective bloom preserves the pixel grid and UI text. |
 | [P15.08](TASKS.md#task-p15-08) | Every light and shadow has masks, update frequency, cost and a Low-preset fallback. |
 | [P15.09](TASKS.md#task-p15-09) | Bridge shadows, shore alignment and crisp pixels work; advanced channels are assigned to P19. |
-| [P15.10](TASKS.md#task-p15-10) | Important targets reach 44 CSS px, Vietnamese text is readable, and controls have complete interaction states. |
+| [P15.10](TASKS.md#task-p15-10) | Important targets reach 44 CSS px, English text is readable, and controls have complete interaction states. Verify lang=en, English create/continue/recovery labels, en-US formatting and a Unicode farm name after save/reload. Preserve schema, IndexedDB namespaces and canonical IDs. |
 | [P15.11](TASKS.md#task-p15-11) | Releasing one map does not destroy a shared texture still in use; unused map resources can leave GPU memory. |
 | [P15.12](TASKS.md#task-p15-12) | The reviewer inspects references, captures and resource counters; a technical scene is not claimed as a gameplay slice. |
 

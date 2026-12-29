@@ -12,7 +12,7 @@ P03.01–P03.06, P03.10, P04.06–P04.07, P07.07–P07.09, P09.01 và P11.03. D�
 ## Thử các cách làm lệch kết quả
 
 - `FARM-01`, `FARM-02` và `OFF-03`. Cùng vụ, gửi thao tác tay và tự thu đồng thời, rồi thử thêm Tractor khi đã chuyển lô. Chỉ một vụ được ghi. Tắt Harvester trước lúc rời một ngày, so với trạng thái chín chờ thu.
-- Đổi vị trí ở sát lúc chín rồi đợi qua mưa mới thu. Kiểm tra ID, stream và profile đã lưu. Quan sát cả nhãn chín trên mobile khi giảm chất lượng.
+- Đổi vị trí ở sát lúc chín rồi đợi qua mưa mới thu. Kiểm tra ID, stream và profile đã lưu. Quan sát cả nhãn chín khi thu gọn cửa sổ PC khi giảm chất lượng.
 - Giữ một món chờ bán trên kệ hoặc một mẻ máy đang chạy khi ví dưới giá hạt. Không được nhận cứu trợ. Chỉ khi không còn tiền mua hạt, hạt dùng được, hàng bán được hay nguồn sắp cho hàng, cấp một quyền gieo carrot vào ruộng trống có sẵn. Kiểm tra cả pending trước khi cấp.
 
 Với shop xoay kỳ, xem [catalog](../economy/CONTENT_CATALOG.md).

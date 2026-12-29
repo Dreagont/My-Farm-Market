@@ -8,7 +8,7 @@ Build a separate lightmap with ambient RGB plus bounded local-light contribution
 
 ## Effect specification
 
-| Effect | Assets and inputs | Method and pass order | Update and cost target | Preset / mobile behavior | Acceptance |
+| Effect | Assets and inputs | Method and pass order | Update and cost target | Preset / desktop fallback behavior | Acceptance |
 |---|---|---|---|---|---|
 | Directional sunlight | Highlight masks; `uSunColor`, `uSunIntensity`, `uShadowLength` | Tint authored highlights and update the cast-shadow pass before body sprites. | Uniform update at 1 Hz; geometry masks only when dirty; no filter per sprite. | Every preset; Low uses authored highlight ramps. | One coherent upper-left direction; crop colors remain distinct, without a yellow veil over the whole scene. |
 | Cool ambient | `uAmbientColor`, occlusion/contact masks | Lightmap base, multiplied into world color. | 1 Hz parameter update; one bounded composite pass. | Every preset; Low uses a controlled palette tint. | Soil, grass, paths and silhouettes remain separable; UI color is unaffected. |

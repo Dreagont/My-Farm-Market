@@ -1,8 +1,8 @@
 # My Farm Market · Master plan triển khai web 2D single-player
 
-**Phiên bản tài liệu: 3.0.0 · Ngày: 29/12/2026 · Bộ cân bằng: WEB_BALANCE_V3**
+**Phiên bản tài liệu 3.1.0 · 29/12/2026 · WEB_BALANCE_V3 không đổi · [Quyết định sau P01](docs/decisions.md#scope-310)**
 
-**Mục tiêu:** xây một game web 2D hoàn chỉnh, chơi dài hạn, lưu được tiến trình, phát hành qua GitHub Pages; người viết code có thể thực hiện lần lượt từng phase mà không phải tự nghĩ lại luật gameplay.
+**Đích WEB 1.0** là game single-player trên trình duyệt desktop PC, chỉ bàn phím và chuột. Mọi nội dung do game đưa tới người chơi chỉ dùng tiếng Anh, kể cả HUD, menu, tutorial, tên cây/vật phẩm, hội thoại, trợ năng, lỗi và phục hồi. Tài liệu và tên mô tả bằng tiếng Việt chỉ giải thích thiết kế. Áp dụng [hợp đồng English và desktop](docs/design/UI_DESIGN_SYSTEM.md#english) cho mọi phase còn lại, kể cả khi trình duyệt dùng ngôn ngữ khác. Giữ tiến trình dài hạn và GitHub Pages.
 
 Đây là đặc tả để triển khai. Các checkbox chưa đánh dấu không phải tính năng đã hoàn thành. Các con số mới là mặc định thiết kế có thể đưa vào config ngay, sau đó đo và điều chỉnh; không phải số liệu đã được playtest chứng minh.
 
@@ -102,7 +102,7 @@ Nếu xung đột, sửa nguồn sở hữu yêu cầu, cập nhật test/mappin
 | Progression | Field/Factory/Animal/Store levels, rank/mastery/research, 10 routes + Galaxy, không rebirth hoặc arbitrary cash cap |
 | Save/offline | IndexedDB, BigInt, revision/epoch, atomic expansion, backup/recovery, 70→90% một lần trên clock, không cap ngày |
 | Art/render | Original crisp 16×16-base pixel art, orthographic rectangular grid; light/shadow/water/post, 4 presets, active-map-only renderer |
-| Delivery | Production web desktop/mobile, GitHub Pages sau cổng release, không backend hoặc thanh toán trong 1.0 |
+| Delivery | Desktop PC browser only, English only, keyboard + mouse, resize, GitHub Pages sau cổng release, không backend hoặc thanh toán trong 1.0 |
 
 <a id="mfm-1"></a>
 
@@ -142,7 +142,7 @@ Giữ ID farm_home qua cả ba stage; entity/cycle IDs không encode tọa độ
 
 Phases là thứ tự phát triển, không phải thời gian bắt người chơi chờ. [Phase Index](docs/phases/PHASE_INDEX.md) định nghĩa 20 phase theo dependency. Giữ 208 task cũ, thêm 60 task chuyên trách V3; [mapping](docs/V2_TO_V3_MAPPING.md) giải thích mọi cập nhật/split.
 
-P15 dựng asset/render foundation sau P01 và trước P02. P16 chứng minh Visual Vertical Slice ngay sau vòngP03 và trước sản xuất nội dungP04. P17 sở hữu Grand Opening/large supermarket; P18 sở hữu Great Ranch; P19 sở hữu đồ họa nâng cao trước polishP13. P14 vẫn là final release gate.
+Sau P01, P15.01 là task đủ điều kiện kế tiếp. P15 dựng asset/render foundation trước P02. P15.10 chuyển ngữ preview và cập nhật đồng thời browser test và live smoke theo COPY-EN-01. COPY-EN-02 kiểm nội dung khi mở từng hệ thống. P16 chứng minh Visual Vertical Slice ngay sau vòng P03 và trước sản xuất nội dung P04. P17 sở hữu Grand Opening/large supermarket; P18 sở hữu Great Ranch; P19 sở hữu đồ họa nâng cao trước polishP13. P14 vẫn là final release gate.
 
 Visual slice dùng architecture/save/command thật và artwork gốc đủ chất lượng. Có river/bridge/character/customer/crop/machine/HUD/panel/feedback/light/shadow/water/bloom. Không có screenshot đã mở và review thì không VERIFIED visual. Mọi feature ngoài slice vẫn được làm độc lập nếu không phụ thuộc cổng này.
 
@@ -150,7 +150,7 @@ Visual slice dùng architecture/save/command thật và artwork gốc đủ ch�
 
 ### 1.4. Những quyết định triển khai đã chốt
 
-- PC và điện thoại dùng cùng save schema, cùng công thức và cùng dữ liệu nội dung.
+- Mọi cửa sổ desktop dùng cùng save schema, công thức và dữ liệu. Resize, đổi focus và locale hệ điều hành không được làm phát sinh command, thay ID hoặc đổi giá trị lưu.
 - Một cây/khách/xe nhìn thấy không tương đương một sản phẩm trong mô phỏng. Lô hàng có thể rất lớn mà số sprite không tăng theo số lượng.
 - Thu hoạch đưa sản phẩm vào luồng hàng. Tiền chỉ phát sinh khi có giao dịch bán/giao hợp lệ.
 - Ô đất không có dây chuyền vật lý cần nối. Người chơi chọn cấu hình, simulation chuyển hàng theo thứ tự cố định.
@@ -225,7 +225,7 @@ Tên file có thể đổi có kiểm soát; trách nhiệm và hướng phụ t
 
 | File/thư mục | Phải chứa | Không được chứa |
 |---|---|---|
-| `src/core/ids.ts` | Kiểu ID, tạo ID từ bộ đếm đã lưu, kiểm tra định dạng | Tên tiếng Việt làm khóa catalog |
+| `src/core/ids.ts` | Kiểu ID, tạo ID từ bộ đếm đã lưu, kiểm tra định dạng | Tên hiển thị làm khóa catalog |
 | `src/core/numeric.ts` | Nhân/chia nguyên, ceil-div, tỷ lệ, tổng giá nâng cấp | Format `1.2M` dùng ngược lại cho giao dịch |
 | `src/core/rng.ts` | PRNG gameplay có phiên bản, seed, cursor, `drawBelow` | `Math.random()` cho loot hoặc shop |
 | `src/core/time.ts` | Kiểu UTC, work units, quy đổi khoảng thời gian | Tự gọi `Date.now()` ở giữa công thức |
@@ -233,7 +233,7 @@ Tên file có thể đổi có kiểm soát; trách nhiệm và hướng phụ t
 | `src/content/schema.ts` | Schema của crop, building, recipe, research, event | Trạng thái người chơi |
 | `src/content/catalog.ts` | Catalog đã validate, lookup bằng ID ổn định | Cập nhật bảng giá từ URL không kiểm soát |
 | `src/content/balance.ts` | Hằng số có `balanceVersion`, công thức và điểm neo | Giá khác nhau theo số dư người chơi |
-| `src/content/locales/vi.ts` | Chuỗi UI, thông báo lỗi và mô tả | Điều kiện mở khóa được viết lại bằng văn bản |
+| `src/content/locales/en.ts` | Chuỗi UI, thông báo lỗi và mô tả | Điều kiện mở khóa được viết lại bằng văn bản |
 | `src/sim/state.ts` | Trạng thái lưu và các union có trạng thái rõ | Pixi Container, DOM node, AudioNode |
 | `src/sim/commands.ts` | Union lệnh, payload, kết quả, mã lỗi | Giá hay RP mà client tự quyết định |
 | `src/sim/engine.ts` | `advanceTo`, phân xử lệnh, tăng revision | API IndexedDB hoặc thao tác camera |
@@ -252,7 +252,7 @@ Tên file có thể đổi có kiểm soát; trách nhiệm và hướng phụ t
 | `src/platform/worker/` | Worker protocol, catch-up, tiến độ, cancellation | Tự đọc DOM hoặc mở panel |
 | `src/view/world/` | Tile layers, sprite pool, culling, Y-sort | Thay tồn kho khi một hiệu ứng biến mất |
 | `src/view/navigation/` | A*, vùng đi, điểm đứng, hàng đợi tương tác | Tự trả tiền trước khi người chơi tới điểm mua |
-| `src/ui/` | HUD, panel, dialog, focus, mobile gestures | Bản sao công thức giá hoặc unlock |
+| `src/ui/` | HUD, panel, dialog, focus, mouse capture và keyboard navigation | Bản sao công thức giá hoặc unlock |
 | `src/app/bootstrap.ts` | Nối adapter, lifecycle và engine | Logic của từng loại hạt |
 | `tests/fixtures/` | Save nhỏ có version, seed, chuỗi lệnh, kết quả chuẩn | Save cá nhân của người chơi thật |
 | `tools/validate-content.ts` | ID duy nhất, nguồn nguyên liệu, vòng unlock, atlas | Sửa âm thầm content lỗi rồi tiếp tục build |
@@ -512,7 +512,7 @@ Thao tác nhanh như auto stock có thể dùng chế độ `up_to` được kha
 6. Kiểm tra invariant ở phạm vi thay đổi; bản dev/fixture kiểm thêm toàn state.
 7. Với lệnh kinh tế, commit snapshot/receipt/mốc simulation trong IndexedDB transaction có kiểm tra revision và epoch.
 8. Sau `transaction.complete`, mới công bố snapshot và sự kiện thành công cho UI/audio.
-9. Nếu commit thất bại, không hiện “Đã mua” hoặc cộng tiền bay; hủy draft lệnh chưa được xác nhận, giữ snapshot đã commit gần nhất và mở màn phục hồi. Export mặc định dùng snapshot hợp lệ này, không lén đưa phần thưởng chưa commit vào file.
+9. Nếu commit thất bại, không hiện “Purchased” hoặc cộng tiền bay; hủy draft lệnh chưa được xác nhận, giữ snapshot đã commit gần nhất và mở màn phục hồi. Export mặc định dùng snapshot hợp lệ này, không lén đưa phần thưởng chưa commit vào file.
 
 Revision ở UI có thể cũ vì thời gian trôi. Chênh expectedRevision tự nó không bắt mọi lệnh thất bại: engine revalidate các điều kiện liên quan. Lệnh có giá snapshot như mua/nâng cấp phải xác nhận lại nếu quote thay đổi; lệnh mang ID bất biến như Harvest dùng cycleId để kiểm đúng vụ. Không làm Harvest hoặc mua nâng cấp giá cố định thất bại liên tục chỉ vì quầy vừa bán một món. CAS ở storage dùng `baseCommittedRevision` do host giữ, khác expectedRevision của UI.
 
@@ -729,7 +729,7 @@ Các lịch cần truy cập trực tiếp một kỳ dùng `period` dạng bigi
 
 Mỗi cycle đã thu lấy đúng một bộ draw cho Lucky, size, mutation, weight và seed bonus. Lấy theo thứ tự cố định kể cả khi nhánh Golden/Giant ghi đè một thuộc tính, để thêm/bớt hiệu ứng không làm lệch stream. Draw chọn số nguyên dưới N dùng rejection sampling từ uint32 để bảng bps khớp miền 0–9999; không quy xác suất từ số ngẫu nhiên mỹ thuật.
 
-Chỉ `Harvest` hợp lệ mới tiêu bộ draw đó. Khi vụ chuyển sang ripe, chốt snapshot bảng mutation/weather/điều kiện có hiệu lực; để cây chín qua thời tiết khác rồi mới bấm thu không đổi bảng này. Chạm lại, chuyển hàng, tách stack, vào Collection hoặc reload không roll lại. Thu tự động gọi cùng logic; offline không đổi sang “15% mỗi sản phẩm”. Mega có quy tắc riêng: chốt một kết quả khi Uproot hợp lệ, không roll lại ở nút bán/trưng bày.
+Chỉ `Harvest` hợp lệ mới tiêu bộ draw đó. Khi vụ chuyển sang ripe, chốt snapshot bảng mutation/weather/điều kiện có hiệu lực; để cây chín qua thời tiết khác rồi mới bấm thu không đổi bảng này. Click lại, chuyển hàng, tách stack, vào Collection hoặc reload không roll lại. Thu tự động gọi cùng logic; offline không đổi sang “15% mỗi sản phẩm”. Mega có quy tắc riêng: chốt một kết quả khi Uproot hợp lệ, không roll lại ở nút bán/trưng bày.
 
 Kết quả tối đa một sample được tách khỏi sản lượng thường. Nếu candidate cuối là Normal, không mutation và không Double Money, luôn giữ nó trong bulk; nếu cân nặng phá kỷ lục thì chỉ ghi record lịch sử, không lấy mất một món khỏi kho thường. Extra Harvest bổ sung hàng thường theo content; không tạo một sample thứ hai.
 
@@ -838,7 +838,7 @@ Sự đúng đắn dựa vào transaction kiểm tra ownership epoch, không d�
 
 - Tab đầu lấy lease trong transaction IDB và tăng epoch khi có phiên sở hữu mới.
 - Tab thứ hai thấy lease sống thì mở read-only; được xem và xuất snapshot hiện tại, không gửi lệnh.
-- Nút “Chơi ở tab này” gửi handoff request. Tab cũ lưu, nhả lease rồi chuyển read-only; tab mới đọc snapshot, tính bù và nhận quyền.
+- Nút “Play in this tab” gửi handoff request. Tab cũ lưu, nhả lease rồi chuyển read-only; tab mới đọc snapshot, tính bù và nhận quyền.
 - Nếu owner chết hoặc không phản hồi và lease đã hết, tab mới lấy lease bằng transaction so sánh; epoch mới vô hiệu mọi draft cũ.
 - Tab cũ resume phải đọc ownership trước khi tiếp tục simulation; nếu token cũ, dừng ghi và nhận snapshot mới.
 - BroadcastChannel chỉ giúp thông báo nhanh. Nếu không hỗ trợ, polling IDB khi focus/heartbeat vẫn phải chặn ghi đè.
@@ -1018,7 +1018,7 @@ Không cần Worker riêng cho từng ruộng. Một worker mô phỏng toàn do
 | Điểm nghẽn | Source bị chặn, loại thiếu, thời gian bị chặn theo wall/work ghi rõ |
 | Gợi ý tiếp theo | Một hành động có tác động đo được, không tự tiêu tiền |
 
-Ví dụ “Máy ép dừng 48 phút vì thiếu táo” phải đo tổng wall time ở trạng thái thiếu input, không lấy thời gian offline trừ thời gian chạy rồi gán tất cả cho táo nếu còn lý do kho đầy.
+Ví dụ “The juicer stopped for 48 minutes because it ran out of apples.” phải đo tổng wall time ở trạng thái thiếu input, không lấy thời gian offline trừ thời gian chạy rồi gán tất cả cho táo nếu còn lý do kho đầy.
 
 State và report được lưu trước khi mở panel. Nút đóng chỉ đánh đã xem, không cộng coin. Reload khi panel đang mở hiện lại report chưa đọc hoặc bản tổng hợp mới; số dư không đổi chỉ vì panel xuất hiện lại.
 
@@ -1091,7 +1091,7 @@ Bảng đầy đủ nằm trong [WEB_BALANCE_V3](docs/economy/WEB_BALANCE_V3.md)
 
 Mỗi Plant tiêu một gói hạt hoặc quyền hợp lệ; cây lâu năm chỉ trả giống khi trồng mới. Giá hạt tính cho cả cycle, không nhân theo Field Level. Mỗi field có một cropId; số sprite không đại diện số cây kinh tế. Đổi giống khi Growing/Ready phải xác nhận hủy vụ/mất giống; di chuyển giữ cycle.
 
-Mỗi giống có assets seed/sprout/growing/mature/ready và nhận diện được ở mobile/zoom xa. Preview tách sản lượng, chi phí lặp và chi phí cây giống ban đầu: `netPerCycle = yield × basePrice − repeatedSeedCost`. Đây là giá trị nguồn tiềm năng; retail hoặc input bottleneck có thể làm doanh thu thực thấp hơn. P09 có 15 giống đầu, P11 hoàn thiện hai giống cuối; unlock theo catalog, không tự thêm giống để đủ con số.
+Mỗi giống có assets seed/sprout/growing/mature/ready và nhận diện được ở cửa sổ thu gọn và zoom xa. Preview tách sản lượng, chi phí lặp và chi phí cây giống ban đầu: `netPerCycle = yield × basePrice − repeatedSeedCost`. Đây là giá trị nguồn tiềm năng; retail hoặc input bottleneck có thể làm doanh thu thực thấp hơn. P09 có 15 giống đầu, P11 hoàn thiện hai giống cuối; unlock theo catalog, không tự thêm giống để đủ con số.
 
 <a id="spec-5.4"></a>
 
@@ -1155,7 +1155,7 @@ Upgrade giữ store ID, hàng/quality, nhân viên/training, Store Level, policy
 - Không giới hạn số lượng sản xuất bằng số sprite. Mỗi SKU có một dòng và `bigint` quantity.
 - Cảnh báo vàng khi dùng 80%, đỏ khi 100%. Hiện ETA đầy chỉ khi net input đang dương và estimator có dữ liệu đủ.
 - Khi output của một mẻ lớn hơn toàn bộ cap, preview phải nói rõ. Người chơi được nâng kho, tăng phân bổ xuất hoặc giảm batch multiplier trước khi chạy.
-- “Hủy đơn” được hoàn vào pending return để không mất hàng, nhưng không dùng luồng này làm kho tự động vô hạn.
+- “Cancel order” được hoàn vào pending return để không mất hàng, nhưng không dùng luồng này làm kho tự động vô hạn.
 
 <a id="spec-5.7"></a>
 
@@ -1235,7 +1235,7 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 
 - Vật tư không tự hết hạn; vé Rush chưa dùng được giữ khi đóng tab.
 - Quà đã cấp gắn `grantId`; bấm nhận lại, đổi sang shop hoặc replay không cấp thêm.
-- Reward bằng kit giữ lựa chọn bố cục. Nếu inventory vật tư đang hiển thị bộ lọc khác, toast phải có nút “Đặt công trình”.
+- Reward bằng kit giữ lựa chọn bố cục. Nếu inventory vật tư đang hiển thị bộ lọc khác, toast phải có nút “Place building”.
 - Quà tiền, refund và cứu trợ không tăng Farm Rank. Bán sản phẩm được cấp trực tiếp cũng không cần tạo một định nghĩa doanh thu khác: giao dịch bán vẫn là doanh thu, nhưng nguồn quà được giữ trong ledger để đo cân bằng.
 - Không thưởng hạt/recipe không có trong build phase hiện tại. Reward pool lọc theo `enabled` rồi theo unlock.
 
@@ -1399,8 +1399,8 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 - Nếu user chọn tách một mẫu từ stack, chỉ cấp representative weight có sẵn hoặc metadata được bảo toàn; không roll một weight mới để săn kỷ lục.
 - Những mẫu user pin/showcase giữ metadata chính xác. Tối đa 256 mẫu có tên/exact detail trong 1.0 để bảng dễ dùng; đạt ngưỡng thì phải bỏ pin một mẫu trước khi pin thêm, không tự bỏ mẫu cũ. Số lượng protected stack và index kỷ lục không bị giới hạn bởi 256.
 - Chuyển vào Showcase đổi vị trí sở hữu của cùng item, không clone. Tháo trưng bày cần chỗ hoặc trả vào pending return.
-- Mỗi lần “Bán mẫu” hiện ảnh, SKU, size, mutation, weight, giá và trạng thái kỷ lục. Bán mẫu đã trưng bày cần tháo khỏi Showcase trước.
-- Nút “Bán tất cả thường” chỉ chọn bulk Normal/None/unlocked; tên nút không được bao gồm một Huge/Golden đã mở khóa mà người chơi chưa thấy.
+- Mỗi lần “Sell sample” hiện ảnh, SKU, size, mutation, weight, giá và trạng thái kỷ lục. Bán mẫu đã trưng bày cần tháo khỏi Showcase trước.
+- Nút “Sell all standard items” chỉ chọn bulk Normal/None/unlocked; tên nút không được bao gồm một Huge/Golden đã mở khóa mà người chơi chưa thấy.
 - Bộ lọc giữ `All / New / Protected / Showcase / Records`, tìm theo tên crop và sắp theo giá hoặc weight.
 - Sưu tập được ghi nhận từ event nhận hàng, không từ event bán. Bán mẫu không xóa dấu đã sưu tập hoặc best historical record.
 - Trophy giữ lịch sử kỷ lục ngay cả khi vật phẩm đã bán; tooltip phải phân biệt “đã từng đạt” với “đang sở hữu”.
@@ -1422,7 +1422,7 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 11. Khi có hai cửa sổ UI gửi tiếp hàng cùng lúc, chỉ lệnh đầu lấy lượng còn sẵn; lệnh sau nhận trạng thái kho mới.
 12. Tooltip kệ hiển thị trống/ít/vừa/đầy theo 0%, 1–25%, 26–75%, trên 75%. Luôn có số chính xác khi mở panel.
 13. Tiền bay thành nhiều số nhỏ chỉ là animation. Tắt hiệu ứng hoặc gộp số không được thay đổi số dư.
-14. Nếu quầy không thể tiếp hàng do mọi món đều đang giữ, hiện đúng “Hàng đang giữ cho máy/đơn”, không báo chung “Không có hàng”.
+14. Nếu quầy không thể tiếp hàng do mọi món đều đang giữ, hiện đúng “Reserved for processing or orders”, không báo chung “Out of stock”.
 
 **Nhu cầu thị trường**
 
@@ -1441,7 +1441,7 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 | State | Duration/điều kiện | Tác dụng kinh tế | UI |
 |---|---|---|---|
 | `Available` | Có vé hoặc lượt tutorial chưa dùng | Chưa cộng buff | Nút Gọi xe, dự báo hàng có |
-| `WaitingForStock` | Kệ và kho hợp lệ đều trống | Không tiêu lượt | “Chuẩn bị hàng trước khi gọi” |
+| `WaitingForStock` | Kệ và kho hợp lệ đều trống | Không tiêu lượt | “Stock your shelves before calling” |
 | `Announced` | 30 giây thực | Chưa tăng tốc | Bus ETA, nút Bổ sung |
 | `Running` | 60 giây thực | Nhu cầu và checkout ×10, không nhân giá | 15 lượt khách theo nhóm, combo |
 | `SummaryPending` | Sau khi kết thúc | Số liệu đã chốt | Món đã bán, tiền, giây trống kệ |
@@ -1467,9 +1467,9 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 3. Không bán loot box, không mua lượt roll và không giấu nội dung trong hình dấu hỏi.
 4. Nếu chưa có đủ nhóm nội dung, lặp nhóm nhưng đổi SKU; khi thực sự không đủ, chỉ hiện hai món và ghi số thật.
 5. Quà lần đầu nằm ngoài ba offer: 1 cây giống apple và 3 apple thường. Chung `grant.tut.apple_gift` giữa Truck và Seed Shop.
-6. Ba apple được reserve mặc định cho tutorial ép nước. UI có nút “Bỏ giữ”; nếu người chơi bỏ rồi bán, không cấp lại, chỉ hướng tới vụ apple kế tiếp.
+6. Ba apple được reserve mặc định cho tutorial ép nước. UI có nút “Release reservation”; nếu người chơi bỏ rồi bán, không cấp lại, chỉ hướng tới vụ apple kế tiếp.
    Khi người chơi chạy recipe đầu, StartBatch chuyển đúng 3 apple từ owner `tut.juice_1` sang owner machine ID rồi consume trong cùng transaction. Không yêu cầu người chơi tự mở khóa ba apple hoặc trừ chúng hai lần. Nếu người chơi đã bỏ giữ, máy dùng free inventory bình thường.
-7. Claim ở shop sau khi xe đi vẫn hợp lệ khi đã đủ điều kiện; claim ở truck sau đó chỉ hiển thị “Đã nhận”.
+7. Claim ở shop sau khi xe đi vẫn hợp lệ khi đã đủ điều kiện; claim ở truck sau đó chỉ hiển thị “Claimed”.
 8. Món quà không đòi mua hàng trước, không đòi đứng chờ đủ 5 phút và không gắn vào một khoảng UTC dễ bỏ lỡ.
 9. Mua khi timer vừa hết phải kiểm tra ở simulation, không theo chữ countdown chưa kịp cập nhật. Nếu expired, không trừ tiền.
 10. Màu/biểu tượng phân biệt: xe này chở hàng **vào** để bán; Bus chở **khách mua**; xe Export chở hàng **ra**.
@@ -1510,7 +1510,7 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 - Nếu profile chưa có mutation nào enabled, fertilizer vẫn giữ trong vụ đến lúc có profile hợp lệ; UI không cho tiêu thêm khi đã đủ 5 lần.
 - Mutation được roll đúng một lần trong lệnh `HarvestMega`; dùng current eligible profile và fertilizer. Snapshot trước animation, không roll lại khi mở lại màn lựa chọn.
 - Weight, giá và mutation ở `HarvestedPendingChoice` không tiếp tục tăng. Chỉ sau khi đã chọn Bán hoặc Trưng bày thành công thì bệ trở về Empty và có thể gieo vụ mới.
-- “Bán” trả `floor(weightGram × 20 × mutationBps / (1000 × 10000))` và đánh dấu snapshot đã tiêu. “Trưng bày” chuyển cùng mẫu sang Showcase.
+- “Sell” trả `floor(weightGram × 20 × mutationBps / (1000 × 10000))` và đánh dấu snapshot đã tiêu. “Display” chuyển cùng mẫu sang Showcase.
 - Sau khi chọn trưng bày, bán về sau dùng snapshot giá cơ bản đã giữ; không nhận lại phần thưởng nhổ. Vẫn là một lần tiêu vật phẩm.
 - Skip cutscene chỉ rút ngắn hình ảnh. Reload khi cẩu đang nhổ phải mở lại đúng snapshot còn lựa chọn.
 - Kỷ lục cập nhật ngay khi nhổ và so weight, không chỉ cập nhật khi bán. Huy hiệu mốc 1/10/100/1.000/10.000 kg là lịch sử cá nhân.
@@ -1541,9 +1541,9 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 - Reservation là lượng được đánh dấu trong kho, không là hàng đã tiêu. Khi StartBatch thành công mới trừ đầu vào khỏi tồn vật lý.
 - Hai máy cùng cần apple được cấp theo priority rõ và entity ID ổn định. Không máy nào thấy cùng một apple là khả dụng sau khi máy trước đã reserve.
 - Nếu một recipe cần nhiều input, chỉ reserve một bộ mẻ nguyên; không ôm vô hạn tomato trong khi cheese bằng 0.
-- Chọn “Giữ 2 mẻ” nghĩa là tối đa input của 2 batch đã cấu hình, không 2 triệu mẻ khi field level tăng.
+- Chọn “Reserve 2 batches” nghĩa là tối đa input của 2 batch đã cấu hình, không 2 triệu mẻ khi field level tăng.
 - Khi đổi batch count/recipe, giải phóng reservation thừa về free inventory trong cùng command; không làm tăng cap đang dùng.
-- Hủy máy giữa mẻ không hoàn đầu vào đã tiêu. Mặc định UI chỉ cho “Dừng sau mẻ”; thao tác hủy thật cần xác nhận số input sẽ mất.
+- Hủy máy giữa mẻ không hoàn đầu vào đã tiêu. Mặc định UI chỉ cho “Stop after this batch”; thao tác hủy thật cần xác nhận số input sẽ mất.
 - Output sau hoàn tất phải được ghi dù kho đầy. Pending đó không được phát thưởng lần thứ hai khi có chỗ.
 - Máy tạm dừng có một reason ưu tiên: output blocked → missing input → disabled → waiting cycle. Tooltip có thể mở thêm các lý do phụ.
 - Không có băng chuyền bắt buộc. Đường đi nhân vật và NPC không quyết định có chuyển được vật phẩm từ kho đến máy hay không.
@@ -1622,7 +1622,7 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 - Mỗi thẻ hiện tuyến, loại, hàng, quota, lượng free hiện có, lượng đã reserve, ETA, tiền, RP và cooldown xe sau chuyến.
 - Không nhận phí đặt cọc. Nhận đơn snapshot điều kiện và reward; hủy chỉ hoàn hàng thực đã góp.
 - Đơn thường không có deadline. ETA dài hơn 8 giờ không biến thành thua hoặc tự hủy.
-- Đơn sự kiện có deadline UTC riêng và badge “Có hạn”; không trộn deadline với dòng ETA.
+- Đơn sự kiện có deadline UTC riêng và badge “Limited”; không trộn deadline với dòng ETA.
 - Chuyến hướng dẫn chỉ xuất hiện một lần. Nó được thiết kế bằng năng suất hiện tại để dạy phân bổ; các chuyến thường dùng công thức tuyến cố định dưới đây.
 
 <a id="spec-7.2"></a>
@@ -1714,7 +1714,7 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 - First order không có deadline, không có phí và cooldown sau giao bằng 0. Flag đã dùng tutorial bảo vệ nhánh này khỏi vòng auto-repeat.
 - Payout dùng 80% base value của quota, cộng 10 RP cố định. Crop có giá cao không tăng 10 RP tutorial thành quà vô hạn.
 - Ở baseline carrot 4/15 s, phân bổ 25% cho 4/phút: quota 12; trả `12 × 40 × 0,8 = 384` và 10 RP; thời gian fill khoảng 3 phút.
-- Có nút “Dùng hàng đang có” để góp free inventory. Không tự lấy hàng trên kệ hoặc input reserve để làm xe đầy ngay.
+- Có nút “Use available stock” để góp free inventory. Không tự lấy hàng trên kệ hoặc input reserve để làm xe đầy ngay.
 - Tutorial không bắt chờ đúng 3 phút nếu người chơi đã chuẩn bị hàng hoặc nâng ruộng. Nhanh hơn là kết quả được phép.
 - Sau giao mở bảng Research với ba lựa chọn cấp 1 cùng giá 10 RP; mục được ghim mặc định là Commerce Value, giúp giá carrot cơ bản tăng từ 40 lên 41 sau floor, nhìn thấy ngay ở lô nhỏ. Người chơi vẫn được chọn Agriculture hoặc Technology.
 - Template tutorial không nằm trong danh sách Repeat và không được cộng lại bằng đổi route rồi quay về.
@@ -1745,7 +1745,7 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 11. ETA giao thực = max(ETA đủ hàng, thời gian xe còn bận). UI đổi work time thành wall time theo chế độ hiện tại, không ghi 60 giây online cho 70% offline.
 12. Hủy Active/Ready hoàn hàng trong cargo vào kho. Phần không vừa chuyển pending return. Không trừ phí và không thưởng tiền/RP.
 13. Nếu Cancel và Dispatch cùng tranh một revision, chỉ một lệnh thắng. Lệnh còn lại trả trạng thái mới, không được vừa hoàn hàng vừa trả thưởng.
-14. Event expiration chạy trước Dispatch khi cùng timestamp; tới đúng deadline không giao được. UI ghi rõ “trước hh:mm:ss”, không dùng ngày mơ hồ.
+14. Event expiration chạy trước Dispatch khi cùng timestamp; tới đúng deadline không giao được. UI ghi rõ “before hh:mm:ss”, không dùng ngày mơ hồ.
 15. Hàng protected không vào cargo tự động. Muốn giao sample đã bỏ bảo vệ, panel cảnh báo chỉ nhận giá cơ bản của SKU; mặc định 1.0 ưu tiên giữ sample ở Collection.
 16. Thay tỷ lệ từ 100% về 0% không rút cargo đã góp. Muốn lấy lại phải hủy đơn hoặc dùng luồng trả hàng rõ ràng được thiết kế riêng, không giả lập bằng một tỷ lệ âm.
 
@@ -1758,16 +1758,16 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 - Ví dụ đơn cần 10 apple + 5 juice: phần nguồn apple cần ít nhất 25 apple nếu chưa có juice/input tồn; không được lấy max(10, 15) thành 15.
 - Với nhiều máy chung raw input, chia năng lực theo policy/priority thật. Không cộng tất cả maximum throughput độc lập rồi coi đó là nguồn đồng thời.
 - Thời gian máy dự kiến bao gồm batch đang chạy, output pending, lượng input còn giữ và số mẻ nguyên có thể chạy.
-- Nếu không có Harvester, crop Ready có thể tạo hàng chỉ khi người chơi tiếp tục thao tác. Panel phân biệt “khi chơi chủ động” với “tự chạy khi rời game”.
+- Nếu không có Harvester, crop Ready có thể tạo hàng chỉ khi người chơi tiếp tục thao tác. Panel phân biệt “while playing” với “automatically while away”.
 - Nếu thiếu Planter mà crop một vụ sắp hết, offline ETA phải báo dừng sau vụ hiện tại. Không lấy rate của vụ đầu kéo dài cả đêm.
 - Ngân sách tự mua hạt/feed, mức tiền giữ lại và kho đầy đều có thể làm ETA vô hạn; hiển thị nguyên nhân + cách sửa, không in NaN/Infinity.
 - Chạy forecast lại khi đổi allocation, recipe, level, công trình, policy hoặc có một lượng tồn đáng kể; debounce UI để không chạy mỗi frame.
-- Với dự báo dài, có thể dừng ở horizon 30 ngày và ghi “trên 30 ngày với cấu hình hiện tại”. Đây là giới hạn estimator UI, không phải cap offline hoặc cap hợp đồng.
+- Với dự báo dài, có thể dừng ở horizon 30 ngày và ghi “over 30 days with current settings”. Đây là giới hạn estimator UI, không phải cap offline hoặc cap hợp đồng.
 - Không dự báo lợi ích từ action tương lai chưa cam kết như mua thêm máy, bán Mega, claim quà, gọi Rush hoặc thắng rare roll.
-- Cho người chơi bật “giả định không có event” để nhìn công suất ổn định; nhãn phải cho biết forecast đang dùng lịch đã biết hay baseline.
-- Nút “Tại sao lâu?” trình bày tối đa ba bottleneck: raw supply, machine capacity, quota allocation, seed/feed budget, storage hoặc vehicle.
+- Cho người chơi bật “assuming no events” để nhìn công suất ổn định; nhãn phải cho biết forecast đang dùng lịch đã biết hay baseline.
+- Nút “Why is this taking so long?” trình bày tối đa ba bottleneck: raw supply, machine capacity, quota allocation, seed/feed budget, storage hoặc vehicle.
 
-**Ngân sách cho bộ dự báo:** query HUD dùng ước tính lưu lượng theo đồ thị và cache tối thiểu 2 giây. Dự báo chi tiết chỉ chạy trong worker khi mở panel/nhấn “Tính lại”, debounce 300 ms và hủy job cũ khi snapshot thay đổi. Mỗi job dùng tối đa 500 ms CPU trước khi trả tiến độ/kết quả tạm; nếu chưa tới đích, ghi “đang tính” hoặc cận đã biết, không trả số chính xác giả. Chỉ giữ một forecast job cho một farm; simulation thật và lưu dữ liệu có ưu tiên cao hơn. Các mốc này là ngân sách kỹ thuật cần đo, không thay đổi quota hoặc cap offline.
+**Ngân sách cho bộ dự báo:** query HUD dùng ước tính lưu lượng theo đồ thị và cache tối thiểu 2 giây. Dự báo chi tiết chỉ chạy trong worker khi mở panel/nhấn “Recalculate”, debounce 300 ms và hủy job cũ khi snapshot thay đổi. Mỗi job dùng tối đa 500 ms CPU trước khi trả tiến độ/kết quả tạm; nếu chưa tới đích, ghi “Calculating” hoặc cận đã biết, không trả số chính xác giả. Chỉ giữ một forecast job cho một farm; simulation thật và lưu dữ liệu có ưu tiên cao hơn. Các mốc này là ngân sách kỹ thuật cần đo, không thay đổi quota hoặc cap offline.
 
 <a id="spec-7.7"></a>
 
@@ -1786,7 +1786,7 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 11. Offline chỉ chạy mode đã bật. Không tự bật queue sau khi đạt 3 chuyến trong khoảng offline nếu người chơi chưa từng bật.
 12. Khi quay lại sau nhiều chuyến, hiển thị count, tổng cash, tổng RP và một xe đại diện. Không bắt xem 4.000 cutscene.
 13. Cooldown đảm bảo hai lần Dispatch thường liên tiếp không xảy ra cùng timestamp. Các đoạn lặp ổn định có thể được batch theo quy tắc kỹ thuật mà vẫn bảo toàn chính xác số chuyến.
-14. Có cảnh báo “sản phẩm này đang phục vụ máy” khi template cần raw input của recipe đã bật; người chơi được chọn lại reserve hoặc allocation trước khi đi offline.
+14. Có cảnh báo “Reserved for processing” khi template cần raw input của recipe đã bật; người chơi được chọn lại reserve hoặc allocation trước khi đi offline.
 
 <a id="spec-7.8"></a>
 
@@ -1812,7 +1812,7 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 - Crop khác: `yieldBeforeBonuses = max(1, floor(baseYieldCrop × F(L) / 4))`. Carrot phải khớp tuyệt đối bảng neo.
 - Yield cuối = floor(yieldBeforeBonuses × tất cả multiplier yield hợp lệ), round một lần. Không dùng size/mutation để nhân toàn bộ lô.
 - Chuồng/máy: `parallelBatches(L)=max(1, floor(F(L)/4))`. Level 10 có 6 mẻ song song, cần đầy đủ input của 6 mẻ.
-- Research Parallel tăng batch count bằng số nguyên; nếu chưa đủ để tăng một mẻ, UI phải hiện tiến độ tới mẻ kế và không quảng cáo “đã thêm 1 mẻ”.
+- Research Parallel tăng batch count bằng số nguyên; nếu chưa đủ để tăng một mẻ, UI phải hiện tiến độ tới mẻ kế và không quảng cáo “Added 1 batch”.
 - Các level không giảm cycle duration. Sản lượng tăng theo batch, giúp render và offline không cần xử lý từng sản phẩm.
 
 **Giá nâng một cấp ruộng: `Cfield(L)` là giá từ L lên L+1**
@@ -1834,7 +1834,7 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 - Level hiện có không giảm khi di chuyển/cất. Crop mới trên một field giữ field level; mastery vẫn theo riêng crop.
 - Mua 10/100 cấp phải tính tổng từng `Cfield` trong khoảng, rồi thanh toán một lần. Không lấy giá cấp hiện tại nhân số cấp.
 - `Max` tìm `n` lớn nhất với tổng giá ≤ ví, dùng prefix sum vùng 1–1.000 và exponential/binary search ở vùng cao. Preview và commit dùng cùng hàm.
-- UI “tăng sản lượng” cho biết batch đang chạy vẫn dùng snapshot cũ; tooltip “áp dụng từ vụ kế tiếp”.
+- UI “Increase yield” cho biết batch đang chạy vẫn dùng snapshot cũ; tooltip “Applies to the next crop”.
 - Ở mức quá lớn để vẽ từng level, giữ cùng sprite theo mốc và thêm badge số. Không sinh model mới cho mỗi cấp 1.001, 1.002…
 
 <a id="spec-7.9"></a>
@@ -1853,12 +1853,12 @@ Golden Hen chuyển variant tại biên cycle, giữ ID/level. Kit gà và feed 
 | `marketing` | VIP chance +25 bps/cấp tới cap; giá VIP tăng sau cap | 500 × (n+1)³ | Không cho xác suất vượt 20% |
 
 - Base demand và checkout cùng lấy rate của tier. `saleRate=min(demand,checkout)` trước kiểm hàng sẵn.
-- Nếu mua flow mà checkout đang thấp hơn, preview phải nói “Chưa tăng doanh thu hiện tại: quầy thanh toán đang nghẽn”. Vẫn cho mua nếu người chơi hiểu và muốn chuẩn bị.
+- Nếu mua flow mà checkout đang thấp hơn, preview phải nói “Revenue is limited by checkout capacity.”. Vẫn cho mua nếu người chơi hiểu và muốn chuẩn bị.
 - Gợi ý `Nâng thông lượng` có thể gom một cấp flow + một cấp checkout thành preview tổng; không mua gói ẩn hoặc tự dùng tiền.
 - Marketing thường bắt đầu 100 bps khi đã mở VIP. `vipChance=min(2000,100+25n)`; các cấp vượt phần cap thêm 1% giá offer VIP mỗi cấp, không cộng lại vào chance.
 - Giá trị Product Value cộng dồn trong nhánh, nhân với các nhánh khác theo pipeline. Không cộng 2% vào giá đã tăng ở cấp trước để biến thành lũy thừa ngoài ý muốn.
 - Throughput và capacity dùng tỷ lệ BigInt, không ép R(n) sang Number. UI chỉ rút gọn khi hiển thị.
-- Bảng điều hành lấy cửa sổ 60 giây gần nhất: tạo, input máy, xuất, bán, thay đổi kho. Số đo ngắn phải có nhãn “đang ước tính”.
+- Bảng điều hành lấy cửa sổ 60 giây gần nhất: tạo, input máy, xuất, bán, thay đổi kho. Số đo ngắn phải có nhãn “Estimating”.
 - Ví dụ 120 apple/phút, reserve/máy 0, export 30, retail 60: net kho +30/phút. Còn 300 chỗ → đầy sau 10 phút.
 - Ví dụ cùng farm có máy tiêu 45 apple/phút: net kho =120−45−30−60=−15/phút; không được vẫn cảnh báo đầy sau 10 phút.
 - Mỗi lúc chỉ ghim một bottleneck chính theo thiệt hại dự kiến: output blocked, thiếu input, thiếu hạt/feed, checkout, thiếu khách hoặc tỷ lệ allocation.
@@ -1940,7 +1940,7 @@ Mỗi node lặp ở cấp hiện tại `n` có giá cấp tiếp theo `10 × (n
 - Preview ghi đúng số trước/sau. Gợi ý Commerce Value cho nghiên cứu đầu, hoặc nâng field tới level 9: base 21, thêm 5% thành floor(22,05)=22. Không hiển thị “4→5” để làm đẹp hiệu ứng.
 - `agri_mutation_value` chỉ tăng phần premium: mutation factor mới = `1 + (mutationFactor−1) × (1+0,05n)`. Hàng None không được hưởng node này.
 - Weight tăng lượng weight tạo mới; không làm giá sample tăng vì sample price không phụ thuộc weight. Mega hưởng tốc độ tăng cân tương lai, không cộng lại cân của cả vụ.
-- Khi tech_offline đạt 10, nút mua chuyển Disabled “Đã đạt 90%”, panel gợi ý tech_parallel. Không lén chuyển RP mua level 11 sang một node khác.
+- Khi tech_offline đạt 10, nút mua chuyển Disabled “Reached 90%”, panel gợi ý tech_parallel. Không lén chuyển RP mua level 11 sang một node khác.
 - Commerce Value tăng giá bán lẻ, không vào base Export. Tech Storage nhân kho chung trước hệ số nhà kho phụ.
 - Các modifier cùng node cộng dồn; khác node nhân theo pipeline nguyên. Snapshot cycle/machine ngăn respec làm thay output giữa chừng.
 
@@ -2062,10 +2062,10 @@ Dời thường giữ ID/cycle/pending, kiểm destination hợp lệ. Cất th�
 - Tìm đường 4 hướng trên lưới tile; không cắt góc xuyên collider. Nén các đoạn thẳng để vẽ chuyển động mượt.
 - Click nền đi được: đặt đích đến và hủy đích cũ. Click đối tượng: chọn điểm đứng khả dụng gần nhất rồi xếp một ý định tương tác với ID đối tượng.
 - Trong phạm vi 1.25 tile từ điểm thao tác và có đường nhìn không qua collider, thực hiện tương tác ngay.
-- Nếu đang xa, hiển thị vòng đích và dòng nhỏ “Đang đến ruộng”; khi tới, đọc lại trạng thái hiện tại trước khi gửi lệnh.
-- Ý định tương tác lưu `targetId` và loại hành động, không lưu giá, sản lượng hoặc `cycleId` cũ làm kết quả mặc định. Nếu chu kỳ đã đổi, mở panel hoặc báo “Ruộng đã được thu”.
+- Nếu đang xa, hiển thị vòng đích và dòng nhỏ “Walking to the field”; khi tới, đọc lại trạng thái hiện tại trước khi gửi lệnh.
+- Ý định tương tác lưu `targetId` và loại hành động, không lưu giá, sản lượng hoặc `cycleId` cũ làm kết quả mặc định. Nếu chu kỳ đã đổi, mở panel hoặc báo “Already harvested”.
 - Tối đa một ý định di chuyển và một tương tác chờ. Click mới/WASD/Esc hủy ý định trước; không chạy hàng đợi 20 click mua/thu.
-- Khi điểm đến bị chặn, tìm lại đường một lần sau thay đổi collider. Nếu vẫn không thể đến, dừng, giữ vị trí an toàn và hiện “Chưa có lối đi đến đây”.
+- Khi điểm đến bị chặn, tìm lại đường một lần sau thay đổi collider. Nếu vẫn không thể đến, dừng, giữ vị trí an toàn và hiện “No path to this location”.
 - Mở bảng quản lý bằng HUD không cần nhân vật đi tới công trình. Các hành động quản lý như đổi recipe, chia hàng, xem research có thể làm từ bảng đó sau khi mở khóa.
 - Tưới, thu và gieo trực tiếp dùng tương tác tại ruộng; công cụ tự động dùng command chuẩn mà không cần một nhân vật chạy đến từng ô.
 - Khi cửa sổ mất focus hoặc mở input chữ, xóa trạng thái phím đang giữ để tránh nhân vật đi mãi.
@@ -2074,7 +2074,7 @@ Dời thường giữ ID/cycle/pending, kiểm destination hợp lệ. Cất th�
 
 ### 8.4. Quy tắc input chung
 
-| Thiết bị/cử chỉ | Điều kiện | Hành động | Chặn xung đột |
+| Input desktop | Điều kiện | Hành động | Chặn xung đột |
 |---|---|---|---|
 | PC, WASD hoặc phím mũi tên | Không gõ input, không có modal chặn | Đi theo hướng đang giữ | Hủy click-to-move trước đó |
 | PC, E | Có mục tiêu hợp lệ gần nhất | Mở/thu/tưới theo action chính hiển thị | Không chọn mục tiêu ở sau panel |
@@ -2082,15 +2082,15 @@ Dời thường giữ ID/cycle/pending, kiểm destination hợp lệ. Cất th�
 | PC, kéo nút giữa | Con trỏ ở world | Pan camera | Không đặt đích đi |
 | PC, cuộn | Con trỏ ở world, không cuộn panel | Zoom quanh vị trí con trỏ | Ngăn trang web cuộn chỉ trong vùng world |
 | PC, Esc | Có panel/preview/đích chờ | Đóng lớp gần nhất → hủy preview → hủy đi | Không đóng cả ứng dụng |
-| Mobile, tap | Di chuyển ≤8 CSS px, thời gian ≤350 ms | Đi hoặc chọn | Không dùng độ phân giải backing canvas để tính |
-| Mobile, kéo một ngón | Di chuyển >8 CSS px | Pan camera | Hủy tap ngay khi vượt ngưỡng |
-| Mobile, hai ngón | Có hai pointer trong world | Pan tâm + pinch zoom | Hủy ý định đi của cả hai pointer |
-| Mobile, giữ 450 ms | Không di chuyển >8 CSS px | Mở thông tin nhanh/tooltip | Không tự mua hoặc bán khi giữ |
-| Mobile, chạm nút hành động | Mục tiêu đang chọn | Thực hiện action hiện nhãn | Không yêu cầu giữ E giả trên màn hình |
+| PC, rê chuột trái | Di chuyển >8 CSS px từ điểm nhấn | Hủy click, chỉ kéo đối tượng trong mode cho phép | Không tự mua hay thu khi thả |
+| PC, pointer capture | Khi kéo từ world | Theo dõi đến lúc thả | pointercancel, mất capture, blur hoặc resize hủy thao tác và xóa phím đang giữ |
+| PC, hover hoặc focus | Mục có chi tiết | Mở tooltip bằng chuột hoặc phím | Không tự mua hay bán |
+| PC, click nút hành động | Mục tiêu đang chọn | Thực hiện action hiện nhãn | Không xuyên vào world |
+| PC, 1/2/3 | Map đã mở, ngoài input và modal | Đổi tab map tương ứng | Không đổi khi đang nhập số |
 | Keyboard, Tab/Shift+Tab | Trong UI | Chuyển focus theo thứ tự đọc | World không ăn sự kiện khi đang focus nút |
 | Keyboard, Enter/Space | Nút đang focus | Kích hoạt một lần | Key repeat không gửi lại giao dịch |
 
-Tất cả pointer được chuyển CSS→world bằng ma trận camera ở thời điểm pointer-up. Sau một pinch, phải có pointer-up hết rồi mới nhận tap mới. Cuộn trong bảng có ưu tiên cao hơn zoom camera. Thay đổi kích thước cửa sổ hủy cử chỉ đang dang dở và giữ đối tượng được chọn.
+Chuyển CSS→world bằng ma trận camera ở pointer-up. Click trái đi tối đa 8 CSS px, sau khi hủy phải nhấn mới. Panel giữ ưu tiên cuộn. Resize giữ selection hợp lệ, cập nhật bounds và hit-test trước input kế tiếp.
 
 <a id="spec-8.5"></a>
 
@@ -2098,7 +2098,7 @@ Tất cả pointer được chuyển CSS→world bằng ma trận camera ở th�
 
 Camera transform dùng cùng world units cho render/hit-test; camera thuộc view preference per map. [PIXEL_ART_RULES](docs/design/PIXEL_ART_RULES.md) và [WORLD_DESIGN](docs/design/WORLD_DESIGN.md) sở hữu zoom stops, fit-map, snapping và viewport bounds. Không giữ dải zoom làm mờ từ bản demo nếu xung đột native pixel grid.
 
-Pan tay tạm ngưng follow; nút Theo nhân vật khôi phục follow. Nút Về khu vực trả về landmark của map đang xem, giữ zoom hợp lệ; nút Xem toàn khu vực fit bounds ngoài HUD. Khi map đổi dùng camera/zoom đã lưu và clamp theo viewport mới. Notification không tự bay camera; nút Xem chuyển đúng map/entity khi người chơi chọn.
+Pan tay tạm ngưng follow; nút Follow Player khôi phục follow. Nút Center Map trả về landmark của map đang xem, giữ zoom hợp lệ; nút Fit Map fit bounds ngoài HUD. Khi map đổi dùng camera/zoom đã lưu và clamp theo viewport mới. Notification không tự bay camera; nút View chuyển đúng map/entity khi người chơi chọn.
 
 Hoạt cảnh Mega/expansion có Skip và trả camera hợp lệ sau cảnh. Thông số kinh tế đã commit trước animation. Mái/tán che nhân vật dùng occlusion của rendering spec; chân/outline và icon quan trọng vẫn rõ. Mega vượt mức hình ảnh tối đa giữ silhouette có cap, tăng nhãn record; không tự zoom đến mức không đọc farm.
 
@@ -2110,24 +2110,24 @@ Coin pop gộp theo cửa sổ và budget của [GAME_FEEL](docs/design/GAME_FEE
 
 UI là HTML/CSS trên world renderer. Một `UIStore` chỉ giữ panel mở, tab, bộ lọc, preview và pending command; state kinh tế nằm trong simulation. Query DTO chứa revision để UI biết dữ liệu hiển thị đã cũ.
 
-| Vùng | Desktop từ 1024 CSS px | Mobile dưới 768 CSS px |
+| Vùng | Desktop rộng từ 1280 CSS px | Cửa sổ desktop thu gọn dưới 1280 CSS px |
 |---|---|---|
 | HUD trên | Tiền, RP, mục tiêu, trạng thái lưu | Hai dòng tối đa; tiền và RP không bị cắt chữ số quan trọng |
-| Thanh chức năng | Cạnh dưới hoặc trái, icon kèm nhãn | Bốn mục: Farm, Kho, Xây/Nâng, Thêm |
-| Panel đối tượng | Cột phải 360–420 px | Bottom sheet tối đa 78% chiều cao khả dụng |
-| Panel quản lý lớn | Modal tối đa 960×720 px | Toàn màn hình, header và action cố định |
-| Mục tiêu ghim | Góc trên trái, một mục tiêu chính | Một thẻ gọn, chạm để mở nhật ký |
+| Thanh chức năng | Cạnh dưới hoặc trái, icon kèm nhãn | Farm, Inventory, Build, More với focus rõ |
+| Panel đối tượng | Cột phải 384 px | Cột phải ≤40% chiều rộng, cuộn bên trong |
+| Panel quản lý lớn | Modal tối đa 960×720 px | Theo cửa sổ, giữ header và action, cuộn nội dung |
+| Mục tiêu ghim | Góc trên trái, một mục tiêu chính | Một thẻ gọn, click hoặc Enter mở nhật ký |
 | Thông báo | Tối đa ba toast góc ngoài đường đi | Một toast phía trên thanh dưới; hàng đợi gộp |
 | Thanh chọn số lượng | Cùng hàng input và tổng tiền | Nút 1/10/100/Max và input riêng, không tràn ngang |
-| Safe area | Padding thường | Cộng vùng an toàn thiết bị vào header/footer |
+| Mép cửa sổ | Padding 16 px | Giữ focus ring và nút đóng trong viewport |
 
-- Mục tiêu kích thước chạm là ít nhất 44×44 CSS px; nút nhỏ về hình ảnh vẫn có hit area đủ lớn.
-- Font nội dung tối thiểu 14 CSS px, nội dung chính mobile ưu tiên 16 px; font pixel chỉ cho tiêu đề và số ngắn nếu vẫn đọc rõ tiếng Việt.
-- Không yêu cầu hover để biết giá, điều kiện, tỷ lệ mutation hoặc cách sửa lỗi. Tooltip phải mở được bằng focus/tap.
+- Mục tiêu kích thước vùng click là ít nhất 44×44 CSS px; nút nhỏ về hình ảnh vẫn có hit area đủ lớn.
+- Font nội dung tối thiểu 14 CSS px. Font pixel chỉ cho tiêu đề và số ngắn nếu vẫn đọc rõ tiếng Anh.
+- Không yêu cầu hover để biết giá, điều kiện, tỷ lệ mutation hoặc cách sửa lỗi. Tooltip phải mở được bằng focus/click.
 - Một modal chính tại một thời điểm. Mở chi tiết từ modal dùng đường quay lại trong cùng khung, không chồng ba lớp panel.
 - Dialog xác nhận khóa focus vào các điều khiển của nó; đóng xong trả focus về nút đã mở. Nền không nhận phím di chuyển khi dialog hoạt động.
 - Panel quản lý không tự dừng kinh tế. Những giá trị có thể đổi được cập nhật từ query; giao dịch vẫn kiểm tra lại lúc người chơi xác nhận.
-- Chỉ rõ khi “Đang lưu”, “Đã lưu”, “Chưa lưu được” và “Chỉ xem ở tab này”; không dùng cùng một biểu tượng cho bốn trạng thái.
+- Chỉ rõ khi “Saving”, “Saved”, “Save failed” và “Read-only tab”; không dùng cùng một biểu tượng cho bốn trạng thái.
 - Pending command khóa đúng nút đang xử lý, không làm toàn bộ game mất phản hồi. Có spinner sau 150 ms; lỗi giữ panel và lựa chọn để sửa.
 - Nếu `STALE_STATE`, làm mới preview và hiện phần thay đổi; không tự mua bằng giá/số lượng khác mà chưa cho người chơi thấy.
 - Mở game lần đầu hoặc sau migration không hiện cùng lúc tutorial, offline report, festival và patch notes. Thứ tự ưu tiên: lỗi lưu → khôi phục/cần lựa chọn bắt buộc → offline report → mục tiêu tutorial → thông báo thường.
@@ -2138,11 +2138,11 @@ UI là HTML/CSS trên world renderer. Một `UIStore` chỉ giữ panel mở, ta
 
 - Số lượng gửi command là chuỗi chữ số thập phân; input dùng dạng text với bàn phím số, không qua `parseFloat` hoặc một input làm tròn số lớn.
 - Màn hình gọn dùng K/M/B/T rồi ký pháp khoa học khi cần. Nhấn vào số hiển thị giá trị nguyên đầy đủ, có nút sao chép.
-- Hai giá trị rút gọn bằng nhau nhưng khác ở phần bị ẩn vẫn được so sánh chính xác. Nút “Đủ tiền” dựa vào query boolean, không so chuỗi “1.2M”.
-- Nhãn lượng hàng phân biệt “Trong kho”, “Có thể dùng”, “Trên kệ”, “Đang giữ cho đơn”, “Đồ khóa” và “Chờ nhận”. Không cộng các tập đã giao nhau.
-- ETA được gắn nhãn “Ước tính”; hiện giả định tỷ lệ chia, công suất và nguồn còn bật. ETA bằng 0 khi đã đủ; không có nguồn thì “Chưa thể hoàn thành” kèm nguyên nhân.
+- Hai giá trị rút gọn bằng nhau nhưng khác ở phần bị ẩn vẫn được so sánh chính xác. Nút “Affordable” dựa vào query boolean, không so chuỗi “1.2M”.
+- Nhãn lượng hàng phân biệt “Trong kho”, “Available”, “On the shelf”, “Reserved for orders”, “Protected items” và “Pending collection”. Không cộng các tập đã giao nhau.
+- ETA được gắn nhãn “Estimate”; hiện giả định tỷ lệ chia, công suất và nguồn còn bật. ETA bằng 0 khi đã đủ; không có nguồn thì “Cannot complete yet” kèm nguyên nhân.
 - Khi sản lượng vượt phần hiển thị, dùng cùng một icon bó hàng với số lượng; không đẻ thêm một sprite cho mỗi món.
-- Preview nâng cấp tách “Công suất tăng” và “Doanh thu dự kiến tăng”. Nếu quầy đang nghẽn, không hứa doanh thu tăng theo phần trăm ruộng.
+- Preview nâng cấp tách “Capacity increase” và “Projected revenue increase”. Nếu quầy đang nghẽn, không hứa doanh thu tăng theo phần trăm ruộng.
 
 <a id="spec-8.8"></a>
 
@@ -2159,7 +2159,7 @@ HUD thường trực hiển thị tiền, RP sau khi mở, tier cửa hàng, m�
 | Sự kiện | Icon, còn bao lâu | Xem điều kiện và giá thực | Có tối đa hai biểu tượng gọn, phần còn lại trong lịch |
 | Lưu | Đã lưu/đang lưu/lỗi | Mở dữ liệu & sao lưu | Lỗi tồn tại thì không tự biến mất sau toast |
 
-Không cho thông báo “Nâng cấp ngay!” che thao tác thu lứa đầu. Sau một lần thất bại do thiếu tiền, thông tin thiếu được đặt tại nút mua thay vì lặp toast mỗi lần query chạy.
+Không cho thông báo “Upgrade now!” che thao tác thu lứa đầu. Sau một lần thất bại do thiếu tiền, thông tin thiếu được đặt tại nút mua thay vì lặp toast mỗi lần query chạy.
 
 <a id="spec-8.9"></a>
 
@@ -2168,13 +2168,13 @@ Không cho thông báo “Nâng cấp ngay!” che thao tác thu lứa đầu. S
 - Header: tên ô, giống hiện tại, level, biểu tượng tự động hóa đang bật. Có nút đổi tên ô tùy chọn, không dùng tên này làm ID.
 - `Empty`: nút Gieo; danh sách giống đủ điều kiện; số hạt và chi phí mua thiếu được hiện riêng. Gieo không âm thầm mua hạt nếu auto-buy chưa bật.
 - `Growing`: tiến độ, thời gian còn lại, sản lượng dự kiến và nút Tưới nếu còn quyền tưới. Phân biệt thời gian nền với phần giảm nhờ tưới.
-- `Ready`: nút Thu toàn ruộng; preview “N món, có thể có mẫu đặc biệt”. Không tiết lộ RNG chưa chốt bằng mở/đóng panel.
+- `Ready`: nút Thu toàn ruộng; preview “N items, possibly including a special sample”. Không tiết lộ RNG chưa chốt bằng mở/đóng panel.
 - `OutputBlocked`: vụ đã thu và đã chốt Lucky, nhưng một phần hàng nằm ở `field.pendingOutput`; hiện lượng chờ, chỗ kho và nút mở kho/quầy. Không roll lại khi nhận phần còn lại và không bắt đầu vụ mới trước khi pending về 0.
-- Cây lâu năm: thêm nhãn “Tự ra quả; không cần hạt sau mỗi vụ”. Đổi giống cần xác nhận hủy cây hiện tại và hiển thị chính xác cái mất theo luật chương 6.
+- Cây lâu năm: thêm nhãn “Regrows without replanting”. Đổi giống cần xác nhận hủy cây hiện tại và hiển thị chính xác cái mất theo luật chương 6.
 - Nút nâng ruộng hiển thị level sau mua, số lượng/vụ, thời gian/vụ, tổng giá và tác động dự báo; dùng query chung với bảng upgrade.
 - Tắt Auto Planter không làm mất hạt đã chi cho vụ đang lớn. Tắt Harvester giữ cây ở trạng thái chín vào cuối vụ.
-- Khi một món được tách thành mẫu, kết quả thu hiển thị “3 thường + 1 Golden”, không hiển thị “4 thường + 1 Golden” nếu tổng gốc là 4.
-- Cử chỉ thu nhiều bằng công cụ gửi danh sách mục tiêu hợp lệ; UI nhận kết quả từng ô và ghi rõ ô nào chưa thu được.
+- Khi một món được tách thành mẫu, kết quả thu hiển thị “3 standard + 1 Golden”, không hiển thị “4 standard + 1 Golden” nếu tổng gốc là 4.
+- Lệnh thu nhiều bằng công cụ gửi danh sách mục tiêu hợp lệ; UI nhận kết quả từng ô và ghi rõ ô nào chưa thu được.
 
 <a id="spec-8.10"></a>
 
@@ -2184,7 +2184,7 @@ Các tab chính: **Hàng thường / Mẫu vật / Nguyên liệu / Hạt & côn
 
 | Trạng thái hoặc vùng | Nội dung bắt buộc | Hành động cho phép |
 |---|---|---|
-| Kho trống | “Thu hoạch để có hàng”, nút về ruộng gần chín | Xem giống, xem sức chứa |
+| Kho trống | “Harvest to get stock”, nút về ruộng gần chín | Xem giống, xem sức chứa |
 | Hàng thường | Icon, tên, qty có thể dùng, giá cơ bản | Đưa lên kệ, giữ cho máy, cấp cho đơn |
 | Hàng đã giữ | Số lượng, máy/đơn sử dụng, trạng thái | Mở đối tượng đích; không bán trực tiếp |
 | Mẫu vật khóa | Size, mutation, cân nặng, nguồn, icon khóa | Xem, trưng bày, chủ động mở khóa |
@@ -2192,9 +2192,9 @@ Các tab chính: **Hàng thường / Mẫu vật / Nguyên liệu / Hạt & côn
 | Đầy | Nguồn đang dừng, vị trí chờ đầu ra | Mở cảnh báo điểm nghẽn, giải phóng chỗ |
 | Chờ nhận | Lý do: hủy đơn/hoàn hàng/đầu ra đang chờ | Nhận phần vừa chỗ hoặc tất cả nếu đủ |
 | Công trình đã cất | Loại, level, ID, cấu hình giữ, không hoạt động | Xây trở lại vào ô trống; không hiện nút mua lại |
-| Không có kết quả lọc | Bộ lọc đang áp dụng | Xóa bộ lọc; không báo “Bạn mất hàng” |
+| Không có kết quả lọc | Bộ lọc đang áp dụng | Xóa bộ lọc; không báo “You lost stock” |
 
-Chọn nhiều SKU thường có preview tổng số lượng và sức chứa kệ. Nếu chỉ một phần vừa, nút nói “Chuyển N món”; không hiển thị “Tất cả” khi thực tế chỉ chuyển được một phần. Đồ khóa và đồ trưng bày không được chọn mặc định trong thao tác hàng loạt.
+Chọn nhiều SKU thường có preview tổng số lượng và sức chứa kệ. Nếu chỉ một phần vừa, nút nói “Move N items”; không hiển thị “All” khi thực tế chỉ chuyển được một phần. Đồ khóa và đồ trưng bày không được chọn mặc định trong thao tác hàng loạt.
 
 <a id="spec-8.11"></a>
 
@@ -2205,30 +2205,30 @@ Chọn nhiều SKU thường có preview tổng số lượng và sức chứa k
 - Tab Nâng cấp: tier kế tiếp và các nhánh Store Level; không gộp tier ngoại hình với cấp công suất thành một con số khó hiểu.
 - Tab Tự động: Auto Stocker bật/tắt; ưu tiên SKU; mức giữ kho; chỉ những tính năng đã mở mới được chỉnh.
 - Tab Phân tích: sản xuất/phút, tiêu thụ cho máy, xuất khẩu, bán lẻ, lượng tồn thay đổi; mỗi dòng có cùng đơn vị/phút.
-- Nút “Tiếp hàng nhanh” chuyển hàng thường theo chính sách ưu tiên hiện tại, giới hạn sức chứa; không lấy hàng dành cho máy, hợp đồng, hoặc mẫu được bảo vệ.
-- Kệ trống có biểu tượng rỗng, biển “Cần tiếp hàng” và nút lấy từ kho. Nếu kho cũng trống, dẫn tới ruộng gần chín hoặc nguồn ngừng.
+- Nút “Quick restock” chuyển hàng thường theo chính sách ưu tiên hiện tại, giới hạn sức chứa; không lấy hàng dành cho máy, hợp đồng, hoặc mẫu được bảo vệ.
+- Kệ trống có biểu tượng rỗng, biển “Restock needed” và nút lấy từ kho. Nếu kho cũng trống, dẫn tới ruộng gần chín hoặc nguồn ngừng.
 - NPC lấy hàng chỉ là minh họa. Biên lai kinh tế quyết định kệ vơi, số tiền và tiến độ tutorial.
 - Biên lai mở rộng gồm SKU, lượng, giá cơ bản, hệ số áp dụng, tiền nhận; tách nhu cầu thị trường khỏi combo Rush.
 - Sau Rush hiện đúng một báo cáo: món bán, doanh thu, thời gian kệ trống, phần chưa bán và một gợi ý. Đóng báo cáo không cộng tiền lần nữa.
-- Nếu nâng cấp không làm tăng throughput vì nghẽn khác, hiện nhãn “Hiện đang thiếu hàng” hoặc “Hiện đang nghẽn thanh toán” bên cạnh preview.
+- Nếu nâng cấp không làm tăng throughput vì nghẽn khác, hiện nhãn “Low stock” hoặc “Checkout bottleneck” bên cạnh preview.
 
 <a id="spec-8.12"></a>
 
 ### 8.12. Xây dựng, nâng cấp và cửa hàng mua vật tư
 
 - Danh mục xây dựng chia Ruộng/Vườn, Chuồng, Máy, Kho phụ, Trang trí; mỗi thẻ có footprint, giá, nguồn đầu ra và điều kiện mở.
-- Công trình chưa triển khai trong phase không có thẻ mua hoạt động. Tính năng đã triển khai nhưng chưa mở có điều kiện cụ thể, không dùng “Sắp ra mắt” để che một luồng thiếu.
+- Công trình chưa triển khai trong phase không có thẻ mua hoạt động. Tính năng đã triển khai nhưng chưa mở có điều kiện cụ thể, không dùng “Coming soon” để che một luồng thiếu.
 - Mua đất mở preview ô mới và giá theo số ô đang sở hữu. Nếu một thao tác khác đã mở đất, giá được tính lại trước xác nhận.
 - Panel upgrade dùng cùng hàng điều khiển **1 / 10 / 100 / Tối đa**. Tổng giá phải bằng tổng các cấp liên tiếp, không lấy giá cấp đầu nhân số cấp.
-- “Tối đa” hiển thị số cấp và tiền còn lại trước khi mua. Nếu không mua được một cấp, nút bị khóa và hiển thị số tiền thiếu.
+- “Max” hiển thị số cấp và tiền còn lại trước khi mua. Nếu không mua được một cấp, nút bị khóa và hiển thị số tiền thiếu.
 - Seed Shop có tab Giống cơ bản luôn còn, Danh sách luân phiên và Quà hướng dẫn. Thẻ ưu đãi ghi giá, lượng còn theo giống và thời gian đổi kỳ, mã kỳ chỉ hiện khi debug. Hết ưu đãi thì khóa mua ở thẻ này và cho mở danh mục giá chuẩn riêng.
 - Mua sát lúc đổi kỳ nếu offer cũ hết hạn phải làm mới thẻ và hỏi chọn lại; không tự chuyển sang món mới ở cùng vị trí.
-- Equipment Shop giải thích từng công cụ tác động việc nào, cần đầu vào gì, bật ở đâu; công cụ mua xong có nút “Thiết lập”.
+- Equipment Shop giải thích từng công cụ tác động việc nào, cần đầu vào gì, bật ở đâu; công cụ mua xong có nút “Settings”.
 - Animal Shop hiển thị loài, sản phẩm, chu kỳ, thức ăn và chuồng cần dùng. Có nút mua thức ăn chuẩn ngay cả khi chưa mở nguồn tự sản xuất tương ứng.
-- Mua/vật tư dùng confirmation gọn khi tổng giá đáng kể hoặc vật phẩm quý; các lần mua hạt thường giữ một chạm với tổng giá rõ trước nút.
+- Mua/vật tư dùng confirmation gọn khi tổng giá đáng kể hoặc vật phẩm quý; các lần mua hạt thường dùng một click với tổng giá rõ trước nút.
 - Giá không tăng theo tiền đang có. UI không tự tính thuật toán giá riêng từ rank hoặc số dư.
 - Panel công trình có nút Cất trong menu quản lý. Nếu đang hoạt động, nút giải thích cần dừng/thu/nhận hết output trước; không tự hủy vụ hoặc mẻ để cất cho tiện.
-- Khi xây từ depot, header ghi “Xây trở lại · Miễn phí”, giữ level trước đó và cho xem vị trí mới; sau đặt hiện lời nhắc bật automation nếu muốn tiếp tục chạy.
+- Khi xây từ depot, header ghi “Rebuild for free”, giữ level trước đó và cho xem vị trí mới; sau đặt hiện lời nhắc bật automation nếu muốn tiếp tục chạy.
 
 <a id="spec-8.13"></a>
 
@@ -2236,15 +2236,15 @@ Chọn nhiều SKU thường có preview tổng số lượng và sức chứa k
 
 | Trạng thái | Dòng chính | Thanh phụ | Hành động tiếp theo |
 |---|---|---|---|
-| Chưa chọn công thức | “Chọn sản phẩm muốn làm” | Các recipe đã mở | Chọn recipe và xem input/output |
-| Có thể chạy | “Sẵn sàng làm N mẻ” | Nguyên liệu sẽ tiêu, đầu ra sẽ có | Bắt đầu/bật tự động |
+| Chưa chọn công thức | “Choose a product” | Các recipe đã mở | Chọn recipe và xem input/output |
+| Có thể chạy | “Ready for N batches” | Nguyên liệu sẽ tiêu, đầu ra sẽ có | Bắt đầu/bật tự động |
 | Đang chạy | Recipe, số mẻ, thời gian còn | Đầu vào đã dùng, đầu ra dự kiến | Xem/nâng cấp/dời; không hoàn tiền giả |
-| Thiếu nguyên liệu | “Thiếu 2 táo” | Nguồn có thể bổ sung | Về ruộng/mở kho/đổi recipe kế tiếp |
-| Đầu ra kẹt | “N sản phẩm đang chờ chỗ” | Kho còn/tổng | Chuyển hàng hoặc nâng kho |
-| Thiếu thức ăn | “Chuồng tạm dừng” | Loại thức ăn, số chu kỳ hỗ trợ | Mua/nạp thức ăn |
-| Tắt tự động | “Đã tắt chạy tiếp” | Mẻ hiện tại vẫn hoàn tất nếu đã bắt đầu | Bật lại hoặc chọn thao tác tay |
+| Thiếu nguyên liệu | “You need 2 more apples.” | Nguồn có thể bổ sung | Về ruộng/mở kho/đổi recipe kế tiếp |
+| Đầu ra kẹt | “N items waiting for space” | Kho còn/tổng | Chuyển hàng hoặc nâng kho |
+| Thiếu thức ăn | “Pen paused” | Loại thức ăn, số chu kỳ hỗ trợ | Mua/nạp thức ăn |
+| Tắt tự động | “Automatic restart off” | Mẻ hiện tại vẫn hoàn tất nếu đã bắt đầu | Bật lại hoặc chọn thao tác tay |
 
-Máy có hai vùng tách biệt “Mẻ đang chạy” và “Công thức mẻ tiếp”. Đổi recipe khi máy đang chạy chỉ đổi mẻ tiếp; muốn thêm hủy mẻ phải thiết kế riêng, không tự hoàn nguyên đầu vào. Chuồng không hiển thị thú chết/đói sắp chết: thiếu thức ăn chỉ dừng sản xuất. Đổi số lượng mẻ song song luôn preview tổng nguyên liệu, không hứa cấp máy cao tự sinh đầu vào.
+Máy có hai vùng tách biệt “Current batch” và “Next recipe”. Đổi recipe khi máy đang chạy chỉ đổi mẻ tiếp; muốn thêm hủy mẻ phải thiết kế riêng, không tự hoàn nguyên đầu vào. Chuồng không hiển thị thú chết/đói sắp chết: thiếu thức ăn chỉ dừng sản xuất. Đổi số lượng mẻ song song luôn preview tổng nguyên liệu, không hứa cấp máy cao tự sinh đầu vào.
 
 <a id="spec-8.14"></a>
 
@@ -2253,24 +2253,24 @@ Máy có hai vùng tách biệt “Mẻ đang chạy” và “Công thức mẻ
 - Bệ trống: nút gieo, giống Mega được phép, chi phí và thời gian cơ bản tới ngưỡng cẩu; quà đầu tiên là entitlement đã lưu.
 - Đang lớn: cân hiện tại, kỷ lục, ngưỡng cẩu, buff tưới, nguồn dinh dưỡng đã dùng. Nút tưới nói rõ thời gian tác dụng và cooldown.
 - Bón/cho hấp thụ: danh sách hàng thường có thể dùng, số lượng, lợi ích dự kiến và tổng hàng bị tiêu. Không chọn sẵn mẫu quý, đồ khóa, hàng trên kệ hoặc hàng đang giữ.
-- Đủ nhổ: hai nút “Gọi cẩu” và “Chăm tiếp”. Không tự nhổ chỉ vì đã tới ngưỡng hoặc người chơi offline.
+- Đủ nhổ: hai nút “Call crane” và “Keep growing”. Không tự nhổ chỉ vì đã tới ngưỡng hoặc người chơi offline.
 - Sau `HarvestMega` thành công, mở hoạt cảnh rồi `ResolveMega`. Nếu bỏ qua hoạt cảnh, cùng một màn lựa chọn bán hoặc lưu mẫu xuất hiện.
 - Lựa chọn đang chờ được ghim trong HUD sau reload. Không cho gieo cây thứ hai để bỏ qua trạng thái này.
 - Giá bán xem trước được ghi theo snapshot thu hoạch. Chọn bán xong mẫu biến mất khỏi nơi sở hữu; chọn trưng bày giữ một ID, không tạo bản sao phần thưởng.
 - Collection Index có tab Giống / Size / Mutation / Kỷ lục / Trưng bày. Ô chưa sở hữu hiện bóng và điều kiện nguồn, không tiết lộ thông tin sai về xác suất.
 - Thẻ mẫu: icon, giống, size, mutation, trọng lượng, vụ nguồn, ngày nhận, giá cơ bản/giá bán xem trước, trạng thái khóa và vị trí hiện tại.
-- So sánh mẫu mới với kỷ lục cũ dùng cùng đơn vị và quy tắc so sánh; không gắn “Kỷ lục” chỉ vì sprite to hơn.
-- Bán mẫu được bảo vệ cần mở khóa chủ động rồi xác nhận bán mẫu cụ thể. Bán hàng loạt không được gom vào một nút “Bán tất cả” mơ hồ.
+- So sánh mẫu mới với kỷ lục cũ dùng cùng đơn vị và quy tắc so sánh; không gắn “Record” chỉ vì sprite to hơn.
+- Bán mẫu được bảo vệ cần mở khóa chủ động rồi xác nhận bán mẫu cụ thể. Bán hàng loạt không được gom vào một nút “Sell all” mơ hồ.
 - Khi cất khỏi showcase, xóa tham chiếu trưng bày; mẫu quay về vị trí hợp lệ theo state. Không cộng một món mới vào tổng hàng.
 - Bộ sưu tập lớn dùng phân trang/virtual list; giữ vị trí cuộn khi quay từ chi tiết, không dựng hàng nghìn card cùng lúc.
-- Lô mẫu hiếm gộp offline hiển thị giống/size/mutation, tổng số món, khoảng cân đã ghi và mẫu tốt nhất còn giữ. Không có nút “mở lô” dựng lại cân nặng từng món chưa được lưu.
+- Lô mẫu hiếm gộp offline hiển thị giống/size/mutation, tổng số món, khoảng cân đã ghi và mẫu tốt nhất còn giữ. Không có nút “Open batch” dựng lại cân nặng từng món chưa được lưu.
 - Bán một phần lô gộp dùng qty chính xác; trưng bày chỉ chọn mẫu tốt nhất có bản ghi chính xác hoặc mẫu được đặt tên. Giá không tự nhân thêm cân nặng ngoài công thức size/mutation/Double Money ở chương 6.
 
 <a id="spec-8.15"></a>
 
 ### 8.15. VIP và các đề nghị mua đặc biệt
 
-- Khi quyền hướng dẫn đã mở mà thiếu hàng, gợi ý “Để ít nhất 2 món cùng loại trong kho hoặc trên cùng một kệ” kèm lối mở kho. Chưa hiện đồng hồ hoặc nút giao. Thẻ VIP khi phát có tên khách hư cấu, SKU, số lượng, giá đề nghị, giá cơ bản và giá quầy để so, thời hạn và nút nhận/từ chối.
+- Khi quyền hướng dẫn đã mở mà thiếu hàng, gợi ý “Keep at least 2 identical items in storage or on the same shelf.” kèm lối mở kho. Chưa hiện đồng hồ hoặc nút giao. Thẻ VIP khi phát có tên khách hư cấu, SKU, số lượng, giá đề nghị, giá cơ bản và giá quầy để so, thời hạn và nút nhận/từ chối.
 - Mở preview với nguồn đủ lượng, ưu tiên kho thường. Người chơi có thể chọn riêng kệ hợp lệ nếu offer cho phép. Hiện rõ location và qty trước khi xác nhận. Không tự đổi nguồn, rút đồ khóa hoặc lấy đồ đang giữ.
 - Đề nghị hướng dẫn chỉ dùng hàng thường. Nếu một đề nghị đặc biệt khác yêu cầu mẫu, người chơi phải chọn mẫu cụ thể. Không tự chọn mẫu trưng bày.
 - Hết hạn trong khi panel đang mở chuyển sang thẻ hết hạn; chấp nhận cũ trả `EXPIRED_OFFER`, không cấp tiền và không lấy hàng.
@@ -2285,41 +2285,41 @@ Panel có bốn tab **Đơn có sẵn / Đơn đang chạy / Tuyến / Tự giao
 
 | Màn/trạng thái | Dữ liệu bắt buộc | Điều khiển | Lỗi/ngoại lệ phải xử lý |
 |---|---|---|---|
-| Chưa mở bến | Tier hiện tại, số SKU đã bán, điều kiện còn thiếu | Mở cửa hàng hoặc nguồn SKU còn thiếu | Không chỉ ghi “Đạt cấp cao hơn” |
+| Chưa mở bến | Tier hiện tại, số SKU đã bán, điều kiện còn thiếu | Mở cửa hàng hoặc nguồn SKU còn thiếu | Không chỉ ghi “Reach a higher level” |
 | Danh sách ba offer | SKU, lượng, tiền, RP, loại, ETA, thời hạn nếu có | Chọn xem chi tiết, nhận một đơn | Offer thay đổi phải làm mới snapshot trước nhận |
 | Xem trước nhận | Lượng cần, lượng có thể dùng, tỷ lệ chia, các nguồn | Nhận đơn, quay lại | Không lấy hàng khi chỉ xem preview |
 | Active | Mỗi SKU đã giữ/cần, ETA từng dòng và cả đơn | 0/25/50/75/100%, nạp hàng có sẵn, hủy | Hàng đang trong recipe không được tính hai lần |
-| Không có nguồn | Dòng đỏ tên nguyên nhân cụ thể | Bật nguồn/đổi recipe/tăng tỷ lệ | ETA là “Chưa có nguồn”, không là 999 năm |
+| Không có nguồn | Dòng đỏ tên nguyên nhân cụ thể | Bật nguồn/đổi recipe/tăng tỷ lệ | ETA là “No supply”, không là 999 năm |
 | Ready | Tất cả dòng đủ, tiền/RP chốt | Giao; hủy trước giao | Không thay giá theo demand lúc bấm |
-| Ready, xe chưa về | “Đã đủ hàng · Xe trở lại sau {time}” | Xem hàng; hủy nếu muốn | Giao bị khóa tới mốc vehicle availability |
+| Ready, xe chưa về | “Order ready. The vehicle returns in {time}.” | Xem hàng; hủy nếu muốn | Giao bị khóa tới mốc vehicle availability |
 | Delivering UI | Receipt đã ghi; hoạt cảnh đại diện | Bỏ qua | Lưu lỗi trước receipt thì giữ đơn Ready |
 | Delivered | Tiền/RP đã nhận, tuyến tiến độ mới | Research, nhận tiếp | Đóng/mở báo cáo không trả thưởng thêm |
 | Cancel preview | Hàng hoàn từng SKU, phần vào kho/chờ nhận | Xác nhận hủy hoặc quay lại | Không RP; không mất hàng nếu kho đầy |
 | Hàng đợi | Tối đa ba đơn/mẫu theo luật | Đổi thứ tự, bỏ mục, bật lặp | Không nhận sự kiện và không đổi tuyến ngầm |
 
-- Nút tỷ lệ chia là năm lựa chọn rõ; dưới chúng hiện “Xuất X/phút · Bán lẻ còn Y/phút” theo nguồn hiện tại, kèm nguyên liệu đã giữ.
+- Nút tỷ lệ chia là năm lựa chọn rõ; dưới chúng hiện “Export X/min · Y/min left for retail” theo nguồn hiện tại, kèm nguyên liệu đã giữ.
 - Nạp hàng có sẵn vào đơn dùng lượng có thể dùng sau khóa/dự trữ; có preview. Chỉnh tỷ lệ không tự rút ngược hàng đã ký gửi.
 - Khi đơn thiếu ít hơn phần được chia, UI cho thấy lượng dư trở về dòng bán lẻ/kho. Tổng hàng trước và sau phải giải thích được.
 - Auto Dispatch mở sau đủ số chuyến trong chương 7; trước đó thẻ có tiến độ cụ thể. Khi đã mở, bật/tắt miễn phí, không đặt yêu cầu Research khác để khóa lại.
-- Thiết lập lặp nói rõ “Lặp mẫu ở tuyến này; mỗi chuyến có mã mới”. Nếu nguồn không còn khả dụng, giữ trạng thái và lý do dừng, không đổi sang đơn khó hơn.
+- Thiết lập lặp nói rõ “Repeat on this route. Each shipment gets a new ID.”. Nếu nguồn không còn khả dụng, giữ trạng thái và lý do dừng, không đổi sang đơn khó hơn.
 - Màn Tuyến hiển thị năm chuyến và đơn mốc riêng; không cộng một chuyến thường vừa đủ năm thành đơn mốc nếu chưa giao đúng hợp đồng đó.
 - Sau tuyến 10, nút Galaxy hiện bậc, hệ số khối lượng, RP và ETA dự kiến; vẫn có đường quay về tuyến thấp hơn.
 - Thời gian quay đầu xe là quyết định `WEB_BALANCE_V3`: tutorial đầu 0, Express 60 giây, Standard/đơn mốc 180 giây, Bulk 600 giây trên đồng hồ sản xuất. Tiền/RP vẫn trả ngay khi Dispatch thành công; có thể nhận và gom đơn kế tiếp trong lúc xe quay đầu.
-- ETA giao được là thời điểm muộn hơn giữa đủ hàng và xe sẵn sàng. Countdown xe được đổi sang thời gian thực theo hiệu suất đang áp dụng; không ghi “60 giây thực” cho khoảng offline đang chạy 70%.
+- ETA giao được là thời điểm muộn hơn giữa đủ hàng và xe sẵn sàng. Countdown xe được đổi sang thời gian thực theo hiệu suất đang áp dụng; không ghi “60 seconds in real time” cho khoảng offline đang chạy 70%.
 
 <a id="spec-8.17"></a>
 
 ### 8.17. Research, mastery, rank và kế hoạch trước khi rời game
 
-- Research ba cột trên desktop, ba tab trên mobile. Mỗi node có level, hiệu ứng hiện tại, hiệu ứng sau mua, giá RP và điều kiện.
-- Node chạm trần hiện “Đã đạt trần” cùng lựa chọn công suất thay thế theo chương 7. Không tiếp tục thu RP cho level không có hiệu ứng.
-- Preview không nói “Tăng 5% thu nhập” nếu node chỉ tăng sản lượng. Hiển thị đúng chỉ số và cảnh báo nghẽn đang có.
+- Research ba cột khi rộng, ba tab khi thu gọn. Mỗi node có level, hiệu ứng hiện tại, hiệu ứng sau mua, giá RP và điều kiện.
+- Node chạm trần hiện “Maximum level reached” cùng lựa chọn công suất thay thế theo chương 7. Không tiếp tục thu RP cho level không có hiệu ứng.
+- Preview không nói “Increase income by 5%” nếu node chỉ tăng sản lượng. Hiển thị đúng chỉ số và cảnh báo nghẽn đang có.
 - Mua research cập nhật ví/RP/node trong cùng receipt; animation ánh sáng chỉ phản ánh kết quả đó.
 - Mastery cho từng giống hiển thị tiến độ từ vụ hợp lệ, mốc đã mở và mốc tiếp. Bán/chia lô không tăng số vụ.
 - Rank hiển thị doanh thu trọn đời riêng với tiền đang có. Tiêu tiền không làm thanh rank giảm.
 - Kế hoạch trước khi rời game là panel tự chọn, không chặn đóng trang. Nó tóm tắt nguồn bật, hạt/thức ăn, kho, đơn lặp và điểm dừng sớm nhất.
 - Panel cho xem kết quả dự đoán ở 1/4/8 giờ theo cùng mô phỏng query; ghi rõ là dự đoán, không cộng thưởng trước.
-- Nếu không có Harvester, panel nói “Ruộng chín rồi sẽ dừng”. Nếu tự mua giống tắt/hết ngân sách, hiện số chu kỳ còn đủ.
+- Nếu không có Harvester, panel nói “Stops when the crop is ripe”. Nếu tự mua giống tắt/hết ngân sách, hiện số chu kỳ còn đủ.
 - Nút sửa đưa tới đúng cấu hình, sau đó quay lại panel với dự báo mới. Không tự bật một công cụ hoặc tự chi tiền dưới danh nghĩa tối ưu.
 
 <a id="spec-8.18"></a>
@@ -2334,32 +2334,32 @@ Panel có bốn tab **Đơn có sẵn / Đơn đang chạy / Tuyến / Tự giao
 | Xuất save | Tên file, ngày lưu, phiên bản | Tải JSON | Không gửi save lên dịch vụ khác |
 | Nhập save preview | Farm, tiền, thời gian, version, cảnh báo ghi đè | Xác nhận nhập hoặc hủy | Parse/validate trước; backup bản cũ; không merge hai ví |
 | Khôi phục backup | Mốc backup và dữ liệu chính | Khôi phục có xác nhận | Giữ bản lỗi để xuất phục vụ sửa |
-| Lỗi lưu | Nguyên nhân đọc được, lần lưu thành công cuối | Thử lại, xuất bản đang có | Không báo “Đã lưu” nếu write thất bại |
+| Lỗi lưu | Nguyên nhân đọc được, lần lưu thành công cuối | Thử lại, xuất bản đang có | Không báo “Saved” nếu write thất bại |
 | Tab chỉ xem | Farm hiện tại và quyền ghi đang ở tab khác | Đọc lại, yêu cầu nhận quyền khi hợp lệ | Các nút mua/claim/giao bị khóa |
 | Farm mới/reset | Việc sẽ mất, lựa chọn xuất save | Xuất trước; xác nhận reset | Không gán reset cho một lần bấm nhầm ở HUD |
 
-Cài đặt gồm nhạc/SFX/ambience riêng, tổng âm lượng, chất lượng, giảm chuyển động, tắt nháy, hiện số đầy đủ/rút gọn, cách điều khiển, ngôn ngữ vi, tên farm và dữ liệu. Nút trợ giúp giải thích lưu trên trình duyệt này và cách chuyển máy bằng JSON. Không hứa cloud save hoặc máy chủ chạy 24/7.
+Cài đặt gồm nhạc/SFX/ambience riêng, tổng âm lượng, chất lượng, giảm chuyển động, tắt nháy, hiện số đầy đủ/rút gọn, cách điều khiển, tiếng Anh cố định (en-US, không có bộ chọn ngôn ngữ), tên farm và dữ liệu. Nút trợ giúp giải thích lưu trên trình duyệt này và cách chuyển máy bằng JSON. Không hứa cloud save hoặc máy chủ chạy 24/7.
 
 <a id="spec-8.19"></a>
 
 ### 8.19. Bảng lỗi và lời nhắc cho người chơi
 
-| Mã từ command | Câu hiển thị mặc định | Cách xử lý UI |
+| Mã từ command | Câu hiển thị mặc định (English) | Cách xử lý UI |
 |---|---|---|
-| `STALE_STATE` | “Thông tin vừa thay đổi. Xem lại trước khi xác nhận.” | Refresh preview, giữ panel, yêu cầu bấm lại |
-| `NOT_ENOUGH_MONEY` | “Cần thêm {amount} tiền.” | Highlight tổng giá và cách kiếm thông thường |
-| `NOT_ENOUGH_ITEMS` | “Còn thiếu {qty} {item}.” | Link nguồn hoặc kho, không rút từ đồ khóa |
-| `CAPACITY_FULL` | “Chưa đủ chỗ nhận hàng.” | Hiện vị trí đầy và nút giải phóng/nâng kho |
-| `LOCKED_ITEM` | “Món này đang được bảo vệ.” | Mở chi tiết món, không tự mở khóa |
-| `NOT_UNLOCKED` | “Cần hoàn thành {requirement}.” | Link đúng mục tiêu còn thiếu |
-| `INVALID_PLACEMENT` | “Không thể đặt ở ô này: {reason}.” | Giữ preview tại chỗ, tô vùng sai |
-| `NOT_READY` | “Chưa sẵn sàng: {remainingOrReason}.” | Cập nhật trạng thái và action hiện tại |
-| `TRANSPORT_BUSY` | “Đã đủ hàng. Xe trở lại sau {time}.” | Giữ đơn Ready, đếm tới mốc xe sẵn sàng |
+| `STALE_STATE` | “Things have changed. Review the details before confirming.” | Refresh preview, giữ panel, yêu cầu bấm lại |
+| `NOT_ENOUGH_MONEY` | “You need {amount} more coins.” | Highlight tổng giá và cách kiếm thông thường |
+| `NOT_ENOUGH_ITEMS` | “Still needed: {qty} {item}.” | Link nguồn hoặc kho, không rút từ đồ khóa |
+| `CAPACITY_FULL` | “There is not enough storage space.” | Hiện vị trí đầy và nút giải phóng/nâng kho |
+| `LOCKED_ITEM` | “This item is protected.” | Mở chi tiết món, không tự mở khóa |
+| `NOT_UNLOCKED` | “Complete {requirement} first.” | Link đúng mục tiêu còn thiếu |
+| `INVALID_PLACEMENT` | “You cannot place that here. {reason}” | Giữ preview tại chỗ, tô vùng sai |
+| `NOT_READY` | “Not ready yet. {remainingOrReason}” | Cập nhật trạng thái và action hiện tại |
+| `TRANSPORT_BUSY` | “Order ready. The vehicle returns in {time}.” | Giữ đơn Ready, đếm tới mốc xe sẵn sàng |
 | `ALREADY_APPLIED` | Không toast đỏ; hiển thị kết quả đã có | Dừng pending, không phát thưởng mới |
-| `EXPIRED_OFFER` | “Ưu đãi này đã kết thúc.” | Đổi sang danh sách hiện tại |
-| `INVALID_PAYLOAD` | “Lựa chọn chưa hợp lệ. Hãy chọn lại.” | Giữ giá trị an toàn, ghi log kỹ thuật cục bộ |
-| `READ_ONLY_TAB` | “Tab này đang ở chế độ xem.” | Mở hướng dẫn nhận quyền ghi |
-| `SAVE_FAILED` | “Chưa lưu được thay đổi này.” | Giữ receipt chưa thành công; hiện sao lưu/khôi phục |
+| `EXPIRED_OFFER` | “This offer has ended.” | Đổi sang danh sách hiện tại |
+| `INVALID_PAYLOAD` | “That selection is invalid. Choose again.” | Giữ giá trị an toàn, ghi log kỹ thuật cục bộ |
+| `READ_ONLY_TAB` | “This tab is read-only.” | Mở hướng dẫn nhận quyền ghi |
+| `SAVE_FAILED` | “We could not save this change.” | Giữ receipt chưa thành công; hiện sao lưu/khôi phục |
 
 Không đưa stack trace, IndexedDB transaction code hoặc tên nội bộ dài vào toast người chơi. Chi tiết kỹ thuật chỉ nằm trong màn hỗ trợ có nút sao chép và bản log người dùng chủ động xuất.
 
@@ -2369,27 +2369,27 @@ Không đưa stack trace, IndexedDB transaction code hoặc tên nội bộ dài
 
 `tutorial.completedFlags`, `grantReceipts` và trạng thái kinh tế là ba khái niệm riêng. Bỏ hướng dẫn chỉ ẩn lời nhắc; không xóa grant, không hoàn lại tiền và không khóa chức năng đã mở. Khi bước đã hoàn thành trước lúc được ghim, ghi nhận ngay từ state/event, không bắt làm lần hai.
 
-| ID bước | Mục tiêu hiển thị | Sự kiện hoàn thành | Hỗ trợ khi bị kẹt |
+| ID bước | Mục tiêu hiển thị (English) | Sự kiện hoàn thành | Hỗ trợ khi bị kẹt |
 |---|---|---|---|
-| `tut.sow_first` | Gieo luống cà rốt đầu | Vụ đầu được tạo thành công | Tô ruộng, hiện quyền gieo miễn phí một lần |
-| `tut.first_harvest` | Thu cà rốt đã chín | `Harvest` thành công trên vụ hợp lệ | Giữ nút Thu nổi ở ruộng; chỉ ETA nếu chưa chín |
-| `tut.first_sale` | Bày hàng và đợi khách trả tiền | Biên lai bán lẻ đầu có qty>0 | Tô quầy, nút tiếp hàng; không coi thu hoạch là bán |
-| `tut.buy_plot_3` | Mở ô sản xuất thứ hai | Số ô sản xuất sở hữu đạt ít nhất hai | Hiện giá 150 và tiến độ tiền từ nguồn thường; ID legacy giữ nguyên |
-| `tut.lucky_sample` | Xem mẫu Golden đầu tiên | Mẫu hướng dẫn đã được cấp một lần | Mở thẻ Khóa/Bán; không ép bán để đi tiếp |
-| `tut.store_2` | Nâng thùng gỗ thành bàn | Tier cửa hàng đạt ít nhất hai | Mở upgrade và số tiền còn thiếu |
-| `tut.mega_sow` | Gieo cây kỷ lục | Mega cycle đầu được tạo | Dẫn tới bệ, giữ entitlement nếu chưa dùng |
-| `tut.sprinkler` | Mở tưới tự động | Công cụ được mua/mở và thấy cấu hình | Hiện ô áp dụng, không đòi đứng nhìn đủ chu kỳ |
-| `tut.apple_gift` | Nhận giống táo thử | Grant chung xe/shop được claim | Xe vắng thì cùng quà xuất hiện tại Seed Shop |
-| `tut.rush_1` | Chuẩn bị hàng cho xe khách | Rush đầu kết thúc và báo cáo tồn tại | Nếu trước khi bắt đầu hết hàng thì giữ lượt |
-| `tut.restaurant` | Giao 8 cà rốt cho nhà hàng | Đơn riêng hoàn tất, kit chuồng và thức ăn cấp một lần | Không yêu cầu mở Export; chỉ hàng thường |
-| `tut.mega_lift` | Gọi cẩu và quyết định cây đầu | Mega receipt có kết quả bán/trưng bày | Reload trở lại lựa chọn chờ, không gieo cây mới |
-| `tut.juice_1` | Làm và bày nước táo | Nước táo đầu được sản xuất; hướng dẫn bán tiếp nếu chưa bán | Ba táo hướng dẫn được giữ cho recipe; đã dùng thì trồng tiếp |
-| `tut.weather_rain` | Xem ảnh hưởng của mưa | Đã thấy thẻ thời tiết sau khi sự kiện hợp lệ bắt đầu | Mưa hướng dẫn một lần nếu chưa gặp tự nhiên |
-| `tut.harvester` | Cho ruộng tự thu | Công cụ đã mở; một auto harvest hợp lệ được quan sát | Hiện công cụ tắt hoặc kho đầy nếu chưa tự thu |
-| `tut.store_4` | Khánh thành Town Supermarket qua Grand Opening | Tier cửa hàng đạt ít nhất bốn | Nêu tiền/điều kiện thiếu, không khóa bằng phút 20 |
-| `tut.vip_1` | Xem một đề nghị hướng dẫn theo §6.11 | Đã xem rồi nhận, từ chối hoặc hết hạn. Chưa xem mà hết hạn thì có thể gọi lại | Không bắt phải chấp nhận để mở bến |
-| `tut.export_1` | Giao chuyến xuất khẩu đầu | `DispatchOrder` tạo receipt hợp lệ | Dẫn tỷ lệ chia, nêu nguồn bị thiếu |
-| `tut.research_1` | Mua công nghệ đầu tiên | `BuyResearch` thành công | Đưa ba lựa chọn đủ RP, giải thích hiệu ứng |
+| `tut.sow_first` | Plant your first carrots | Vụ đầu được tạo thành công | Tô ruộng, hiện quyền gieo miễn phí một lần |
+| `tut.first_harvest` | Harvest the ripe carrots | `Harvest` thành công trên vụ hợp lệ | Giữ nút Thu nổi ở ruộng; chỉ ETA nếu chưa chín |
+| `tut.first_sale` | Stock the shelf and wait for your first sale | Biên lai bán lẻ đầu có qty>0 | Tô quầy, nút tiếp hàng; không coi thu hoạch là bán |
+| `tut.buy_plot_3` | Unlock a second production plot | Số ô sản xuất sở hữu đạt ít nhất hai | Hiện giá 150 và tiến độ tiền từ nguồn thường; ID legacy giữ nguyên |
+| `tut.lucky_sample` | Inspect your first Golden sample | Mẫu hướng dẫn đã được cấp một lần | Mở thẻ Khóa/Bán; không ép bán để đi tiếp |
+| `tut.store_2` | Upgrade your stand to a Wooden Market Stall | Tier cửa hàng đạt ít nhất hai | Mở upgrade và số tiền còn thiếu |
+| `tut.mega_sow` | Plant a Mega Crop | Mega cycle đầu được tạo | Dẫn tới bệ, giữ entitlement nếu chưa dùng |
+| `tut.sprinkler` | Unlock automatic watering | Công cụ được mua/mở và thấy cấu hình | Hiện ô áp dụng, không đòi đứng nhìn đủ chu kỳ |
+| `tut.apple_gift` | Claim the apple starter pack | Grant chung xe/shop được claim | Xe vắng thì cùng quà xuất hiện tại Seed Shop |
+| `tut.rush_1` | Get ready for the Tourist Bus | Rush đầu kết thúc và báo cáo tồn tại | Nếu trước khi bắt đầu hết hàng thì giữ lượt |
+| `tut.restaurant` | Deliver 8 carrots to the restaurant | Đơn riêng hoàn tất, kit chuồng và thức ăn cấp một lần | Không yêu cầu mở Export; chỉ hàng thường |
+| `tut.mega_lift` | Call the crane and decide what to do with your first Mega Crop | Mega receipt có kết quả bán/trưng bày | Reload trở lại lựa chọn chờ, không gieo cây mới |
+| `tut.juice_1` | Make and stock apple juice | Nước táo đầu được sản xuất; hướng dẫn bán tiếp nếu chưa bán | Ba táo hướng dẫn được giữ cho recipe; đã dùng thì trồng tiếp |
+| `tut.weather_rain` | See how rain affects your farm | Đã thấy thẻ thời tiết sau khi sự kiện hợp lệ bắt đầu | Mưa hướng dẫn một lần nếu chưa gặp tự nhiên |
+| `tut.harvester` | Set up automatic harvesting | Công cụ đã mở; một auto harvest hợp lệ được quan sát | Hiện công cụ tắt hoặc kho đầy nếu chưa tự thu |
+| `tut.store_4` | Open the Town Supermarket | Tier cửa hàng đạt ít nhất bốn | Nêu tiền/điều kiện thiếu, không khóa bằng phút 20 |
+| `tut.vip_1` | Review a VIP offer | Đã xem rồi nhận, từ chối hoặc hết hạn. Chưa xem mà hết hạn thì có thể gọi lại | Không bắt phải chấp nhận để mở bến |
+| `tut.export_1` | Send your first export shipment | `DispatchOrder` tạo receipt hợp lệ | Dẫn tỷ lệ chia, nêu nguồn bị thiếu |
+| `tut.research_1` | Buy your first research upgrade | `BuyResearch` thành công | Đưa ba lựa chọn đủ RP, giải thích hiệu ứng |
 
 Thứ tự ghim dùng đường chính từ gieo → bán → đất → cửa hàng → dây chuyền → bến → nghiên cứu. Mega, Lucky, xe hàng, VIP và thời tiết là nhánh phụ; chỉ ghim một nhánh phụ khi nó có thể làm ngay và không giành chỗ mục tiêu chính. Nâng tier 3, Auto Planter và các bước cần cho dây chuyền vẫn có mục tiêu hệ thống dù không cần thêm một quà tutorial riêng.
 
@@ -2513,9 +2513,9 @@ Mặc định tổng 70%, nhạc 35%, SFX 65%, ambience 30% là điểm bắt đ
 
 | Phương tiện | Vai trò gameplay | Ngoại hình nhận diện | CTA trong UI | Kinh tế |
 |---|---|---|---|---|
-| Mystery Truck | Bán hàng cho người chơi | Xe có thùng hàng và biển giá | “Xem hàng” | Tiền ra, vật tư vào; có grant đầu theo cờ |
-| Tourist Bus | Chở khách mua tại quầy | Xe buýt có cửa bên và icon nhóm người | “Chuẩn bị quầy/Gọi xe” | Chỉ tăng tiền khi bán được hàng thật |
-| Export Vehicle | Chở đơn đã gom đi | Hàng niêm phong, icon tuyến | “Xem đơn/Giao hàng” | Trả phần thưởng của hợp đồng một lần |
+| Mystery Truck | Bán hàng cho người chơi | Xe có thùng hàng và biển giá | “View stock” | Tiền ra, vật tư vào; có grant đầu theo cờ |
+| Tourist Bus | Chở khách mua tại quầy | Xe buýt có cửa bên và icon nhóm người | “Stock shelves/Call bus” | Chỉ tăng tiền khi bán được hàng thật |
+| Export Vehicle | Chở đơn đã gom đi | Hàng niêm phong, icon tuyến | “View order/Deliver” | Trả phần thưởng của hợp đồng một lần |
 
 Không tái dùng cùng một icon xe cho cả ba nguồn trên HUD. Xe đến không chiếm camera tự động. Nếu cả ba cùng hoạt động, ưu tiên khung tương tác người chơi đang mở; các xe còn lại xếp thông báo nhỏ, không nối ba cutscene.
 
@@ -2524,7 +2524,7 @@ Không tái dùng cùng một icon xe cho cả ba nguồn trên HUD. Xe đến k
 ### 9.9. Thời tiết và lịch sự kiện
 
 - Nguồn sự thật là scheduler ở chương 3/6 với hằng số lịch tại 9.14; view đọc `eventId`, trạng thái và thời gian còn lại. Chỉnh bộ lọc ngày đêm hoặc tắt mưa hình ảnh không được sửa lịch kinh tế.
-- Thẻ thời tiết hiện tên, hiệu ứng cụ thể và thời gian còn. Chỉ nói “Có thể xuất hiện Frozen” nếu config đang bật nguồn đó; không hứa mutation chắc chắn.
+- Thẻ thời tiết hiện tên, hiệu ứng cụ thể và thời gian còn. Chỉ nói “Frozen may appear” nếu config đang bật nguồn đó; không hứa mutation chắc chắn.
 - Thời tiết bắt đầu/đổi không đóng panel đang chỉnh. Một toast gọn xuất hiện tối đa một lần mỗi event ID.
 - Khi buff hết ở giữa vụ, tiến độ và mutation dùng luật snapshot/tích phân được chốt ở chương 3/6; UI diễn đạt đúng luật đó, không viết lời quảng cáo khác với simulation.
 - Mưa hướng dẫn dùng event ID riêng, chỉ một lần, không đổi seed toàn bộ lịch tự nhiên. Nó không làm người chơi được nhận quà tutorial bằng cách chờ mưa thêm lần nữa.
@@ -2535,17 +2535,17 @@ Không tái dùng cùng một icon xe cho cả ba nguồn trên HUD. Xe đến k
 - Festival/đơn sự kiện có deadline rõ từ trước khi nhận. Hết hạn hoàn hàng đã giữ theo luồng hủy, không mất toàn bộ vì người chơi không mở tab.
 - Bỏ lỡ sự kiện không khóa giống cốt lõi, máy cần cho recipe chính, Research hoặc tuyến bắt buộc. Phần thưởng thời vụ ưu tiên trang trí, danh hiệu hoặc nguồn thay thế có thể trở lại.
 - Thông báo ngày/tuần cho biết thời điểm kỳ đổi theo giờ địa phương hiển thị, nhưng ID kỳ theo đồng hồ chuẩn trong chương 4; đổi timezone hiển thị không nhận lại thưởng.
-- Lịch có tab “Đang diễn ra” và “Sắp tới”; chỉ hiển thị dự báo đã được thiết kế để biết, không cho UI tự đọc RNG tương lai.
+- Lịch có tab “Active” và “Upcoming”; chỉ hiển thị dự báo đã được thiết kế để biết, không cho UI tự đọc RNG tương lai.
 - Qua nhiều kỳ offline, báo cáo gộp kết quả có thật. Không mở hàng loạt popup cho từng trận mưa và mỗi lần xe đi ngang.
 
 <a id="spec-9.10"></a>
 
 ### 9.10. Nhiệm vụ ngày, tuần và thành tích cá nhân
 
-- Mỗi nhiệm vụ có ID kỳ, điều kiện, tiến độ, phần thưởng và trạng thái chưa nhận/đã nhận. UI không suy “đã nhận” từ việc ví tăng gần đó.
+- Mỗi nhiệm vụ có ID kỳ, điều kiện, tiến độ, phần thưởng và trạng thái chưa nhận/đã nhận. UI không suy “claimed” từ việc ví tăng gần đó.
 - Tiến độ thu/bán/giao lấy từ sự kiện hợp lệ; chuyển hàng kho↔kệ không tăng nhiệm vụ bán.
 - Đổi ngày/tuần không xóa doanh thu trọn đời, Collection, mastery, rank, nghiên cứu hoặc kỷ lục tốt nhất.
-- Bảng thành tích có nhãn “Farm của bạn”; các cột là kỷ lục tuần, tuần trước và trọn đời, không có tên người chơi bịa để tạo cảm giác multiplayer.
+- Bảng thành tích có nhãn “Your farm”; các cột là kỷ lục tuần, tuần trước và trọn đời, không có tên người chơi bịa để tạo cảm giác multiplayer.
 - Thành tựu chưa đạt ghi điều kiện cụ thể; thành tựu bí mật chỉ giấu mô tả khi đó là lựa chọn thiết kế đã khai báo trong content.
 - Nhận thưởng một lần dùng `ClaimGrant`; khi mạng local storage lỗi, giữ nút pending/error theo receipt, không phát hiệu ứng thành công giả.
 - Nhiệm vụ không thể làm trong nội dung build hiện tại không được sinh. Nếu content thay đổi, migration phải có quy tắc thay/nới mục tiêu và giữ phần tiến độ hợp lệ.
@@ -2595,7 +2595,7 @@ Không ghi tên thật, email, vị trí hoặc nội dung không liên quan. B�
 
 | Nguồn | Dùng cho | Phạm vi áp dụng |
 |---|---|---|
-| [MDN: Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) | Chung một luồng chuột/touch/pen, capture và hủy pointer | Triển khai bộ phân loại tap/drag/pinch của chương 8 |
+| [MDN: Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) | Sự kiện chuột, capture và hủy pointer | Triển khai bộ phân loại click/drag/wheel của chương 8 |
 | [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) | Đọc lựa chọn giảm chuyển động từ hệ điều hành | Giá trị mặc định giảm motion; người chơi vẫn có setting rõ |
 | [MDN: Web Audio API best practices](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices) | Khởi động audio, quyền kiểm soát của người dùng | Không giả định nhạc tự phát được trước thao tác đầu |
 | [W3C: Target Size Enhanced](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) | Mốc tham chiếu 44×44 CSS px | Dự án chọn mốc này cho các nút chính; không tự tuyên bố đạt toàn bộ WCAG |
@@ -2693,7 +2693,7 @@ Các hằng số dưới đây bổ sung phần lịch còn khái quát của GD
 - Bán 100 món trong một transaction tăng Daily retail đúng 100 nhưng chỉ complete một lần. Harvest nhiều field là nhiều cycle riêng; replay cùng cycle/transaction ID không tăng thêm.
 - Offline chỉ cập nhật các instance đã có trước lúc rời, trong khoảng còn hiệu lực. Qua ngày/tuần, không tự tạo các bộ nhiệm vụ đã bỏ lỡ; khi active lại chỉ tạo bộ của kỳ hiện tại chưa có.
 - Nhiệm vụ hoàn thành trước rollover chuyển thành earned entitlement giữ nguyên reward snapshot, kể cả chưa claim. Rollover chỉ archive nhiệm vụ chưa hoàn thành; không xóa tiền/RP/vật tư đã kiếm quyền nhận.
-- `ClaimGrant` dùng ID kỳ + slot + version, kiểm trạng thái claim và ghi payout trong một transaction. Không claim lại bằng mở tab, đổi giờ hoặc đổi ngôn ngữ.
+- `ClaimGrant` dùng ID kỳ + slot + version, kiểm trạng thái claim và ghi payout trong một transaction. Không claim lại bằng mở tab, đổi giờ hoặc đổi locale trình duyệt.
 - Bảng claim cũ gộp các reward chưa nhận thành một lần xác nhận theo danh sách grant ID; không tạo một grant mới không truy vết được. Không xóa earned grant để đáp ứng giới hạn history UI.
 
 **E. Thành tích cosmetic tối thiểu, không cần asset mới**
@@ -2741,7 +2741,7 @@ Chọn task đủ dependency bằng status/context. Đọc intent, expected expe
 |16|P11|Complete17crops/7species/6machines/T7–9/10routes/72productionplots|
 |17|P12|Weather/calendar/quests/achievements|
 |18|P19|Advanced graphics, four presets, switching/context/memory proof|
-|19|P13|Visual/audio/game-feel/mobile polish|
+|19|P13|Visual/audio/game-feel/desktop polish|
 |20|P14|Independent release audit, real balance/performance/playtest, deploy only under authorized release scope|
 
 <a id="spec-10.1"></a>
@@ -2766,7 +2766,7 @@ Chương này là yêu cầu nghiệm thu cho những phase sẽ được code. 
 
 - Unit test tập trung vào bất biến kinh tế, thời gian, số lớn, RNG và migration; không viết một test cho mỗi dòng config chỉ để tăng số lượng.
 - Integration test dùng command/scheduler/save adapter thật với đồng hồ giả, rồi so state và ledger. Renderer không nằm trong phép tính kinh tế.
-- E2E tập trung đường đi người chơi có nguy cơ hỏng qua nhiều hệ thống: vòng bán đầu, import, giao đơn, tiếp tục offline và input mobile.
+- E2E tập trung đường đi người chơi có nguy cơ hỏng qua nhiều hệ thống: vòng bán đầu, import, giao đơn, tiếp tục offline và input bàn phím và chuột.
 - Kiểm tra hình ảnh thủ công dùng cùng seed, camera và viewport để so bố cục/khả năng đọc; không coi hai ảnh khác particle là lỗi kinh tế.
 - Kịch bản kinh tế phải chạy được không có may mắn ngoài phần tutorial được thiết kế bảo đảm. Dùng lucky thuận lợi chỉ để kiểm riêng phần thưởng, không để chứng minh progression nền.
 - Khi sửa lỗi, thêm regression test tái hiện nguyên nhân nếu lỗi ảnh hưởng dữ liệu/luồng chính. Không mở rộng toàn bộ test suite vì một thay đổi màu nút.
@@ -2958,19 +2958,19 @@ Dùng build production WEB_BALANCE_V3, đúng base path, profile trắng và UI 
 | `WEB-02` | NewGame → gieo → thu → kệ → sale → reload | Tiếp tục cùng save, đúng qty/tiền và objective |
 | `WEB-03` | Xuất save → chơi thêm → import bản trước có preview | Dữ liệu thay sau xác nhận; backup bản mới còn theo policy |
 | `WEB-04` | Hai tab mở, bấm mua ở tab chỉ xem | Không ghi; nhận quyền sau đúng quy trình rồi mua được |
-| `UI-01` | Mobile tap ruộng, drag camera, pinch rồi tap | Không mua/thu nhầm từ gesture đã thành drag/pinch |
+| `UI-01` | Click ruộng, kéo camera, cuộn zoom, blur hoặc resize giữa lúc kéo rồi click lại | Không mua/thu nhầm từ drag đã hủy, click tiếp theo chỉ gửi một lần |
 | `UI-02` | Zoom 0.5/1/2/4, pan, resize rồi chọn cùng ô | Hit đúng ID ô; panel hiện đúng đối tượng |
 | `UI-03` | Mở input số rồi giữ W/E/Space | Không đi/tương tác world; không gửi nhiều giao dịch do repeat |
 | `UI-04` | Tab tới nút, mở modal, đóng Esc | Focus không mất và quay đúng nút; không click xuyên |
-| `UI-05` | Mở export ở 360 px, qty 10²¹ và tên dài | Không tràn ngang, đầy đủ CTA, xem được số nguyên đầy đủ |
+| `UI-05` | Mở export ở 1024 × 768, qty 10²¹ và tên dài | Không tràn ngang, đầy đủ CTA, xem được số nguyên đầy đủ |
 | `UI-06` | Cuộn kho dài khi world phía sau | Panel cuộn, camera không zoom/pan theo |
 | `UI-07` | Tắt âm/giảm chuyển động rồi Rush/Mega/kỷ lục | Mọi thông tin và phần thưởng vẫn đủ; hình không nháy mạnh |
 | `UI-08` | Kệ trống/máy thiếu hàng/kho đầy/xe chưa về | Mỗi trạng thái có lý do và một action sửa được |
-| `AUDIO-01` | Mở trang chưa chạm, sau đó Play, ẩn/hiện tab | Không lỗi khởi động; tôn trọng setting; không dồn âm offline |
+| `AUDIO-01` | Mở trang chưa tương tác, sau đó Play, ẩn/hiện tab | Không lỗi khởi động; tôn trọng setting; không dồn âm offline |
 | `VIEW-01` | Mất và khôi phục WebGL context trong fixture | State giữ, có panel xử lý; không sinh farm mới |
 | `VIEW-02` | Spawn/destroy NPC/particles liên tục 30 phút | Không tăng đối tượng sống vô hạn; ngân sách render giữ giới hạn |
 
-Ưu tiên automation cho `WEB-01..04` và `UI-01..06` khi có thể thực hiện ổn định; cảm giác nghe, khả năng đọc và thao tác một tay phải kiểm tra thủ công. Không coi emulation viewport là đã kiểm tra điện thoại thật.
+Ưu tiên automation cho WEB-01..04 và UI-01..06 khi ổn định. Kiểm thủ công âm thanh, chữ tiếng Anh, focus, menu dài và độ chính xác của chuột sau resize.
 
 <a id="spec-11.10"></a>
 
@@ -2980,20 +2980,20 @@ Dùng build production WEB_BALANCE_V3, đúng base path, profile trắng và UI 
 |---|---|---|---|
 | Desktop nhỏ |1366 × 768| Chuột+keyboard, panel cạnh phải | OS, browser/version, DPR, quality |
 | Desktop phổ biến |1920 × 1080| Camera/toàn farm, số lớn, các modal | GPU nếu đo performance |
-| Mobile nhỏ |360 × 800| Touch một tay, bottom sheet, keyboard mở | Thiết bị thật hay emulation |
-| Mobile phổ biến |390 × 844| Safe area, cuộn, pinch, âm thanh | Browser/version, orientation |
-| Mobile ngang |844 × 390| HUD rút gọn, panel full, CTA không mất | Bất kỳ tính năng bị giới hạn |
-| Tablet |768 × 1024| Breakpoint trung gian, pointer/touch | Không dùng layout desktop quá chật |
+| Desktop thu gọn |1024 × 768| Menu dài, cuộn trong panel, Tab/Shift+Tab, Enter/Space, Esc | CTA, lỗi, focus và số đầy đủ |
+| Desktop resize |1920 × 1080 → 1024 × 768 → 1366 × 768| Đang kéo, nhập số, mở modal và đổi map | Selection, focus, hit-test, command count |
+| Desktop breakpoint |1279 ↔ 1280 CSS px| Zoom trình duyệt, đổi DPR và canvas bounds | Ghi viewport CSS thực và clipping |
+| Desktop locale |en-US và vi-VN trên cùng save| UI, tên, tutorial, dialog, lỗi và accessibility đều tiếng Anh | Bảng đối chiếu copy và ảnh đã mở |
 | Browser engines |Chromium, Firefox, WebKit| Smoke và luồng lưu trên phiên bản đã pin | Ghi phiên bản thực, không ghi “mọi browser” |
-| Điện thoại thật |Ít nhất 1 Android và 1 iPhone nếu có|15 phút gameplay với nhiệt/render/audio | Thiết bị chưa có phải ghi chưa kiểm |
+| PC tham chiếu |1366 × 768 và 1920 × 1080| Gameplay, render, audio và soak theo budget | CPU, GPU, preset, thermal và giới hạn đo |
 
-Thiếu thiết bị không được đánh dấu pass. Nếu không thể kiểm iPhone trước release, ghi giới hạn trong biên bản và chọn phạm vi hỗ trợ tương ứng; không tuyên bố tối ưu mobile toàn bộ chỉ từ laptop mạnh.
+Thiếu cấu hình hoặc engine phải ghi chưa kiểm. Không suy kết quả phần cứng khác từ một lần chạy, viewport giả lập hoặc log build.
 
 <a id="spec-11.11"></a>
 
 ### 11.11. Ngân sách và đo hiệu năng
 
-[PERFORMANCE_BUDGET](docs/design/PERFORMANCE_BUDGET.md), [GRAPHICS_PRESETS](docs/design/GRAPHICS_PRESETS.md) và [PERFORMANCE test plan](docs/testing/PERFORMANCE.md) sở hữu budget hiện hành. Desktop mục tiêu 60 FPS, mobile phù hợp 30–60 FPS; chỉ báo đạt khi có build/thiết bị/preset/timeline và trace thật.
+[PERFORMANCE_BUDGET](docs/design/PERFORMANCE_BUDGET.md), [GRAPHICS_PRESETS](docs/design/GRAPHICS_PRESETS.md) và [PERFORMANCE test plan](docs/testing/PERFORMANCE.md) sở hữu budget hiện hành. Desktop mục tiêu 60 FPS, frame time p95 ≤16.7 ms; chỉ báo đạt khi có build/thiết bị/preset/timeline và trace thật.
 
 Dùng F20 cho Mixed Farm 36 ô và F53 cho Empire 36 crop +36 animal. Kịch bản đầy đủ gồm retail T9, all automation, nhiều animal, machines, Rush+mưa/VFX, mở panel lớn và đổi map liên tục. Chỉ active map render; simulation toàn business phải đúng ngay cả khi renderer tắt. Chạy frame capture, phiên dài và 100 map switches; đo stabilization của memory/listener/texture/RT/audio/worker, asset unloading và WebGL context recovery.
 
@@ -3028,7 +3028,7 @@ Không coi lệnh build thành công là Pages đã deploy. Bằng chứng deplo
 - Không có route/template/sản phẩm cốt lõi được hiển thị là khả dụng nhưng thiếu nguồn mở hoặc recipe.
 - Đủ đường chơi thường từ F00 tới Research đầu; không cần nạp tiền, may mắn hiếm, file fixture hoặc sửa save.
 - Save từ các schema đã phát hành mở được hoặc có cơ chế hỗ trợ được thử; không phát release ghi schema mà bản rollback duy nhất không đọc được.
-- Bản build đúng base path, input mobile đủ dùng, lỗi lưu nhìn thấy, export/import hoạt động.
+- Bản build đúng base path, input bàn phím và chuột đủ dùng, lỗi lưu nhìn thấy, export/import hoạt động.
 - Có một kịch bản midgame và full farm chứng minh đã kín đất vẫn có nâng cấp/tuyến/mục tiêu tiếp mà không reset thành quả.
 - Có báo cáo đo offline 1/7/30 ngày, performance trên cấu hình tham chiếu và danh sách thiết bị chưa kiểm.
 - Asset tạm không còn trong nội dung release; nhạc/âm thanh có nguồn sử dụng rõ; setting mute/reduced motion hoạt động.
@@ -3072,7 +3072,7 @@ Nếu người dùng đã giao làm toàn bộ hoặc nhiều phase, tiếp tụ
 
 Dùng nguyên [MASTER_EXECUTION_PROMPT.md](MASTER_EXECUTION_PROMPT.md) cho lệnh triển khai toàn game. Khi bị ngắt, dùng nguyên [RESUME_PROMPT.md](RESUME_PROMPT.md). Hai file ở root là nguồn prompt chính thức, tránh chép một bản cũ vào chương này.
 
-Prompt bắt đầu yêu cầu kiểm repo thật, đọc skill/contract theo task, thực hiện dependency 20 phase, visual slice sớm, command/sim/save/UI đầy đủ, test phản chứng, independent review và evidence. Prompt resume phải đối chiếu checkpoint với HEAD/diff/build/save/map/revision, không bắt đầu lại hoặc tin trạng thái chưa xác minh. File prompt không thể tự chạy agent sau khi session đã kết thúc. Commit/push/deploy theo phạm vi đang được giao; revision thiết kế hiện tại không deploy.
+Prompt bắt đầu yêu cầu kiểm repo thật, đọc skill/contract theo task, thực hiện dependency 20 phase, visual slice sớm, command/sim/save/UI đầy đủ, test phản chứng, independent review và evidence. Prompt resume phải đối chiếu checkpoint với HEAD/diff/build/save/map/revision, không bắt đầu lại hoặc tin trạng thái chưa xác minh. File prompt không thể tự chạy agent sau khi session đã kết thúc. Commit/push/deploy theo phạm vi đang được giao; revision 3.1.0 giữ nguyên pipeline tự động, không triển khai thủ công.
 
 <a id="spec-12.4"></a>
 

@@ -12,6 +12,7 @@ These are executable tests of documentation tooling and evidence structure. They
 | Migration coverage | Delete atomicCommit, stableProductionIds or a preserved asset class | Reject the missing requirement |
 | Business stages | Remove Stage 2 | Reject the incomplete stage set |
 | Visual requirements | Remove Ultra or change native tile size | Reject the visual contract |
+| WEB 3.1.0 | Mutate locale, input, future task evidence, phase budget, English test link or viewport case | Reject changes to the English desktop contract and preserve P00/P01 history |
 | Missing task references | Remove an original task, a declared V3 fixture, or point a requirement to an unknown ID | Reject the missing/mapped ID |
 | Broken links | Link to a nonexistent file, anchor or source range | Reject the link and file |
 | Duplicate definitions | Duplicate a canonical task or generated task heading | Reject the duplicate ID |

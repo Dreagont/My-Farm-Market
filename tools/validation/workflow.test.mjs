@@ -29,7 +29,7 @@ before(()=>{
  for(const entry of readdirSync(root,{withFileTypes:true})) {
   if(entry.isFile()&&/\.(md|html|json)$/.test(entry.name)||entry.isDirectory()&&['docs','references','tools','.agents'].includes(entry.name)) cpSync(join(root,entry.name),path(entry.name),{recursive:true})
  }
- for(const file of ['art/source/README.md','art/export/README.md','tests/fixtures/README.md']) cpSync(join(root,file),path(file))
+ for(const file of ['art/source/README.md','art/export/README.md','tests/fixtures/README.md','tests/e2e/profile.spec.ts']) cpSync(join(root,file),path(file))
  mkdirSync(path('docs/evidence'),{recursive:true})
  write('docs/evidence/test.txt','Synthetic isolated validator fixture. This is not gameplay, visual approval or a live result.\n')
  writeFileSync(path('docs/evidence/test.png'),Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aG1sAAAAASUVORK5CYII=','base64'))
@@ -230,4 +230,14 @@ test('counterfactual review rejects a money timer despite a correct first sale',
  assert.equal(conserved(1,[{coins:40,sold:1,left:0},{coins:40,sold:1,left:0}]),true)
  assert.equal(conserved(1,[{coins:40,sold:1,left:0},{coins:80,sold:1,left:0}]),false)
  assert.equal(conserved(0,[{coins:40,sold:0,left:0}]),false)
+})
+
+test('WEB 3.1 keeps desktop and English scope in remaining tasks and test sources',()=>{
+ assertBadModel(d=>d.webScope.locale='vi-VN',/Invalid WEB/)
+ assertBadModel(d=>d.webScope.input.push('touch'),/Invalid WEB/)
+ assertBadModel(d=>d.tasks.find(t=>t.id==='P02.07').evidence.push('Require mobile capture'),/Retired WEB requirement P02.07/)
+ assertBadModel(d=>d.phases.find(p=>p.id==='P14').perf='Require phone benchmarks',/Retired WEB requirement P14/)
+ assertBadModel(d=>d.tasks.find(t=>t.id==='P15.10').tests.pop(),/Missing English acceptance/)
+ rejectChange('docs/testing/VISUAL_QA.md',s=>s.replace('Resize 1920×1080','Require tablet and resize 1920×1080'),/Retired WEB requirement VIS-V3-12/)
+ assert.match(ok('context','P15.01'),/English only.*Desktop PC browser only/)
 })

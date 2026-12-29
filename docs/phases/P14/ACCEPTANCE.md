@@ -4,24 +4,26 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Phase outcomes
 
 - Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.
 - Kiểm tra lịch sử schema, artifact và phạm vi 1.0. Candidate → ma trận → sửa → chạy lại → HTTPS/buildId → diễn tập phục hồi.
 - Chạy từng schema đã phát hành, tương lai và hỏng. Rollback chỉ khi tương thích, nếu không thử hotfix.
 - Chạy các nhánh người mới và endgame trên ma trận. Ghi tách emulation, người thật, môi trường chưa có.
-- Đo p95 desktop 16.7 ms, mobile 33.3 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.
+- Đo p95 desktop 16.7 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.
 - All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
 
 ## Task acceptance
 
 | Task | Kết quả cần quan sát |
 |---|---|
-| [P14.01](TASKS.md#task-p14-01) | Mỗi ca có build, môi trường, kết quả và bằng chứng |
+| [P14.01](TASKS.md#task-p14-01) | Mỗi ca có build, môi trường, kết quả và bằng chứng. All reachable English flows pass on desktop. |
 | [P14.02](TASKS.md#task-p14-02) | Record first-30 automation and expansion preview separately from the 45–90 minute Grand Opening target and post-expansion research. Distinguish actual new players, agent-driven UI sessions and model/headless runs. Include a complete Family Farm → Growing Business → Agricultural Empire sequence and later-tier/route progression using legitimate commands; separate real UI/campaign evidence from model or fixture-only results. |
 | [P14.03](TASKS.md#task-p14-03) | Cashflow, throughput, ROI, opportunity cost and ETA explain each result. Report assumptions, blockers and deviations without retuning expected values simply to claim the target is met. Include a complete Family Farm → Growing Business → Agricultural Empire sequence and later-tier/route progression using legitimate commands; separate real UI/campaign evidence from model or fixture-only results. |
 | [P14.04](TASKS.md#task-p14-04) | Không có vòng lợi nhuận vô hạn từ mua, bán lại hoặc hoàn tiền |
-| [P14.05](TASKS.md#task-p14-05) | Môi trường chưa đo được ghi rõ |
+| [P14.05](TASKS.md#task-p14-05) | Môi trường chưa đo được ghi rõ. No locale-dependent copy, save, formatting or input regression. |
 | [P14.06](TASKS.md#task-p14-06) | Ghi preset, viewport, thiết bị, kịch bản; không ghi FPS ước đoán |
 | [P14.07](TASKS.md#task-p14-07) | Báo runtime/memory riêng từng map và simulation; không bỏ features để đạt budget. |
 | [P14.08](TASKS.md#task-p14-08) | Save hợp lệ không tự reset; có đường phục hồi |

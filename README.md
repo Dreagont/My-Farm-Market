@@ -1,8 +1,8 @@
 # My Farm Market · V3 implementation
 
-My Farm Market is a Vietnamese single-player farming and supermarket game. The approved design grows one Family Farm into three persistent areas: Crop Farm, Animal Farm and Supermarket. See [START_HERE](START_HERE.md) for the task graph and [progress](docs/progress.md) for verified implementation status.
+My Farm Market targets desktop PC browsers only. It is an English-only single-player farming and supermarket game. The approved design grows one Family Farm into three persistent areas: Crop Farm, Animal Farm and Supermarket. See [START_HERE](START_HERE.md) for the task graph and [progress](docs/progress.md) for verified implementation status.
 
-The current implementation is the P00 foundation. The root entry preserves the original Canvas demo; the new TypeScript/Pixi application is at `/My-Farm-Market/preview/`. A successful foundation build is not a completed game.
+The deployed P01 preview still uses Vietnamese. [Plan 3.1.0](docs/decisions.md#scope-310) assigns the English transition to future tasks. The root entry preserves the original Canvas demo; the new TypeScript/Pixi application is at `/My-Farm-Market/preview/`. A successful foundation build is not a completed game.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/My-Farm-Market/preview/`. The root demo is at `http://localhost:5173/My-Farm-Market/`. The preview shows the artifact's build ID, loading state and recoverable boot errors. In P00 it has no farm simulation or durable save yet.
+Open `http://localhost:5173/My-Farm-Market/preview/`. The root demo is at `http://localhost:5173/My-Farm-Market/`. The preview shows the artifact's build ID, loading state and recoverable boot errors. P01 adds a local profile, an initial sale and IndexedDB saves.
 
 ## Verify a build
 
@@ -31,7 +31,7 @@ npm run test:e2e
 
 `npm run test:negative` injects type, import, module-boundary and content faults into disposable copies and requires the checks to reject them. It never modifies the working game to create failures.
 
-The browser tests use a real Chromium renderer and serve the built artifact under the repository base. If the environment supplies its own Chromium executable, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to that binary. Browser emulation is not physical mobile-device testing. Do not declare visual acceptance from a build log or uninspected screenshot.
+The browser tests use a real Chromium renderer and serve the built artifact under the repository base. If the environment supplies its own Chromium executable, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to that binary. Check keyboard and mouse input, focus and window resizing. Existing narrow-screen regression tests confer no platform support. Do not declare visual acceptance from a build log or uninspected screenshot.
 
 To inspect the production artifact:
 

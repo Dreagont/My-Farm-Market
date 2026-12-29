@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Setup
 
 Kiểm Stage 2, supermarket T4 và ba SKU đã bán. Shared available → escrow → dispatch → receipt/RP → Research. Giữ tutorial ID, chuyển milestone khỏi first 30.
@@ -31,6 +33,7 @@ Dùng [F00_NEW](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2782) · [F04_FIR
 | [RES-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2858) |  Chuyến đầu xong, mua node 10 RP  /  Một research có hiệu ứng rõ, RP trừ đúng  /  P08  | P08 |
 | [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2809) |  Hai command revision cũ cùng tiêu một số dư  /  Chỉ giao dịch hợp lệ đầu tiên thành công  /  P01  | P01 |
 | [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2807) |  Buff hết, vụ chín, đơn đủ cùng timestamp  /  Thứ tự sự kiện đúng chương 3; kết quả ổn định  /  P05/P08/P10  | P05 · P08 · P10 |
+| [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98) |  Danh mục và màn chơi đã mở, tên dài, 10²¹, biến thể, tutorial và command bị từ chối  /  Đối chiếu key, literal, accessible name và ảnh desktop đã mở với bản tiếng Anh đã duyệt. Thử thiếu key và đổi locale trình duyệt  /  Chỉ có tiếng Anh cho UI, cây, vật phẩm, dialog, hướng dẫn, thông báo và lý do lỗi. Không lộ key hoặc placeholder. Thiếu bản dịch phải làm test thất bại, giữ số chính xác và state  /  P02 P03 P16 P08 P11 P13 P14  | P02 · P03 · P16 · P08 · P11 · P13 · P14 |
 | [LOG-02](../../testing/V3_TEST_CASES.md#L81) |  A: 100 carrot, export 25%, kho/kệ đầy. B riêng: T4, Auto Stocker bật, 1 restocker nền 2 unit/s, credit 0, kho 10 carrot, source tạo 10 tại t=1 s, kệ trống, checkout/export tắt  /  A: nhận 75 pending từng phần, switch/đổi order. B: advance 1 work second để direct output và warehouse restock tranh cùng credit; tắt worker 1 s rồi bật lại 1 s  /  A: xe cũ 25, thường 75, không chia lại. B: chỉ 2 trên kệ +18 trong kho; tắt worker vẫn 2+18; bật lại thành 4+16. Không dùng credit hai lần, bypass staff, bank credit khi tắt hoặc mất hàng; đổi map không đổi kết quả  /  P08 P17 P18  | P08 · P17 · P18 |
 
 ## Counterfactuals

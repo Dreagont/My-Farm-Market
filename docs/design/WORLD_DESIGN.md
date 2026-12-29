@@ -85,11 +85,11 @@ Bảy họ chicken/cow/sheep/pig/duck/bee/goat cùng golden_hen variant có silh
 
 Avatar speed 5 tile/s chỉ là presentation. A* bốn hướng, không cắt góc. Chân avatar 8×8 native pixel, NPC không cản economy. Local intent giữ `entityId` và `cycleId`; khi tới nơi đọc lại trạng thái trước gửi command. Đổi đích/WASD/Esc hủy intent cũ. Remote management sau gate gửi cùng command, không cần chuyển map hoặc chạy tới từng máy. State outcome không được kiểm `activeMapId` hay sprite distance.
 
-View map navigation lưu camera/zoom/selection theo map trong device preferences. `1/2/3` chọn map đã mở khi không focus input; Stage 1 chỉ nút Family, Stage 2 Market/Mixed, Stage 3 Market/Crop/Animal. Mobile dùng thanh map ba nút trong menu gọn, hit area 44 px. Notification mang stable entity ID; click resolve lại location, chuyển map và focus; entity đã cất thì mở depot thay vì camera sai tọa độ.
+View map navigation lưu camera/zoom/selection theo map trong device preferences. `1/2/3` chọn map đã mở khi không focus input; Stage 1 chỉ nút Family, Stage 2 Market/Mixed, Stage 3 Market/Crop/Animal. Tab hỗ trợ click, focus bàn phím và vùng chọn 44 px. Notification mang stable entity ID; click resolve lại location, chuyển map và focus; entity đã cất thì mở depot thay vì camera sai tọa độ.
 
 ## 6. Camera và lớp vẽ
 
-Default zoom 2 CSS px/world pixel; 0,5–4 để fit toàn vùng. Zoom phân số nearest vẫn crisp nhưng có pixel width không đều; chỉ snap gần scale nguyên sau gesture, không đổi logic. Fit bounds trừ HUD và panel; clamp camera theo map visible world rect, không để pan vào texture chưa có. Roof opacity 45% khi che avatar/selection; khôi phục khi rời. Không tự bay camera vì mutation/xe. Expansion reveal luôn Skip và trả camera hợp lệ.
+Default zoom 2 CSS px/world pixel; 0,5–4 để fit toàn vùng. Zoom phân số nearest vẫn crisp nhưng có pixel width không đều; chỉ snap gần scale nguyên sau zoom, không đổi logic. Fit bounds trừ HUD và panel; clamp camera theo map visible world rect, không để pan vào texture chưa có. Roof opacity 45% khi che avatar/selection; khôi phục khi rời. Không tự bay camera vì mutation/xe. Expansion reveal luôn Skip và trả camera hợp lệ.
 
 Layer: terrain → water/reflection clipped → ground/cast/contact shadows → Y-sorted bodies/fixtures → canopy/roof split → object feedback/emissive → weather/light composite → world labels → HTML UI. Sorting dùng `(groundY, layerBias, stableEntityId)` để tie ổn định. Culling dùng visual bounds cộng effect padding, không bỏ entity khỏi simulation. [Rendering architecture](RENDERING_ARCHITECTURE.md) quản GPU lifecycle.
 

@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
 <a id="task-p14-01"></a>
@@ -18,7 +20,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Expected experience:** Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.
 
-**Required implementation:** Chạy ma trận mục 11; phân loại blocker/major/minor
+**Required implementation:** Chạy ma trận mục 11; phân loại blocker/major/minor. Reconcile the full English copy inventory against the release candidate.
 
 **Hard constraints**
 
@@ -31,16 +33,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
 - Không bỏ ca đối chứng: Bỏ một ca chặn release khỏi biên bản → không thể kết luận sẵn sàng.
 
-**Acceptance criteria:** Mỗi ca có build, môi trường, kết quả và bằng chứng
+**Acceptance criteria:** Mỗi ca có build, môi trường, kết quả và bằng chứng. All reachable English flows pass on desktop.
 
 **Counterfactual tests · CF-P14.01:** Bỏ một ca chặn release khỏi biên bản → không thể kết luận sẵn sàng.
 
-**Regression tests:** [§11.13](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3025)
+**Regression tests:** [§11.13](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3025) · [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P14.01 và ca hồi quy.
+- Record COPY-EN-01, COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -180,13 +183,13 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Dependencies:** —; cần các cổng phase [P13](../P13/OVERVIEW.md).
 
-**Source:** [VISUAL_QA](../../testing/VISUAL_QA.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
+**Source:** [VISUAL_QA](../../testing/VISUAL_QA.md) · **V2→V3:** updated — WEB 3.1.0 · Kiểm engine và cấu hình desktop PC với giao diện tiếng Anh.
 
-**Design intent:** Thực hiện Kiểm tra Chromium/Firefox/WebKit và các thiết bị thật có sẵn để bảo vệ trải nghiệm của P14.
+**Design intent:** Thực hiện Kiểm tra Chromium/Firefox/WebKit và các PC thật có sẵn để bảo vệ trải nghiệm của P14.
 
 **Expected experience:** Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.
 
-**Required implementation:** Kiểm tra Chromium/Firefox/WebKit và các thiết bị thật có sẵn
+**Required implementation:** Kiểm tra Chromium/Firefox/WebKit và các PC thật có sẵn. Repeat the English flows under en-US and vi-VN browser preferences on desktop.
 
 **Hard constraints**
 
@@ -197,18 +200,19 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 **Forbidden shortcuts**
 
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
-- Không bỏ ca đối chứng: Cùng save và viewport trên ba engine → ghi sai khác, tách thiết bị thật.
+- Không bỏ ca đối chứng: Cùng save và viewport trên ba engine → ghi sai khác, ghi rõ PC thật và cấu hình.
 
-**Acceptance criteria:** Môi trường chưa đo được ghi rõ
+**Acceptance criteria:** Môi trường chưa đo được ghi rõ. No locale-dependent copy, save, formatting or input regression.
 
-**Counterfactual tests · CF-P14.05:** Cùng save và viewport trên ba engine → ghi sai khác, tách thiết bị thật.
+**Counterfactual tests · CF-P14.05:** Cùng save và viewport trên ba engine → ghi sai khác, ghi rõ PC thật và cấu hình.
 
-**Regression tests:** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958) · [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2961)
+**Regression tests:** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958) · [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2961) · [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P14.05 và ca hồi quy.
+- Record COPY-EN-01, COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -222,13 +226,13 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Dependencies:** [P14.05](TASKS.md#task-p14-05); cần các cổng phase [P13](../P13/OVERVIEW.md).
 
-**Source:** [PERFORMANCE](../../testing/PERFORMANCE.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
+**Source:** [PERFORMANCE](../../testing/PERFORMANCE.md) · **V2→V3:** updated — WEB 3.1.0 · Giữ nguyên ngân sách desktop và kiểm bộ nhớ dài hạn.
 
-**Design intent:** Thực hiện Mục tiêu frame time p95: desktop 16.7 ms, mobile 33.3 ms; theo dõi bộ nhớ 30 phút để bảo vệ trải nghiệm của P14.
+**Design intent:** Thực hiện Mục tiêu frame time p95: desktop 16.7 ms; theo dõi bộ nhớ 30 phút để bảo vệ trải nghiệm của P14.
 
 **Expected experience:** Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.
 
-**Required implementation:** Mục tiêu frame time p95: desktop 16.7 ms, mobile 33.3 ms; theo dõi bộ nhớ 30 phút
+**Required implementation:** Mục tiêu frame time p95: desktop 16.7 ms; theo dõi bộ nhớ 30 phút
 
 **Hard constraints**
 
@@ -335,7 +339,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P14.08 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 

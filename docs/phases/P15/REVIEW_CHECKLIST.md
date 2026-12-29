@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Đọc yêu cầu gốc, source contract, diff và artifacts thật; không dựa riêng vào tóm tắt người viết. Theo [review workflow](../../rules/REVIEW_WORKFLOW.md).
 
 ## Scope and evidence
@@ -25,7 +27,7 @@
 - [ ] [P15.07](TASKS.md#task-p15-07) — Disable world post-processing: UI bounds and text stay identical while canopy occlusion remains correct.
 - [ ] [P15.08](TASKS.md#task-p15-08) — Change sunlight direction: shadows move consistently while collision, hit tests and economic state stay unchanged.
 - [ ] [P15.09](TASKS.md#task-p15-09) — Change zoom, camera and quality: shore masks remain aligned and fallback behavior matches the preset contract.
-- [ ] [P15.10](TASKS.md#task-p15-10) — Open a panel and type W or E: the player remains still; a disabled command explains its actual reason.
+- [ ] [P15.10](TASKS.md#task-p15-10) — Open a panel and type W or E: the player remains still; a disabled command explains its actual reason. Switch browser preferences to vi-VN. All game copy stays English and a Unicode farm name survives reload.
 - [ ] [P15.11](TASKS.md#task-p15-11) — Acquire a shared atlas twice and release once: it remains valid. Release the final lease: eviction follows the documented policy.
 - [ ] [P15.12](TASKS.md#task-p15-12) — Switch sampling from nearest to linear in an isolated fixture: visible blur must fail the visual gate.
 

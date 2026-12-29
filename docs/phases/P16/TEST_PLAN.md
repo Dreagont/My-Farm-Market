@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Setup
 
 Đọc hợp đồng docs/design/VISUAL_VERTICAL_SLICE.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.
@@ -18,7 +20,7 @@ Dùng —; nếu chưa có fixture thực thi thì dựng qua builder hợp lệ
 |---|---|---|
 | [VIS-V3-01](../../testing/VISUAL_QA.md#L25) |  Start a clean Family save; frame the one owned crop plot, family stall, avatar, river and Mega landmark; complete the vertical-slice loop.  /  Original pixel assets, clear first action, correct 16 px grid and tiny character scale; real plant → water → grow → harvest → stock → sale feedback; UI, water, light and shadow meet the approved direction; save/load restores the same authoritative result.  /  P16  | P16 |
 | [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805) |  Cùng seed/commands, render 30/60/120 FPS  /  Ví, hàng, đơn, record và RNG giống nhau  /  P01, mọi lần sửa scheduler  | P01 |
-| [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2961) |  Mobile tap ruộng, drag camera, pinch rồi tap  /  Không mua/thu nhầm từ gesture đã thành drag/pinch  | — |
+| [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2961) |  Click ruộng, kéo camera, cuộn zoom, blur hoặc resize giữa lúc kéo rồi click lại  /  Không mua/thu nhầm từ drag đã hủy, click tiếp theo chỉ gửi một lần  | — |
 | [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962) |  Zoom 0.5/1/2/4, pan, resize rồi chọn cùng ô  /  Hit đúng ID ô; panel hiện đúng đối tượng  | — |
 | [VIS-V3-16](../../testing/VISUAL_QA.md#L40) |  Pan slowly and exercise every allowed zoom at DPR 1, 1.25, 1.5 and 2; inspect atlas borders, water, UI and moving character feet.  /  Pixel sampling remains crisp at native/integer scales; intentional fractional zoom is stable and documented; no atlas bleeding, texture seams, one-pixel camera jitter or blurry DOM text; nearest sampling is verified on real textures.  /  P15  | P15 |
 | [SHOP-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2825) |  Kệ có 3 món, reload sau bán 1  /  Chỉ 2 món còn; đúng tiền của 1 món đã bán  /  P03  | P03 |
@@ -29,15 +31,17 @@ Dùng —; nếu chưa có fixture thực thi thì dựng qua builder hợp lệ
 | [INV-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2815) |  Đầu ra đầy kho rồi giải phóng chỗ  /  Hàng chờ được nhận đúng một lần; không mất qty  /  P07  | P07 |
 | [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963) |  Mở input số rồi giữ W/E/Space  /  Không đi/tương tác world; không gửi nhiều giao dịch do repeat  | — |
 | [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) |  Tab tới nút, mở modal, đóng Esc  /  Focus không mất và quay đúng nút; không click xuyên  | — |
-| [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965) |  Mở export ở 360 px, qty 10²¹ và tên dài  /  Không tràn ngang, đầy đủ CTA, xem được số nguyên đầy đủ  | — |
-| [VIS-V3-15](../../testing/VISUAL_QA.md#L39) |  Review all 29 screen specifications with empty, loading, ready, pending, disabled, error and read-only states; include enormous quantities and Vietnamese strings.  /  Every state explains the available action; exact numeric detail is accessible; focus is visible; text remains readable without relying on color alone; amount fields and errors use authoritative command results.  /  P13  | P13 |
+| [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965) |  Mở export ở 1024 × 768, qty 10²¹ và tên dài  /  Không tràn ngang, đầy đủ CTA, xem được số nguyên đầy đủ  | — |
+| [VIS-V3-15](../../testing/VISUAL_QA.md#L39) |  Review all 29 screen specifications with empty, loading, ready, pending, disabled, error and read-only states; include enormous quantities and long English strings.  /  Every state explains the available action; exact numeric detail is accessible; focus is visible; text remains readable without relying on color alone; amount fields and errors use authoritative command results.  /  P13  | P13 |
+| [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97) |  Preview profile mới, tên “Đồi xanh”, bản lưu tốt và bản sao lỗi tách biệt  /  Mở, tạo, lưu, reload, tiếp tục, từ chối import và vào recovery. So browser suite với live smoke cùng build  /  lang=en, nhãn và lỗi tiếng Anh, định dạng en-US. Unicode giữ nguyên. Không đổi schema, namespace, ID, dữ liệu hợp lệ hoặc ledger  /  P15 P16 P13 P14  | P15 · P16 · P13 · P14 |
+| [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98) |  Danh mục và màn chơi đã mở, tên dài, 10²¹, biến thể, tutorial và command bị từ chối  /  Đối chiếu key, literal, accessible name và ảnh desktop đã mở với bản tiếng Anh đã duyệt. Thử thiếu key và đổi locale trình duyệt  /  Chỉ có tiếng Anh cho UI, cây, vật phẩm, dialog, hướng dẫn, thông báo và lý do lỗi. Không lộ key hoặc placeholder. Thiếu bản dịch phải làm test thất bại, giữ số chính xác và state  /  P02 P03 P16 P08 P11 P13 P14  | P02 · P03 · P16 · P08 · P11 · P13 · P14 |
 | [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2967) |  Tắt âm/giảm chuyển động rồi Rush/Mega/kỷ lục  /  Mọi thông tin và phần thưởng vẫn đủ; hình không nháy mạnh  | — |
 | [LUCK-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2823) |  Đổi chế độ full/reduced-quality  /  Distribution và state kinh tế không đổi  /  P06/P13  | P06 · P13 |
 | [VIS-V3-14](../../testing/VISUAL_QA.md#L38) |  Capture identical camera/seed/weather in Low, Medium, High and Ultra; change preset during a water/lighting scene.  /  All four are complete and coherent; Low retains original art, readable depth and four-frame water; High/Ultra expose specified shaders; no blank surfaces, stale targets, unexpected blur or missing gameplay indicator.  /  P19  | P19 |
 | [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2885) |  Inject fail trước/sau transaction quan trọng  /  Nhận state trước hoặc sau trọn vẹn; không ví mới+đơn cũ  /  P01/P08  | P01 · P08 |
 | [SAVE-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2891) |  Export/import số 10²⁴+đơn+sample+RNG  /  Round-trip khớp các trường authoritative  /  P01/P14  | P01 · P14 |
-| [VIS-V3-12](../../testing/VISUAL_QA.md#L36) |  Review 360×800, 390×844, 800×360 and 844×390 CSS viewports; open each management flow, keyboard and bottom sheet.  /  Safe areas and touch targets remain usable; sheets scroll internally; confirm/cancel, exact quantities and map switcher remain reachable; no horizontal document overflow or world click through an open panel.  /  P13  | P13 |
-| [VIS-V3-13](../../testing/VISUAL_QA.md#L37) |  Review 1366×768, 1920×1080 and tablet 768×1024; inspect HUD, side panels, floor editing and overview.  /  Panel width and density are deliberate; the world retains enough actionable space; long labels and large values fit; keyboard navigation and focus order match the screen specification.  /  P13  | P13 |
+| [VIS-V3-12](../../testing/VISUAL_QA.md#L36) |  Resize 1920×1080 → 1024×768 → 1366×768 with each management panel open. Cross the 1280 px breakpoint with a field focused.  /  Menus scroll internally. Confirm/cancel, exact quantities, errors and map switcher stay reachable by mouse and keyboard. No clipping, lost focus, document overflow or world click-through.  /  P13  | P13 |
+| [VIS-V3-13](../../testing/VISUAL_QA.md#L37) |  Review 1366×768 and 1920×1080 desktop windows; inspect HUD, side panels, floor editing and overview.  /  Panel width and density are deliberate; the world retains enough actionable space; long labels and large values fit; keyboard navigation and focus order match the screen specification.  /  P13  | P13 |
 | [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958) |  NewGame → gieo → thu → kệ → sale → reload  /  Tiếp tục cùng save, đúng qty/tiền và objective  | — |
 | [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957) |  Mở `/My-Farm-Market/`, refresh, mở preview và asset  /  JS/font/atlas/worker/audio không 404; không dùng base path nhầm  | — |
 | [SIM-MAP-06](../../testing/V3_TEST_CASES.md#L71) |  Cùng input có harvest/Rush/upgrade/expansion  /  Bật/tắt animation, reduced motion, skip celebration  /  Cùng kinh tế; không reward từ animation complete; cosmetic RNG không tiêu gameplay draw  /  P16 P17 P18  | P16 · P17 · P18 |
@@ -58,11 +62,11 @@ Dùng —; nếu chưa có fixture thực thi thì dựng qua builder hợp lệ
 | [P16.09](TASKS.md#task-p16-09) | Run the same scene and timeline on Low and Ultra: authoritative snapshots match and only specified presentation features differ. |
 | [P16.10](TASKS.md#task-p16-10) | Terminate before and after a sale commit: recovery yields the complete before-state or after-state with no duplicate receipt. |
 | [P16.11](TASKS.md#task-p16-11) | Hide a critical button or insert a sprite with the wrong density in an isolated review fixture: the reviewer identifies it and inspects the corrected capture. |
-| [P16.12](TASKS.md#task-p16-12) | Remove a required mobile capture or its build identity: the gate remains unverified until the correct evidence is inspected. |
+| [P16.12](TASKS.md#task-p16-12) | Remove a required compact desktop capture or its build identity: the gate remains unverified until the correct evidence is inspected. |
 
 ## Regression and recording
 
-Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
+Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
 
 Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.
 

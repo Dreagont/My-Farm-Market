@@ -1,5 +1,9 @@
 # Changelog
 
+## V3.1.0 · 2026-12-29 · Plan only
+
+[Post-P01 scope](docs/decisions.md#scope-310) sets English-only gameplay and desktop PC browsers with keyboard and mouse. Existing progress, runtime, balance, art and release pipeline are unchanged. P15 precedes P02.
+
 ## V3.0.0 — 2026-12-29
 
 Design, architecture and autonomous workflow revision. Baseline: `e9fab5b`. No gameplay implementation or deployment in this revision.

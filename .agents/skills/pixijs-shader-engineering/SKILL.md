@@ -32,7 +32,7 @@ Implement, integrate or review world lighting, shadow, water and post-processing
 1. Read the exact effect contract and inspect the current visual target and chosen quality preset.
 2. Verify official PixiJS v8 shader/filter/resource APIs and the installed version.
 3. Write the inputs, uniforms, coordinate spaces, masks, pass order, update rate and resource lifetime before integration.
-4. Implement the highest required path and the documented mobile/Low fallbacks without silently dropping features.
+4. Implement the highest required path and the documented desktop Low fallbacks without silently dropping features.
 5. Inspect the effect during camera motion, zoom, resize, night/rain transitions and context restoration; profile it in the full scene.
 
 ## Common mistakes

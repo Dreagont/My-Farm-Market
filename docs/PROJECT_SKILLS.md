@@ -16,7 +16,7 @@ This revision creates repository-local files only. It does not install personal 
 | [pixel-art-production](../.agents/skills/pixel-art-production/SKILL.md) | Tiles, sprites, frames, source/export/atlas metadata | Original editable assets, complete manifest and dimension checks |
 | [pixijs-rendering](../.agents/skills/pixijs-rendering/SKILL.md) | Scenes, camera, bundles, switching and context recovery | Resource ownership, lifecycle/parity traces and measurements |
 | [pixijs-shader-engineering](../.agents/skills/pixijs-shader-engineering/SKILL.md) | Lighting, shadows, water and post-processing | Verified backend/API contract, inspected effects and preset costs |
-| [game-ui-designer](../.agents/skills/game-ui-designer/SKILL.md) | HUD, panels, navigation and responsive interactions | Command/query/state flows plus desktop/mobile evidence |
+| [game-ui-designer](../.agents/skills/game-ui-designer/SKILL.md) | HUD, panels, navigation and responsive interactions | Command/query/state flows plus desktop resize and English copy evidence |
 | [environment-design](../.agents/skills/environment-design/SKILL.md) | Map coordinates, footprints, routes and composition | Concrete layout, occupancy/access checks and ownership implications |
 | [game-feel](../.agents/skills/game-feel/SKILL.md) | Feedback timing, animation, sound and reduced motion | Event/receipt-linked choreography, stacking and budgets |
 | [visual-quality-review](../.agents/skills/visual-quality-review/SKILL.md) | Independent capture and motion review | Observed findings, corrections and explicit uninspected scope |

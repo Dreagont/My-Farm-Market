@@ -34,3 +34,7 @@ Ghi rõ test nào chạy, kết quả thực, lý do nếu chưa đến phase, b
 | P10/P19/P14 | Offline toàn doanh nghiệp, graphics, release | Cùng mode exact/batched; scene resources ổn định; fault/reload/compatibility thực |
 
 Validator tài liệu phải bị thử bằng negative fixtures cho stale source, mất requirement migration, capacity conflict, task cycle, verified thiếu evidence và shortcut. Gameplay test cần fault injection trong runtime riêng; không gọi việc validator nhận chữ MIG-15 là đã bảo toàn 36 động vật.
+
+## WEB 3.1.0
+
+Kể từ P15 kiểm trên trình duyệt PC, dùng bàn phím, chuột và cửa sổ desktop thay đổi kích thước. Chạy [COPY-EN-01/02](V3_TEST_CASES.md) theo phạm vi và [ma trận desktop](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-11.10). Giữ regression và bằng chứng lịch sử riêng. Đối chiếu UI, accessibility, command và save cùng build.

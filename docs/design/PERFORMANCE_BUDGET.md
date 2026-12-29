@@ -1,22 +1,22 @@
 # Performance Budget V3
 
-**Tất cả là mục tiêu**, chưa đo trên game V3. Mục tiêu desktop phổ thông 60 FPS, mobile phù hợp 30–60 FPS. Duy trì simulation chính xác khi render thấp hơn mục tiêu. Không giảm fidelity kinh tế, xóa map simulation, cắt offline hoặc bỏ visual feature để làm số đẹp.
+**Tất cả là mục tiêu**, chưa đo trên game V3. Mục tiêu desktop phổ thông 60 FPS. Duy trì simulation chính xác khi render thấp hơn mục tiêu. Không giảm fidelity kinh tế, xóa map simulation, cắt offline hoặc bỏ visual feature để làm số đẹp.
 
 ## Ngân sách theo khu vực
 
-| Metric | Mục tiêu desktop | Mục tiêu mobile | Định nghĩa đo |
-|---|---:|---:|---|
-| Frame time p95, 60s representative play | ≤16.7 ms | ≤33.3 ms; 16.7 ms nếu chọn 60 FPS | Wall frame intervals, ghi raw trace và cảnh |
-| Main-thread long task | Không >50 ms do logic thường | Cùng mục tiêu | Ghi Long Task entries khi browser hỗ trợ |
-| Input receipt visual acknowledgement | ≤100 ms local command thường | ≤150 ms | Pointer-up→pending/result indicator; storage latency ghi riêng |
-| Warm map switch | 200–400 ms | 200–400 ms nếu assets ready | Click→interactive view mới; network cold time tách riêng |
-| Cold map load | Progress sau 150 ms, cancel/retry | Cùng hành vi | Không hứa số giây khi chưa đo network |
-| Idle active-map view | Một view, một input listener bridge | Một view | Inactive maps không sprite/ticker/audio/pathfinding |
-| GPU resources | Theo preset 64/96/160/256 MiB | Chọn preset thích hợp | Ước lượng texture/RT bytes; ghi thiếu GPU memory API |
-| Draw submissions | Target≤150 High | Target≤90 Medium | Đo trên renderer trace, không đo count entity gameplay |
-| Render targets | ≤6 live offscreen targets High/Ultra | ≤4 Medium | Shared pools có byte cap, không sinh target mỗi frame |
-| Initial shipped payload | Target≤8 MiB compressed shell+Family | Cùng artifact | Asset content còn lại lazy load, không tính source/reference PNG |
-| Repeated switching memory | Plateau sau warm-up | Plateau | Switch 100 lần, compare sauGC/quiescence nếu đo được |
+| Metric | Mục tiêu desktop | Định nghĩa đo |
+|---|---:|---|
+| Frame time p95, 60s representative play | ≤16.7 ms | Wall frame intervals, ghi raw trace và cảnh |
+| Main-thread long task | Không >50 ms do logic thường | Ghi Long Task entries khi browser hỗ trợ |
+| Input receipt visual acknowledgement | ≤100 ms local command thường | Pointer-up→pending/result indicator; storage latency ghi riêng |
+| Warm map switch | 200–400 ms | Click→interactive view mới; network cold time tách riêng |
+| Cold map load | Progress sau 150 ms, cancel/retry | Không hứa số giây khi chưa đo network |
+| Idle active-map view | Một view, một input listener bridge | Inactive maps không sprite/ticker/audio/pathfinding |
+| GPU resources | Theo preset 64/96/160/256 MiB | Ước lượng texture/RT bytes; ghi thiếu GPU memory API |
+| Draw submissions | Target≤150 High, ≤90 Medium | Đo trên renderer trace, không đo count entity gameplay |
+| Render targets | ≤6 live offscreen targets High/Ultra, ≤4 Medium | Shared pools có byte cap, không sinh target mỗi frame |
+| Initial shipped payload | Target≤8 MiB compressed shell+Family | Asset content còn lại lazy load, không tính source/reference PNG |
+| Repeated switching memory | Plateau sau warm-up | Switch 100 lần, compare sauGC/quiescence nếu đo được |
 
 ## Texture accounting
 
@@ -32,7 +32,7 @@ UI lists virtualize khi >100 rows, DOM có giới hạn theo viewport; text số
 
 ## Đo, quyết định và báo cáo
 
-Mỗi benchmark lưu build commit, browser/version, OS, CPU/GPU nếu có, device thật/emulation, viewport/DPR/preset, fixture version, command log, duration, raw frame intervals, p50/p95/p99, peak/settled heap, estimatedGPUbytes, listeners/actors/targets và giới hạn công cụ. Devtools emulation không là benchmark điện thoại thật. Chỉ báo kết quả của hardware đã chạy.
+Mỗi benchmark lưu build commit, browser/version, OS, CPU/GPU nếu có, device thật/emulation, viewport/DPR/preset, fixture version, command log, duration, raw frame intervals, p50/p95/p99, peak/settled heap, estimatedGPUbytes, listeners/actors/targets và giới hạn công cụ. Chỉ báo kết quả của hardware đã chạy.
 
 Khi vượt budget: phân tách simulation/render/DOM/upload/GC, chọn thay đổi cụ thể, chạy lại cùng kịch bản và so hình/state. Đổi batching/culling/ROI/pooling được; giảm nội dung, đổi giá hoặc bỏ feature không được. Mọi waiver ghi lý do/thiết bị/impact, không tự sửa target để “pass”.
 

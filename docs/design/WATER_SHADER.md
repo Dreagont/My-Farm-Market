@@ -27,7 +27,7 @@ Keep vector/data textures free of color-alpha premultiplication that would corru
 
 ## Required effects
 
-| Effect | Method / inputs | Order and frequency | Cost / preset | Mobile fallback and acceptance |
+| Effect | Method / inputs | Order and frequency | Cost / preset | Desktop GPU fallback and acceptance |
 |---|---|---|---|---|
 | Depth gradient | Mix two or three approved color bands using `uDepth`, retaining pixel structure. | Base water, every active draw. | One depth sample; every preset. | Low uses shallow/deep tiles; bank and channel remain distinct. |
 | Surface flow | Two-phase flow noise with bounded, quantized UV offset. | After depth gradient; 30 Hz Medium, 60 Hz High/Ultra. | One bounded water material pass. | Low four-frame tiles at 8 fps; shoreline position stays fixed. |

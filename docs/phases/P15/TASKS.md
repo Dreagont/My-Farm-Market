@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
 <a id="task-p15-01"></a>
@@ -40,7 +42,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.01.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -82,7 +84,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.02.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -165,7 +167,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.04.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -201,13 +203,13 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P15.05:** Repack to different UV positions: all IDs still resolve, with no neighbor colors bleeding through edges.
 
-**Regression tests:** [VIS-V3-16](../../testing/VISUAL_QA.md#L40) · [PERF-V3-10](../../testing/PERFORMANCE.md#L30)
+**Regression tests:** [VIS-V3-16](../../testing/VISUAL_QA.md#L40) · [PERF-V3-10](../../testing/PERFORMANCE.md#L32)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.05.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -290,7 +292,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.07.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -332,7 +334,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.08.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -368,13 +370,13 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P15.09:** Change zoom, camera and quality: shore masks remain aligned and fallback behavior matches the preset contract.
 
-**Regression tests:** [VIS-V3-16](../../testing/VISUAL_QA.md#L40) · [PERF-V3-05](../../testing/PERFORMANCE.md#L25)
+**Regression tests:** [VIS-V3-16](../../testing/VISUAL_QA.md#L40) · [PERF-V3-05](../../testing/PERFORMANCE.md#L27)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.09.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -384,17 +386,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 <a id="task-p15-10"></a>
 
-### P15.10 · `src/ui/tokens.css` · `src/ui/components/`
+### P15.10 · `src/ui/tokens.css` · `src/ui/components/` · preview/profile UI and smoke tests
 
 **Dependencies:** [P15.02](TASKS.md#task-p15-02) · [P15.06](TASKS.md#task-p15-06); cần các cổng phase [P01](../P01/OVERVIEW.md).
 
 **Source:** [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · **V2→V3:** new — Yêu cầu mới V3; thêm task riêng để có dependency và evidence kiểm được.
 
-**Design intent:** Thiết lập ngôn ngữ hình ảnh và pipeline thật trước khi làm world và sản xuất hàng loạt. Task outcome: Important targets reach 44 CSS px, Vietnamese text is readable, and controls have complete interaction states.
+**Design intent:** Thiết lập ngôn ngữ hình ảnh và pipeline thật trước khi làm world và sản xuất hàng loạt. Task outcome: Important targets reach 44 CSS px, English text is readable, and controls have complete interaction states.
 
-**Expected experience:** Important targets reach 44 CSS px, Vietnamese text is readable, and controls have complete interaction states.
+**Expected experience:** Important targets reach 44 CSS px, English text is readable, and controls have complete interaction states.
 
-**Required implementation:** Build UI tokens and reusable controls for navy panels, ivory text, gold accents, original pixel icons and keyboard/mobile focus.
+**Required implementation:** Build UI tokens and reusable controls for navy panels, ivory text, gold accents, original pixel icons and visible keyboard focus and mouse support. Inventory and translate existing preview bootstrap, profile, title, save/import and recovery text to English. Update tests/e2e/profile.spec.ts and tools/qa/smoke-profile.mjs in the same change.
 
 **Hard constraints**
 
@@ -406,17 +408,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not use emoji, default browser controls or click-through modals as finished UI.
 
-**Acceptance criteria:** Important targets reach 44 CSS px, Vietnamese text is readable, and controls have complete interaction states.
+**Acceptance criteria:** Important targets reach 44 CSS px, English text is readable, and controls have complete interaction states. Verify lang=en, English create/continue/recovery labels, en-US formatting and a Unicode farm name after save/reload. Preserve schema, IndexedDB namespaces and canonical IDs.
 
-**Counterfactual tests · CF-P15.10:** Open a panel and type W or E: the player remains still; a disabled command explains its actual reason.
+**Counterfactual tests · CF-P15.10:** Open a panel and type W or E: the player remains still; a disabled command explains its actual reason. Switch browser preferences to vi-VN. All game copy stays English and a Unicode farm name survives reload.
 
-**Regression tests:** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963) · [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) · [VIS-V3-15](../../testing/VISUAL_QA.md#L39)
+**Regression tests:** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963) · [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) · [VIS-V3-15](../../testing/VISUAL_QA.md#L39) · [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.10.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Record COPY-EN-01 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -452,7 +455,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Counterfactual tests · CF-P15.11:** Acquire a shared atlas twice and release once: it remains valid. Release the final lease: eviction follows the documented policy.
 
-**Regression tests:** [MAP-01](../../testing/V3_TEST_CASES.md#L28) · [PERF-V3-10](../../testing/PERFORMANCE.md#L30) · [PERF-V3-11](../../testing/PERFORMANCE.md#L31)
+**Regression tests:** [MAP-01](../../testing/V3_TEST_CASES.md#L28) · [PERF-V3-10](../../testing/PERFORMANCE.md#L32) · [PERF-V3-11](../../testing/PERFORMANCE.md#L33)
 
 **Evidence requirements**
 
@@ -499,7 +502,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P15.12.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 

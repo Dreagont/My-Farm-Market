@@ -48,7 +48,7 @@ Retain 17 crops, six sizes, nine mutations, all six processors, seven automation
 
 ## Navigation and remote control
 
-Stage 1 uses a single Family Farm badge; locked maps appear only inside the expansion preview. Stage 2 tabs are Supermarket / Mixed Farm. Stage 3 tabs are Supermarket / Crop Farm / Animal Farm. Number keys 1–3 select visible tabs when no text input/dialog captures them. Mobile uses the same tabs with ≥44 CSS-pixel hit targets and a compact overview button.
+Stage 1 uses a single Family Farm badge; locked maps appear only inside the expansion preview. Stage 2 tabs are Supermarket / Mixed Farm. Stage 3 tabs are Supermarket / Crop Farm / Animal Farm. Number keys 1–3 select visible tabs when no text input/dialog captures them. Desktop tabs support mouse clicks, ≥44 CSS-pixel hit targets and visible keyboard focus after resize.
 
 `SwitchMap` is presentation state: preserve camera, discrete zoom, selected entity and panel context per map. Focus a cross-map notification by stable entity ID, then resolve its current map; migration must not leave stale coordinates. If the entity has been packed, open its depot entry instead. Changing map never changes the simulation clock, crop activity, retail, export or automation policy.
 

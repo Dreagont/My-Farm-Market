@@ -30,13 +30,14 @@
       "Full F53 replay awaits P17/P18. No real device, power-cut or later-schema migration certification."
     ],
     "remaining": "P15 onward in dependency order.",
-    "next": "P15.01 is eligible in a fresh phase thread. P15 has not started.",
+    "next": "Plan 3.1.0 applies from P15.01 (eligible, not started) before P02. English-only desktop PC. See docs/decisions.md and the UI contract.",
     "docs": [
       "AGENTS.md",
       "docs/phases/P01/TASKS.md",
       "docs/evidence/P01_FOUNDATION.md",
       "docs/KNOWN_ISSUES.md",
       "docs/decisions.md",
+      "docs/design/UI_DESIGN_SYSTEM.md",
       "docs/phases/P15/OVERVIEW.md"
     ]
   },

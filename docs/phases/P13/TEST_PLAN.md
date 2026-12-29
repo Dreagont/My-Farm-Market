@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Setup
 
 Kiểm tra manifest, layer, pool và accessibility. State/receipt → atlas, pose, feedback, audio → trả actor về pool.
@@ -21,23 +23,25 @@ Dùng [F00_NEW](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2782) · [F01_EAR
 | [VIEW-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2971) |  Spawn/destroy NPC/particles liên tục 30 phút  /  Không tăng đối tượng sống vô hạn; ngân sách render giữ giới hạn  | — |
 | [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2968) |  Kệ trống/máy thiếu hàng/kho đầy/xe chưa về  /  Mỗi trạng thái có lý do và một action sửa được  | — |
 | [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805) |  Cùng seed/commands, render 30/60/120 FPS  /  Ví, hàng, đơn, record và RNG giống nhau  /  P01, mọi lần sửa scheduler  | P01 |
-| [AUDIO-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2969) |  Mở trang chưa chạm, sau đó Play, ẩn/hiện tab  /  Không lỗi khởi động; tôn trọng setting; không dồn âm offline  | — |
-| [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965) |  Mở export ở 360 px, qty 10²¹ và tên dài  /  Không tràn ngang, đầy đủ CTA, xem được số nguyên đầy đủ  | — |
+| [AUDIO-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2969) |  Mở trang chưa tương tác, sau đó Play, ẩn/hiện tab  /  Không lỗi khởi động; tôn trọng setting; không dồn âm offline  | — |
+| [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965) |  Mở export ở 1024 × 768, qty 10²¹ và tên dài  /  Không tràn ngang, đầy đủ CTA, xem được số nguyên đầy đủ  | — |
 | [UI-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2966) |  Cuộn kho dài khi world phía sau  /  Panel cuộn, camera không zoom/pan theo  | — |
 | [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963) |  Mở input số rồi giữ W/E/Space  /  Không đi/tương tác world; không gửi nhiều giao dịch do repeat  | — |
 | [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) |  Tab tới nút, mở modal, đóng Esc  /  Focus không mất và quay đúng nút; không click xuyên  | — |
 | [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2967) |  Tắt âm/giảm chuyển động rồi Rush/Mega/kỷ lục  /  Mọi thông tin và phần thưởng vẫn đủ; hình không nháy mạnh  | — |
 | [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2970) |  Mất và khôi phục WebGL context trong fixture  /  State giữ, có panel xử lý; không sinh farm mới  | — |
 | [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2826) |  Cùng hàng và elapsed, 8 hoặc 16 NPC hiển thị  /  Doanh thu và qty bán bằng nhau  /  P03/P13  | P03 · P13 |
+| [VIS-V3-12](../../testing/VISUAL_QA.md#L36) |  Resize 1920×1080 → 1024×768 → 1366×768 with each management panel open. Cross the 1280 px breakpoint with a field focused.  /  Menus scroll internally. Confirm/cancel, exact quantities, errors and map switcher stay reachable by mouse and keyboard. No clipping, lost focus, document overflow or world click-through.  /  P13  | P13 |
+| [VIS-V3-13](../../testing/VISUAL_QA.md#L37) |  Review 1366×768 and 1920×1080 desktop windows; inspect HUD, side panels, floor editing and overview.  /  Panel width and density are deliberate; the world retains enough actionable space; long labels and large values fit; keyboard navigation and focus order match the screen specification.  /  P13  | P13 |
+| [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97) |  Preview profile mới, tên “Đồi xanh”, bản lưu tốt và bản sao lỗi tách biệt  /  Mở, tạo, lưu, reload, tiếp tục, từ chối import và vào recovery. So browser suite với live smoke cùng build  /  lang=en, nhãn và lỗi tiếng Anh, định dạng en-US. Unicode giữ nguyên. Không đổi schema, namespace, ID, dữ liệu hợp lệ hoặc ledger  /  P15 P16 P13 P14  | P15 · P16 · P13 · P14 |
+| [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98) |  Danh mục và màn chơi đã mở, tên dài, 10²¹, biến thể, tutorial và command bị từ chối  /  Đối chiếu key, literal, accessible name và ảnh desktop đã mở với bản tiếng Anh đã duyệt. Thử thiếu key và đổi locale trình duyệt  /  Chỉ có tiếng Anh cho UI, cây, vật phẩm, dialog, hướng dẫn, thông báo và lý do lỗi. Không lộ key hoặc placeholder. Thiếu bản dịch phải làm test thất bại, giữ số chính xác và state  /  P02 P03 P16 P08 P11 P13 P14  | P02 · P03 · P16 · P08 · P11 · P13 · P14 |
+| [VIS-V3-15](../../testing/VISUAL_QA.md#L39) |  Review all 29 screen specifications with empty, loading, ready, pending, disabled, error and read-only states; include enormous quantities and long English strings.  /  Every state explains the available action; exact numeric detail is accessible; focus is visible; text remains readable without relying on color alone; amount fields and errors use authoritative command results.  /  P13  | P13 |
 | [SIM-MAP-07](../../testing/V3_TEST_CASES.md#L72) |  F53, cùng timeline  /  Low/Medium/High/Ultra, NPC visual density khác  /  Cùng sales/outputs; chỉ graphics budget đổi; thiếu effect preset phải báo QA, không sửa balance  /  P19 P13 P14  | P19 · P13 · P14 |
 | [VIS-V3-10](../../testing/VISUAL_QA.md#L34) |  Trigger Shopping Rush and open checkout/shelf management while customers, replenishment, parking and export activity are visible.  /  Bounded cosmetic actors show demand and queues; sales totals match receipts; no infinite queue growth, hidden checkout controls or stack of unreadable coins; rush animation ends cleanly.  /  P13  | P13 |
 | [VIS-V3-11](../../testing/VISUAL_QA.md#L35) |  Combine harvest, mutation, animal product, machine completion, delivery, weather, achievement and map notification in one controlled fixture.  /  Priority and pooling rules preserve the selected action and critical error; banners queue, particles cap and audio limits hold; reduced motion removes shake; effects never award resources or change timer results.  /  P13  | P13 |
-| [VIS-V3-12](../../testing/VISUAL_QA.md#L36) |  Review 360×800, 390×844, 800×360 and 844×390 CSS viewports; open each management flow, keyboard and bottom sheet.  /  Safe areas and touch targets remain usable; sheets scroll internally; confirm/cancel, exact quantities and map switcher remain reachable; no horizontal document overflow or world click through an open panel.  /  P13  | P13 |
-| [VIS-V3-13](../../testing/VISUAL_QA.md#L37) |  Review 1366×768, 1920×1080 and tablet 768×1024; inspect HUD, side panels, floor editing and overview.  /  Panel width and density are deliberate; the world retains enough actionable space; long labels and large values fit; keyboard navigation and focus order match the screen specification.  /  P13  | P13 |
-| [VIS-V3-15](../../testing/VISUAL_QA.md#L39) |  Review all 29 screen specifications with empty, loading, ready, pending, disabled, error and read-only states; include enormous quantities and Vietnamese strings.  /  Every state explains the available action; exact numeric detail is accessible; focus is visible; text remains readable without relying on color alone; amount fields and errors use authoritative command results.  /  P13  | P13 |
-| [PERF-V3-02](../../testing/PERFORMANCE.md#L22) |  Run Tier 9 retail and Shopping Rush with maximum economic demand; record actors, queue tokens, checkout effects and frame traces in all presets.  /  Customer actors stay within 8/16/32/48 preset caps; employees within 4/8/12/16; economic sales remain identical; customer pooling and queue display stay bounded without omitting authoritative sales.  /  P13  | P13 |
-| [PERF-V3-04](../../testing/PERFORMANCE.md#L24) |  Enable planting, feeding, collection, transport and retail automation across all maps; switch active views and compare the same command log.  /  Render, camera and pathfinding do not change simulation results; receipt coalescing remains bounded; automation is profiled without skipping economy work or precision; list virtualization handles large job histories.  /  P13  | P13 |
-| [PERF-V3-06](../../testing/PERFORMANCE.md#L26) |  Traverse the densest farm and Tier 9 market for 60 seconds, repeatedly opening warehouse, research and export panels with very large quantities.  /  Desktop/mobile frame targets and input acknowledgment targets are evaluated on recorded hardware; virtual lists have bounded DOM; large-number formatting stays exact; culling does not hide actionable objects.  /  P13  | P13 |
+| [PERF-V3-02](../../testing/PERFORMANCE.md#L24) |  Run Tier 9 retail and Shopping Rush with maximum economic demand; record actors, queue tokens, checkout effects and frame traces in all presets.  /  Customer actors stay within 8/16/32/48 preset caps; employees within 4/8/12/16; economic sales remain identical; customer pooling and queue display stay bounded without omitting authoritative sales.  /  P13  | P13 |
+| [PERF-V3-04](../../testing/PERFORMANCE.md#L26) |  Enable planting, feeding, collection, transport and retail automation across all maps; switch active views and compare the same command log.  /  Render, camera and pathfinding do not change simulation results; receipt coalescing remains bounded; automation is profiled without skipping economy work or precision; list virtualization handles large job histories.  /  P13  | P13 |
+| [PERF-V3-06](../../testing/PERFORMANCE.md#L28) |  Traverse the densest farm and Tier 9 market for 60 seconds, repeatedly opening warehouse, research and export panels with very large quantities.  /  Desktop p95 ≤16.7 ms and local input acknowledgment ≤100 ms are evaluated on recorded hardware; virtual lists have bounded DOM; large-number formatting stays exact; culling does not hide actionable objects.  /  P13  | P13 |
 
 ## Counterfactuals
 
@@ -52,15 +56,15 @@ Dùng [F00_NEW](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2782) · [F01_EAR
 | [P13.07](TASKS.md#task-p13-07) | Tắt shader trong mưa và ban đêm → vẫn đọc world, cùng tiến trình thu. |
 | [P13.08](TASKS.md#task-p13-08) | Mute rồi ẩn/hiện tab → không dồn âm và còn feedback bằng hình. |
 | [P13.09](TASKS.md#task-p13-09) | Bỏ chứng từ nguồn một track thử → không đưa track đó vào artifact. |
-| [P13.10](TASKS.md#task-p13-10) | Xoay ngang và bật bàn phím ở panel dài → còn CTA, không chạm nhầm. |
-| [P13.11](TASKS.md#task-p13-11) | Dùng phím và tắt tiếng/chuyển động → vẫn hoàn thành loop, focus trở về. |
+| [P13.10](TASKS.md#task-p13-10) | Resize khi đang gõ ở panel dài → còn CTA, giữ focus, cuộn không zoom world. |
+| [P13.11](TASKS.md#task-p13-11) | Dùng phím và tắt tiếng/chuyển động → vẫn hoàn thành loop, focus trở về. Remove an English label in an isolated fixture. Coverage must fail even if the UI falls back silently. |
 | [P13.12](TASKS.md#task-p13-12) | Cho Rush, record và VIP trùng lúc → không mất hoặc che lựa chọn. |
 | [P13.13](TASKS.md#task-p13-13) | Giữ seed/camera khi đổi viewport và preset → đọc ảnh mới, ghi clipping và chụp lại sau sửa. |
 | [P13.14](TASKS.md#task-p13-14) | Dùng production bundle từ profile sạch → không mở được debug/grant từ UI. |
 
 ## Regression and recording
 
-Chụp mới, giữa, cuối, mưa, đêm và Rush. So safe area, text, keyboard, thói quen một tay, nhận biết khi mute.
+Chụp mới, giữa, cuối, mưa, đêm và Rush. So menu khi resize, chữ tiếng Anh, focus bàn phím, chuột, nhận biết khi mute.
 
 Đo sau 100 lượt và 30 phút. Tối ưu atlas/culling theo profile, không xóa nội dung hoặc làm sai feedback.
 

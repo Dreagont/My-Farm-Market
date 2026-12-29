@@ -22,7 +22,8 @@ export function render(m,db,report) {
   const add=(file,parts)=>pages.set(file,[parts[0],notice,...parts.slice(1).filter(Boolean)].join('\n\n').trimEnd()+'\n')
   for(const p of m.phases.values()) {
     const base=folder(p.id),over=base+'OVERVIEW.md',taskFile=base+'TASKS.md',testFile=base+'TEST_PLAN.md'
-    const nav='[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)'
+    const nav='[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)'+
+      (['P00','P01'].includes(p.id)?'':'\n\n[WEB '+m.data.version+'](../../design/UI_DESIGN_SYSTEM.md#english) · '+m.data.webScope.gate)
     add(over,['# '+p.title,nav,
       '**Nguồn task:** '+link(over,modelFile)+' · **Phụ thuộc:** '+fmt(p.deps.map(id=>phaseLink(over,id)))+'. ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.',
       '## Design intent',p.intent,'## Expected experience',p.experience,'## Scope and integration',p.spec,
@@ -77,13 +78,14 @@ function indexes(m,db,report,pages,add) {
   const map='docs/V2_TO_V3_MAPPING.md'
   add(map,['# Mapping V2 → V3',
     'Baseline audited: commit '+m.data.baseline.commit+', Master Plan 2.0.1/GDD 2.1, 15 phases, 208 tasks, 89 Test IDs và 29 Fixture IDs. Toàn bộ 208 task IDs vẫn tồn tại; không có task cũ bị xóa. Những bảng dưới phân biệt giữ cơ chế, cập nhật và tách một phần sớm. Các thông số lịch sử chỉ là provenance, không phải runtime V3.',
+    'WEB '+m.data.version+' · '+m.data.webScope.gate,
     '## Phase changes',table(['Phase ID','V3 dependency','Ý nghĩa'],ps.map(p=>[phaseLink(map,p.id),fmt(p.deps),p.experience])),
     '## Every original task',table(['V2 ID','V3 destination','Disposition','Reason','Current contract'],ts.filter(t=>m.data.legacyIds.includes(t.id)).map(t=>[t.id,fmt((t.successors??[t.id]).map(id=>taskLink(map,id))),t.legacyStatus,t.mappingReason,link(map,t.source)])),
     '## New V3 tasks',table(['New ID','Outcome','Source'],ts.filter(t=>t.legacyStatus==='new').map(t=>[taskLink(map,t.id),t.acceptance,link(map,t.source)])),
     '## Explicit progression changes','Khởi đầu 1 plot; Family Farm 12 shared → Mixed Farm 36 shared → Crop 36 + Animal 36. First 30 kết thúc automation/expansion preview; Export và research chỉ sau Grand Opening mục tiêu 45–90 phút. Great Ranch giữ Tier 6; Tier 7 mua riêng theo route 4/cost. Goat được giữ, pig/truffle thêm thành 7 loài; Golden Hen là variant. Không thay thế nguồn bắt buộc bằng RNG.'])
   const trace='docs/REQUIREMENTS_TRACEABILITY.md'
   add(trace,['# Requirement traceability V3',
-    'V3-01..27 map toàn bộ các phần yêu cầu mới. Task IDs V2 được giữ; dòng M/G là địa chỉ của source hiện tại, không là ID bất biến qua phiên bản. Bảng chỉ xác nhận phạm vi đặc tả và nơi kiểm, không tự chứng nhận gameplay. `audit` xuất từng dòng hai tài liệu root; `trace M:42` đọc địa chỉ hiện tại.',
+    'V3-01..29 bao gồm nền tảng và ngôn ngữ theo WEB '+m.data.version+'. Task IDs V2 được giữ; dòng M/G là địa chỉ của source hiện tại, không là ID bất biến qua phiên bản. Bảng chỉ xác nhận phạm vi đặc tả và nơi kiểm, không tự chứng nhận gameplay. `audit` xuất từng dòng hai tài liệu root; `trace M:42` đọc địa chỉ hiện tại.',
     '## Source fingerprints',table(['Source','SHA-256'],Object.entries(m.fingerprints)),
     '## V3 request coverage',table(['Requirement','Acceptance','Documents','Tasks','State'],m.data.requirements.map(r=>[r.id+' · '+r.title,r.acceptance,fmt(r.documents.map(f=>link(trace,f))),fmt(r.tasks.map(id=>taskLink(trace,id))),r.status])),
     '## Every task',table(['ID','Intent','Source','Tests and counterfactual','Status'],ts.map(t=>[taskLink(trace,t.id),t.designIntent,link(trace,t.source),fmt(t.tests)+' · CF-'+t.id,db.tasks[t.id].status])),

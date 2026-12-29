@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Đọc yêu cầu gốc, source contract, diff và artifacts thật; không dựa riêng vào tóm tắt người viết. Theo [review workflow](../../rules/REVIEW_WORKFLOW.md).
 
 ## Scope and evidence
@@ -27,7 +29,7 @@
 - [ ] [P19.09](TASKS.md#task-p19-09) — Extend the same sequence from 100 to 200 switches: live resources do not rise linearly and exactly one map renders.
 - [ ] [P19.10](TASKS.md#task-p19-10) — Render the same sales trace on Low and Ultra: actor counts differ but receipt totals and shelf depletion agree.
 - [ ] [P19.11](TASKS.md#task-p19-11) — Remove a required feature from a comparison run: coverage rejects the run as evidence of an equivalent optimization.
-- [ ] [P19.12](TASKS.md#task-p19-12) — Delete the mobile evidence from a review: the gate remains incomplete, and desktop captures cannot substitute for it.
+- [ ] [P19.12](TASKS.md#task-p19-12) — Remove the resized desktop evidence. The review stays incomplete even when full-window captures are present.
 
 ## Close
 

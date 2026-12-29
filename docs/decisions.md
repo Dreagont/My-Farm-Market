@@ -73,3 +73,12 @@ Ghi ID, ngày, task, nguồn yêu cầu, vấn đề, lựa chọn, lý do, trad
 ## P01 · Preview profile
 
 Schema 1 uses a separate my-farm-market-preview database. The release name remains reserved. The first schema has no public predecessor. Strict DTO validation runs at the platform boundary with Zod. Core and simulation stay independent of browser and validation packages. The bounded starter walkthrough uses the catalog and Master §6 clear-weather loot tables to exercise real persisted commands through the existing preview. Future handlers and expansion schemas need explicit compatibility tests. The Pages workflow runs a fresh browser smoke after publication with read-only job permissions and checks the approved artifact's build ID.
+
+<a id="scope-310"></a>
+
+## WEB 3.1.0 · Quyết định chủ dự án sau P01 · 29/12/2026 16:28 ICT
+
+- **V3-28** Chỉ phát hành cho trình duyệt desktop PC. Dùng bàn phím và chuột. Bỏ yêu cầu mobile, tablet, touch, joystick ảo, giao diện dọc/ngang, benchmark và nghiệm thu trên điện thoại. Ca hồi quy cũ vẫn có thể chạy trong CI. Không cần bằng chứng mới cho các nền tảng đã loại, không dùng chúng thay cho kiểm tra desktop.
+- **V3-29** Game chỉ dùng tiếng Anh. [UI contract](design/UI_DESIGN_SYSTEM.md#english) quy định locale, chuyển nội dung cũ và kiểm bằng COPY-EN-01/02. Ngôn ngữ tài liệu không ràng buộc bản dịch runtime. Giữ tên do người chơi nhập và dữ liệu cũ.
+- Mốc gốc `3664739` có P00/P01 DEPLOYED, 26/268. Giữ tag, ảnh, test, live evidence, schema, WEB_BALANCE_V3 3.0.0, art target và toàn bộ dependency. Sửa hợp đồng trong 242 task chưa xong và các nguồn kiểm thử. P02.07 phụ trách chuột và hủy kéo, P13.10 phụ trách resize, P14.05–06 kiểm trình duyệt và ngân sách desktop. P15.01 là task đủ điều kiện kế tiếp. P02 vẫn phải đợi P15.
+- Revision chỉ thay kế hoạch và kiểm tra tài liệu. CI/Pages hiện có vẫn chạy theo push. Bản P01 chưa thực hiện chuyển ngữ. Demo gốc giữ nguyên đến cutover P16.12, sau đó chỉ là tham chiếu lịch sử.

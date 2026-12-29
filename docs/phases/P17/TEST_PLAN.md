@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Setup
 
 Đọc hợp đồng docs/gameplay/BUSINESS_EXPANSION.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.
@@ -29,7 +31,7 @@ Dùng [F50_STAGE1_READY](../../testing/V3_TEST_CASES.md#L15) · [F51_STAGE2_MIXE
 | [MIG-09](../../testing/V3_TEST_CASES.md#L51) |  QuotaExceededError hoặc I/O abort trong transaction  /  Confirm; retry sau khi chỉ dọn disposable cache  /  SAVE_FAILED; main/old backups nguyên; không xóa hàng/save; retry cùng intent thành công chỉ một fee  /  P17 P18 P14  | P17 · P18 · P14 |
 | [MAP-01](../../testing/V3_TEST_CASES.md#L28) |  F53, warm đủ 3 bundles, resource baseline sau 10 switch đầu  /  Chuyển 100 lần home→market→ranch cách nhau 0,4 giây; advance cùng 120 giây ở nhánh control  /  Cùng economy; chỉ 1 active scene/ticker; listeners/subscriptions về baseline; retained resources không tăng theo số switch; heap/GPU trong budget đã đo  /  P17 P18 P19 P14  | P17 · P18 · P19 · P14 |
 | [MAP-07](../../testing/V3_TEST_CASES.md#L34) |  Mỗi map có asset/save hợp lệ, camera/selection khác nhau  /  Save/reload lần lượt ở home, market, ranch  /  Phục hồi map cuối nếu đã mở; stage/owned/entity/ledger giữ nguyên. Setting lỗi chỉ về view hợp lệ, không NewGame  /  P17 P18 P14  | P17 · P18 · P14 |
-| [MAP-08](../../testing/V3_TEST_CASES.md#L35) |  Ba camera/zoom/selection khác nhau, desktop và viewport 360 px  /  Switch quay lại, resize, focus notification đến entity đã migration  /  Khôi phục từng map, clamp bounds/zoom; selection resolve bằng ID; hit test dùng cùng matrix với ảnh; focus không nằm sau panel  /  P02 P17 P18  | P02 · P17 · P18 |
+| [MAP-08](../../testing/V3_TEST_CASES.md#L35) |  Ba camera/zoom/selection khác nhau, desktop 1920×1080 → 1024×768 → 1366×768  /  Switch quay lại, resize, focus notification đến entity đã migration  /  Khôi phục từng map, clamp bounds/zoom; selection resolve bằng ID; hit test dùng cùng matrix với ảnh; focus không nằm sau panel  /  P02 P17 P18  | P02 · P17 · P18 |
 | [SIM-MAP-01](../../testing/V3_TEST_CASES.md#L66) |  F53, cùng seed/commands/mode trong 120 giây  /  Ba nhánh view home/market/ranch và một nhánh đổi map  /  EconomicProjection bằng tuyệt đối; event order không phụ thuộc map iteration/mount order  /  P01 P17 P18  | P01 · P17 · P18 |
 | [LOG-01](../../testing/V3_TEST_CASES.md#L80) |  120 apple từ home, reserve 20 cho market, export 25%, quota còn 10  /  Router trong cả ba active views; consumer xuyên map  /  reserve 20 + escrow 10 + free/shelf 90 = 120; mỗi món một physical owner; không copy inventory theo map  /  P07 P17 P18  | P07 · P17 · P18 |
 | [LOG-02](../../testing/V3_TEST_CASES.md#L81) |  A: 100 carrot, export 25%, kho/kệ đầy. B riêng: T4, Auto Stocker bật, 1 restocker nền 2 unit/s, credit 0, kho 10 carrot, source tạo 10 tại t=1 s, kệ trống, checkout/export tắt  /  A: nhận 75 pending từng phần, switch/đổi order. B: advance 1 work second để direct output và warehouse restock tranh cùng credit; tắt worker 1 s rồi bật lại 1 s  /  A: xe cũ 25, thường 75, không chia lại. B: chỉ 2 trên kệ +18 trong kho; tắt worker vẫn 2+18; bật lại thành 4+16. Không dùng credit hai lần, bypass staff, bank credit khi tắt hoặc mất hàng; đổi map không đổi kết quả  /  P08 P17 P18  | P08 · P17 · P18 |
@@ -75,7 +77,7 @@ Dùng [F50_STAGE1_READY](../../testing/V3_TEST_CASES.md#L15) · [F51_STAGE2_MIXE
 
 ## Regression and recording
 
-Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
+Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
 
 Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.
 

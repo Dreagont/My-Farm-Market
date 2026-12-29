@@ -51,8 +51,14 @@ function tableCases(file,accept) {
   })
 }
 
+// Historical P00/P01 evidence is outside the remaining WEB contract.
+function checkWebScope(id,text) {
+  const retired=/\b(mobile|touch|touchscreen|joystick|pinch|swipe|tablet|phone|iphone|android|tap|vietnamese)\b|điện thoại|cảm ứng|di động|một tay|ngón tay|tiếng Việt|360\s*[×x]\s*800|390\s*[×x]\s*844/iu
+  expect(!retired.test(text),'Retired WEB requirement '+id)
+}
+
 export function validateData(data) {
-  expect(data.version==='3.0.0','V3 model version không hợp lệ')
+  expect(data.version==='3.1.0','V3 model version không hợp lệ')
   const unique=(list,kind)=>{
     const map=new Map()
     for(const item of list) { expect(!map.has(item.id),'Trùng định nghĩa '+kind+' '+item.id);map.set(item.id,item) }
@@ -65,7 +71,7 @@ export function validateData(data) {
   expect(data.legacyIds.length===208 && new Set(data.legacyIds).size===208,'Legacy 208 task mapping thiếu hoặc trùng')
   expect(data.legacyTestIds.length===89 && new Set(data.legacyTestIds).size===89,'Legacy 89 test mapping thiếu hoặc trùng')
   expect(data.legacyFixtureIds.length===29 && new Set(data.legacyFixtureIds).size===29,'Legacy 29 fixture mapping thiếu hoặc trùng')
-  expect(data.v3TestIds?.length===68 && new Set(data.v3TestIds).size===68,'Missing or duplicate V3 test manifest')
+  expect(data.v3TestIds?.length===70 && new Set(data.v3TestIds).size===70,'Missing or duplicate V3 test manifest')
   expect(data.v3FixtureIds?.length===6 && new Set(data.v3FixtureIds).size===6,'Missing or duplicate V3 fixture manifest')
   for(const p of phases.values()) {
     expect(/^P\d\d$/.test(p.id),'Phase ID không hợp lệ '+p.id)
@@ -122,12 +128,23 @@ export function validateData(data) {
   expect(tasks.get('P16.12')?.requiresIndependentReview===true,'Missing independent visual-slice gate P16.12')
   expect(tasks.get('P03.13')?.publicationEvidenceScope==='preview'&&phases.get('P03')?.publicationEvidenceScope==='preview'&&tasks.get('P16.12')?.publicationEvidenceScope==='root','Missing preview/root publication scope')
   expect(data.skills?.length===12 && new Set(data.skills).size===12,'Missing project-local skills')
-  expect(data.requirements?.length>=27,'Missing V3 request traceability requirements')
+  expect(data.requirements?.length>=29,'Missing V3 request traceability requirements')
   const requirementIds=data.requirements.map(r=>r.id)
-  expect(new Set(requirementIds).size===requirementIds.length && Array.from({length:27},(_,i)=>'V3-'+String(i+1).padStart(2,'0')).every(id=>requirementIds.includes(id)),'Missing or duplicate V3 request IDs')
+  expect(new Set(requirementIds).size===requirementIds.length && Array.from({length:29},(_,i)=>'V3-'+String(i+1).padStart(2,'0')).every(id=>requirementIds.includes(id)),'Missing or duplicate V3 request IDs')
   for(const r of data.requirements) {
     expect(r.tasks?.length && r.documents?.length && filled(r.acceptance),'Missing requirement mapping '+r.id)
     for(const id of r.tasks) expect(tasks.has(id),'Missing task reference '+r.id+' '+id)
+  }
+  const scope=data.webScope
+  expect(scope?.platform==='desktop-pc-browser' && scope.input?.join()==='keyboard,mouse' &&
+    scope.language==='en' && scope.locale==='en-US' && scope.contract==='docs/design/UI_DESIGN_SYSTEM.md' &&
+    scope.gate?.includes('English only') && scope.gate.includes('Desktop PC browser only'), 'Invalid WEB 3.1 scope')
+  for(const item of [...data.tasks,...data.phases,...data.requirements,scope]) {
+    if(!['P00','P01'].includes(item.phase??item.id)) checkWebScope(item.id??'webScope',JSON.stringify(item))
+  }
+  for(const [id,owners] of [['COPY-EN-01',['P15.10','P16.12','P14.05']],['COPY-EN-02',['P02.10','P08.14','P13.11','P14.01']]]) {
+    expect(data.v3TestIds.includes(id) && owners.every(owner=>tasks.get(owner)?.tests.includes(id) &&
+      tasks.get(owner).regression.includes(id)), 'Missing English acceptance '+id)
   }
   return {phases,tasks}
 }
@@ -166,11 +183,12 @@ export function load() {
   for(const id of data.legacyTestIds) expect(tests.has(id),'Missing original test '+id)
   for(const id of data.legacyFixtureIds) expect(fixtures.has(id),'Missing original fixture '+id)
   for(const file of data.testSources) {
-    for(const row of tableCases(file,id=>/^(MAP-|MIG-|SIM-MAP-|LOG-|VIS-V3-|PERF-V3-|F5\d_)/.test(id))) {
+    for(const row of tableCases(file,id=>/^(COPY-EN-|MAP-|MIG-|SIM-MAP-|LOG-|VIS-V3-|PERF-V3-|F5\d_)/.test(id))) {
       const target=/^F5\d_/.test(row.id)?fixtures:tests
       expect(!target.has(row.id),'Trùng định nghĩa test/fixture '+row.id);target.set(row.id,row)
     }
   }
+  for(const row of [...tests.values(),...fixtures.values()]) checkWebScope(row.id,row.line)
   for(const id of data.v3TestIds) expect(tests.has(id),'Missing V3 test '+id)
   for(const id of data.v3FixtureIds) expect(fixtures.has(id),'Missing V3 fixture '+id)
   const phases=new Map(data.phaseOrder.map(id=>{

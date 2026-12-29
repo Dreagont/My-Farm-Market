@@ -1,4 +1,4 @@
-# Ma trận nhiều map, expansion và bảo toàn · V3.0
+# Ma trận nhiều map, expansion và bảo toàn · V3.1.0
 
 Đây là **test specification**, không phải kết quả game đã chạy. Các test phải được xây và chạy ở phase ghi trong cột Gate. Validator tài liệu chỉ kiểm đủ ID, mapping, dependency và bằng chứng; không chứng nhận IndexedDB, gameplay, ảnh hoặc hiệu năng. Các ID baseline SIM/CMD/NUM/INV/BUILD/FARM/SHOP/MACH/EXP/SAVE/OFF vẫn giữ và được chạy lại theo diff.
 
@@ -32,7 +32,7 @@ Fixture V3 dùng version dữ liệu thử của dự án, không giả danh sav
 | `MAP-05` | Shopping Rush đã commit với start/end UTC, shelf có hàng | Switch mỗi 5 giây, reload giữa Rush; so cùng timeline | Lịch Rush không reset/stack lại; sales cap/tồn/coin bằng control; animation khách không quyết định sale | P05 P17 P18 |
 | `MAP-06` | Vụ chín đã snapshot mutation table; chưa Harvest | Nhận notification, switch, đổi weather, thu rồi quay lại | Cùng table/cycle/draw; deep link tới đúng source; mở panel không reroll; protected sample không tự bán | P06 P17 P18 |
 | `MAP-07` | Mỗi map có asset/save hợp lệ, camera/selection khác nhau | Save/reload lần lượt ở home, market, ranch | Phục hồi map cuối nếu đã mở; stage/owned/entity/ledger giữ nguyên. Setting lỗi chỉ về view hợp lệ, không NewGame | P17 P18 P14 |
-| `MAP-08` | Ba camera/zoom/selection khác nhau, desktop và viewport 360 px | Switch quay lại, resize, focus notification đến entity đã migration | Khôi phục từng map, clamp bounds/zoom; selection resolve bằng ID; hit test dùng cùng matrix với ảnh; focus không nằm sau panel | P02 P17 P18 |
+| `MAP-08` | Ba camera/zoom/selection khác nhau, desktop 1920×1080 → 1024×768 → 1366×768 | Switch quay lại, resize, focus notification đến entity đã migration | Khôi phục từng map, clamp bounds/zoom; selection resolve bằng ID; hit test dùng cùng matrix với ảnh; focus không nằm sau panel | P02 P17 P18 |
 | `MAP-09` | Đếm global/scene handlers, panel subscriptions và dispatch calls | Mount/dispose cùng map 20 lần; mỗi lần mở/đóng panel 5 lần; click một nút | Một ý định/command; disposed scene không giữ listener/ticker/audio/path job; unsubscribe idempotent | P02 P17 P18 P19 |
 | `MAP-10` | F55 và fault bundle market; Stage 2/3 đã commit | Request home→market→ranch, cho market load về sau; thử cancel/retry | Ranch thắng token; late bundle được release; lỗi asset không rollback stage/fee; host tiếp tục sim, không tạo MapState giả | P15 P17 P18 P19 |
 
@@ -87,3 +87,12 @@ Fixture V3 dùng version dữ liệu thử của dự án, không giả danh sav
 Mỗi test có before/after state hoặc diff đọc được, exact oracle, command/event log và kết quả không chỉ PASS. MAP-01/09/10 cần resource counts và lifecycle trace; MIG-06..09/17 phải readback persistent store sau fault, không chỉ mock return. MIG-15 phải so tập animal IDs và land grants, không chỉ count 36. Test UI có screenshot thực đã mở xem; headless không thay Visual QA.
 
 Reviewer độc lập đọc yêu cầu gốc, diff và artifact. Thử bỏ completedExpansions marker, pause inactive simulation, nhân inventory, reset RNG khi đổi map hoặc grant 36 ranch land cho 0 pen trong bản thử; ca tương ứng phải fail. Không commit fault patch vào production. Các fault tests ở đây chạy khi implementation tồn tại; negative tests của validator tài liệu được ghi riêng trong báo cáo revision V3.
+
+## English copy · WEB 3.1.0
+
+Chạy phần đã mở tại từng mốc theo [UI contract](../design/UI_DESIGN_SYSTEM.md#english). Với cùng seed, UTC và save, dùng hai locale trình duyệt en-US và vi-VN. Giữ fixture IDs hiện có. Đến P14 bao phủ tất cả màn và trạng thái.
+
+| ID | Fixture | Thao tác | Kết quả bắt buộc | Gate |
+|---|---|---|---|---|
+| `COPY-EN-01` | Preview profile mới, tên “Đồi xanh”, bản lưu tốt và bản sao lỗi tách biệt | Mở, tạo, lưu, reload, tiếp tục, từ chối import và vào recovery. So browser suite với live smoke cùng build | lang=en, nhãn và lỗi tiếng Anh, định dạng en-US. Unicode giữ nguyên. Không đổi schema, namespace, ID, dữ liệu hợp lệ hoặc ledger | P15 P16 P13 P14 |
+| `COPY-EN-02` | Danh mục và màn chơi đã mở, tên dài, 10²¹, biến thể, tutorial và command bị từ chối | Đối chiếu key, literal, accessible name và ảnh desktop đã mở với bản tiếng Anh đã duyệt. Thử thiếu key và đổi locale trình duyệt | Chỉ có tiếng Anh cho UI, cây, vật phẩm, dialog, hướng dẫn, thông báo và lý do lỗi. Không lộ key hoặc placeholder. Thiếu bản dịch phải làm test thất bại, giữ số chính xác và state | P02 P03 P16 P08 P11 P13 P14 |

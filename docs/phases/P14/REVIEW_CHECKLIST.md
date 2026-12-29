@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Đọc yêu cầu gốc, source contract, diff và artifacts thật; không dựa riêng vào tóm tắt người viết. Theo [review workflow](../../rules/REVIEW_WORKFLOW.md).
 
 ## Scope and evidence
@@ -20,7 +22,7 @@
 - [ ] [P14.02](TASKS.md#task-p14-02) — Ignore the truck and keep Mega during an unlucky playthrough: measure the first-30 outcome, then the later expansion and Research outcomes through real UI without moving Research back into minute 30.
 - [ ] [P14.03](TASKS.md#task-p14-03) — Change investment priority at the same seed and input budget: compare each stage gate, cashflow and ETA, and identify whether the result came from a model, automated UI or a human session.
 - [ ] [P14.04](TASKS.md#task-p14-04) — Mua Max rồi hoàn/hủy luân phiên → không tạo lợi nhuận rỗng hoặc tăng Rank.
-- [ ] [P14.05](TASKS.md#task-p14-05) — Cùng save và viewport trên ba engine → ghi sai khác, tách thiết bị thật.
+- [ ] [P14.05](TASKS.md#task-p14-05) — Cùng save và viewport trên ba engine → ghi sai khác, ghi rõ PC thật và cấu hình.
 - [ ] [P14.06](TASKS.md#task-p14-06) — So cảnh nhẹ và nặng trên cùng preset → lưu mẫu p95 và diễn biến bộ nhớ 30 phút.
 - [ ] [P14.07](TASKS.md#task-p14-07) — Thêm Rush và mưa vào farm kín → đo lại chi phí, không gỡ nội dung.
 - [ ] [P14.08](TASKS.md#task-p14-08) — Thử từng schema đã phát hành và schema tương lai → không reset hay ghi đè save lạ.

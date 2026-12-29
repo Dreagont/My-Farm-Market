@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Đọc yêu cầu gốc, source contract, diff và artifacts thật; không dựa riêng vào tóm tắt người viết. Theo [review workflow](../../rules/REVIEW_WORKFLOW.md).
 
 ## Scope and evidence
@@ -27,7 +29,7 @@
 - [ ] [P16.09](TASKS.md#task-p16-09) — Run the same scene and timeline on Low and Ultra: authoritative snapshots match and only specified presentation features differ.
 - [ ] [P16.10](TASKS.md#task-p16-10) — Terminate before and after a sale commit: recovery yields the complete before-state or after-state with no duplicate receipt.
 - [ ] [P16.11](TASKS.md#task-p16-11) — Hide a critical button or insert a sprite with the wrong density in an isolated review fixture: the reviewer identifies it and inspects the corrected capture.
-- [ ] [P16.12](TASKS.md#task-p16-12) — Remove a required mobile capture or its build identity: the gate remains unverified until the correct evidence is inspected.
+- [ ] [P16.12](TASKS.md#task-p16-12) — Remove a required compact desktop capture or its build identity: the gate remains unverified until the correct evidence is inspected.
 
 ## Close
 

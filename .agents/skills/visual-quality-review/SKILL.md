@@ -44,7 +44,7 @@ Independently inspect actual screenshots and motion against approved references 
 
 ## Quality and verification
 
-- Require the affected desktop/mobile states and relevant Low/Ultra, night/rain and zoom cases.
+- Require the affected desktop states and relevant Low/Ultra, night/rain and zoom cases.
 - Check accessibility alternatives for color, sound and reduced motion.
 - Reject verified status with missing or uninspected required captures; tool shape validation is not visual inspection.
 - Separate specification, structural tool checks, actual runtime execution, inspected visuals and measured performance. State limitations without inventing evidence.
@@ -68,7 +68,7 @@ Independently inspect actual screenshots and motion against approved references 
 
 | Routing | Example request | Expected method |
 |---|---|---|
-| USE | Review the playable Family Farm vertical slice before mass asset production. | Open both approved references and real desktop/mobile captures. |
+| USE | Review the playable Family Farm vertical slice before mass asset production. | Open both approved references and real desktop captures. |
 | USE | A task says VERIFIED but only links a build log. | Keep visual verification incomplete and request the required real artifacts. |
 | SKIP | No screen changed in an exact-number codec fix. | Use functional tests; record a specific visual-not-applicable reason. |
 

@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
 <a id="task-p03-01"></a>
@@ -18,7 +20,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Required implementation:** Config carrot/seed/Tier1 và validator lấy WEB_BALANCE_V3, không giữ DEFAULT_V2 như nguồn thẩm quyền.
+**Required implementation:** Config carrot/seed/Tier1 và validator lấy WEB_BALANCE_V3, không giữ DEFAULT_V2 như nguồn thẩm quyền. Map stable carrot, seed and store IDs to English display labels.
 
 **Hard constraints**
 
@@ -31,16 +33,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
 - Không làm sai phép đối chứng: Đặt duration bằng 0 trong fixture → validator bắt đúng carrot.
 
-**Acceptance criteria:** 4 carrot/15s, giá cơ sở 40 và gieo lại 10 theo V3; mọi con số giữ version và kiểm được bằng ledger.
+**Acceptance criteria:** 4 carrot/15s, giá cơ sở 40 và gieo lại 10 theo V3; mọi con số giữ version và kiểm được bằng ledger. No raw IDs or missing English names in the first catalog.
 
 **Counterfactual tests · CF-P03.01:** Đặt duration bằng 0 trong fixture → validator bắt đúng carrot.
 
-**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2896)
+**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2896) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.01 và ca hồi quy.
+- Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -251,7 +254,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.06 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -336,7 +339,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.08 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -356,7 +359,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Required implementation:** Lần bán đầu, lifetime stats và mục tiêu mua plot 2; mục tiêu kinh doanh dựa trên action/event.
+**Required implementation:** Lần bán đầu, lifetime stats và mục tiêu mua plot 2; mục tiêu kinh doanh dựa trên action/event. Write English first-sale instructions.
 
 **Hard constraints**
 
@@ -369,16 +372,17 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
 - Không làm sai phép đối chứng: Chờ lâu mà chưa bán → mục tiêu sale chưa hoàn thành.
 
-**Acceptance criteria:** Plot mới có giá theo V3; không giữ plot 3 như lần mua đất đầu.
+**Acceptance criteria:** Plot mới có giá theo V3; không giữ plot 3 như lần mua đất đầu. English prompts track the real sale receipt.
 
 **Counterfactual tests · CF-P03.09:** Chờ lâu mà chưa bán → mục tiêu sale chưa hoàn thành.
 
-**Regression tests:** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958)
+**Regression tests:** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98)
 
 **Evidence requirements**
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.09 và ca hồi quy.
+- Record COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.
 
 **Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
 
@@ -453,7 +457,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 - Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
 - Không bỏ ca đối chứng: Bỏ frame thu cuối → kho vẫn nhận đúng một lô, kệ đọc được.
 
-**Acceptance criteria:** Chín/trống/dang bán dễ đọc ở mobile
+**Acceptance criteria:** Chín/trống/dang bán dễ đọc khi thu gọn cửa sổ PC
 
 **Counterfactual tests · CF-P03.11:** Bỏ frame thu cuối → kho vẫn nhận đúng một lô, kệ đọc được.
 
@@ -463,7 +467,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
 - Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.11 và ca hồi quy.
-- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+- Screenshot thật đã mở và nhận xét ở cửa sổ desktop rộng và thu gọn, kiểm chữ tiếng Anh và focus khi có UI; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 

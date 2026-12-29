@@ -1,5 +1,7 @@
 # My Farm Market V3.0 — Báo cáo revision
 
+> Báo cáo lưu mốc V3.0. [V3.1.0 sau P01](decisions.md#scope-310) thay phạm vi ngôn ngữ và nền tảng. Xem [tiến độ hiện hành](progress.md) để tiếp tục.
+
 **Ngày:** 29/12/2026. **Baseline:** `e9fab5b`, repository [Dreagont/My-Farm-Market](https://github.com/Dreagont/My-Farm-Market). **Phạm vi:** tài liệu, thiết kế, kiến trúc, workflow, skills, hệ thống reference, validator và mô hình kinh tế độc lập. Revision này không triển khai gameplay chính thức hoặc deploy.
 
 ## 1. Kết quả thiết kế
@@ -31,7 +33,7 @@ Retail footprint của market từ T4 đến T9 lần lượt là 18 × 16, 26 �
 
 Kệ thường có collider 2 × 1 và visual 2 × 2. Checkout từ T2 có footprint 2 × 2, với vùng hàng chờ dành riêng 2 × 4. T1 dùng counter nhỏ 2 × 1; Family có hàng chờ ở forecourt. T4 đã có một chilled fixture để bán milk/cheese; T5 mở department lớn hơn. Asset manifest và geometry cùng phản ánh quy tắc này.
 
-Map bar hỗ trợ chuyển bằng một click, phím 1/2/3 khi không focus input và điều hướng trên mobile. Camera, zoom và selection được giữ theo map. Deep link theo entity ID, global overview và remote policies giúp quản lý toàn doanh nghiệp. Warm switch 200–400 ms là target cần đo. Chuyển map không reload trang, reset simulation hoặc tự tạo state khi asset tải xong.
+Map bar hỗ trợ chuyển bằng một click, phím 1/2/3 khi không focus input và điều hướng bằng bàn phím. Camera, zoom và selection được giữ theo map. Deep link theo entity ID, global overview và remote policies giúp quản lý toàn doanh nghiệp. Warm switch 200–400 ms là target cần đo. Chuyển map không reload trang, reset simulation hoặc tự tạo state khi asset tải xong.
 
 ## 3. Hai expansion và an toàn tài sản
 

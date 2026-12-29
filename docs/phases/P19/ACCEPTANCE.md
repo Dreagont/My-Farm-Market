@@ -4,12 +4,14 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Phase outcomes
 
 - Bốn preset tạo cảnh sống động và giữ mọi tín hiệu gameplay; hoạt động kinh tế giống nhau ở mọi preset.
 - Đọc hợp đồng docs/design/RENDERING_ARCHITECTURE.md → triển khai qua đúng module → kiểm đối chứng → ghi bằng chứng → review độc lập.
 - Giữ một writer/revision và toàn bộ authoritative state; rendering/animation không quyết định giao dịch. Snapshot và save được kiểm trước/sau mọi thay đổi có tác động.
-- Kiểm desktop/mobile, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
+- Kiểm desktop PC, loading/error/disabled/reduced-motion; thao tác và thông báo dẫn đúng map/entity.
 - Đo trên fixture/version/thiết bị ghi rõ; giữ budgets đã định nghĩa và không giảm độ chính xác hoặc xóa hiệu ứng bắt buộc.
 - All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
 
@@ -19,7 +21,7 @@
 |---|---|
 | [P19.01](TASKS.md#task-p19-01) | Every preset preserves pixel readability and gameplay; required presentation features match its contract. |
 | [P19.02](TASKS.md#task-p19-02) | Material masks, uniforms and ordering preserve warm/cool contrast, silhouettes and readable UI. |
-| [P19.03](TASKS.md#task-p19-03) | Shadow direction, length, sorting and footprint agree; caches and mobile fallbacks are explicit. |
+| [P19.03](TASKS.md#task-p19-03) | Shadow direction, length, sorting and footprint agree; caches and desktop GPU fallbacks are explicit. |
 | [P19.04](TASKS.md#task-p19-04) | Masks, inputs, uniforms, order and backend support are explicit; the final composition remains crisp. |
 | [P19.05](TASKS.md#task-p19-05) | Pools, culling and particle budgets are enforced while weather simulation remains independent. |
 | [P19.06](TASKS.md#task-p19-06) | World pixels remain defined and DOM UI stays outside effects; important highlights do not obscure actions or rare-item indicators. |

@@ -81,4 +81,4 @@ Layout/collision xem [World design](WORLD_DESIGN.md); ánh sáng xem [Lighting](
 
 ## 5. Cổng chất lượng
 
-P15 chốt tile, atlas, palette và renderer; P16 chạy Visual Vertical Slice thật trước sản xuất hàng loạt. P19 bổ sung advanced graphics; P13 rà catalog; P14 kiểm build cuối. Review phải mở ảnh, xem native 1×/2× và khung chơi. Không gọi spec, concept hoặc screenshot legacy là visual QA đạt. Xem [Visual QA](../testing/VISUAL_QA.md).
+P15 chốt tile, atlas, palette và renderer; P16 chạy Visual Vertical Slice thật trước sản xuất hàng loạt. P19 bổ sung advanced graphics; P13 rà catalog; P14 kiểm build cuối. Review phải mở ảnh, xem native 1×/2× và khung chơi desktop rộng và thu gọn. Kiểm biển hiệu, tên vật phẩm và nhãn tiếng Anh ở mức zoom chơi theo [UI contract](UI_DESIGN_SYSTEM.md#english). Giữ hai ảnh chuẩn, palette, tỉ lệ và camera. Không gọi spec, concept hoặc screenshot legacy là visual QA đạt. Xem [Visual QA](../testing/VISUAL_QA.md).

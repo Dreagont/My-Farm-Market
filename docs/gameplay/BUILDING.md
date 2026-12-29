@@ -24,7 +24,7 @@ Grand Opening chuyển store/processor/warehouse sang market, giữ mọi crop/p
 
 ## Phản chứng
 
-- PurchasePlot r1c1 từ initial r0c0 bị chặn; sau khi mở r0c1, r1c1 hợp lệ. Double-click không mua hai lần; UI-01/02 kiểm zoom/touch.
+- PurchasePlot r1c1 từ initial r0c0 bị chặn; sau khi mở r0c1, r1c1 hợp lệ. Double-click không mua hai lần; UI-01/02 kiểm zoom và click sau resize.
 - BUILD-01/03: dời processor đang chạy giữa hai service bay giữ mẻ; cất lúc chạy bị từ chối. Khi trống và dừng, cất/đặt lại giữ level và không thu phí lại.
 - BUILD-02: cất kho phụ khi lượng dùng đúng cap sau cất thì được, vượt một món kể cả locked thì bị chặn. Không dùng production plot làm warehouse.
 - F20_FULL_FARM: 36 ô mixed, đổi một crop trống sang pen; service bay máy độc lập. F53 Empire: home không nhận pen mới, ranch không nhận crop; mọi cửa/đường còn truy cập được.

@@ -14,6 +14,8 @@ Use the Node/npm versions in `.nvmrc` and `package.json`, then follow the comman
 
 The root demo remains byte-for-byte preserved in source during P00. Root cutover belongs to P16.12 after the visual vertical slice gates, not to this infrastructure phase.
 
+For [WEB 3.1.0](decisions.md#scope-310), keep the accepted P01 smoke in place until P15.10 translates the preview. Update both browser and live checks with the labels in that change. Run [COPY-EN-01](testing/V3_TEST_CASES.md) against the corresponding preview and repeat on the promoted game at cutover. Use isolated browser data for recovery. No publication settings change is needed.
+
 ## Automated artifact path
 
 1. CI checks out one commit and installs from the lockfile.

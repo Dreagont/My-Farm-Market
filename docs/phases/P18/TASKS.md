@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
 <a id="task-p18-01"></a>
@@ -40,7 +42,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.01.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -164,7 +166,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.04.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -206,7 +208,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.05.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -222,9 +224,9 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Source:** [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · **V2→V3:** new — Yêu cầu mới V3; thêm task riêng để có dependency và evidence kiểm được.
 
-**Design intent:** Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng tới 72 ô mà không bắt bán/tháo tài sản. Task outcome: Every pen remains interactable within bounds; the mobile scene stays readable at overview zoom.
+**Design intent:** Tách chăn nuôi khỏi Mixed Farm, giải phóng crop đất cũ và tăng tới 72 ô mà không bắt bán/tháo tài sản. Task outcome: Every pen remains interactable within bounds; the resized desktop scene stays readable at overview zoom.
 
-**Expected experience:** Every pen remains interactable within bounds; the mobile scene stays readable at overview zoom.
+**Expected experience:** Every pen remains interactable within bounds; the resized desktop scene stays readable at overview zoom.
 
 **Required implementation:** Build the ranch layout with 36 slots, accessible pens, feeding/collection points, pond, shop, silos and decoration zones.
 
@@ -238,7 +240,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not embed the entire ranch as a single interactive backdrop image.
 
-**Acceptance criteria:** Every pen remains interactable within bounds; the mobile scene stays readable at overview zoom.
+**Acceptance criteria:** Every pen remains interactable within bounds; the resized desktop scene stays readable at overview zoom.
 
 **Counterfactual tests · CF-P18.06:** Fill all 36 pen slots and inspect each entity: none becomes unreachable or leaves legal bounds.
 
@@ -248,7 +250,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.06.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -290,7 +292,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.07.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -373,7 +375,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.09.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -415,7 +417,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P18.10.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 

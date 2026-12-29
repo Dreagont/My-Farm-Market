@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
 <a id="task-p16-01"></a>
@@ -40,7 +42,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.01.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -82,7 +84,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.02.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -124,7 +126,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.03.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -140,9 +142,9 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Source:** [ASSET_MANIFEST](../../design/ASSET_MANIFEST.md) · **V2→V3:** new — Yêu cầu mới V3; thêm task riêng để có dependency và evidence kiểm được.
 
-**Design intent:** Một Family Farm nhỏ chứng minh game đọc được, đẹp, chơi được và tiếp tục phát triển trên architecture thật. Task outcome: Ready and empty states are readable on mobile; cycle ID, yield and save state remain correct.
+**Design intent:** Một Family Farm nhỏ chứng minh game đọc được, đẹp, chơi được và tiếp tục phát triển trên architecture thật. Task outcome: Ready and empty states are readable in a resized desktop window; cycle ID, yield and save state remain correct.
 
-**Expected experience:** Ready and empty states are readable on mobile; cycle ID, yield and save state remain correct.
+**Expected experience:** Ready and empty states are readable in a resized desktop window; cycle ID, yield and save state remain correct.
 
 **Required implementation:** Produce and connect one complete carrot visual lifecycle: empty, planted, growing, ready and harvested.
 
@@ -156,7 +158,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not shorten the 15-second growth interval or alter yield to make a demonstration faster.
 
-**Acceptance criteria:** Ready and empty states are readable on mobile; cycle ID, yield and save state remain correct.
+**Acceptance criteria:** Ready and empty states are readable in a resized desktop window; cycle ID, yield and save state remain correct.
 
 **Counterfactual tests · CF-P16.04:** Disable harvest effects and harvest the same cycle: the result is still exactly 4 carrots.
 
@@ -166,7 +168,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.04.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -208,7 +210,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.05.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -250,7 +252,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.06.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -270,7 +272,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Expected experience:** A player completes the loop through real UI; modal focus and camera input do not interfere.
 
-**Required implementation:** Connect the HUD and one interaction panel to selectors and commands, including loading, error, disabled, desktop/mobile and keyboard behavior.
+**Required implementation:** Connect the HUD and one interaction panel to selectors and commands, including loading, error, disabled, desktop resizing, mouse and keyboard behavior. Walk the first loop in English, including focus and errors.
 
 **Hard constraints**
 
@@ -282,17 +284,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - DOM text or a success toast must not become the authoritative transaction.
 
-**Acceptance criteria:** A player completes the loop through real UI; modal focus and camera input do not interfere.
+**Acceptance criteria:** A player completes the loop through real UI; modal focus and camera input do not interfere. The English UI stays readable through desktop resizing.
 
 **Counterfactual tests · CF-P16.07:** Reduce the wallet to one less than a quote: both UI and command handler reject the purchase consistently.
 
-**Regression tests:** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963) · [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) · [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965) · [VIS-V3-15](../../testing/VISUAL_QA.md#L39)
+**Regression tests:** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963) · [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) · [UI-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2965) · [VIS-V3-15](../../testing/VISUAL_QA.md#L39) · [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97) · [COPY-EN-02](../../testing/V3_TEST_CASES.md#L98)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.07.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Record COPY-EN-01, COPY-EN-02 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -334,7 +337,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.08.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -376,7 +379,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.09.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -437,7 +440,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Expected experience:** Record concrete observations about pixels, lighting, readability and interaction, alongside actual device and timing evidence.
 
-**Required implementation:** Play the loop and inspect desktop/mobile captures against both approved references; evaluate animation, input, game feel and frame timing.
+**Required implementation:** Play the loop and inspect wide and compact desktop captures against both approved references; evaluate animation, input, game feel and frame timing.
 
 **Hard constraints**
 
@@ -459,7 +462,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.11.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 
@@ -479,7 +482,7 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 **Expected experience:** A missing visual gate blocks dependent content work; independent work may continue only where the dependency graph permits.
 
-**Required implementation:** Run an independent slice review, freeze the accepted visual grammar and record defects/regressions before mass production. After the independent slice gate passes, perform the already-authorized root promotion and verify the live build while preserving the demo and save-transfer rules.
+**Required implementation:** Run an independent slice review, freeze the accepted visual grammar and record defects/regressions before mass production. After the independent slice gate passes, perform the already-authorized root promotion and verify the live build while preserving the demo and save-transfer rules. Verify the English entry and matching live smoke at cutover.
 
 **Hard constraints**
 
@@ -491,17 +494,18 @@ Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth l�
 
 - Do not lower acceptance criteria merely to close the visual milestone.
 
-**Acceptance criteria:** A missing visual gate blocks dependent content work; independent work may continue only where the dependency graph permits. Actual root cutover belongs here, after visual approval, with live build/save evidence; this future task does not deploy during the design revision.
+**Acceptance criteria:** A missing visual gate blocks dependent content work; independent work may continue only where the dependency graph permits. Actual root cutover belongs here, after visual approval, with live build/save evidence; this future task does not deploy during the design revision. The promoted game reports lang=en and preserves English profile flows.
 
-**Counterfactual tests · CF-P16.12:** Remove a required mobile capture or its build identity: the gate remains unverified until the correct evidence is inspected.
+**Counterfactual tests · CF-P16.12:** Remove a required compact desktop capture or its build identity: the gate remains unverified until the correct evidence is inspected.
 
-**Regression tests:** [VIS-V3-01](../../testing/VISUAL_QA.md#L25) · [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958) · [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957) · [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2885)
+**Regression tests:** [VIS-V3-01](../../testing/VISUAL_QA.md#L25) · [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958) · [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957) · [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2885) · [COPY-EN-01](../../testing/V3_TEST_CASES.md#L97)
 
 **Evidence requirements**
 
 - Record build, schema, content version, seed, setup, commands, expected/actual and CF-P16.12.
 - Store a review record with actual reviewer, scope, artifacts and limits in docs/evidence/.
-- Open and inspect affected desktop/mobile captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Open and inspect affected wide and compact desktop captures; record pixel, lighting and UI observations, then recapture after fixes. Inspect motion when animation changes.
+- Record COPY-EN-01 on the applicable surfaces, including locale, desktop viewport, expected labels and actual results.
 
 **Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
 

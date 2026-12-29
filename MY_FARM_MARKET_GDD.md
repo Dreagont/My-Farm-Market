@@ -1,7 +1,9 @@
-# My Farm Market — Game Design Document V3.0
+# My Farm Market — Game Design Document V3.1.0
 
-**Web 2D · Single-player · Desktop và mobile · Không rebirth**
-**Ngày chốt thiết kế: 29/12/2026 · Balance: WEB_BALANCE_V3 · Trạng thái gameplay: PLANNED**
+**Web 2D · Single-player · Desktop PC browser only · English only · Không rebirth**
+**Ngày chốt thiết kế: 29/12/2026 · Balance: WEB_BALANCE_V3 · [Tiến độ thực](docs/progress.md)**
+
+**WEB V3.1.0 sau P01** áp dụng [hợp đồng giao diện](docs/design/UI_DESIGN_SYSTEM.md#english) cho mọi task còn lại. Game chỉ dùng tiếng Anh (en-US), kể cả hướng dẫn, nhãn cây/vật phẩm, hội thoại, trợ năng và lỗi. Chỉ hỗ trợ trình duyệt desktop PC, bàn phím và chuột. Kiểm resize, menu, focus, save và hiệu năng desktop. Tài liệu có thể dùng tiếng Việt. P00/P01 đã DEPLOYED, 26/268 tại mốc sửa kế hoạch. P15.01 đủ điều kiện trước P02, luôn kiểm lại status khi tiếp tục.
 
 Người chơi bắt đầu với một ô cà rốt và sạp rau, phát triển thành doanh nghiệp gồm siêu thị, trang trại trồng trọt, trang trại chăn nuôi và xuất khẩu quốc tế. Mỗi lần mở rộng thay đổi không gian và cách quản lý, đồng thời giữ toàn bộ thành quả. Giới hạn diện tích tạo ra lựa chọn; nâng cấp theo chiều sâu tiếp tục sau khi đã mở hết đất.
 
@@ -199,7 +201,7 @@ Research có ba nhánh Agriculture, Commerce, Technology. Chuyến đầu đủ 
 
 Bảy công cụ tự động hóa và tractor giữ chi phí hiện có. Chúng làm việc qua simulation, kể cả map không active; tắt renderer không tắt thu hoạch/tưới/feeding đã mở. Tractor phải tác động một vùng ruộng thực qua command và cycle guard, không chỉ là xe chạy vòng. Automation không mua hạt/feed tùy ý ngoài policy người chơi xác nhận.
 
-Map switcher chỉ hiện map phù hợp stage, có một-click, phím tắt và mobile navigation. Camera/zoom lưu riêng từng map; notification về đúng entity dù đã di chuyển. Business Overview cho xem và sửa seed/feed/recipe/policy, gọi panel, tiếp hàng và quản lý đơn từ xa. Chuyển map cần thiết cho khám phá, bố cục và cảm nhận thế giới; không phải yêu cầu để thực hiện mọi việc lặp.
+Map switcher chỉ hiện map phù hợp stage, có một-click, phím tắt và điều hướng bằng bàn phím. Camera/zoom lưu riêng từng map; notification về đúng entity dù đã di chuyển. Business Overview cho xem và sửa seed/feed/recipe/policy, gọi panel, tiếp hàng và quản lý đơn từ xa. Chuyển map cần thiết cho khám phá, bố cục và cảm nhận thế giới; không phải yêu cầu để thực hiện mọi việc lặp.
 
 <a id="gdd-10"></a>
 
@@ -229,7 +231,7 @@ Chỉ active map có sprite animation, cosmetic NPC pathfinding, VFX, light, wat
 
 ## 12. UI, game feel và sự kiện
 
-UI navy/charcoal, chữ ivory, tiền gold, icon pixel nguyên bản, border sắc, button có hover/pressed/disabled/selected/focus. Layout gọn để quan sát farm, desktop panel và mobile drawer hợp lý, focus keyboard, kích thước touch, contrast và reduced motion rõ ràng. Không emoji chính thức hoặc nút browser mặc định. [SCREEN_SPECIFICATIONS.md](docs/design/SCREEN_SPECIFICATIONS.md) mô tả nguồn dữ liệu, command, trạng thái, responsive và acceptance cho từng màn.
+UI navy/charcoal, chữ ivory, tiền gold, icon pixel nguyên bản, border sắc, button có hover/pressed/disabled/selected/focus. Layout gọn để quan sát farm, panel theo cửa sổ desktop, focus keyboard, vùng click đủ lớn, contrast và reduced motion rõ ràng. Không emoji chính thức hoặc nút browser mặc định. [SCREEN_SPECIFICATIONS.md](docs/design/SCREEN_SPECIFICATIONS.md) mô tả nguồn dữ liệu, command, trạng thái, responsive và acceptance cho từng màn.
 
 Feedback cho harvest, collection, checkout, restock, máy, rare reveal, Mega Crop, animal output, upgrade, xây dựng, expansion, export, research, achievement và offline report đọc event đã commit. Có cap đồng thời, gộp số lượng, thời gian/easing và reduced motion; sound/motion không là điều kiện nhận thưởng. [GAME_FEEL.md](docs/design/GAME_FEEL.md) là bảng triển khai.
 
@@ -239,7 +241,7 @@ Giữ thời tiết, lịch seed shop/truck/VIP, Shopping Rush, Black Friday, Ni
 
 ## 13. Phạm vi thương mại và nội dung đầy đủ
 
-Bản web 1.0 là game đầy đủ với ba stage, ba map cuối, 72 ô tối đa, chín tier, 17 crop, bảy loài + Golden Hen, sáu recipe, mười route, Galaxy, research, mastery, mutation, collection, save/offline và desktop/mobile. Không chia một prototype ít nội dung rồi gọi là hoàn thành toàn game.
+Bản web 1.0 là game đầy đủ với ba stage, ba map cuối, 72 ô tối đa, chín tier, 17 crop, bảy loài + Golden Hen, sáu recipe, mười route, Galaxy, research, mastery, mutation, collection, save/offline và UI tiếng Anh trên desktop PC. Không chia một prototype ít nội dung rồi gọi là hoàn thành toàn game.
 
 Bản 1.0 không có thanh toán thật, Robux, quảng cáo, backend, multiplayer, giao hàng tự lái, breeding hoặc đồng bộ cloud. Hướng mở rộng tương lai không được trở thành dependency cho progression chính. Không trả phí để dùng automation, export hay research. Các gói thương mại Roblox cũ là lịch sử ý tưởng, không phải SKU cần xây cho web.
 
@@ -253,7 +255,7 @@ Visual Vertical Slice P16 diễn ra sớm sau nền state/sim/save, asset/render
 
 Kiểm thử cốt lõi: bảo toàn hàng/tiền, đóng/mở tab đúng lúc giao hoặc expansion, double-click, quota error, kho đầy/pending/locked, mixed farm 36 chuồng, 100 map switches, listener/memory ổn định, tương đương timeline qua map/FPS/preset/offline, context recovery và nhiều ngày vắng. Mỗi test có fixture, expected result và evidence, không chỉ checklist tên.
 
-Playtest mới ghi thời gian bán đầu, hiểu bottleneck, lựa chọn automation, nhu cầu mở map, đường bỏ Rush/xe/VIP, thao tác mobile và muốn quay lại sau phiên. Đo first 1/5/10/15/30/60, Grand Opening và Great Ranch riêng; không ép Research vào 30 phút để đạt checklist cũ. Benchmark ghi commit/build/device/preset/viewport, frame-time distribution, memory, chuyển map và catch-up. Các phép thử chưa chạy giữ nhãn chưa xác minh.
+Playtest mới ghi thời gian bán đầu, hiểu bottleneck, lựa chọn automation, nhu cầu mở map, đường bỏ Rush/xe/VIP, thao tác chuột, bàn phím và resize và muốn quay lại sau phiên. Đo first 1/5/10/15/30/60, Grand Opening và Great Ranch riêng; không ép Research vào 30 phút để đạt checklist cũ. Benchmark ghi commit/build/device/preset/viewport, frame-time distribution, memory, chuyển map và catch-up. Các phép thử chưa chạy giữ nhãn chưa xác minh.
 
 <a id="gdd-15"></a>
 

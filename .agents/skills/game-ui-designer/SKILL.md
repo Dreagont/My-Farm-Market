@@ -23,7 +23,7 @@ Design, implement or review game HUD, panels, map navigation and responsive inte
 ## Professional method
 
 - A panel is a command/query interface: each button needs a data source, eligibility, command, outcome and recovery path.
-- Visual and hit-target dimensions differ; pixel icons can stay small within accessible touch targets.
+- Visual and hit-target dimensions differ; pixel icons can stay small within accessible mouse targets.
 - Loading, empty, error, disabled and selected states are part of the interaction contract.
 - Modal focus, pointer capture and keyboard routing must prevent input leaking into the world.
 
@@ -31,9 +31,9 @@ Design, implement or review game HUD, panels, map navigation and responsive inte
 
 1. Read the screen contract, design tokens and exact command/selector interfaces.
 2. List the player decision, critical information and the smallest layout that supports it.
-3. Design desktop and mobile flows, including long names, huge numbers, safe areas and virtual keyboards.
+3. Design desktop flows for wide and resized windows, including long English labels, huge numbers and keyboard focus.
 4. Implement all states and contextual error/recovery paths using real command outcomes.
-5. Play the flow with keyboard, pointer and touch; inspect captures and verify state/ledger effects separately.
+5. Play the flow with keyboard and mouse; inspect captures and verify state/ledger effects separately.
 
 ## Common mistakes
 
@@ -44,15 +44,15 @@ Design, implement or review game HUD, panels, map navigation and responsive inte
 
 ## Quality and verification
 
-- Test360px-width layouts, long Vietnamese text, exact-value tooltips and critical touch targets.
-- Try keyboard focus, Esc/Back, typingW/E, drag/pinch cancellation and scrolling over the canvas.
+- Test desktop resizing to 1024×768, English copy, exact-value tooltips and critical click targets.
+- Try keyboard focus, Esc/Back, typing W/E, drag cancellation and scrolling over the canvas.
 - Compare UI affordances with command rejection for stale quotes, insufficient funds and read-only tabs.
 - Keep implementation, inspected visual evidence, measured performance and design targets distinct. A documentation check cannot certify gameplay.
 
 ## Outputs
 
 - Screen layout/state/interaction specification or implementation tied to commands and selectors.
-- Desktop/mobile inspected captures and an interaction walkthrough.
+- Wide and compact desktop inspected captures and an interaction walkthrough.
 - Accessibility defects, fixes and the corresponding state/ledger evidence.
 - Update the task checkpoint and source documents; regenerate derived pages with `node tools/validation/run.mjs sync`, then run the relevant validators.
 
@@ -68,7 +68,7 @@ Design, implement or review game HUD, panels, map navigation and responsive inte
 | Routing | Example request | Expected method |
 |---|---|---|
 | USE | Design the expansion preview and stale-quote error. | Expose cost, requirements, before/after and revalidation clearly. |
-| USE | A long inventory panel blocks mobile camera gestures. | Check panel capture, focus and responsive layout. |
+| USE | A long inventory panel blocks mouse wheel zoom. | Check panel capture, focus and responsive layout. |
 | SKIP | Prove offline RNG chunk equivalence. | Use simulation and save validation. |
 
 These are authoring and routing checks. Follow the workflow on real inputs and record actual outcomes; the table does not prove automatic skill discovery or a model evaluation was performed.

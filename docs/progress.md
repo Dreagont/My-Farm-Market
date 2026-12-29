@@ -14,7 +14,7 @@ Checkpoint P15 / [P15.01](phases/P15/TASKS.md#task-p15-01) · P01 deployed at 9a
 
 ## Next action
 
-P15.01 is eligible in a fresh phase thread. P15 has not started.
+Plan 3.1.0 applies from P15.01 (eligible, not started) before P02. English-only desktop PC. See docs/decisions.md and the UI contract.
 
 Remaining — P15 onward in dependency order.
 
@@ -46,7 +46,7 @@ Use the existing preview, one global ledger and lease-guarded snapshots. Preserv
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [TASKS](phases/P01/TASKS.md) · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md) · [decisions](decisions.md) · [OVERVIEW](phases/P15/OVERVIEW.md)
+[AGENTS](../AGENTS.md) · [TASKS](phases/P01/TASKS.md) · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md) · [decisions](decisions.md) · [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) · [OVERVIEW](phases/P15/OVERVIEW.md)
 
 ## Blocked
 

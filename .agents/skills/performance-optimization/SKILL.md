@@ -44,7 +44,7 @@ Profile and optimize map rendering, resource lifetime, loading, simulation sched
 
 ## Quality and verification
 
-- Measure desktop/mobile p95 targets only on identified actual environments; distinguish emulation from devices.
+- Measure desktop p95 targets only on identified actual environments; distinguish emulation from devices.
 - Run maximum global production with one active map, then maximum retail, animals, automation and effects.
 - Check long sessions,100→200 switches, cache stabilization, unload and context recovery; preserve parity.
 - Separate specification, structural tool checks, actual runtime execution, inspected visuals and measured performance. State limitations without inventing evidence.

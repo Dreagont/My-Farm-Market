@@ -4,6 +4,8 @@
 
 [Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
+[WEB 3.1.0](../../design/UI_DESIGN_SYSTEM.md#english) · English only (en-US) · Desktop PC browser only · Keyboard, mouse and window resizing. Verify affected copy, focus, menu readability, saves and desktop budgets.
+
 ## Phase outcomes
 
 - Sau Grand Opening, người chơi giao xuất khẩu và mua nghiên cứu đầu tiên bằng thành quả sản xuất.
@@ -30,7 +32,7 @@
 | [P08.11](TASKS.md#task-p08-11) | Chuyến đầu đủ mua; chỉ số hiển thị thay đổi thật |
 | [P08.12](TASKS.md#task-p08-12) | Từ chối không mất hàng; accept dùng availability mới |
 | [P08.13](TASKS.md#task-p08-13) | Không bị chờ lịch 15 phút mới tiến |
-| [P08.14](TASKS.md#task-p08-14) | Skip hint không skip quyền mở và quà còn hợp lệ |
+| [P08.14](TASKS.md#task-p08-14) | Skip hint không skip quyền mở và quà còn hợp lệ. Each active step has English guidance and a usable recovery path. |
 | [P08.15](TASKS.md#task-p08-15) | Ghi thời gian, cashflow và điều kiện; không yêu cầu Research ở phút 30, không bỏ tutorial IDs cũ. |
 | [P08.16](TASKS.md#task-p08-16) | Không khóa tiến độ; có chỉ dẫn khôi phục |
 
