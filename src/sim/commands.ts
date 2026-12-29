@@ -1,15 +1,16 @@
 import { familyMap, frontier } from '../content/world';
 import { balance } from '../content/catalog';
 import { starter } from '../content/foundation';
-import { cycleId, parsePlotId } from '../core/ids';
+import { parsePlotId } from '../core/ids';
 import { decodeInteger, type Wallet } from '../core/numeric';
-import { carrotWork } from './seeds';
+import { cancelCrop, plant } from './farming';
 import { harvest } from './harvest';
 import { count, moveItems, warehouseUsed } from './inventory';
 import { advanceTo } from './scheduler';
 import type { GameState, Receipt } from './state';
 
 type Intent =
+  | { type: 'CancelCrop'; payload: { cycleId: string; confirmed: boolean } }
   | { type: 'Plant'; payload: { cropId: string } }
   | { type: 'Harvest' | 'CollectPending'; payload: { cycleId: string } }
   | { type: 'PurchasePlot'; payload: { price: string } }
@@ -62,21 +63,9 @@ function reduce(s: GameState, c: Command) {
   }
   const field = s.fields.find((f) => f.id === c.targetId);
   if (!field) throw Error('INVALID_TARGET');
-  if (c.type === 'Plant') {
-    if (field.crop.kind !== 'empty' || c.payload.cropId !== starter.id) throw Error('INVALID_CROP');
-    if (s.seedBook.starter !== starter.id) throw Error('INVALID_CROP');
-    field.crop = {
-      kind: 'growing',
-      cropId: starter.id,
-      cycleId: cycleId(++s.header.sequence),
-      seedSource: 'book',
-      requiredQ: carrotWork(s.seedBook.carrotDuplicates),
-      progressQ: 0n,
-      yieldSnapshot: BigInt(starter.baseYield),
-    };
-    return 1n;
-  }
+  if (c.type === 'Plant') return plant(s, field, c.payload.cropId);
   if (field.crop.kind === 'empty' || field.crop.cycleId !== c.payload.cycleId) throw Error('STALE_STATE');
+  if (c.type === 'CancelCrop') return cancelCrop(field, c.payload.confirmed);
   if (c.type === 'Harvest') return harvest(s, field);
   if (c.type !== 'CollectPending' || field.crop.kind !== 'output_blocked') throw Error('INVALID_COMMAND');
   let moved = 0n;

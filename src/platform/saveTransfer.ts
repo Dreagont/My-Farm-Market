@@ -6,7 +6,7 @@ import { CONTENT_VERSION, BALANCE_VERSION } from '../core/identity';
 import { cycleId } from '../core/ids';
 import { decodeInteger, encodeInteger } from '../core/numeric';
 import { RNG_VERSION } from '../core/rng';
-import { carrotWork } from '../sim/seeds';
+import { workAtLevel, seedLevel } from '../sim/seeds';
 import { count, locations, warehouseUsed } from '../sim/inventory';
 import { fieldId, firstPlot, storeId } from '../sim/newGame';
 import { serviceUnit } from '../sim/scheduler';
@@ -46,6 +46,7 @@ const base = {
   cycleId: id,
   cropId: sku,
   seedSource: z.enum(['book', 'grant', 'seed', 'coins']),
+  snapshot: record({ seedLevel: uint.min(1).max(6), fieldLevel: positive }).optional(),
   yieldSnapshot: positive,
   requiredQ: positive,
 };
@@ -199,12 +200,17 @@ function validate(s: GameState) {
   invariant(field.level === 1n && s.rng.allocator.draws === 16n && field.rng.draws >= 12n);
   invariant(!s.grants.golden || owned.length >= 2);
   if (c.kind !== 'empty') invariant(h.sequence > 0n && c.cycleId === cycleId(h.sequence));
-  if (c.kind === 'growing' || c.kind === 'ripe')
+  if (c.kind === 'growing' || c.kind === 'ripe') {
+    const level = c.seedSource === 'book' ? seedLevel(s.seedBook.carrotDuplicates) : 1;
+    // Earlier previews never awarded a duplicate during growth. Paid work is always level one.
+    c.snapshot ??= { seedLevel: level, fieldLevel: field.level };
+    invariant(c.snapshot.fieldLevel === field.level && c.snapshot.seedLevel <= level);
     invariant(
-      c.requiredQ === carrotWork(c.seedSource === 'book' ? s.seedBook.carrotDuplicates : 0n) &&
+      c.requiredQ === workAtLevel(c.snapshot.seedLevel) &&
         c.yieldSnapshot === BigInt(starter.baseYield) &&
         (c.kind === 'ripe' || c.progressQ < c.requiredQ),
     );
+  }
   invariant(
     s.store.serviceQ < serviceUnit &&
       l.capacity === BigInt(balance.starting.storageCapacity) &&
@@ -308,7 +314,8 @@ export function importSave(text: string): GameState {
   const s = old.data.save;
   invariant(s.grants['grant.initial_carrot_seed'] === (s.header.sequence === 0n));
   const active = s.fields[0]!.crop;
-  invariant(!('seedSource' in active) || active.seedSource !== 'book');
+  invariant(!('seedSource' in active) || (active.seedSource !== 'book' && !active.snapshot));
+  invariant(!s.receipts.some((r) => r.events[0]?.type === 'CancelCrop'));
   const { carrotSeeds, galaxySeeds, ...stats } = s.stats;
   return validate({
     ...s,

@@ -1,3 +1,4 @@
+import { growthStage } from './farming';
 import { count } from './inventory';
 import { seedLevel } from './seeds';
 import { balance } from '../content/catalog';
@@ -40,6 +41,9 @@ export function farm(s: GameState) {
     fieldId: f.id,
     storeId: s.store.id,
     kind: crop.kind,
+    stageIndex: growthStage(crop),
+    cycleLevel: 'snapshot' in crop ? crop.snapshot?.seedLevel : undefined,
+    masteryXp: s.stats.masteryXp,
     cycleId: crop.kind === 'empty' ? '' : crop.cycleId,
     price,
     seedLevel: seedLevel(s.seedBook.carrotDuplicates),

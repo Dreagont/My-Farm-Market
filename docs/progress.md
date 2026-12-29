@@ -4,17 +4,17 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**51/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.02**
+**55/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.06**
 
-Checkpoint P03 / [P03.01](phases/P03/TASKS.md#task-p03-01) · P03 on 0d8c2ab. One writer, preview only.
+Checkpoint P03 / [P03.05](phases/P03/TASKS.md#task-p03-05) · P03 on 0d8c2ab. One writer, preview only.
 
-- Build — 0.1.0-5bfd00745693
+- Build — 0.1.0-a14918f76959
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
 - Schema — Preview schema 1, layout v2. Legacy data binds on read and persists on write.
 
 ## Next action
 
-Review P03.02 and continue P03 only.
+Review P03.06 and continue P03 only.
 
 Remaining — Hardware and independent slice review remain open for P16. Later district transactions and complete art follow the existing phase graph.
 
@@ -33,7 +33,7 @@ D311-A permanent crop rights, discovery and earned-coin chests. · D311-B author
 
 ## Observed results
 
-- Carrot and Vegetable Stand resolve by ID. Four units, 15 seconds, 40 base, 10 slots at 1/5 s.
+- One harvest, one stream and mastery delta. Collect after making space clears the source exactly once.
 
 ## Defects and limits
 
@@ -88,6 +88,10 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P02.11](phases/P02/TASKS.md#task-p02-11) — A covered player changes the mask to 45 percent and walking forward restores it. · [P02_WORLD](evidence/P02_WORLD.md) · [start.png](evidence/p02/start.png) · [oak-back.png](evidence/p02/oak-back.png) · [oak-front.png](evidence/p02/oak-front.png) · [awning.png](evidence/p02/awning.png) · [stall.png](evidence/p02/stall.png)
 - [P02.12](phases/P02/TASKS.md#task-p02-12) — One active view through 100 scene switches and 20 play mounts. All twelve stress traces preserve the elapsed-time control. Hardware latency remains open. · [P02_WORLD](evidence/P02_WORLD.md) · [compact.png](evidence/p02/compact.png) · [family.png](evidence/p02/family.png) · [willow-detail.png](evidence/p02/willow-detail.png) · [orchard-detail.png](evidence/p02/orchard-detail.png) · [frames.json](evidence/p02/frames.json) · [mounts.json](evidence/p02/mounts.json)
 - [P03.01](phases/P03/TASKS.md#task-p03-01) — Carrot and Vegetable Stand resolve by ID. Four units, 15 seconds, 40 base, 10 slots at 1/5 s. · [P03_LOOP](evidence/P03_LOOP.md)
+- [P03.02](phases/P03/TASKS.md#task-p03-02) — Cancel discards work and advances no stream, XP or stock. · [P03_LOOP](evidence/P03_LOOP.md)
+- [P03.03](phases/P03/TASKS.md#task-p03-03) — Level 2 remains 144000000 Q as duplicates reach 24. Free next sow uses 120000000 Q. · [P03_LOOP](evidence/P03_LOOP.md)
+- [P03.04](phases/P03/TASKS.md#task-p03-04) — 30, 60 and 120 partitions reach stages 0 through 3 and one Ready transition. · [P03_LOOP](evidence/P03_LOOP.md)
+- [P03.05](phases/P03/TASKS.md#task-p03-05) — One harvest, one stream and mastery delta. Collect after making space clears the source exactly once. · [P03_LOOP](evidence/P03_LOOP.md)
 - [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
 - [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
 - [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)

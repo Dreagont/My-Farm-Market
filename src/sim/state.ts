@@ -35,11 +35,12 @@ export interface Field {
         cycleId: string;
         cropId: string;
         seedSource: 'book' | 'grant' | 'seed' | 'coins';
+        snapshot?: { seedLevel: number; fieldLevel: bigint } | undefined;
         yieldSnapshot: bigint;
         requiredQ: bigint;
       } & ({ kind: 'growing'; progressQ: bigint } | { kind: 'ripe'; lootTableSnapshotId: 'clear' }));
 }
-export const commandTypes = ['Plant', 'Harvest', 'StockShelf', 'PurchasePlot', 'CollectPending'] as const;
+export const commandTypes = ['Plant', 'Harvest', 'StockShelf', 'PurchasePlot', 'CollectPending', 'CancelCrop'] as const;
 export interface Event {
   eventId: string;
   sourceOperationId: string;

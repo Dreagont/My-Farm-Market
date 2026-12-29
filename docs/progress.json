@@ -1,9 +1,9 @@
 {
   "checkpoint": {
     "phase": "P03",
-    "task": "P03.01",
+    "task": "P03.05",
     "identity": "P03 on 0d8c2ab. One writer, preview only.",
-    "build": "0.1.0-5bfd00745693",
+    "build": "0.1.0-a14918f76959",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Preview schema 1, layout v2. Legacy data binds on read and persists on write.",
     "changed": [
@@ -20,13 +20,13 @@
       "P02-A/B/C bind layout 2 on read, separate camera from ownership and isolate later-stage fixtures."
     ],
     "results": [
-      "Carrot and Vegetable Stand resolve by ID. Four units, 15 seconds, 40 base, 10 slots at 1/5 s."
+      "One harvest, one stream and mastery delta. Collect after making space clears the source exactly once."
     ],
     "defects": [
       "Full occupancy SwiftShader timings exceed the desktop hardware target. Keep P16 device measurements open."
     ],
     "remaining": "Hardware and independent slice review remain open for P16. Later district transactions and complete art follow the existing phase graph.",
-    "next": "Review P03.02 and continue P03 only.",
+    "next": "Review P03.06 and continue P03 only.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
@@ -1105,8 +1105,8 @@
     "P03.01": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-5bfd00745693",
-        "utc": "2026-12-29T12:31:30.647Z",
+        "build": "0.1.0-a14918f76959",
+        "utc": "2026-12-29T12:33:26.808Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1122,16 +1122,80 @@
       }
     },
     "P03.02": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-a14918f76959",
+        "utc": "2026-12-29T12:33:27.482Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P03_LOOP.md"
+        ],
+        "intent": "Preserve cycle identity through confirmation.",
+        "result": "Cancel discards work and advances no stream, XP or stock.",
+        "checks": "CF-P03.02 Cancel discards work and advances no stream, XP or stock.",
+        "counterfactual": "Decline at 5.5 seconds and stale cycle 1 against cycle 2 leave the work intact.",
+        "regression": "Runtime suite including P01 fixtures, 3.0.0 migration, P02 geometry and command replay. See P03_LOOP for scope.",
+        "save": "Schema 1, layout v2, isolated preview profile. Old paid work and permanent starter retained.",
+        "visual": "na: simulation, catalog or persistence only. No presentation changes in this task."
+      }
     },
     "P03.03": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-a14918f76959",
+        "utc": "2026-12-29T12:33:28.277Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P03_LOOP.md"
+        ],
+        "intent": "Freeze level when planting with permanent rights.",
+        "result": "Level 2 remains 144000000 Q as duplicates reach 24. Free next sow uses 120000000 Q.",
+        "checks": "CF-P03.03 Level 2 remains 144000000 Q as duplicates reach 24. Free next sow uses 120000000 Q.",
+        "counterfactual": "Apple, spam and replay create no second active cycle or debit.",
+        "regression": "Runtime suite including P01 fixtures, 3.0.0 migration, P02 geometry and command replay. See P03_LOOP for scope.",
+        "save": "Schema 1, layout v2, isolated preview profile. Old paid work and permanent starter retained.",
+        "visual": "na: simulation, catalog or persistence only. No presentation changes in this task."
+      }
     },
     "P03.04": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-a14918f76959",
+        "utc": "2026-12-29T12:33:28.932Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P03_LOOP.md"
+        ],
+        "intent": "Derive stages and ETA from elapsed work.",
+        "result": "30, 60 and 120 partitions reach stages 0 through 3 and one Ready transition.",
+        "checks": "CF-P03.04 30, 60 and 120 partitions reach stages 0 through 3 and one Ready transition.",
+        "counterfactual": "At 14999 ms Harvest rejects. At 15000 ms a repeated boundary emits nothing further.",
+        "regression": "Runtime suite including P01 fixtures, 3.0.0 migration, P02 geometry and command replay. See P03_LOOP for scope.",
+        "save": "Schema 1, layout v2, isolated preview profile. Old paid work and permanent starter retained.",
+        "visual": "na: simulation, catalog or persistence only. No presentation changes in this task."
+      }
     },
     "P03.05": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-a14918f76959",
+        "utc": "2026-12-29T12:33:29.437Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P03_LOOP.md"
+        ],
+        "intent": "Route one harvest into capacity or pending.",
+        "result": "One harvest, one stream and mastery delta. Collect after making space clears the source exactly once.",
+        "checks": "CF-P03.05 One harvest, one stream and mastery delta. Collect after making space clears the source exactly once.",
+        "counterfactual": "Full warehouse leaves pending. Repeat harvest, cancel and replant cannot bypass it.",
+        "regression": "Runtime suite including P01 fixtures, 3.0.0 migration, P02 geometry and command replay. See P03_LOOP for scope.",
+        "save": "Schema 1, layout v2, isolated preview profile. Old paid work and permanent starter retained.",
+        "visual": "na: simulation, catalog or persistence only. No presentation changes in this task."
+      }
     },
     "P03.06": {
       "status": "PLANNED"
