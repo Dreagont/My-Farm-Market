@@ -128,3 +128,59 @@ it('CF-P01.13 SIM-01/02, SIM-MAP-02, RNG_REPLAY_01 — 600s jitter vs deadlines,
   expect(reference.stats.harvested).toBe(count(reference.inventory) + 3n);
   for (const fps of [30, 60, 120]) expect(replay(fps, 100)).toEqual(reference);
 });
+
+it('SIM-MAP-01 stable all-source order across 120s of view changes and reverse insertion', () => {
+  const first = prepare(F00_NEW(), plant, 0, true);
+  if (!first.ok) throw Error(first.code);
+  const reference = first.state;
+  const field = structuredClone(reference.fields[0]!);
+  field.id = 'entity:3';
+  if (field.crop.kind !== 'growing') throw Error('Expected starter crop');
+  field.crop.cycleId = 'cycle:2';
+  reference.fields.push(field);
+  const results = [['farm_home'], ['market'], ['ranch'], ['ranch', 'farm_home', 'market']].map((views, i) => {
+    const state = structuredClone(reference);
+    if (i % 2) state.fields.reverse();
+    const events = views.flatMap((view, j) => {
+      // Camera and cosmetic work are deliberately outside the authoritative tree.
+      const fx = cosmeticRandom(state.rng.seed);
+      for (let k = 0; k < view.length; k++) fx();
+      return advanceTo(state, ((j + 1) * 120000) / views.length, 'online');
+    });
+    state.fields.sort((a, b) => a.id.localeCompare(b.id));
+    return { events, state };
+  });
+  expect(results[0]!.events.map((e) => e.targetId)).toEqual(['entity:1', 'entity:3']);
+  for (const r of results) expect(r).toEqual(results[0]);
+});
+
+it('Long replay retains terminal grant and sequence after receipt eviction', () => {
+  let s = F00_NEW();
+  s.wallet.coins = s.wallet.lifetimeGiftCoins = 100000n;
+  for (let i = 0; i < 180; i++) {
+    const time = i * 35000;
+    for (const c of [plant, harvest, stock]) {
+      const action =
+        c.type === 'Harvest'
+          ? { ...c, payload: { cycleId: 'cycle:' + (i + 1) } }
+          : c.type === 'StockShelf'
+            ? { ...c, payload: { sku: 'carrot', qty: String(count(s.inventory, 'warehouse.free')) } }
+            : c;
+      const d = prepare(
+        s,
+        { ...action, commandId: c.commandId + i, expectedRevision: String(s.header.revision) },
+        time + (c.type === 'Plant' ? 0 : 15000),
+        true,
+      );
+      if (!d.ok) throw Error(d.code);
+      s = d.state;
+    }
+  }
+  expect(s.receipts).toHaveLength(512);
+  expect(s.header.sequence).toBe(180n);
+  expect(s.grants['grant.initial_carrot_seed']).toBe(false);
+  expect(
+    prepare(s, { ...harvest, commandId: 'two0', expectedRevision: String(s.header.revision) }, 6300000, true),
+  ).toMatchObject({ code: 'STALE_STATE' });
+  expect(s.stats.sold + count(s.inventory)).toBe(s.stats.harvested);
+});

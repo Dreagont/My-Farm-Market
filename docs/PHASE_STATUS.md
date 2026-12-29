@@ -2,12 +2,12 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-12/268 VERIFIED hoặc DEPLOYED. Tiếp theo P01.01
+26/268 VERIFIED hoặc DEPLOYED. Tiếp theo P15.01
 
 | Phase | State | Verified tasks | Gate | Live |
 |---|---|---|---|---|
 | [P00](phases/P00/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P00/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
-| [P01](phases/P01/OVERVIEW.md) | IN_PROGRESS | 0/14 | [ACCEPTANCE](phases/P01/ACCEPTANCE.md) | Not verified live |
+| [P01](phases/P01/OVERVIEW.md) | VERIFIED | 14/14 | [ACCEPTANCE](phases/P01/ACCEPTANCE.md) | Not verified live |
 | [P15](phases/P15/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P15/ACCEPTANCE.md) | Not verified live |
 | [P02](phases/P02/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P02/ACCEPTANCE.md) | Not verified live |
 | [P03](phases/P03/OVERVIEW.md) | PLANNED | 0/13 | [ACCEPTANCE](phases/P03/ACCEPTANCE.md) | Not verified live |
@@ -46,3 +46,20 @@
 - url — https://dreagont.github.io/My-Farm-Market/preview/
 - workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52483500531
 - liveBuild — 0.1.0-e61820297646
+
+## P01
+
+- build — 0.1.0-e51ad94b19e1
+- utc — 2026-12-29T09:30:14.006Z
+- review — self-review
+- verdict — PASS
+- files — docs/evidence/P01_FOUNDATION.md · docs/evidence/p01/title.png · docs/evidence/p01/sale.png · docs/evidence/p01/import.png · docs/evidence/p01/reader.png · docs/evidence/p01/quota.png · docs/evidence/p01/abort.png · docs/evidence/p01/recovery.png · docs/evidence/p01/damaged.png
+- result — P01 starter profile, atomic save and title recovery verified on the built preview.
+- scope — Shared deterministic simulation, commands and ledger, JSON transfer, guarded IndexedDB and two-tab recovery.
+- automated — 55 Vitest, 60 documentation and validator cases, tag regression, content, typecheck, lint, Vite and Chromium checks. Browser and headless states matched.
+- manual — Opened desktop and mobile captures from the production preview. Confirmed the mobile emblem correction, literal text, transfer choice and recovery controls.
+- save — Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.
+- balance — WEB_BALANCE_V3 unchanged. No catalog or acceptance edits.
+- gaps — Full F53 replay awaits P17/P18. No real device, power-cut or later-schema migration certification.
+- next — P15.01 is eligible in a fresh phase thread. P15 has not started.
+- smoke — Open the legacy root and fresh preview. · Create and export a starter profile. · Plant, harvest, stock, observe a sale and reload. · Cancel, reject and confirm imports with byte comparisons. · Transfer authority and buy the second plot. · Inject abort, quota and damaged snapshots and verify recovery.

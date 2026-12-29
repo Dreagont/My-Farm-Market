@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { test, expect, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
@@ -78,7 +79,13 @@ test('WEB-02 create, plant, harvest, shelf, sale, reload and WEB-03 explicit imp
   await expect(panel(page)).toContainText('Đã bán: 0');
   await expect(panel(page)).toContainText(/Đã bán: [1-9]/, { timeout: 10000 });
   await capture(page, 'sale');
-  const paid = JSON.parse((await disk(page)).main).save;
+  const committed = (await disk(page)).main;
+  const paid = JSON.parse(committed).save;
+  // Compare the Pixi-hosted run against deadline-only headless replay.
+  // Technical autosaves affect revisions but no economic field.
+  execFileSync(process.execPath, ['--import', 'tsx', 'tests/fixtures/replay.ts'], {
+    input: JSON.stringify({ text, committed }),
+  });
   expect(BigInt(paid.wallet.coins)).toBeGreaterThanOrEqual(40n);
   expect(paid.stats.sold).toBe('1');
   await page.reload();

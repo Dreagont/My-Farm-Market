@@ -1,38 +1,42 @@
 {
   "checkpoint": {
-    "phase": "P01",
-    "task": "P01.01",
-    "identity": "Development branch codex/p01-core-foundation",
-    "build": "c41b346",
+    "phase": "P15",
+    "task": "P15.01",
+    "identity": "P01 verified on the preview build. Stop before P15.",
+    "build": "0.1.0-e51ad94b19e1",
     "content": "3.0.0 / WEB_BALANCE_V3",
-    "schema": "1, first profile",
+    "schema": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
     "changed": [
       "src/",
       "tests/",
-      "docs/",
-      "vitest.config.ts",
       "package.json",
       "package-lock.json",
-      "vite.config.ts"
+      "vitest.config.ts",
+      "vite.config.ts",
+      "tools/qa/smoke-profile.mjs",
+      ".github/workflows/deploy.yml",
+      "docs/"
     ],
     "decisions": [
-      "P01.01–06,13: Preserve exact assets across clock chunks and presentation changes via one deterministic ledger. Repeated or stale commands must have no second effect.",
-      "P01.07–12,14: Restore and transfer only on confirmation, publish receipts only after lease and revision guarded IDB complete. Abort, stale epoch and lost quota must leave the earlier farm exportable."
+      "Use the existing preview, one global ledger and lease-guarded snapshots. Preserve the demo and canonical balance.",
+      "Use the post-deployment smoke job to check the exact published ID and browser reload."
     ],
     "results": [
-      "Recovered branch passed 41 Vitest cases. CI 52485583234 had stale generated document index.",
-      "47 headless cases passed, including deadline and FPS replay on the starting map.",
-      "53 headless tests passed including schema 1, transactional fault injection and stale writers. Browser verification remains."
+      "55 Vitest, 60 documentation and validator cases, tag regression, content, typecheck, lint, Vite and Chromium checks. Browser and headless states matched.",
+      "Desktop and narrow mobile reviewed in P01_FOUNDATION. The sprout border fits, literal farm name wraps, confirmation is distinct from Back and the recovery action remains visible."
     ],
     "defects": [
-      "No end-to-end verification yet."
+      "Full F53 replay awaits P17/P18. No real device, power-cut or later-schema migration certification."
     ],
-    "remaining": "Finish P01 runtime, review and evidence.",
-    "next": "Exercise real IndexedDB from the preview title screen and confirm recovery on desktop and mobile.",
+    "remaining": "P15 onward in dependency order.",
+    "next": "P15.01 is eligible in a fresh phase thread. P15 has not started.",
     "docs": [
       "AGENTS.md",
       "docs/phases/P01/TASKS.md",
-      "docs/architecture/SAVE_SYSTEM.md"
+      "docs/evidence/P01_FOUNDATION.md",
+      "docs/KNOWN_ISSUES.md",
+      "docs/decisions.md",
+      "docs/phases/P15/OVERVIEW.md"
     ]
   },
   "phases": {
@@ -67,7 +71,40 @@
       }
     },
     "P01": {
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md",
+          "docs/evidence/p01/title.png",
+          "docs/evidence/p01/sale.png",
+          "docs/evidence/p01/import.png",
+          "docs/evidence/p01/reader.png",
+          "docs/evidence/p01/quota.png",
+          "docs/evidence/p01/abort.png",
+          "docs/evidence/p01/recovery.png",
+          "docs/evidence/p01/damaged.png"
+        ],
+        "result": "P01 starter profile, atomic save and title recovery verified on the built preview.",
+        "scope": "Shared deterministic simulation, commands and ledger, JSON transfer, guarded IndexedDB and two-tab recovery.",
+        "automated": "55 Vitest, 60 documentation and validator cases, tag regression, content, typecheck, lint, Vite and Chromium checks. Browser and headless states matched.",
+        "manual": "Opened desktop and mobile captures from the production preview. Confirmed the mobile emblem correction, literal text, transfer choice and recovery controls.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "balance": "WEB_BALANCE_V3 unchanged. No catalog or acceptance edits.",
+        "gaps": "Full F53 replay awaits P17/P18. No real device, power-cut or later-schema migration certification.",
+        "next": "P15.01 is eligible in a fresh phase thread. P15 has not started.",
+        "smoke": [
+          "Open the legacy root and fresh preview.",
+          "Create and export a starter profile.",
+          "Plant, harvest, stock, observe a sale and reload.",
+          "Cancel, reject and confirm imports with byte comparisons.",
+          "Transfer authority and buy the second plot.",
+          "Inject abort, quota and damaged snapshots and verify recovery."
+        ]
+      }
     },
     "P02": {
       "status": "PLANNED"
@@ -387,46 +424,315 @@
       }
     },
     "P01.01": {
-      "status": "IN_REVIEW"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md"
+        ],
+        "intent": "Thực hiện Cài kiểu định danh, bigint, basis points, thời gian và codec theo mục 2–4 để bảo vệ trải nghiệm của P01.",
+        "result": "The exact wallet codec and full profile retained 10^24 minus one.",
+        "checks": "CF-P01.01 The exact wallet codec and full profile retained 10^24 minus one.",
+        "counterfactual": "The exact wallet codec and full profile retained 10^24 minus one.",
+        "regression": "NUM-01 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "na: `src/core/ids.ts`, `numeric.ts`, `time.ts` changes the headless domain, persistence or test layer. Integration screens reviewed with P01.14."
+      }
     },
     "P01.02": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md"
+        ],
+        "intent": "Bảo đảm một plot sản xuất, một ledger và map registry hợp lệ; market/ranch chưa mở, không có automation/nhân viên cao cấp.",
+        "result": "Reload retained one home plot, one grant, zero coins and the separate service lot.",
+        "checks": "CF-P01.02 Reload retained one home plot, one grant, zero coins and the separate service lot.",
+        "counterfactual": "Reload retained one home plot, one grant, zero coins and the separate service lot.",
+        "regression": "WEB-02 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "na: `src/sim/state.ts`, `newGame.ts` changes the headless domain, persistence or test layer. Integration screens reviewed with P01.14."
+      }
     },
     "P01.03": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md"
+        ],
+        "intent": "Thực hiện Dựng clock adapter, fake clock và scheduler tới deadline kế tiếp để bảo vệ trải nghiệm của P01.",
+        "result": "Repeated maturity boundary emitted a single event, including split advances.",
+        "checks": "CF-P01.03 Repeated maturity boundary emitted a single event, including split advances.",
+        "counterfactual": "Repeated maturity boundary emitted a single event, including split advances.",
+        "regression": "SIM-02 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "na: `src/core/clock.ts`, `src/sim/scheduler.ts` changes the headless domain, persistence or test layer. Integration screens reviewed with P01.14."
+      }
     },
     "P01.04": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md"
+        ],
+        "intent": "Thực hiện Tách luồng RNG gameplay và RNG mỹ thuật; lưu version/state/index cần thiết để bảo vệ trải nghiệm của P01.",
+        "result": "Reference vector and draw cursors matched with 100 extra cosmetic calls.",
+        "checks": "CF-P01.04 Reference vector and draw cursors matched with 100 extra cosmetic calls.",
+        "counterfactual": "Reference vector and draw cursors matched with 100 extra cosmetic calls.",
+        "regression": "SIM-01 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "na: `src/core/rng.ts` changes the headless domain, persistence or test layer. Integration screens reviewed with P01.14."
+      }
     },
     "P01.05": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md"
+        ],
+        "intent": "Thực hiện Cài command envelope, validate, reducer, result/error, revision và dedup để bảo vệ trải nghiệm của P01.",
+        "result": "Receipt replay and stale competing plot purchases preserved the first debit.",
+        "checks": "CF-P01.05 Receipt replay and stale competing plot purchases preserved the first debit.",
+        "counterfactual": "Receipt replay and stale competing plot purchases preserved the first debit.",
+        "regression": "CMD-01, CMD-02 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "na: `src/sim/commands.ts` changes the headless domain, persistence or test layer. Integration screens reviewed with P01.14."
+      }
     },
     "P01.06": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md"
+        ],
+        "intent": "Bảo đảm chuyển vị trí/logistics không tạo sản phẩm hoặc doanh thu; ledger cân bằng cả pending/reserved/locked.",
+        "result": "Reserving 20 of 100 left 80 available and 100 in storage. No transfer revenue.",
+        "checks": "CF-P01.06 Reserving 20 of 100 left 80 available and 100 in storage. No transfer revenue.",
+        "counterfactual": "Reserving 20 of 100 left 80 available and 100 in storage. No transfer revenue.",
+        "regression": "INV-01 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "na: `src/sim/inventory/` changes the headless domain, persistence or test layer. Integration screens reviewed with P01.14."
+      }
     },
     "P01.07": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md"
+        ],
+        "intent": "Thực hiện Tạo IndexedDB stores/adapter và commit atomic; chỉ báo lưu thành công khi transaction hoàn tất để bảo vệ trải nghiệm của P01.",
+        "result": "Aborting after a successful profile put preserved the original snapshot and backup.",
+        "checks": "CF-P01.07 Aborting after a successful profile put preserved the original snapshot and backup.",
+        "counterfactual": "Aborting after a successful profile put preserved the original snapshot and backup.",
+        "regression": "SAVE-03 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "na: `src/platform/save/` changes the headless domain, persistence or test layer. Integration screens reviewed with P01.14."
+      }
     },
     "P01.08": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md"
+        ],
+        "intent": "Thực hiện Current/backup, autosave 10 s khi dirty, lưu ngay sau giao dịch quan trọng để bảo vệ trải nghiệm của P01.",
+        "result": "The immediate grant receipt survived reopen before the 10s dirty flush.",
+        "checks": "CF-P01.08 The immediate grant receipt survived reopen before the 10s dirty flush.",
+        "counterfactual": "The immediate grant receipt survived reopen before the 10s dirty flush.",
+        "regression": "SAVE-03 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "na: `src/platform/save/saveCoordinator.ts` changes the headless domain, persistence or test layer. Integration screens reviewed with P01.14."
+      }
     },
     "P01.09": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md",
+          "docs/evidence/p01/title.png",
+          "docs/evidence/p01/sale.png",
+          "docs/evidence/p01/import.png",
+          "docs/evidence/p01/reader.png",
+          "docs/evidence/p01/quota.png",
+          "docs/evidence/p01/abort.png",
+          "docs/evidence/p01/recovery.png",
+          "docs/evidence/p01/damaged.png"
+        ],
+        "intent": "Thực hiện Writer lease, revision guard và thông báo tab chỉ đọc để bảo vệ trải nghiệm của P01.",
+        "result": "Expired writer lost CAS. A second tab took over and loaded the newest purchase.",
+        "checks": "CF-P01.09 Expired writer lost CAS. A second tab took over and loaded the newest purchase.",
+        "counterfactual": "Expired writer lost CAS. A second tab took over and loaded the newest purchase.",
+        "regression": "SAVE-01, SAVE-02 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "inspected",
+        "observations": "Desktop and narrow mobile reviewed in P01_FOUNDATION. The sprout border fits, literal farm name wraps, confirmation is distinct from Back and the recovery action remains visible."
+      }
     },
     "P01.10": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md",
+          "docs/evidence/p01/title.png",
+          "docs/evidence/p01/sale.png",
+          "docs/evidence/p01/import.png",
+          "docs/evidence/p01/reader.png",
+          "docs/evidence/p01/quota.png",
+          "docs/evidence/p01/abort.png",
+          "docs/evidence/p01/recovery.png",
+          "docs/evidence/p01/damaged.png"
+        ],
+        "intent": "Thực hiện Export JSON, validate/import preview, backup trước thay, từ chối schema mới hơn để bảo vệ trải nghiệm của P01.",
+        "result": "Schema 2 was refused with unchanged bytes. Confirmed schema 1 import retained before_import.",
+        "checks": "CF-P01.10 Schema 2 was refused with unchanged bytes. Confirmed schema 1 import retained before_import.",
+        "counterfactual": "Schema 2 was refused with unchanged bytes. Confirmed schema 1 import retained before_import.",
+        "regression": "SAVE-04, SAVE-05, WEB-03 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "inspected",
+        "observations": "Desktop and narrow mobile reviewed in P01_FOUNDATION. The sprout border fits, literal farm name wraps, confirmation is distinct from Back and the recovery action remains visible."
+      }
     },
     "P01.11": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md",
+          "docs/evidence/p01/title.png",
+          "docs/evidence/p01/sale.png",
+          "docs/evidence/p01/import.png",
+          "docs/evidence/p01/reader.png",
+          "docs/evidence/p01/quota.png",
+          "docs/evidence/p01/abort.png",
+          "docs/evidence/p01/recovery.png",
+          "docs/evidence/p01/damaged.png"
+        ],
+        "intent": "Thực hiện Luồng current hỏng → backup; cả hai hỏng → phục hồi/xuất dữ liệu để bảo vệ trải nghiệm của P01.",
+        "result": "Two damaged records opened recovery and offered export without starting a new farm.",
+        "checks": "CF-P01.11 Two damaged records opened recovery and offered export without starting a new farm.",
+        "counterfactual": "Two damaged records opened recovery and offered export without starting a new farm.",
+        "regression": "SAVE-07 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "inspected",
+        "observations": "Desktop and narrow mobile reviewed in P01_FOUNDATION. The sprout border fits, literal farm name wraps, confirmation is distinct from Back and the recovery action remains visible."
+      }
     },
     "P01.12": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md",
+          "docs/evidence/p01/title.png",
+          "docs/evidence/p01/sale.png",
+          "docs/evidence/p01/import.png",
+          "docs/evidence/p01/reader.png",
+          "docs/evidence/p01/quota.png",
+          "docs/evidence/p01/abort.png",
+          "docs/evidence/p01/recovery.png",
+          "docs/evidence/p01/damaged.png"
+        ],
+        "intent": "Thực hiện Settings riêng; xử lý quota/permission/transaction abort, chặn hành động chưa được lưu bền khi cần để bảo vệ trải nghiệm của P01.",
+        "result": "Injected quota exception prevented success and left retry and the committed export available.",
+        "checks": "CF-P01.12 Injected quota exception prevented success and left retry and the committed export available.",
+        "counterfactual": "Injected quota exception prevented success and left retry and the committed export available.",
+        "regression": "SAVE-08 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "inspected",
+        "observations": "Desktop and narrow mobile reviewed in P01_FOUNDATION. The sprout border fits, literal farm name wraps, confirmation is distinct from Back and the recovery action remains visible."
+      }
     },
     "P01.13": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md"
+        ],
+        "intent": "Thực hiện Tạo fixture schema đầu và bộ replay nhỏ với command/clock đã biết để bảo vệ trải nghiệm của P01.",
+        "result": "Replays matched across clock jitter and the actual browser command timeline.",
+        "checks": "CF-P01.13 Replays matched across clock jitter and the actual browser command timeline.",
+        "counterfactual": "Replays matched across clock jitter and the actual browser command timeline.",
+        "regression": "SIM-02, SAVE-09 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "na: `tests/fixtures/`, `tests/sim/` changes the headless domain, persistence or test layer. Integration screens reviewed with P01.14."
+      }
     },
     "P01.14": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e51ad94b19e1",
+        "utc": "2026-12-29T09:30:14.006Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P01_FOUNDATION.md",
+          "docs/evidence/p01/title.png",
+          "docs/evidence/p01/sale.png",
+          "docs/evidence/p01/import.png",
+          "docs/evidence/p01/reader.png",
+          "docs/evidence/p01/quota.png",
+          "docs/evidence/p01/abort.png",
+          "docs/evidence/p01/recovery.png",
+          "docs/evidence/p01/damaged.png"
+        ],
+        "intent": "Thực hiện Dựng title screen Tiếp tục/Farm mới/Sao lưu/Nhập tệp để bảo vệ trải nghiệm của P01.",
+        "result": "Read-only title prevented reset/import and disabled the purchase until handoff.",
+        "checks": "CF-P01.14 Read-only title prevented reset/import and disabled the purchase until handoff.",
+        "counterfactual": "Read-only title prevented reset/import and disabled the purchase until handoff.",
+        "regression": "WEB-03, WEB-04 foundation cases passed. See scope and traces in P01_FOUNDATION.",
+        "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
+        "visual": "inspected",
+        "observations": "Desktop and narrow mobile reviewed in P01_FOUNDATION. The sprout border fits, literal farm name wraps, confirmation is distinct from Back and the recovery action remains visible."
+      }
     },
     "P02.01": {
       "status": "PLANNED"

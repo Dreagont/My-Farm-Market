@@ -69,3 +69,7 @@ Chưa có production schema phát hành để giả định migration save của
 ## Ghi quyết định tiếp theo
 
 Ghi ID, ngày, task, nguồn yêu cầu, vấn đề, lựa chọn, lý do, trade-off, config/schema trước và sau, cùng ảnh hưởng tới vụ, mẻ và đơn đang chạy. Gắn fixture, test, evidence và đường recovery. Target chưa đo phải giữ đúng nhãn; không biến mục tiêu thành số liệu thực.
+
+## P01 · Preview profile
+
+Schema 1 uses a separate my-farm-market-preview database. The release name remains reserved. The first schema has no public predecessor. Strict DTO validation runs at the platform boundary with Zod. Core and simulation stay independent of browser and validation packages. The bounded starter walkthrough uses the catalog and Master §6 clear-weather loot tables to exercise real persisted commands through the existing preview. Future handlers and expansion schemas need explicit compatibility tests. The Pages workflow runs a fresh browser smoke after publication with read-only job permissions and checks the approved artifact's build ID.

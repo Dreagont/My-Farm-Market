@@ -1,17 +1,17 @@
 # Giới hạn và việc cần xác minh · V3
 
-Không có lựa chọn kỹ thuật nhỏ nào đang chờ người dùng chốt để bắt đầu triển khai. Các tham số, layout và gates đã có default. Game và balance vẫn cần được triển khai, đo và kiểm chứng. [Revision Report](V3_REVISION_REPORT.md) cùng [progress](progress.md) ghi trạng thái thực; tasks gameplay vẫn PLANNED.
+Không có lựa chọn kỹ thuật nhỏ nào đang chờ người dùng chốt để bắt đầu triển khai. Các tham số, layout và gates đã có default. Game và balance vẫn cần được triển khai, đo và kiểm chứng. [Revision Report](V3_REVISION_REPORT.md) cùng [progress](progress.md) ghi trạng thái thực; xem tiến độ từng task trong sổ.
 
 | ID | Phát hiện / giới hạn | Tác động và việc tiếp theo | Nơi thực hiện |
 |---|---|---|---|
-| V3-RUNTIME | `index.html` vẫn là demo Canvas cũ, chưa có production architecture | Không dùng demo làm bằng chứng cho multi-map, save, retail hoặc visual slice | P00–P03/P15–P19 và các phase chức năng |
+| V3-RUNTIME | `index.html` vẫn là demo Canvas cũ, preview có nền simulation và lưu hồ sơ riêng | Không dùng demo làm bằng chứng cho multi-map, save, retail hoặc visual slice | P00–P03/P15–P19 và các phase chức năng |
 | V3-BALANCE-EARLY | Model cơ sở mở market khoảng 47–55 phút, nhưng chiến lược Store Level sớm hợp lệ đạt 14:01 | 45–90 phút là novice target chưa hiệu chỉnh, không minimum. Mở rộng model về field level, crop mix và action latency, rồi playtest thật; không sửa giá/gate ngầm | P08/P09/P14 |
 | V3-BALANCE-LATE | Great Ranch 8–16 giờ, T9 và Galaxy chưa được mô hình toàn chuỗi xác minh | Thử portfolios 12/36/72, route milestones, level ROI, headcount và idle/active. Bảng supply-side chưa phải realized income | P09/P11/P14 |
 | V3-MODEL-SCOPE | Controller bước 1 giây chưa phải exact event engine; manual actions tức thì, chưa mô phỏng đầy đủ NPC, employee, IDB hoặc RNG | Không dùng model để chứng minh offline parity, benchmark hoặc thời gian chơi trung vị. Report đã ghi bias và omissions | tools/economy, P01/P10 |
 | V3-ASSET | Hai PNG style có thật; runtime assets đang PLANNED | Final build không dùng placeholder. Asset release check phải chặn khi chưa có bytes, source, export và approval thật | P15/P16 rồi production |
 | V3-VISUAL | Chưa có V3 game captures hoặc slice video được duyệt | Concept screenshot chưa phải gameplay evidence. Thực hiện visual slice và review ảnh/motion trước mass production | P16 |
 | V3-PERFORMANCE | FPS, memory, bundle và warm transition 200–400 ms mới là budgets | Đo trên desktop/mobile thật, qua 100 switches, long session, context recovery và Low–Ultra; không giả định đã đạt | P15/P19/P14 |
-| V3-SAVE | Migration, crash, quota và multi-tab hiện là spec/test cases; chưa có IDB runtime | Chứng minh pre/post atomicity, stable IDs và conservation cho pending, locked items, 36 pens bằng fault injection và browser thật | P01/P17/P18/P10 |
+| V3-SAVE | Preview schema 1 đã kiểm abort, quota giả lập và hai tab. Chưa có schema cũ công khai, mất điện thật hoặc migration mở rộng | Chứng minh pre/post atomicity, stable IDs và conservation cho pending, locked items, 36 pens bằng fault injection và browser thật | P01/P17/P18/P10 |
 | V3-SKILL-DISCOVERY | 12 file `SKILL.md` nằm tại project; official structure đã được kiểm, web auto-discovery chưa thử | Đọc thủ công theo AGENTS nếu skill không xuất hiện trong danh sách. Chưa tuyên bố cài đặt hoặc kích hoạt toàn cục | docs/PROJECT_SKILLS |
 | V3-VALIDATOR-LIMIT | Tools kiểm structure, canonical invariants và negative fixtures; chưa chứng minh được tính trung thực của báo cáo | Reviewer phải đọc artifacts thật, mở ảnh và kiểm causal implementation. Negative tests pass không chứng nhận game đã đạt chất lượng | Mọi task/phase gate |
 
