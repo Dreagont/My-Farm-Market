@@ -118,6 +118,7 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
         'p',
         'Available ' + number(p.available) + ' · On shelf: ' + number(p.shelf) + ' · Sold: ' + number(p.sold),
       );
+      node('p', 'Free starter chest · Carrot unlocked · Seed level ' + number(p.seedLevel));
       if (p.protected) node('p', 'Protected samples: ' + number(p.protected));
       if (p.kind === 'empty')
         button(

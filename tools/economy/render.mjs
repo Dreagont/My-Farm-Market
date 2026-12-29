@@ -18,8 +18,8 @@ export function restockBaseRate(tier,b=balance) {
 
 export function renderBalance(b=balance) {
 const crops = b.crops.map(c=>{
-  const rate=c.baseYield*60/c.cycleSeconds, gross=rate*c.salePrice, cost=c.perennial?0:c.seedPrice*60/c.cycleSeconds
-  return [c.id,c.perennial?'Perennial':'One harvest',c.cycleSeconds,c.baseYield,fmt(c.salePrice),fmt(c.seedPrice),fmt(rate),fmt(gross-cost),c.unlock]
+  const rate=c.baseYield*60/c.cycleSeconds, gross=rate*c.salePrice, cost=b.seedChests.productionCost*60/c.cycleSeconds
+  return [c.id,c.perennial?'Perennial':'One harvest',c.cycleSeconds,c.baseYield,fmt(c.salePrice),c.rarity,b.seedChests.weights[c.rarity],fmt(rate),fmt(gross-cost),c.unlock]
 })
 const animals=b.animals.map(a=>{
  const gross=a.baseYield*a.salePrice*60/a.cycleSeconds, feed=a.feedQuantity*b.feed[a.feed]*60/a.cycleSeconds, net=gross-feed
@@ -37,9 +37,9 @@ return `# WEB_BALANCE_V3 — implementation defaults and economic review
 
 One coin and one product are indivisible. Runtime money, quantities, RP, XP and counters use BigInt; JSON stores large integral values as decimal strings. The compact rates in this document are averages for analysis, never floating point transaction quantities. Round prices once per item, quantities once per completed batch, and preserve rational work/service/allocation remainders. Renderer, map selection and NPC count have no economic effect.
 
-Start with 0 coins, 0 RP, one owned production plot, a Tier 1 vegetable stand on its own service lot, an empty 400-product warehouse, and one free carrot sowing entitlement. No stock is granted for immediate sale; no employee or advanced automation exists. Buy subsequent carrot seeds for 10. Auto-buy seeds/feed is off until explicitly enabled with budgets. The rescue sowing entitlement remains available only when the full insolvency predicate in Master Plan §5.4 is true.
+Start with 0 coins, 0 RP, one owned production plot, a Tier 1 vegetable stand on its own service lot, an empty 400-product warehouse, and a free starter chest with permanent carrot rights. No stock is granted for immediate sale; no employee or advanced automation exists. Planting costs zero. Only feed has an opt-in spending budget. No automatic chest spending.
 
-First plain cycle: 4 carrots ×40 =160 gross; another seed costs10, leaving150 net per fully sold repeat cycle. At 15 s/cycle a field could make16 carrots/minute, but Tier 1 only sells12/minute: actual steady revenue is bounded by480/minute before seed costs. More fields alone cannot overcome a retail bottleneck. This is why the next preview must compare land, variety, processing and retail upgrades.
+First plain cycle: 4 carrots ×40 =160 gross; 160 contribution when fully paid at base price. Chest spend is optional and booked once at purchase. At 15 s/cycle a field could make16 carrots/minute, but Tier 1 only sells12/minute: actual steady revenue is bounded by480/minute at base price. More fields alone cannot overcome a retail bottleneck. This is why the next preview must compare land, variety, processing and retail upgrades.
 
 ## 2. Production land and service space
 
@@ -55,13 +55,13 @@ The land payback estimate is plot cost / additional **realizable** net income pe
 
 ## 3. Seventeen crops
 
-Level1, no watering/weather/quality/mastery/research. Net/min assumes every ordinary output can be sold at base price; subtract repeated seeds for one-harvest crops. Perennial planting cost is an up-front investment, not charged each cycle. Production startup time and downstream limits must be considered separately.
+Level1, no watering/weather/quality/mastery/research. Net/min assumes every ordinary output can be sold at base price; all crops cost zero to sow or regrow. Perennials still save replant actions. Production startup time and downstream limits must be considered separately.
 
-${table(['Crop','Cycle type','Seconds','Yield','Price/unit','Seed/plant cost','Units/min','Supply-side net/min','Permanent unlock predicate'],crops)}
+${table(['Crop','Cycle type','Seconds','Yield','Price/unit','Rarity','Weight','Units/min','Supply-side net/min','Pool and planting gate'],crops)}
 
-Keep the numeric crop catalog from V2 because doubling eventual land does not itself justify doubling every input price. V3 changes access context and storage/retail capacity. The model must compare12-,36- and72-plot portfolios; long-term balancing changes follow versioned evidence, not hidden catch-up prices. Existing17 IDs, five growth states and all six size/nine mutation profiles remain required.
+Retain base yield, time and selling price. Replace consumable purchases. V3 changes access context and storage/retail capacity. The model must compare12-,36- and72-plot portfolios; long-term balancing changes follow versioned evidence, not hidden catch-up prices. Existing17 IDs, five growth states and all six size/nine mutation profiles remain required.
 
-Seed Shop still offers an unlimited normal catalog for unlocked seeds and3 rotating offers each300 s. Discount10%; per-selected-species stock is Common10, Uncommon5, Rare3, Epic2, Legendary1, Mythic1, Secret1. Both Legendary species are perennial. SPEC-01 remains: each selected species owns a separate stock counter, standard price never silently fills a discounted order, and reload/time rollback cannot restore stock.
+[Seed chests](../gameplay/SEED_CHESTS.md) replace SPEC-01. Single / ten cost ${b.seedChests.single} / ${b.seedChests.ten} earned coins. Each eligible crop has probability weight / sum of eligible weights. Duplicate thresholds ${b.seedChests.duplicateThresholds.join(', ')} reduce required work by ${b.seedChests.workReductionBpsPerLevel} bps per level. Free discovery after ${b.seedChests.discoveryPaidUnits} more paid units protects each missing eligible type.
 
 ## 4. Seven animal species and the retained rare variant
 
@@ -105,7 +105,7 @@ Store vertical branches remain unbounded: flow and checkout each ×F(n+1)/4; bas
 
 ${table(['Tool','One-time price','Unlock'],b.automation.map(x=>[x.id,fmt(x.price),x.unlock]))}
 
-Sprinkler/Planter/Harvester/Stocker are global entitlements; never repurchase them for every map. Per-entity enable/filter/seed/feed policies are preserved during migration. Stage1 limits behavior to available land and tools; it does not grant advanced Drone/Manager functionality early. Auto Dispatch is separate, free after3 delivered contracts, initially off.
+Sprinkler/Planter/Harvester/Stocker are global entitlements; never repurchase them for every map. Per-entity enable/filter/crop/feed policies are preserved during migration. Stage1 limits behavior to available land and tools; it does not grant advanced Drone/Manager functionality early. Auto Dispatch is separate, free after3 delivered contracts, initially off.
 
 ${table(['Field level','Carrot yield F(L)','Price to next level Cfield(L)'],b.fieldAnchors.map(a=>[a.level,fmt(a.yield),fmt(a.nextLevelCost)]))}
 
@@ -113,7 +113,7 @@ Keep exact integer geometric interpolation between these anchors (Master Plan §
 
 Mastery XP is10+min(100,floor(log2(1+createdQuantity))) once per completed harvest/animal cycle. Crop mastery, animal mastery and species IDs remain separate. Farm Rank counts recognized sales revenue, not current cash, grants or transfers. Mastery/rank/research levels are not spent as money. Research next level costs10(n+1)^2 RP. The first completed export tutorial grants10 RP, enough for one actual choice.
 
-Offline uses7000 bps base efficiency, up to9000 through10 Tech Offline levels. Multiply the one global work clock once; never apply70% independently at each chain step or only to the map being watched. There is no absence-day cap. Missing seed/feed, disabled tools, blocked output and fixed real-time deadlines still apply. Active2–3×/event3–5× performance remains an observation target from actions and preparation, not a free multiplier.
+Offline uses7000 bps base efficiency, up to9000 through10 Tech Offline levels. Multiply the one global work clock once; never apply70% independently at each chain step or only to the map being watched. There is no absence-day cap. Missing unlocks/feed, disabled tools, blocked output and fixed real-time deadlines still apply. Active2–3×/event3–5× performance remains an observation target from actions and preparation, not a free multiplier.
 
 ## 8. Business expansion and export
 
@@ -126,7 +126,7 @@ Keep10 export routes with Standard carrot-equivalent scales1,000;10,000;100,000;
 ## 9. First hour and long-term progression targets
 
 ${table(['Window','Expected visible progress','Economic decision / proof'],[
- ['1 minute','First carrot sale, preview/buy second production plot','No harvest cash; one seed entitlement; exact debit'],
+ ['1 minute','First carrot sale, preview/buy second production plot','No harvest cash; permanent carrot right; exact debit'],
  ['5 minutes','Wooden stall/small grocery, multiple crop choices, Lucky/Mega introductions','An affordable next step from ordinary sales; rare outcomes not required'],
  ['10 minutes','First Rush, restaurant delivery, chicken/egg path','Rush earns only on stock; kit/feed granted once'],
  ['15 minutes','Juicer/first processed sale, weather, warehouse choices','3 apples consumed per juice; compare raw/processed value'],

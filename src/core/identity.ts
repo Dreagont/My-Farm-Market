@@ -6,7 +6,7 @@ export const BUSINESS_STAGES = ['family', 'growing', 'empire'] as const;
 export type BusinessStage = (typeof BUSINESS_STAGES)[number];
 
 export const BALANCE_VERSION = 'WEB_BALANCE_V3';
-export const CONTENT_VERSION = '3.0.0';
+export const CONTENT_VERSION = '3.1.1';
 
 export function isMapId(value: unknown): value is MapId {
   return MAP_IDS.some((id) => id === value);

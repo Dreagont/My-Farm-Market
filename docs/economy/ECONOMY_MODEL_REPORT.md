@@ -6,11 +6,11 @@
 
 ## Scope and reproducibility
 
-Controller V3_REFERENCE_1S advances a declared1-second grid for90minutes. Prices/land/crop/feed/tier/expansion values load from the JSON. It starts with0cash,1crop plot and one initial sowing entitlement. It purchases seeds and feed, consumes the8-carrot restaurant order, protects the one Golden tutorial carrot, processes real apple inputs, handles400-capacity storage/pending outputs and finite shelf/service capacity, and tests all Grand Opening gates before paying20,000. It models the first accepted export and one10RP research choice.
+Controller V3_REFERENCE_1S advances a declared1-second grid for90minutes. Prices/land/crop/feed/tier/expansion values load from the JSON. It starts with0cash,1crop plot and a permanent free starter Carrot chest. It purchases feed, consumes the8-carrot restaurant order, protects the one Golden tutorial carrot, processes real apple inputs, handles400-capacity storage/pending outputs and finite shelf/service capacity, and tests all Grand Opening gates before paying20,000. It models the first accepted export and one10RP research choice.
 
 Actions are immediate, deliberate active play; owned automation is purchased but this controller does not model clicking travel or human decision latency. Non-tutorial Lucky outcomes are forced ordinary, no mutation/demand price bonus/Mega sale or daily cash reward occurs. This is a declared analytical scenario, not a patch to the eventual game RNG. A single optional tutorial Rush is requested after300s when eligible, with30s warning and60s duration; this controller strategy time is not a game unlock timer. Grand Opening's separate Rush entitlement is not activated by this controller.
 
-The baseline buys no Store Levels. Two adversarial scenarios buy nine levels of both customer flow and checkout as soon as the normal purchase order leaves enough money after Tier 3. The published exact Cfield interpolation determines both real debits; the published rational R(n)=F(n+1)/4 determines capacity. No catalog price, gate, crop yield, seed/feed cost or expansion fee changes between scenarios. Manual restocking remains a declared player action, not an unearned staff service.
+The baseline buys no Store Levels. Two adversarial scenarios buy nine levels of both customer flow and checkout as soon as the normal purchase order leaves enough money after Tier 3. The published exact Cfield interpolation determines both real debits; the published rational R(n)=F(n+1)/4 determines capacity. No catalog price, gate, crop yield, planting/feed cost or expansion fee changes between scenarios. Manual restocking remains a declared player action, not an unearned staff service.
 
 Work/service/product arithmetic uses integer quantities and preserved service/allocation remainders. Every simulated second reconciles cash and every SKU across created/gifted/consumed/sold/exported/protected/inventory/shelf/source-pending/contract locations. A source with pending output cannot start its next batch. The1-second controller can delay a13.5-second watered crop to the next boundary; it is **not** the exact event-boundary runtime oracle. It does not certify off-map/RNG/offline parity, IDB transactions, employee assignment, all crop gates, later routes, Stage3 pacing, rendering, FPS, or retention.
 
@@ -18,35 +18,51 @@ Work/service/product arithmetic uses integer quantities and preserved service/al
 
 | Time | Cash | Recognized revenue | Spend | Retail units | Owned plots | Tier/stage | Warehouse used | Distinct retail SKUs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1:00 | 200 | 400 | 200 | 10 | 2 | 1/family | 0 | 1 |
-| 5:00 | 170 | 3890 | 3720 | 78 | 4 | 3/family | 0 | 3 |
-| 10:00 | 2230 | 16540 | 14310 | 282 | 7 | 3/family | 100 | 7 |
-| 15:00 | 1300 | 24300 | 23000 | 382 | 9 | 3/family | 400 | 7 |
-| 30:00 | 7290 | 36300 | 29010 | 682 | 10 | 3/family | 400 | 7 |
-| 60:00 | 50584 | 106654 | 56070 | 1804 | 10 | 4/growing | 399 | 7 |
+| 1:00 | 250 | 400 | 150 | 10 | 2 | 1/family | 0 | 1 |
+| 5:00 | 780 | 4530 | 3750 | 80 | 4 | 3/family | 0 | 4 |
+| 10:00 | 1710 | 17160 | 15450 | 284 | 8 | 3/family | 121 | 7 |
+| 15:00 | 4410 | 23860 | 19450 | 384 | 9 | 3/family | 400 | 7 |
+| 30:00 | 11210 | 35860 | 24650 | 684 | 10 | 3/family | 400 | 7 |
+| 60:00 | 78920 | 123595 | 44675 | 2046 | 10 | 4/growing | 399 | 7 |
 
 | Observed model milestone | Time | Cash after action |
 | --- | --- | --- |
 | first_sale | 0:15 | 40 |
-| tier_2 | 1:11 | 60 |
-| tier_3 | 3:19 | 70 |
-| juicer | 4:52 | 125 |
-| harvester | 5:37 | 140 |
-| land_10 | 20:22 | 110 |
-| grand_opening | 46:58 | 0 |
-| first_export_delivered | 50:12 | 13440 |
-| first_research | 50:12 | 13440 |
+| tier_2 | 1:01 | 50 |
+| tier_3 | 2:53 | 70 |
+| juicer | 4:17 | 110 |
+| harvester | 5:33 | 130 |
+| land_10 | 16:08 | 130 |
+| grand_opening | 40:59 | 10 |
+| first_export_delivered | 44:13 | 15640 |
+| first_research | 44:13 | 15640 |
+
+## Chest decisions at 30 minutes · orchard-1
+
+All start with the free carrot chest. A missing eligible type gets one guaranteed chest after 12 additional paid retail units. The shared apple tutorial chest arrives at Tier 2 with two plots. Optional buyers take the first affordable order after the restaurant hand-in before further discretionary purchases each tick. Seed words [1,2,3,4], dedicated tag 6, catalog order, draws with replacement. The duplicate stress adapter maps each result to carrot while retaining the original draws in the report.
+
+| Policy | Order at | Chest spend | Cash | Recognized | Harvest cycles | Paid types |
+| --- | --- | --- | --- | --- | --- | --- |
+| balanced | None | 0 | 11210 | 35860 | 280 | 7 |
+| single | 2:59 | 120 | 11110 | 35880 | 279 | 7 |
+| ten | 4:08 | 1080 | 9950 | 35680 | 281 | 7 |
+| ten_duplicates | 4:08 | 1080 | 13170 | 38900 | 280 | 7 |
+
+The ten policy across first seed words 1–64 averages 10003.75 cash, 35733.75 revenue, 279.86 cycles and 2.95 total carrot copies at 30 minutes. These are sample means for this policy. Raw rows accompany the ledgers. Crop mix and storage blockage can make faster growth less profitable. Compare 120 for one with 1,080 for ten (120 saved), versus 150 for land or 400 for Planter. A single costs three ordinary carrot sales. Ten cost 27, or at least 135 seconds of saturated T1 service. One 15-second field already exceeds T1 sell-through. At 24 duplicates its 12-second cycle supplies 20/min, enough for T3 at base rates. Additional yield would exacerbate warehouse blockage. Keep yield unchanged and the growth bonus bounded. Charge zero for repeat sowing so an unlucky buyer can always restart.
 
 ## Sensitivity, same90-minute horizon
 
 | Scenario | Grand Opening | First export | Final cash | Total actual revenue | Reconciliation |
 | --- | --- | --- | --- | --- | --- |
-| balanced | 46:58 | 50:12 | 150186 | 213706 | Exact at every modeled boundary |
-| without_rush | 54:31 | 57:42 | 127097 | 188552 | Exact at every modeled boundary |
-| small_warehouse | 48:49 | 52:00 | 144438 | 206143 | Exact at every modeled boundary |
-| active_manual_no_tool_purchase | 42:04 | 45:05 | 166058 | 226333 | Exact at every modeled boundary |
-| paired_store_levels | 14:01 | 17:07 | 510598 | 606359 | Exact at every modeled boundary |
-| paired_store_levels_without_rush | 14:01 | 17:07 | 510598 | 606359 | Exact at every modeled boundary |
+| balanced | 40:59 | 44:13 | 185215 | 229890 | Exact at every modeled boundary |
+| single | 41:08 | 44:16 | 184877 | 229672 | Exact at every modeled boundary |
+| ten | 42:35 | 45:38 | 178342 | 224102 | Exact at every modeled boundary |
+| ten_duplicates | 36:44 | 39:54 | 196489 | 242239 | Exact at every modeled boundary |
+| without_rush | 47:59 | 51:07 | 160742 | 205432 | Exact at every modeled boundary |
+| small_warehouse | 43:47 | 46:55 | 174857 | 219517 | Exact at every modeled boundary |
+| active_manual_no_tool_purchase | 35:11 | 38:12 | 205924 | 246109 | Exact at every modeled boundary |
+| paired_store_levels | 13:07 | 16:13 | 560637 | 609123 | Exact at every modeled boundary |
+| paired_store_levels_without_rush | 13:07 | 16:13 | 560637 | 609123 | Exact at every modeled boundary |
 
 The small warehouse case exposes upstream blockage rather than giving the player hypothetical sales. The manual controller excludes tool purchases, remains actively operated, and must never be presented as a sustainable offline strategy. Compare both cost and throughput before concluding that a tool changes profit. Simulated differences establish a feasible path under the listed assumptions, not a claim about median player time.
 
@@ -56,21 +72,21 @@ The nine paired purchases cost 60, 86, 124, 176, 252, 360, 514, 734 and 1,050 co
 
 | Scenario | Grand Opening | Paid paired Store Levels | Store-Level spend |
 | --- | --- | --- | --- |
-| paired_store_levels | 14:01 | 9 | 3356 |
-| paired_store_levels_without_rush | 14:01 | 9 | 3356 |
+| paired_store_levels | 13:07 | 9 | 3356 |
+| paired_store_levels_without_rush | 13:07 | 9 | 3356 |
 
-This legal strategy reaches Grand Opening in 14:01 with or without Rush in V3_REFERENCE_1S. The earlier 45–90-minute estimate describes the slower novice/reference path, not a robust progression floor. Cheap existing Store Levels are a meaningful early decision that the original baseline omitted. The wider target is not calibrated, and the report does not justify increasing prices or adding gates to force players to wait. Further review must compare store investment, field levels, crop mix and realistic action delays before claiming an expected completion-time distribution.
+This legal strategy reaches Grand Opening in 13:07 with or without Rush in V3_REFERENCE_1S. The earlier 45–90-minute estimate describes the slower novice/reference path, not a robust progression floor. Cheap existing Store Levels are a meaningful early decision that the original baseline omitted. The wider target is not calibrated, and the report does not justify increasing prices or adding gates to force players to wait. Further review must compare store investment, field levels, crop mix and realistic action delays before claiming an expected completion-time distribution.
 
 ## Physical capacity comparison at unchanged level1
 
-| Portfolio | Raw products/minute | Gross base supply value/minute | Seed/feed operating cost/minute | Retail base capacity/minute |
+| Portfolio | Raw products/minute | Gross base supply value/minute | Feed operating cost/minute | Retail base capacity/minute |
 |---|---:|---:|---:|---:|
-|12carrot fields, Tier3|192|7,680|480|20|
-|18carrot+18cow, Tier6|324|20,520|900|480|
-|36carrot+36cow, Tier7|648|41,040|1,800|1,200|
+|12carrot fields, Tier3|192|7,680|0|20|
+|18carrot+18cow, Tier6|324|20,520|180|480|
+|36carrot+36cow, Tier7|648|41,040|360|1,200|
 
-These rows assume every source has feed/seed and no production blockage; raw value is **not** realized revenue. They isolate the capacity change and show that bigger land can worsen a retail bottleneck. Crop choice, real export allocation, processors and vertical upgrades must be evaluated as a network. No blanket2× cost multiplier follows from doubling land.
+These rows assume every source has feed and permanent planting rights and no production blockage; raw value is **not** realized revenue. They isolate the capacity change and show that bigger land can worsen a retail bottleneck. Crop choice, real export allocation, processors and vertical upgrades must be evaluated as a network. No blanket2× cost multiplier follows from doubling land.
 
 ## Remaining validation
 
-Grand Opening's 45–90-minute novice target is uncalibrated: the baseline paths are near that range, while a legal optimized strategy reaches 14:01. There is no enforced minimum duration. Great Ranch8–16hours, late-tier timing, maximum-scale offline processing and employee throughput need the future production simulator and actual game sessions. Human tests must include delayed decisions, missed Rush, Store-Level/field-level investment, alternative crop layouts, animals-heavy mixed farms, empty budgets and cancel/reload paths. Never call this report a retention study or a completed gameplay test.
+Grand Opening's 45–90-minute novice target is uncalibrated: the baseline paths are near that range, while a legal optimized strategy reaches 13:07. There is no enforced minimum duration. Great Ranch8–16hours, late-tier timing, maximum-scale offline processing and employee throughput need the future production simulator and actual game sessions. Human tests must include delayed decisions, missed Rush, Store-Level/field-level investment, alternative crop layouts, animals-heavy mixed farms, empty budgets and cancel/reload paths. Never call this report a retention study or a completed gameplay test.

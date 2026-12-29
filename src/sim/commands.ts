@@ -2,7 +2,7 @@ import { balance } from '../content/catalog';
 import { family, starter } from '../content/foundation';
 import { cycleId, parsePlotId } from '../core/ids';
 import { decodeInteger, type Wallet } from '../core/numeric';
-import { workForDuration } from '../core/time';
+import { carrotWork } from './seeds';
 import { harvest } from './harvest';
 import { count, moveItems, warehouseUsed } from './inventory';
 import { advanceTo } from './scheduler';
@@ -73,20 +73,13 @@ function reduce(s: GameState, c: Command) {
   if (!field) throw Error('INVALID_TARGET');
   if (c.type === 'Plant') {
     if (field.crop.kind !== 'empty' || c.payload.cropId !== starter.id) throw Error('INVALID_CROP');
-    const seedSource = s.grants['grant.initial_carrot_seed']
-      ? 'grant'
-      : s.stats.carrotSeeds
-        ? 'seed'
-        : 'coins';
-    if (seedSource === 'grant') s.grants['grant.initial_carrot_seed'] = false;
-    else if (seedSource === 'seed') s.stats.carrotSeeds--;
-    else spend(s.wallet, BigInt(starter.seedPrice));
+    if (s.seedBook.starter !== starter.id) throw Error('INVALID_CROP');
     field.crop = {
       kind: 'growing',
       cropId: starter.id,
       cycleId: cycleId(++s.header.sequence),
-      seedSource,
-      requiredQ: workForDuration(starter.cycleSeconds * 1000),
+      seedSource: 'book',
+      requiredQ: carrotWork(s.seedBook.carrotDuplicates),
       progressQ: 0n,
       yieldSnapshot: BigInt(starter.baseYield),
     };

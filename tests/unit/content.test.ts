@@ -10,7 +10,7 @@ const freshPack = () => ({ balance: structuredClone(balance), bindings: structur
 describe('P00.08 shipped content validation', () => {
   it('validates the same canonical values imported by the runtime', () => {
     expect(validateContentPack(freshPack())).toEqual([]);
-    expect(getCrop('carrot')).toMatchObject({ seedPrice: 10, baseYield: 4, cycleSeconds: 15, salePrice: 40 });
+    expect(getCrop('carrot')).toMatchObject({ rarity: 'Common', baseYield: 4, cycleSeconds: 15, salePrice: 40 });
   });
 
   it('reports duplicate IDs with source file and entity', () => {

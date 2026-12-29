@@ -97,7 +97,8 @@ export function validateContentPack(pack: ContentPack): ContentDiagnostic[] {
   }
   for (const row of crops) {
     amount(row, 'baseYield', true);
-    amount(row, 'seedPrice', true);
+    if ('seedPrice' in row) fail(entityId(row), 'seedPrice', 'direct seed sales retired');
+    if (!isRecord(source.seedChests) || !isRecord(source.seedChests.weights) || !Object.hasOwn(source.seedChests.weights, String(row.rarity))) fail(entityId(row), 'rarity', 'missing chest weight');
   }
   for (const row of animals) {
     amount(row, 'baseYield', true);

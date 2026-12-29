@@ -32,7 +32,7 @@ export interface Field {
     | ({
         cycleId: string;
         cropId: string;
-        seedSource: 'grant' | 'seed' | 'coins';
+        seedSource: 'book' | 'grant' | 'seed' | 'coins';
         yieldSnapshot: bigint;
         requiredQ: bigint;
       } & ({ kind: 'growing'; progressQ: bigint } | { kind: 'ripe'; lootTableSnapshotId: 'clear' }));
@@ -73,13 +73,13 @@ export interface GameState {
   fields: Field[];
   store: { id: string; tier: number; serviceQ: bigint; lot: number[]; footprint: number[] };
   employees: string[];
-  automation: { autoBuySeeds: boolean; autoBuyFeed: boolean };
-  grants: { 'grant.initial_carrot_seed': boolean; golden: boolean };
+  automation: { autoBuyFeed: boolean };
+  grants: { golden: boolean };
+  seedBook: { starter: 'carrot'; carrotDuplicates: bigint; galaxyCopies: bigint };
   stats: {
     harvested: bigint;
     sold: bigint;
-    carrotSeeds: bigint;
-    galaxySeeds: bigint;
+
     maxGrams: number;
     masteryXp: bigint;
   };

@@ -5,7 +5,7 @@ import { CONTENT_VERSION, BALANCE_VERSION } from '../core/identity';
 import { cycleId, parsePlotId } from '../core/ids';
 import { decodeInteger, encodeInteger } from '../core/numeric';
 import { RNG_VERSION } from '../core/rng';
-import { workForDuration } from '../core/time';
+import { carrotWork } from '../sim/seeds';
 import { count, locations, warehouseUsed } from '../sim/inventory';
 import { fieldId, firstPlot, storeId } from '../sim/newGame';
 import { serviceUnit } from '../sim/scheduler';
@@ -44,7 +44,7 @@ const sku = z.literal(starter.id);
 const base = {
   cycleId: id,
   cropId: sku,
-  seedSource: z.enum(['grant', 'seed', 'coins']),
+  seedSource: z.enum(['book', 'grant', 'seed', 'coins']),
   yieldSnapshot: positive,
   requiredQ: positive,
 };
@@ -147,19 +147,30 @@ const schema = record({
       footprint: same(stand.footprint),
     }),
     employees: z.array(z.never()).max(0),
-    automation: record({ autoBuySeeds: z.literal(false), autoBuyFeed: z.literal(false) }),
-    grants: record({ 'grant.initial_carrot_seed': z.boolean(), golden: z.boolean() }),
+    automation: record({ autoBuyFeed: z.literal(false) }),
+    seedBook: record({ starter: z.literal('carrot'), carrotDuplicates: big, galaxyCopies: big }),
+    grants: record({ golden: z.boolean() }),
     stats: record({
       harvested: big,
       sold: big,
-      carrotSeeds: big,
-      galaxySeeds: big,
       maxGrams: uint.max(25000),
       masteryXp: big,
     }),
     orders: z.array(record({ id, sku, quota: positive })).max(32),
     rng: record({ seed: words, allocator: stream }),
     receipts: z.array(receipt).max(512),
+  }),
+});
+
+// Schema 1 stays in the same preview DB. Parse the exact former envelope
+// before translating unspent items. A paid in-flight cycle keeps its old work.
+const prior = schema.shape.save.shape;
+const legacy = schema.extend({
+  contentVersion: z.literal('3.0.0'),
+  save: schema.shape.save.omit({ seedBook: true }).extend({
+    automation: prior.automation.extend({ autoBuySeeds: z.literal(false) }),
+    grants: prior.grants.extend({ 'grant.initial_carrot_seed': z.boolean() }),
+    stats: prior.stats.extend({ carrotSeeds: big, galaxySeeds: big }),
   }),
 });
 
@@ -187,12 +198,12 @@ function validate(s: GameState) {
     c = field.crop;
   invariant(field.level === 1n && s.rng.allocator.draws === 16n && field.rng.draws >= 12n);
   invariant(
-    s.grants['grant.initial_carrot_seed'] === (h.sequence === 0n) && (!s.grants.golden || owned.length >= 2),
+    !s.grants.golden || owned.length >= 2,
   );
   if (c.kind !== 'empty') invariant(h.sequence > 0n && c.cycleId === cycleId(h.sequence));
   if (c.kind === 'growing' || c.kind === 'ripe')
     invariant(
-      c.requiredQ === workForDuration(starter.cycleSeconds * 1000) &&
+      c.requiredQ === carrotWork(c.seedSource === 'book' ? s.seedBook.carrotDuplicates : 0n) &&
         c.yieldSnapshot === BigInt(starter.baseYield) &&
         (c.kind === 'ripe' || c.progressQ < c.requiredQ),
     );
@@ -293,9 +304,22 @@ export function importSave(text: string): GameState {
   )
     throw new FutureSaveError('This save requires a newer version. Keep the original file.');
   const result = schema.safeParse(parsed);
-  if (!result.success)
+  if (result.success) return validate(result.data.save);
+  const old = legacy.safeParse(parsed);
+  if (!old.success)
     throw new SaveInputError('Unsupported or damaged save. Choose another export.');
-  return validate(result.data.save);
+  const s = old.data.save;
+  invariant(s.grants['grant.initial_carrot_seed'] === (s.header.sequence === 0n));
+  const active = s.fields[0]!.crop;
+  invariant(!('seedSource' in active) || active.seedSource !== 'book');
+  const { carrotSeeds, galaxySeeds, ...stats } = s.stats;
+  return validate({
+    ...s,
+    seedBook: { starter: 'carrot', carrotDuplicates: carrotSeeds, galaxyCopies: galaxySeeds },
+    automation: { autoBuyFeed: s.automation.autoBuyFeed },
+    grants: { golden: s.grants.golden },
+    stats,
+  });
 }
 export function exportSave(save: GameState, exportedAtUtc: number) {
   const text = JSON.stringify(

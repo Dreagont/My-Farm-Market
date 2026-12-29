@@ -15,7 +15,7 @@ it('CF-P01.02 — exactly one field, grant and stand on separate lots', () => {
     serviceBayAssignments: { storeServiceLot: s.store.id },
   });
   expect(s.wallet.coins).toBe(0n);
-  expect(s.grants['grant.initial_carrot_seed']).toBe(true);
+  expect(s.seedBook.starter).toBe('carrot');
   expect(s.inventory.stacks).toEqual([]);
   expect(s.employees).toEqual([]);
 });
@@ -178,9 +178,23 @@ it('Long replay retains terminal grant and sequence after receipt eviction', () 
   }
   expect(s.receipts).toHaveLength(512);
   expect(s.header.sequence).toBe(180n);
-  expect(s.grants['grant.initial_carrot_seed']).toBe(false);
+  expect(s.seedBook.starter).toBe('carrot');
   expect(
     prepare(s, { ...harvest, commandId: 'two0', expectedRevision: String(s.header.revision) }, 6300000, true),
   ).toMatchObject({ code: 'STALE_STATE' });
   expect(s.stats.sold + count(s.inventory)).toBe(s.stats.harvested);
+});
+
+it('replants at zero coins with a permanent unlock and snapshots duplicate speed', () => {
+  const first = prepare(F00_NEW(), plant, 0, true);
+  if (!first.ok) throw Error(first.code);
+  const ripe = prepare(first.state, harvest, 15000, true);
+  if (!ripe.ok) throw Error(ripe.code);
+  ripe.state.seedBook.carrotDuplicates = 9n;
+  const again = prepare(ripe.state, { ...plant, commandId: 'again', expectedRevision: '2' }, 15000, true);
+  if (!again.ok) throw Error(again.code);
+  expect(again.state.fields[0]?.crop).toMatchObject({ seedSource: 'book', requiredQ: 132000000n });
+  expect(again.state.wallet).toEqual(F00_NEW().wallet);
+  expect(again.state.seedBook.carrotDuplicates).toBe(9n);
+  expect(again.state.stats.masteryXp).toBe(ripe.state.stats.masteryXp);
 });

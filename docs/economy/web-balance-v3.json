@@ -1,6 +1,6 @@
 {
   "balanceVersion": "WEB_BALANCE_V3",
-  "contentVersion": "3.0.0",
+  "contentVersion": "3.1.1",
   "status": "design-defaults-not-human-playtest",
   "moneyUnit": "whole coin",
   "quantityUnit": "whole product",
@@ -9,12 +9,11 @@
     "cash": "0",
     "rp": "0",
     "ownedProductionPlots": 1,
-    "initialCarrotGrants": 1,
     "storageCapacity": "400",
     "storeTier": 1,
     "employees": 0,
-    "autoBuySeeds": false,
-    "autoBuyFeed": false
+    "autoBuyFeed": false,
+    "starterChest": "carrot"
   },
   "stages": [
     {
@@ -148,7 +147,6 @@
       "cycleSeconds": 15,
       "baseYield": 4,
       "salePrice": 40,
-      "seedPrice": 10,
       "unlock": "initial"
     },
     {
@@ -158,7 +156,6 @@
       "cycleSeconds": 20,
       "baseYield": 4,
       "salePrice": 55,
-      "seedPrice": 20,
       "unlock": "owned_home >= 2"
     },
     {
@@ -168,7 +165,6 @@
       "cycleSeconds": 20,
       "baseYield": 5,
       "salePrice": 60,
-      "seedPrice": 30,
       "unlock": "tier >= 2"
     },
     {
@@ -178,7 +174,6 @@
       "cycleSeconds": 45,
       "baseYield": 6,
       "salePrice": 90,
-      "seedPrice": 60,
       "unlock": "tier >= 3"
     },
     {
@@ -188,7 +183,6 @@
       "cycleSeconds": 45,
       "baseYield": 6,
       "salePrice": 110,
-      "seedPrice": 90,
       "unlock": "apple_sold >= 5"
     },
     {
@@ -198,7 +192,6 @@
       "cycleSeconds": 30,
       "baseYield": 6,
       "salePrice": 50,
-      "seedPrice": 30,
       "unlock": "tut.restaurant complete"
     },
     {
@@ -208,7 +201,6 @@
       "cycleSeconds": 90,
       "baseYield": 6,
       "salePrice": 220,
-      "seedPrice": 160,
       "unlock": "tier >= 4 and exports >= 1"
     },
     {
@@ -218,7 +210,6 @@
       "cycleSeconds": 120,
       "baseYield": 6,
       "salePrice": 300,
-      "seedPrice": 220,
       "unlock": "tier >= 4 and carrot_mastery >= 10"
     },
     {
@@ -228,7 +219,6 @@
       "cycleSeconds": 120,
       "baseYield": 6,
       "salePrice": 160,
-      "seedPrice": 300,
       "unlock": "tut.apple_gift claimed or tier >= 2"
     },
     {
@@ -238,7 +228,6 @@
       "cycleSeconds": 240,
       "baseYield": 8,
       "salePrice": 650,
-      "seedPrice": 800,
       "unlock": "tier >= 5 and route >= 2"
     },
     {
@@ -248,7 +237,6 @@
       "cycleSeconds": 300,
       "baseYield": 8,
       "salePrice": 900,
-      "seedPrice": 3500,
       "unlock": "tier >= 5 and agri_yield >= 3"
     },
     {
@@ -258,7 +246,6 @@
       "cycleSeconds": 360,
       "baseYield": 10,
       "salePrice": 1200,
-      "seedPrice": 6000,
       "unlock": "tier >= 6 and route >= 3"
     },
     {
@@ -268,7 +255,6 @@
       "cycleSeconds": 600,
       "baseYield": 12,
       "salePrice": 3500,
-      "seedPrice": 20000,
       "unlock": "tier >= 6 and rank >= 5"
     },
     {
@@ -278,7 +264,6 @@
       "cycleSeconds": 900,
       "baseYield": 12,
       "salePrice": 5500,
-      "seedPrice": 45000,
       "unlock": "tier >= 6 and route3_delivered >= 5"
     },
     {
@@ -288,7 +273,6 @@
       "cycleSeconds": 1200,
       "baseYield": 16,
       "salePrice": 18000,
-      "seedPrice": 60000,
       "unlock": "tier >= 6 and any_mastery >= 50 and route >= 3"
     },
     {
@@ -298,7 +282,6 @@
       "cycleSeconds": 1800,
       "baseYield": 20,
       "salePrice": 32000,
-      "seedPrice": 120000,
       "unlock": "tier >= 7 and route >= 4"
     },
     {
@@ -308,7 +291,6 @@
       "cycleSeconds": 3600,
       "baseYield": 24,
       "salePrice": 100000,
-      "seedPrice": 1000000,
       "unlock": "tier >= 9 and route >= 8"
     }
   ],
@@ -846,7 +828,31 @@
     ]
   },
   "sourceNotes": {
-    "preserved": "crop numeric catalog, recipes, ordinary animal prices, field anchors, research/export/RNG tables, SPEC-01..03",
-    "changed": "one starter plot; land curve; staged map gates; standalone retail capacities; service pads; employee roles; pig/truffle; feed/habitat choice; first30 milestone placement"
+    "preserved": "base crop yields, cycles, sale prices and eligibility, recipes, animal prices, field anchors, research/export/harvest RNG tables, SPEC-02/03",
+    "changed": "one starter plot; land curve; staged map gates; standalone retail capacities; service pads; employee roles; pig/truffle; feed/habitat choice; first30 milestone placement; V3.1.1 replaces SPEC-01 with seed chests, permanent planting rights and duplicate progression"
+  },
+  "seedChests": {
+    "revision": "orchard-1",
+    "single": 120,
+    "ten": 1080,
+    "productionCost": 0,
+    "weights": {
+      "Common": 100,
+      "Uncommon": 60,
+      "Rare": 30,
+      "Epic": 15,
+      "Legendary": 6,
+      "Mythic": 3,
+      "Secret": 1
+    },
+    "duplicateThresholds": [
+      2,
+      5,
+      9,
+      15,
+      24
+    ],
+    "workReductionBpsPerLevel": 400,
+    "discoveryPaidUnits": 12
   }
 }

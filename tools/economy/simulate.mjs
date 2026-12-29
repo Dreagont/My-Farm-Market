@@ -1,3 +1,4 @@
+import { level, open, starterBook } from './chests.mjs'
 import { balance } from './render.mjs'
 
 // Design-only, deterministic one-second reference controller. This is not the game
@@ -20,7 +21,7 @@ export function anchorValue(anchors, key, level) {
  return high
 }
 
-export function runController({ seconds=3600, rush=true, automation=true, storageCapacity=400, pairedStoreLevelTarget=0, model=balance }={}) {
+export function runController({ seconds=3600, rush=true, automation=true, storageCapacity=400, pairedStoreLevelTarget=0, chestCount=0, seed=1, duplicateOnly=false, model=balance }={}) {
  if(!Number.isSafeInteger(pairedStoreLevelTarget)||pairedStoreLevelTarget<0||pairedStoreLevelTarget>9)throw Error('Reference paired store target must be 0–9')
  const levelYield=Array.from({length:10},(_,i)=>anchorValue(model.fieldAnchors,'yield',i+1))
  const pairedStoreCosts=Array.from({length:9},(_,i)=>2n*((anchorValue(model.fieldAnchors,'nextLevelCost',i+1)+1n)/2n))
@@ -30,19 +31,32 @@ export function runController({ seconds=3600, rush=true, automation=true, storag
  const firstLandCost = BigInt(model.land.homePriceByOrdinal[1])
  const price = Object.fromEntries([...model.crops,...model.animals.map(a=>({...a,id:a.product})),...model.recipes].map(x=>[x.id,BigInt(x.salePrice)]))
  const s={t:0,work:0n,cash:0n,rp:0n,revenue:0n,spent:0n,retail:0n,exportCash:0n,retailUnits:0n,owned:1,tier:1,stage:'family',storeLevel:0,storeLevelSpend:0n,fields:[],inv:{},shelf:{},pending:{},produced:{},consumed:{},sold:{},gift:{},exported:{},protected:{},supplies:0n,cycles:0,tools:new Set(),flags:new Set(),milestones:[],snapshots:[],service:0n,rr:0,machine:null,egg:null,exportOrder:null,exportRemainder:0n,research:false,rushStart:null}
+ s.book=starterBook([seed,2,3,4])
+ s.eligible=new Set(['carrot'])
+ const entered=new Map()
+ const discover=(id,ready)=>{
+  if(!ready)return
+  if(!entered.has(id)){entered.set(id,s.retailUnits);s.eligible.add(id)}
+  if(!s.book.copies[id]&&s.retailUnits-entered.get(id)>=BigInt(model.seedChests.discoveryPaidUnits)){
+   s.book.copies[id]=1n;mark('discovery_'+id)
+  }
+ }
+ const duration=id=>{
+  const n=level(s.book.copies[id]??0n)
+  if(!n)throw Error('Locked '+id)
+  return qsec(crop[id].cycleSeconds)*BigInt(10000-(n-1)*model.seedChests.workReductionBpsPerLevel)/10000n*(s.tools.has('sprinkler')?9n:10n)/10n
+ }
  const mark=(id,extra={})=>s.milestones.push({id,seconds:s.t,cash:s.cash.toString(),...extra})
  const pay=(amount,id)=>{const q=BigInt(amount);if(s.cash<q) return false;s.cash-=q;s.spent+=q;if(id)mark(id,{cost:q.toString()});return true}
  const occupied=()=>s.fields.length+(s.egg?1:0)
  const storageUsed=()=>sum(Object.values(s.inv))
  const capacity=()=>BigInt(model.storeTiers[s.tier-1].shelfCapacity)
  const free=(sku)=>{const held=sku==='apple'&&(s.flags.has('appleGift')&&!s.machine||s.machine)?3n:0n;return (s.inv[sku]??0n)>held?s.inv[sku]-held:0n}
- const field=(id,freeSeed=false)=>{
-  const c=crop[id];if(!freeSeed&&!pay(c.seedPrice))return false
-  const required=qsec(c.cycleSeconds)*(s.tools.has('sprinkler')?9n:10n)/10n
-  s.fields.push({id:'field-'+s.fields.length,crop:id,level:1,due:s.work+required,pending:0n,readyToStart:false})
+ const field=id=>{
+  s.fields.push({id:'field-'+s.fields.length,crop:id,level:1,due:s.work+duration(id),pending:0n,readyToStart:false})
   return true
  }
- field('carrot',true)
+ field('carrot')
  const put=(sku,quantity)=>{const room=BigInt(storageCapacity)-storageUsed(),moved=quantity<room?quantity:room;if(moved>0n)add(s.inv,sku,moved);return quantity-moved}
  const output=(sku,quantity,source)=>{
   add(s.produced,sku,quantity)
@@ -58,17 +72,29 @@ export function runController({ seconds=3600, rush=true, automation=true, storag
  const purchaseLand=()=>{const cost=BigInt(model.land.homePriceByOrdinal[s.owned]);if(s.cash<cost+100n)return false;pay(cost,'land_'+(s.owned+1));s.owned++;return true}
  const tool=(id)=>{const t=model.automation.find(x=>x.id===id);if(s.tools.has(id)||s.cash<BigInt(t.price)+100n)return false;pay(t.price,id);s.tools.add(id);return true}
  const decide=()=>{
-  if(s.owned===1&&s.cash>=firstLandCost+BigInt(crop.carrot.seedPrice)&&s.retailUnits>=4n){pay(firstLandCost,'land_2');s.owned=2;field('carrot')}
+  if(s.owned===1&&s.cash>=firstLandCost&&s.retailUnits>=4n){pay(firstLandCost,'land_2');s.owned=2;field('carrot')}
   if(s.tier===1&&s.retailUnits>=8n&&s.cash>=BigInt(model.storeTiers[1].price)+50n){pay(model.storeTiers[1].price,'tier_2');s.tier=2}
-  if(s.tier>=2&&s.owned>=2&&!s.flags.has('appleGift')){s.flags.add('appleGift');add(s.inv,'apple',3n);add(s.gift,'apple',3n);mark('apple_gift')}
-  if(s.tier>=2&&s.owned===2&&purchaseLand())field('apple',true)
+  if(s.tier>=2&&s.owned>=2&&!s.flags.has('appleGift')){s.flags.add('appleGift');s.eligible.add('apple');s.book.copies.apple=(s.book.copies.apple??0n)+1n;add(s.inv,'apple',3n);add(s.gift,'apple',3n);mark('apple_gift')}
+  if(s.tier>=2&&s.owned===2&&purchaseLand())field('apple')
   if(s.tier===2&&s.retailUnits>=20n&&s.cash>=BigInt(model.storeTiers[2].price)+50n){pay(model.storeTiers[2].price,'tier_3');s.tier=3}
   if(s.tier>=3&&!s.flags.has('restaurant')&&totalAvailable('carrot')>=8n){consumeAvailable('carrot',8n);s.supplies+=20n;s.flags.add('restaurant');mark('restaurant_delivery')}
+  discover('potato',s.owned>=2)
+  discover('tomato',s.tier>=2)
+  discover('corn',s.tier>=3)
+  discover('wheat',s.flags.has('restaurant'))
+  discover('strawberry',(s.sold.apple??0n)>=5n)
+  if(chestCount&&s.flags.has('restaurant')&&!s.book.receipts.size){
+   const price=BigInt(chestCount===10?model.seedChests.ten:model.seedChests.single)
+   if(s.cash>=price){
+    open(s,{id:'trial',epoch:1,revision:0,count:chestCount,price},{duplicateOnly})
+    mark('chest_'+chestCount,{cost:String(price)})
+   }
+  }
   if(s.flags.has('restaurant')&&!s.egg&&s.owned===3&&purchaseLand()){s.egg={due:null,pending:0n};mark('chicken_placed')}
   if(s.egg&&!s.machine&&s.cash>=BigInt(juicer.buildPrice)+100n){pay(juicer.buildPrice,'juicer');s.machine={due:null,pending:0n}}
   if(automation&&s.tier>=3&&s.machine){tool('sprinkler');if(s.cycles>=12&&s.tools.has('sprinkler'))tool('auto_planter');if(s.cycles>=30&&s.tools.has('auto_planter'))tool('harvester');if(Object.keys(s.sold).length>=3&&s.tools.has('harvester'))tool('auto_stocker')}
   if(s.machine&&s.owned<10&&(s.tools.has('harvester')||!automation)&&purchaseLand()){
-   const choices=['tomato','corn','wheat','carrot','tomato','corn'];field(choices[(s.owned-5)%choices.length])
+   const choices=['tomato','corn','wheat','carrot','tomato','corn'];const id=choices[(s.owned-5)%choices.length];field(s.book.copies[id]?id:'carrot')
   }
   while(occupied()<s.owned&&s.owned>=5){if(!field('carrot'))break}
   // A legal alternative strategy buys both independent throughput branches.
@@ -85,8 +111,8 @@ export function runController({ seconds=3600, rush=true, automation=true, storag
   }
   if(s.stage==='growing'&&!s.exportOrder){
    const fields=BigInt(s.fields.filter(f=>f.crop==='carrot').length)
-   const numerator=fields*BigInt(crop.carrot.baseYield)*60n*3n*2500n*10n
-   const denominator=BigInt(crop.carrot.cycleSeconds)*10000n*(s.tools.has('sprinkler')?9n:10n)
+   const numerator=fields*BigInt(crop.carrot.baseYield)*qsec(180)*2500n
+   const denominator=duration('carrot')*10000n
    const estimate=(numerator+denominator-1n)/denominator,quota=estimate<4n?4n:estimate>60n?60n:estimate
    s.exportOrder={quota,cargo:0n,done:false};mark('first_export_accepted',{quota:quota.toString()})
   }
@@ -127,13 +153,13 @@ export function runController({ seconds=3600, rush=true, automation=true, storag
   decide()
   // The controller performs voluntary manual actions immediately. Tool purchases
   // are paid progression decisions, not a claim that an offline novice does this.
-  for(const f of s.fields)if(f.readyToStart&&f.pending===0n){const c=crop[f.crop];if(c.perennial||pay(c.seedPrice)){f.due=s.work+qsec(c.cycleSeconds)*(s.tools.has('sprinkler')?9n:10n)/10n;f.readyToStart=false}}
+  for(const f of s.fields)if(f.readyToStart&&f.pending===0n){f.due=s.work+duration(f.crop);f.readyToStart=false}
   if(s.egg&&s.egg.due===null&&s.egg.pending===0n){const need=BigInt(chicken.feedQuantity);if(s.supplies<need&&pay(model.feed[chicken.feed]*chicken.feedQuantity))s.supplies+=need;if(s.supplies>=need){s.supplies-=need;s.egg.due=s.work+qsec(chicken.cycleSeconds)}}
   if(s.machine&&s.machine.due===null&&s.machine.pending===0n&&(s.inv.apple??0n)>=BigInt(juicer.inputs.apple)){const need=BigInt(juicer.inputs.apple);take(s.inv,'apple',need);add(s.consumed,'apple',need);s.machine.due=s.work+qsec(juicer.cycleSeconds)}
   restock();sell();assertConserved()
   if([60,300,600,900,1800,3600].includes(s.t))s.snapshots.push({seconds:s.t,cash:s.cash.toString(),revenue:s.revenue.toString(),spent:s.spent.toString(),retailUnits:s.retailUnits.toString(),owned:s.owned,tier:s.tier,stage:s.stage,pairedStoreLevel:s.storeLevel,stock:storageUsed().toString(),cycles:s.cycles,distinctSku:Object.keys(s.sold).length})
  }
- return {controller:'V3_REFERENCE_1S',seconds,rush,automation,storageCapacity,pairedStoreLevelTarget,milestones:s.milestones,snapshots:s.snapshots,final:{cash:s.cash.toString(),revenue:s.revenue.toString(),retail:s.retail.toString(),export:s.exportCash.toString(),spent:s.spent.toString(),owned:s.owned,tier:s.tier,stage:s.stage,pairedStoreLevel:s.storeLevel,pairedStoreLevelSpend:s.storeLevelSpend.toString(),cycles:s.cycles,produced:s.produced,gift:s.gift,consumed:s.consumed,sold:s.sold,exported:s.exported,protected:s.protected,inventory:s.inv,shelf:s.shelf,sourcePending:Object.fromEntries([...s.fields.map(f=>[f.id,{sku:f.crop,quantity:f.pending.toString()}]),...(s.egg?[['egg',{sku:'egg',quantity:s.egg.pending.toString()}]]:[]),...(s.machine?[['juicer',{sku:'apple_juice',quantity:s.machine.pending.toString()}]]:[])])},conservation:'cash and every product reconciled at all one-second boundaries'}
+ return {controller:'V3_REFERENCE_1S',chestCount,seed,duplicateOnly,seedCopies:s.book.copies,chestSpend:String(s.book.spent),chestResults:[...s.book.receipts.values()],seconds,rush,automation,storageCapacity,pairedStoreLevelTarget,milestones:s.milestones,snapshots:s.snapshots,final:{cash:s.cash.toString(),revenue:s.revenue.toString(),retail:s.retail.toString(),export:s.exportCash.toString(),spent:s.spent.toString(),owned:s.owned,tier:s.tier,stage:s.stage,pairedStoreLevel:s.storeLevel,pairedStoreLevelSpend:s.storeLevelSpend.toString(),cycles:s.cycles,produced:s.produced,gift:s.gift,consumed:s.consumed,sold:s.sold,exported:s.exported,protected:s.protected,inventory:s.inv,shelf:s.shelf,sourcePending:Object.fromEntries([...s.fields.map(f=>[f.id,{sku:f.crop,quantity:f.pending.toString()}]),...(s.egg?[['egg',{sku:'egg',quantity:s.egg.pending.toString()}]]:[]),...(s.machine?[['juicer',{sku:'apple_juice',quantity:s.machine.pending.toString()}]]:[])])},conservation:'cash and every product reconciled at all one-second boundaries'}
 }
 
 export const serialize = value => JSON.stringify(value,(_,v)=>typeof v==='bigint'?v.toString():v,2)+'\n'

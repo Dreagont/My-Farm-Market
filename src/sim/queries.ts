@@ -1,5 +1,5 @@
 import { count } from './inventory';
-import { starter } from '../content/foundation';
+import { seedLevel } from './seeds';
 import { balance } from '../content/catalog';
 import { ceilDiv } from '../core/numeric';
 import type { GameState } from './state';
@@ -25,7 +25,7 @@ export function farm(s: GameState) {
   const available = count(l, 'warehouse.free'),
     shelf = count(l, 'store.shelf');
   const fit = l.shelfCapacity - shelf;
-  const price = s.grants['grant.initial_carrot_seed'] || s.stats.carrotSeeds ? 0n : BigInt(starter.seedPrice);
+  const price = BigInt(balance.seedChests.productionCost);
   const plots = s.world.maps.farm_home!.ownedPlotIds.length;
   const land = BigInt(balance.land.homePriceByOrdinal[1]!);
   return Object.freeze({
@@ -35,7 +35,8 @@ export function farm(s: GameState) {
     kind: crop.kind,
     cycleId: crop.kind === 'empty' ? '' : crop.cycleId,
     price,
-    canPlant: s.wallet.coins >= price,
+    seedLevel: seedLevel(s.seedBook.carrotDuplicates),
+    canPlant: s.seedBook.starter === 'carrot' && crop.kind === 'empty',
     seconds: crop.kind === 'growing' ? ceilDiv(crop.requiredQ - crop.progressQ, 10000000n) : 0n,
     available,
     shelf,

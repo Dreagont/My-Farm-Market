@@ -1,10 +1,1051 @@
 {
   "balanceVersion": "WEB_BALANCE_V3",
+  "contentVersion": "3.1.1",
   "evidence": "design-model-not-playtest",
+  "sample": [
+    {
+      "seed": 1,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 2,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "5"
+    },
+    {
+      "seed": 3,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 4,
+      "seconds": 1800,
+      "cash": "10530",
+      "revenue": "36260",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 5,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 6,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 7,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 8,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 9,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 10,
+      "seconds": 1800,
+      "cash": "9990",
+      "revenue": "35720",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 11,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 12,
+      "seconds": 1800,
+      "cash": "10530",
+      "revenue": "36260",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 13,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 14,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 15,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "5"
+    },
+    {
+      "seed": 16,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 17,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 18,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 19,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 20,
+      "seconds": 1800,
+      "cash": "9970",
+      "revenue": "35700",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "1"
+    },
+    {
+      "seed": 21,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 22,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "5"
+    },
+    {
+      "seed": 23,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "5"
+    },
+    {
+      "seed": 24,
+      "seconds": 1800,
+      "cash": "9970",
+      "revenue": "35700",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 25,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 26,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 27,
+      "seconds": 1800,
+      "cash": "9970",
+      "revenue": "35700",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "1"
+    },
+    {
+      "seed": 28,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 29,
+      "seconds": 1800,
+      "cash": "9990",
+      "revenue": "35720",
+      "spent": "25730",
+      "retailUnits": "687",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "7"
+    },
+    {
+      "seed": 30,
+      "seconds": 1800,
+      "cash": "10530",
+      "revenue": "36260",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "1"
+    },
+    {
+      "seed": 31,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 32,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "1"
+    },
+    {
+      "seed": 33,
+      "seconds": 1800,
+      "cash": "9970",
+      "revenue": "35700",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 34,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 35,
+      "seconds": 1800,
+      "cash": "9970",
+      "revenue": "35700",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 36,
+      "seconds": 1800,
+      "cash": "10530",
+      "revenue": "36260",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 37,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 38,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 39,
+      "seconds": 1800,
+      "cash": "9970",
+      "revenue": "35700",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 40,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 41,
+      "seconds": 1800,
+      "cash": "9990",
+      "revenue": "35720",
+      "spent": "25730",
+      "retailUnits": "687",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "6"
+    },
+    {
+      "seed": 42,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 43,
+      "seconds": 1800,
+      "cash": "9970",
+      "revenue": "35700",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 44,
+      "seconds": 1800,
+      "cash": "9970",
+      "revenue": "35700",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 45,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 46,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "1"
+    },
+    {
+      "seed": 47,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 48,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "5"
+    },
+    {
+      "seed": 49,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 50,
+      "seconds": 1800,
+      "cash": "9970",
+      "revenue": "35700",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "1"
+    },
+    {
+      "seed": 51,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 52,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 53,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 54,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "3"
+    },
+    {
+      "seed": 55,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "1"
+    },
+    {
+      "seed": 56,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 57,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "5"
+    },
+    {
+      "seed": 58,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 59,
+      "seconds": 1800,
+      "cash": "9970",
+      "revenue": "35700",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 60,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 281,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    },
+    {
+      "seed": 61,
+      "seconds": 1800,
+      "cash": "9970",
+      "revenue": "35700",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "1"
+    },
+    {
+      "seed": 62,
+      "seconds": 1800,
+      "cash": "10010",
+      "revenue": "35740",
+      "spent": "25730",
+      "retailUnits": "685",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 279,
+      "distinctSku": 7,
+      "carrotCopies": "2"
+    },
+    {
+      "seed": 63,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "5"
+    },
+    {
+      "seed": 64,
+      "seconds": 1800,
+      "cash": "9950",
+      "revenue": "35680",
+      "spent": "25730",
+      "retailUnits": "686",
+      "owned": 10,
+      "tier": 3,
+      "stage": "family",
+      "pairedStoreLevel": 0,
+      "stock": "400",
+      "cycles": 280,
+      "distinctSku": 7,
+      "carrotCopies": "4"
+    }
+  ],
   "scenarios": [
     {
       "id": "balanced",
       "controller": "V3_REFERENCE_1S",
+      "chestCount": 0,
+      "seed": 1,
+      "duplicateOnly": false,
+      "seedCopies": {
+        "carrot": "1",
+        "apple": "1",
+        "potato": "1",
+        "tomato": "1",
+        "corn": "1",
+        "wheat": "1",
+        "strawberry": "1"
+      },
+      "chestSpend": "0",
+      "chestResults": [],
       "seconds": 5400,
       "rush": true,
       "automation": true,
@@ -18,254 +1059,279 @@
         },
         {
           "id": "land_2",
-          "seconds": 36,
-          "cash": "30",
+          "seconds": 31,
+          "cash": "10",
           "cost": "150"
         },
         {
           "id": "lucky_tutorial_preserved",
-          "seconds": 46,
-          "cash": "100"
+          "seconds": 45,
+          "cash": "90"
         },
         {
           "id": "tier_2",
-          "seconds": 71,
-          "cash": "60",
+          "seconds": 61,
+          "cash": "50",
           "cost": "200"
         },
         {
           "id": "apple_gift",
-          "seconds": 71,
-          "cash": "60"
+          "seconds": 61,
+          "cash": "50"
+        },
+        {
+          "id": "discovery_potato",
+          "seconds": 85,
+          "cash": "290"
         },
         {
           "id": "land_3",
-          "seconds": 111,
+          "seconds": 97,
           "cash": "110",
           "cost": "300"
         },
         {
+          "id": "discovery_tomato",
+          "seconds": 109,
+          "cash": "230"
+        },
+        {
           "id": "tier_3",
-          "seconds": 199,
+          "seconds": 173,
           "cash": "70",
           "cost": "800"
         },
         {
           "id": "restaurant_delivery",
-          "seconds": 199,
+          "seconds": 173,
           "cash": "70"
         },
         {
+          "id": "discovery_corn",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
+          "id": "discovery_wheat",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
           "id": "land_4",
-          "seconds": 238,
-          "cash": "180",
+          "seconds": 218,
+          "cash": "190",
           "cost": "600"
         },
         {
           "id": "chicken_placed",
-          "seconds": 238,
-          "cash": "180"
+          "seconds": 218,
+          "cash": "190"
         },
         {
           "id": "juicer",
-          "seconds": 292,
-          "cash": "125",
+          "seconds": 257,
+          "cash": "110",
           "cost": "1200"
         },
         {
           "id": "sprinkler",
-          "seconds": 298,
+          "seconds": 266,
           "cash": "130",
           "cost": "100"
         },
         {
-          "id": "rush_announced",
-          "seconds": 300,
-          "cash": "130"
+          "id": "discovery_strawberry",
+          "seconds": 278,
+          "cash": "340"
         },
         {
           "id": "auto_planter",
-          "seconds": 328,
-          "cash": "650",
+          "seconds": 290,
+          "cash": "660",
           "cost": "400"
         },
         {
+          "id": "rush_announced",
+          "seconds": 300,
+          "cash": "780"
+        },
+        {
           "id": "harvester",
-          "seconds": 337,
-          "cash": "140",
+          "seconds": 333,
+          "cash": "130",
           "cost": "1500"
         },
         {
           "id": "land_5",
-          "seconds": 345,
-          "cash": "170",
+          "seconds": 341,
+          "cash": "210",
           "cost": "1000"
         },
         {
           "id": "land_6",
-          "seconds": 356,
-          "cash": "110",
+          "seconds": 352,
+          "cash": "150",
           "cost": "1500"
         },
         {
           "id": "land_7",
-          "seconds": 394,
-          "cash": "100",
+          "seconds": 370,
+          "cash": "140",
           "cost": "2200"
         },
         {
           "id": "auto_stocker",
-          "seconds": 493,
-          "cash": "150",
+          "seconds": 455,
+          "cash": "135",
           "cost": "2500"
         },
         {
           "id": "land_8",
-          "seconds": 628,
-          "cash": "120",
+          "seconds": 548,
+          "cash": "140",
           "cost": "3000"
         },
         {
           "id": "land_9",
-          "seconds": 841,
-          "cash": "110",
+          "seconds": 695,
+          "cash": "510",
           "cost": "4000"
         },
         {
           "id": "land_10",
-          "seconds": 1222,
-          "cash": "110",
+          "seconds": 968,
+          "cash": "130",
           "cost": "5200"
         },
         {
           "id": "grand_opening",
-          "seconds": 2818,
-          "cash": "0",
+          "seconds": 2459,
+          "cash": "10",
           "cost": "20000"
         },
         {
           "id": "first_export_accepted",
-          "seconds": 2818,
-          "cash": "0",
+          "seconds": 2459,
+          "cash": "10",
           "quota": "40"
         },
         {
           "id": "first_export_delivered",
-          "seconds": 3012,
-          "cash": "13440"
+          "seconds": 2653,
+          "cash": "15640"
         },
         {
           "id": "first_research",
-          "seconds": 3012,
-          "cash": "13440"
+          "seconds": 2653,
+          "cash": "15640"
         }
       ],
       "snapshots": [
         {
           "seconds": 60,
-          "cash": "200",
+          "cash": "250",
           "revenue": "400",
-          "spent": "200",
+          "spent": "150",
           "retailUnits": "10",
           "owned": 2,
           "tier": 1,
           "stage": "family",
           "pairedStoreLevel": 0,
           "stock": "0",
-          "cycles": 4,
+          "cycles": 5,
           "distinctSku": 1
         },
         {
           "seconds": 300,
-          "cash": "170",
-          "revenue": "3890",
-          "spent": "3720",
-          "retailUnits": "78",
+          "cash": "780",
+          "revenue": "4530",
+          "spent": "3750",
+          "retailUnits": "80",
           "owned": 4,
           "tier": 3,
           "stage": "family",
           "pairedStoreLevel": 0,
           "stock": "0",
-          "cycles": 37,
-          "distinctSku": 3
+          "cycles": 39,
+          "distinctSku": 4
         },
         {
           "seconds": 600,
-          "cash": "2230",
-          "revenue": "16540",
-          "spent": "14310",
-          "retailUnits": "282",
-          "owned": 7,
+          "cash": "1710",
+          "revenue": "17160",
+          "spent": "15450",
+          "retailUnits": "284",
+          "owned": 8,
           "tier": 3,
           "stage": "family",
           "pairedStoreLevel": 0,
-          "stock": "100",
-          "cycles": 110,
+          "stock": "121",
+          "cycles": 115,
           "distinctSku": 7
         },
         {
           "seconds": 900,
-          "cash": "1300",
-          "revenue": "24300",
-          "spent": "23000",
-          "retailUnits": "382",
+          "cash": "4410",
+          "revenue": "23860",
+          "spent": "19450",
+          "retailUnits": "384",
           "owned": 9,
           "tier": 3,
           "stage": "family",
           "pairedStoreLevel": 0,
           "stock": "400",
-          "cycles": 203,
+          "cycles": 204,
           "distinctSku": 7
         },
         {
           "seconds": 1800,
-          "cash": "7290",
-          "revenue": "36300",
-          "spent": "29010",
-          "retailUnits": "682",
+          "cash": "11210",
+          "revenue": "35860",
+          "spent": "24650",
+          "retailUnits": "684",
           "owned": 10,
           "tier": 3,
           "stage": "family",
           "pairedStoreLevel": 0,
           "stock": "400",
-          "cycles": 279,
+          "cycles": 280,
           "distinctSku": 7
         },
         {
           "seconds": 3600,
-          "cash": "50584",
-          "revenue": "106654",
-          "spent": "56070",
-          "retailUnits": "1804",
+          "cash": "78920",
+          "revenue": "123595",
+          "spent": "44675",
+          "retailUnits": "2046",
           "owned": 10,
           "tier": 4,
           "stage": "growing",
           "pairedStoreLevel": 0,
           "stock": "399",
-          "cycles": 641,
+          "cycles": 691,
           "distinctSku": 7
         }
       ],
       "final": {
-        "cash": "150186",
-        "revenue": "213706",
-        "retail": "212426",
+        "cash": "185215",
+        "revenue": "229890",
+        "retail": "228610",
         "export": "1280",
-        "spent": "63520",
+        "spent": "44675",
         "owned": 10,
         "tier": 4,
         "stage": "growing",
         "pairedStoreLevel": 0,
         "pairedStoreLevelSpend": "0",
-        "cycles": 1035,
+        "cycles": 1085,
         "produced": {
-          "carrot": "2736",
-          "apple": "174",
-          "egg": "52",
+          "carrot": "2812",
+          "apple": "192",
+          "egg": "50",
           "apple_juice": "22",
-          "tomato": "865",
-          "corn": "462",
-          "wheat": "432"
+          "tomato": "950",
+          "corn": "492",
+          "wheat": "468"
         },
         "gift": {
           "apple": "3"
@@ -275,12 +1341,12 @@
           "apple": "66"
         },
         "sold": {
-          "carrot": "2083",
-          "apple": "108",
-          "egg": "50",
+          "carrot": "2160",
+          "apple": "126",
+          "egg": "49",
           "apple_juice": "21",
-          "tomato": "765",
-          "corn": "451",
+          "tomato": "881",
+          "corn": "483",
           "wheat": "126"
         },
         "exported": {
@@ -294,712 +1360,9 @@
           "apple": "3",
           "egg": "0",
           "apple_juice": "0",
-          "tomato": "96",
+          "tomato": "60",
           "corn": "0",
-          "wheat": "300"
-        },
-        "shelf": {
-          "carrot": "598",
-          "apple": "0",
-          "egg": "0",
-          "apple_juice": "0",
-          "tomato": "1",
-          "corn": "0",
-          "wheat": "0"
-        },
-        "sourcePending": {
-          "field-0": {
-            "sku": "carrot",
-            "quantity": "2"
-          },
-          "field-1": {
-            "sku": "carrot",
-            "quantity": "0"
-          },
-          "field-2": {
-            "sku": "apple",
-            "quantity": "0"
-          },
-          "field-3": {
-            "sku": "tomato",
-            "quantity": "0"
-          },
-          "field-4": {
-            "sku": "corn",
-            "quantity": "6"
-          },
-          "field-5": {
-            "sku": "wheat",
-            "quantity": "6"
-          },
-          "field-6": {
-            "sku": "carrot",
-            "quantity": "4"
-          },
-          "field-7": {
-            "sku": "tomato",
-            "quantity": "3"
-          },
-          "field-8": {
-            "sku": "corn",
-            "quantity": "5"
-          },
-          "egg": {
-            "sku": "egg",
-            "quantity": "2"
-          },
-          "juicer": {
-            "sku": "apple_juice",
-            "quantity": "1"
-          }
-        }
-      },
-      "conservation": "cash and every product reconciled at all one-second boundaries"
-    },
-    {
-      "id": "without_rush",
-      "controller": "V3_REFERENCE_1S",
-      "seconds": 5400,
-      "rush": false,
-      "automation": true,
-      "storageCapacity": 400,
-      "pairedStoreLevelTarget": 0,
-      "milestones": [
-        {
-          "id": "first_sale",
-          "seconds": 15,
-          "cash": "40"
-        },
-        {
-          "id": "land_2",
-          "seconds": 36,
-          "cash": "30",
-          "cost": "150"
-        },
-        {
-          "id": "lucky_tutorial_preserved",
-          "seconds": 46,
-          "cash": "100"
-        },
-        {
-          "id": "tier_2",
-          "seconds": 71,
-          "cash": "60",
-          "cost": "200"
-        },
-        {
-          "id": "apple_gift",
-          "seconds": 71,
-          "cash": "60"
-        },
-        {
-          "id": "land_3",
-          "seconds": 111,
-          "cash": "110",
-          "cost": "300"
-        },
-        {
-          "id": "tier_3",
-          "seconds": 199,
-          "cash": "70",
-          "cost": "800"
-        },
-        {
-          "id": "restaurant_delivery",
-          "seconds": 199,
-          "cash": "70"
-        },
-        {
-          "id": "land_4",
-          "seconds": 238,
-          "cash": "180",
-          "cost": "600"
-        },
-        {
-          "id": "chicken_placed",
-          "seconds": 238,
-          "cash": "180"
-        },
-        {
-          "id": "juicer",
-          "seconds": 292,
-          "cash": "125",
-          "cost": "1200"
-        },
-        {
-          "id": "sprinkler",
-          "seconds": 298,
-          "cash": "130",
-          "cost": "100"
-        },
-        {
-          "id": "auto_planter",
-          "seconds": 328,
-          "cash": "650",
-          "cost": "400"
-        },
-        {
-          "id": "harvester",
-          "seconds": 388,
-          "cash": "520",
-          "cost": "1500"
-        },
-        {
-          "id": "land_5",
-          "seconds": 412,
-          "cash": "370",
-          "cost": "1000"
-        },
-        {
-          "id": "land_6",
-          "seconds": 496,
-          "cash": "280",
-          "cost": "1500"
-        },
-        {
-          "id": "land_7",
-          "seconds": 604,
-          "cash": "120",
-          "cost": "2200"
-        },
-        {
-          "id": "auto_stocker",
-          "seconds": 742,
-          "cash": "340",
-          "cost": "2500"
-        },
-        {
-          "id": "land_8",
-          "seconds": 934,
-          "cash": "120",
-          "cost": "3000"
-        },
-        {
-          "id": "land_9",
-          "seconds": 1255,
-          "cash": "120",
-          "cost": "4000"
-        },
-        {
-          "id": "land_10",
-          "seconds": 1672,
-          "cash": "100",
-          "cost": "5200"
-        },
-        {
-          "id": "grand_opening",
-          "seconds": 3271,
-          "cash": "30",
-          "cost": "20000"
-        },
-        {
-          "id": "first_export_accepted",
-          "seconds": 3271,
-          "cash": "30",
-          "quota": "40"
-        },
-        {
-          "id": "first_export_delivered",
-          "seconds": 3462,
-          "cash": "14095"
-        },
-        {
-          "id": "first_research",
-          "seconds": 3462,
-          "cash": "14095"
-        }
-      ],
-      "snapshots": [
-        {
-          "seconds": 60,
-          "cash": "200",
-          "revenue": "400",
-          "spent": "200",
-          "retailUnits": "10",
-          "owned": 2,
-          "tier": 1,
-          "stage": "family",
-          "pairedStoreLevel": 0,
-          "stock": "0",
-          "cycles": 4,
-          "distinctSku": 1
-        },
-        {
-          "seconds": 300,
-          "cash": "170",
-          "revenue": "3890",
-          "spent": "3720",
-          "retailUnits": "78",
-          "owned": 4,
-          "tier": 3,
-          "stage": "family",
-          "pairedStoreLevel": 0,
-          "stock": "0",
-          "cycles": 37,
-          "distinctSku": 3
-        },
-        {
-          "seconds": 600,
-          "cash": "1720",
-          "revenue": "10790",
-          "spent": "9070",
-          "retailUnits": "178",
-          "owned": 6,
-          "tier": 3,
-          "stage": "family",
-          "pairedStoreLevel": 0,
-          "stock": "124",
-          "cycles": 96,
-          "distinctSku": 4
-        },
-        {
-          "seconds": 900,
-          "cash": "2700",
-          "revenue": "18150",
-          "spent": "15450",
-          "retailUnits": "278",
-          "owned": 7,
-          "tier": 3,
-          "stage": "family",
-          "pairedStoreLevel": 0,
-          "stock": "399",
-          "cycles": 175,
-          "distinctSku": 4
-        },
-        {
-          "seconds": 1800,
-          "cash": "1660",
-          "revenue": "30150",
-          "spent": "28490",
-          "retailUnits": "578",
-          "owned": 10,
-          "tier": 3,
-          "stage": "family",
-          "pairedStoreLevel": 0,
-          "stock": "400",
-          "cycles": 257,
-          "distinctSku": 4
-        },
-        {
-          "seconds": 3600,
-          "cash": "22397",
-          "revenue": "75332",
-          "spent": "52935",
-          "retailUnits": "1398",
-          "owned": 10,
-          "tier": 4,
-          "stage": "growing",
-          "pairedStoreLevel": 0,
-          "stock": "201",
-          "cycles": 514,
-          "distinctSku": 7
-        }
-      ],
-      "final": {
-        "cash": "127097",
-        "revenue": "188552",
-        "retail": "187272",
-        "export": "1280",
-        "spent": "61455",
-        "owned": 10,
-        "tier": 4,
-        "stage": "growing",
-        "pairedStoreLevel": 0,
-        "pairedStoreLevelSpend": "0",
-        "cycles": 950,
-        "produced": {
-          "carrot": "2592",
-          "apple": "156",
-          "egg": "54",
-          "apple_juice": "23",
-          "tomato": "765",
-          "corn": "390",
-          "wheat": "348"
-        },
-        "gift": {
-          "apple": "3"
-        },
-        "consumed": {
-          "carrot": "8",
-          "apple": "69"
-        },
-        "sold": {
-          "carrot": "1939",
-          "apple": "87",
-          "egg": "52",
-          "apple_juice": "22",
-          "tomato": "621",
-          "wheat": "90",
-          "corn": "387"
-        },
-        "exported": {
-          "carrot": "40"
-        },
-        "protected": {
-          "carrot": "1"
-        },
-        "inventory": {
-          "carrot": "0",
-          "apple": "3",
-          "egg": "0",
-          "apple_juice": "0",
-          "tomato": "141",
-          "corn": "0",
-          "wheat": "255"
-        },
-        "shelf": {
-          "carrot": "598",
-          "apple": "0",
-          "egg": "0",
-          "apple_juice": "0",
-          "corn": "0",
-          "tomato": "1",
-          "wheat": "0"
-        },
-        "sourcePending": {
-          "field-0": {
-            "sku": "carrot",
-            "quantity": "0"
-          },
-          "field-1": {
-            "sku": "carrot",
-            "quantity": "2"
-          },
-          "field-2": {
-            "sku": "apple",
-            "quantity": "0"
-          },
-          "field-3": {
-            "sku": "tomato",
-            "quantity": "1"
-          },
-          "field-4": {
-            "sku": "corn",
-            "quantity": "0"
-          },
-          "field-5": {
-            "sku": "wheat",
-            "quantity": "3"
-          },
-          "field-6": {
-            "sku": "carrot",
-            "quantity": "4"
-          },
-          "field-7": {
-            "sku": "tomato",
-            "quantity": "1"
-          },
-          "field-8": {
-            "sku": "corn",
-            "quantity": "3"
-          },
-          "egg": {
-            "sku": "egg",
-            "quantity": "2"
-          },
-          "juicer": {
-            "sku": "apple_juice",
-            "quantity": "1"
-          }
-        }
-      },
-      "conservation": "cash and every product reconciled at all one-second boundaries"
-    },
-    {
-      "id": "small_warehouse",
-      "controller": "V3_REFERENCE_1S",
-      "seconds": 5400,
-      "rush": true,
-      "automation": true,
-      "storageCapacity": 100,
-      "pairedStoreLevelTarget": 0,
-      "milestones": [
-        {
-          "id": "first_sale",
-          "seconds": 15,
-          "cash": "40"
-        },
-        {
-          "id": "land_2",
-          "seconds": 36,
-          "cash": "30",
-          "cost": "150"
-        },
-        {
-          "id": "lucky_tutorial_preserved",
-          "seconds": 46,
-          "cash": "100"
-        },
-        {
-          "id": "tier_2",
-          "seconds": 71,
-          "cash": "60",
-          "cost": "200"
-        },
-        {
-          "id": "apple_gift",
-          "seconds": 71,
-          "cash": "60"
-        },
-        {
-          "id": "land_3",
-          "seconds": 111,
-          "cash": "110",
-          "cost": "300"
-        },
-        {
-          "id": "tier_3",
-          "seconds": 199,
-          "cash": "70",
-          "cost": "800"
-        },
-        {
-          "id": "restaurant_delivery",
-          "seconds": 199,
-          "cash": "70"
-        },
-        {
-          "id": "land_4",
-          "seconds": 238,
-          "cash": "180",
-          "cost": "600"
-        },
-        {
-          "id": "chicken_placed",
-          "seconds": 238,
-          "cash": "180"
-        },
-        {
-          "id": "juicer",
-          "seconds": 292,
-          "cash": "125",
-          "cost": "1200"
-        },
-        {
-          "id": "sprinkler",
-          "seconds": 298,
-          "cash": "130",
-          "cost": "100"
-        },
-        {
-          "id": "rush_announced",
-          "seconds": 300,
-          "cash": "130"
-        },
-        {
-          "id": "auto_planter",
-          "seconds": 328,
-          "cash": "650",
-          "cost": "400"
-        },
-        {
-          "id": "harvester",
-          "seconds": 337,
-          "cash": "140",
-          "cost": "1500"
-        },
-        {
-          "id": "land_5",
-          "seconds": 345,
-          "cash": "170",
-          "cost": "1000"
-        },
-        {
-          "id": "land_6",
-          "seconds": 356,
-          "cash": "110",
-          "cost": "1500"
-        },
-        {
-          "id": "land_7",
-          "seconds": 394,
-          "cash": "100",
-          "cost": "2200"
-        },
-        {
-          "id": "auto_stocker",
-          "seconds": 493,
-          "cash": "150",
-          "cost": "2500"
-        },
-        {
-          "id": "land_8",
-          "seconds": 619,
-          "cash": "120",
-          "cost": "3000"
-        },
-        {
-          "id": "land_9",
-          "seconds": 916,
-          "cash": "130",
-          "cost": "4000"
-        },
-        {
-          "id": "land_10",
-          "seconds": 1333,
-          "cash": "110",
-          "cost": "5200"
-        },
-        {
-          "id": "grand_opening",
-          "seconds": 2929,
-          "cash": "0",
-          "cost": "20000"
-        },
-        {
-          "id": "first_export_accepted",
-          "seconds": 2929,
-          "cash": "0",
-          "quota": "40"
-        },
-        {
-          "id": "first_export_delivered",
-          "seconds": 3120,
-          "cash": "13650"
-        },
-        {
-          "id": "first_research",
-          "seconds": 3120,
-          "cash": "13650"
-        }
-      ],
-      "snapshots": [
-        {
-          "seconds": 60,
-          "cash": "200",
-          "revenue": "400",
-          "spent": "200",
-          "retailUnits": "10",
-          "owned": 2,
-          "tier": 1,
-          "stage": "family",
-          "pairedStoreLevel": 0,
-          "stock": "0",
-          "cycles": 4,
-          "distinctSku": 1
-        },
-        {
-          "seconds": 300,
-          "cash": "170",
-          "revenue": "3890",
-          "spent": "3720",
-          "retailUnits": "78",
-          "owned": 4,
-          "tier": 3,
-          "stage": "family",
-          "pairedStoreLevel": 0,
-          "stock": "0",
-          "cycles": 37,
-          "distinctSku": 3
-        },
-        {
-          "seconds": 600,
-          "cash": "2230",
-          "revenue": "16540",
-          "spent": "14310",
-          "retailUnits": "282",
-          "owned": 7,
-          "tier": 3,
-          "stage": "family",
-          "pairedStoreLevel": 0,
-          "stock": "100",
-          "cycles": 110,
-          "distinctSku": 7
-        },
-        {
-          "seconds": 900,
-          "cash": "3940",
-          "revenue": "21500",
-          "spent": "17560",
-          "retailUnits": "382",
-          "owned": 8,
-          "tier": 3,
-          "stage": "family",
-          "pairedStoreLevel": 0,
-          "stock": "100",
-          "cycles": 140,
-          "distinctSku": 7
-        },
-        {
-          "seconds": 1800,
-          "cash": "5900",
-          "revenue": "33500",
-          "spent": "27600",
-          "retailUnits": "682",
-          "owned": 10,
-          "tier": 3,
-          "stage": "family",
-          "pairedStoreLevel": 0,
-          "stock": "100",
-          "cycles": 217,
-          "distinctSku": 7
-        },
-        {
-          "seconds": 3600,
-          "cash": "43421",
-          "revenue": "97646",
-          "spent": "54225",
-          "retailUnits": "1730",
-          "owned": 10,
-          "tier": 4,
-          "stage": "growing",
-          "pairedStoreLevel": 0,
-          "stock": "99",
-          "cycles": 564,
-          "distinctSku": 7
-        }
-      ],
-      "final": {
-        "cash": "144438",
-        "revenue": "206143",
-        "retail": "204863",
-        "export": "1280",
-        "spent": "61705",
-        "owned": 10,
-        "tier": 4,
-        "stage": "growing",
-        "pairedStoreLevel": 0,
-        "pairedStoreLevelSpend": "0",
-        "cycles": 957,
-        "produced": {
-          "carrot": "2592",
-          "apple": "156",
-          "egg": "42",
-          "apple_juice": "18",
-          "tomato": "770",
-          "corn": "408",
-          "wheat": "366"
-        },
-        "gift": {
-          "apple": "3"
-        },
-        "consumed": {
-          "carrot": "8",
-          "apple": "54"
-        },
-        "sold": {
-          "carrot": "1940",
-          "apple": "102",
-          "egg": "41",
-          "apple_juice": "17",
-          "tomato": "769",
-          "corn": "397",
-          "wheat": "264"
-        },
-        "exported": {
-          "carrot": "40"
-        },
-        "protected": {
-          "carrot": "1"
-        },
-        "inventory": {
-          "carrot": "0",
-          "apple": "3",
-          "egg": "0",
-          "apple_juice": "0",
-          "tomato": "0",
-          "corn": "0",
-          "wheat": "96"
+          "wheat": "336"
         },
         "shelf": {
           "carrot": "599",
@@ -1025,6 +1388,449 @@
           },
           "field-3": {
             "sku": "tomato",
+            "quantity": "5"
+          },
+          "field-4": {
+            "sku": "corn",
+            "quantity": "3"
+          },
+          "field-5": {
+            "sku": "wheat",
+            "quantity": "6"
+          },
+          "field-6": {
+            "sku": "carrot",
+            "quantity": "4"
+          },
+          "field-7": {
+            "sku": "tomato",
+            "quantity": "4"
+          },
+          "field-8": {
+            "sku": "corn",
+            "quantity": "6"
+          },
+          "egg": {
+            "sku": "egg",
+            "quantity": "1"
+          },
+          "juicer": {
+            "sku": "apple_juice",
+            "quantity": "1"
+          }
+        }
+      },
+      "conservation": "cash and every product reconciled at all one-second boundaries"
+    },
+    {
+      "id": "single",
+      "controller": "V3_REFERENCE_1S",
+      "chestCount": 1,
+      "seed": 1,
+      "duplicateOnly": false,
+      "seedCopies": {
+        "carrot": "1",
+        "apple": "1",
+        "potato": "1",
+        "tomato": "1",
+        "wheat": "1",
+        "corn": "1",
+        "strawberry": "1"
+      },
+      "chestSpend": "120",
+      "chestResults": [
+        {
+          "id": "trial",
+          "price": "120",
+          "count": 1,
+          "pool": {
+            "rows": [
+              {
+                "id": "carrot",
+                "weight": 100
+              },
+              {
+                "id": "potato",
+                "weight": 100
+              },
+              {
+                "id": "tomato",
+                "weight": 100
+              },
+              {
+                "id": "corn",
+                "weight": 60
+              },
+              {
+                "id": "wheat",
+                "weight": 60
+              },
+              {
+                "id": "apple",
+                "weight": 30
+              }
+            ],
+            "total": 450
+          },
+          "rows": [
+            {
+              "crop": "wheat",
+              "roll": 384,
+              "draw": 384,
+              "first": true,
+              "before": "0",
+              "after": "1",
+              "from": 0,
+              "to": 1,
+              "cursor": "13"
+            }
+          ],
+          "revision": 1
+        }
+      ],
+      "seconds": 5400,
+      "rush": true,
+      "automation": true,
+      "storageCapacity": 400,
+      "pairedStoreLevelTarget": 0,
+      "milestones": [
+        {
+          "id": "first_sale",
+          "seconds": 15,
+          "cash": "40"
+        },
+        {
+          "id": "land_2",
+          "seconds": 31,
+          "cash": "10",
+          "cost": "150"
+        },
+        {
+          "id": "lucky_tutorial_preserved",
+          "seconds": 45,
+          "cash": "90"
+        },
+        {
+          "id": "tier_2",
+          "seconds": 61,
+          "cash": "50",
+          "cost": "200"
+        },
+        {
+          "id": "apple_gift",
+          "seconds": 61,
+          "cash": "50"
+        },
+        {
+          "id": "discovery_potato",
+          "seconds": 85,
+          "cash": "290"
+        },
+        {
+          "id": "land_3",
+          "seconds": 97,
+          "cash": "110",
+          "cost": "300"
+        },
+        {
+          "id": "discovery_tomato",
+          "seconds": 109,
+          "cash": "230"
+        },
+        {
+          "id": "tier_3",
+          "seconds": 173,
+          "cash": "70",
+          "cost": "800"
+        },
+        {
+          "id": "restaurant_delivery",
+          "seconds": 173,
+          "cash": "70"
+        },
+        {
+          "id": "chest_1",
+          "seconds": 179,
+          "cash": "30",
+          "cost": "120"
+        },
+        {
+          "id": "discovery_corn",
+          "seconds": 209,
+          "cash": "430"
+        },
+        {
+          "id": "land_4",
+          "seconds": 221,
+          "cash": "110",
+          "cost": "600"
+        },
+        {
+          "id": "chicken_placed",
+          "seconds": 221,
+          "cash": "110"
+        },
+        {
+          "id": "juicer",
+          "seconds": 266,
+          "cash": "110",
+          "cost": "1200"
+        },
+        {
+          "id": "sprinkler",
+          "seconds": 272,
+          "cash": "115",
+          "cost": "100"
+        },
+        {
+          "id": "discovery_strawberry",
+          "seconds": 278,
+          "cash": "220"
+        },
+        {
+          "id": "auto_planter",
+          "seconds": 299,
+          "cash": "100",
+          "cost": "400"
+        },
+        {
+          "id": "rush_announced",
+          "seconds": 300,
+          "cash": "100"
+        },
+        {
+          "id": "harvester",
+          "seconds": 334,
+          "cash": "130",
+          "cost": "1500"
+        },
+        {
+          "id": "land_5",
+          "seconds": 342,
+          "cash": "210",
+          "cost": "1000"
+        },
+        {
+          "id": "land_6",
+          "seconds": 353,
+          "cash": "190",
+          "cost": "1500"
+        },
+        {
+          "id": "land_7",
+          "seconds": 372,
+          "cash": "100",
+          "cost": "2200"
+        },
+        {
+          "id": "auto_stocker",
+          "seconds": 458,
+          "cash": "130",
+          "cost": "2500"
+        },
+        {
+          "id": "land_8",
+          "seconds": 551,
+          "cash": "130",
+          "cost": "3000"
+        },
+        {
+          "id": "land_9",
+          "seconds": 695,
+          "cash": "370",
+          "cost": "4000"
+        },
+        {
+          "id": "land_10",
+          "seconds": 974,
+          "cash": "110",
+          "cost": "5200"
+        },
+        {
+          "id": "grand_opening",
+          "seconds": 2468,
+          "cash": "30",
+          "cost": "20000"
+        },
+        {
+          "id": "first_export_accepted",
+          "seconds": 2468,
+          "cash": "30",
+          "quota": "40"
+        },
+        {
+          "id": "first_export_delivered",
+          "seconds": 2656,
+          "cash": "15420"
+        },
+        {
+          "id": "first_research",
+          "seconds": 2656,
+          "cash": "15420"
+        }
+      ],
+      "snapshots": [
+        {
+          "seconds": 60,
+          "cash": "250",
+          "revenue": "400",
+          "spent": "150",
+          "retailUnits": "10",
+          "owned": 2,
+          "tier": 1,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "0",
+          "cycles": 5,
+          "distinctSku": 1
+        },
+        {
+          "seconds": 300,
+          "cash": "100",
+          "revenue": "3970",
+          "spent": "3870",
+          "retailUnits": "80",
+          "owned": 4,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "0",
+          "cycles": 39,
+          "distinctSku": 3
+        },
+        {
+          "seconds": 600,
+          "cash": "1650",
+          "revenue": "17220",
+          "spent": "15570",
+          "retailUnits": "284",
+          "owned": 8,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "121",
+          "cycles": 115,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 900,
+          "cash": "4310",
+          "revenue": "23880",
+          "spent": "19570",
+          "retailUnits": "384",
+          "owned": 9,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "400",
+          "cycles": 203,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 1800,
+          "cash": "11110",
+          "revenue": "35880",
+          "spent": "24770",
+          "retailUnits": "684",
+          "owned": 10,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "400",
+          "cycles": 279,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 3600,
+          "cash": "78814",
+          "revenue": "123609",
+          "spent": "44795",
+          "retailUnits": "2040",
+          "owned": 10,
+          "tier": 4,
+          "stage": "growing",
+          "pairedStoreLevel": 0,
+          "stock": "399",
+          "cycles": 689,
+          "distinctSku": 7
+        }
+      ],
+      "final": {
+        "cash": "184877",
+        "revenue": "229672",
+        "retail": "228392",
+        "export": "1280",
+        "spent": "44795",
+        "owned": 10,
+        "tier": 4,
+        "stage": "growing",
+        "pairedStoreLevel": 0,
+        "pairedStoreLevelSpend": "0",
+        "cycles": 1082,
+        "produced": {
+          "carrot": "2808",
+          "apple": "192",
+          "egg": "50",
+          "apple_juice": "22",
+          "tomato": "945",
+          "corn": "492",
+          "wheat": "462"
+        },
+        "gift": {
+          "apple": "3"
+        },
+        "consumed": {
+          "carrot": "8",
+          "apple": "66"
+        },
+        "sold": {
+          "carrot": "2157",
+          "apple": "126",
+          "egg": "48",
+          "apple_juice": "21",
+          "tomato": "884",
+          "corn": "484",
+          "wheat": "120"
+        },
+        "exported": {
+          "carrot": "40"
+        },
+        "protected": {
+          "carrot": "1"
+        },
+        "inventory": {
+          "carrot": "0",
+          "apple": "3",
+          "egg": "0",
+          "apple_juice": "0",
+          "tomato": "60",
+          "corn": "0",
+          "wheat": "336"
+        },
+        "shelf": {
+          "carrot": "598",
+          "apple": "0",
+          "egg": "0",
+          "apple_juice": "0",
+          "tomato": "0",
+          "corn": "1",
+          "wheat": "0"
+        },
+        "sourcePending": {
+          "field-0": {
+            "sku": "carrot",
+            "quantity": "0"
+          },
+          "field-1": {
+            "sku": "carrot",
+            "quantity": "0"
+          },
+          "field-2": {
+            "sku": "apple",
+            "quantity": "0"
+          },
+          "field-3": {
+            "sku": "tomato",
             "quantity": "0"
           },
           "field-4": {
@@ -1045,11 +1851,11 @@
           },
           "field-8": {
             "sku": "corn",
-            "quantity": "6"
+            "quantity": "2"
           },
           "egg": {
             "sku": "egg",
-            "quantity": "1"
+            "quantity": "2"
           },
           "juicer": {
             "sku": "apple_juice",
@@ -1060,11 +1866,177 @@
       "conservation": "cash and every product reconciled at all one-second boundaries"
     },
     {
-      "id": "active_manual_no_tool_purchase",
+      "id": "ten",
       "controller": "V3_REFERENCE_1S",
+      "chestCount": 10,
+      "seed": 1,
+      "duplicateOnly": false,
+      "seedCopies": {
+        "carrot": "3",
+        "apple": "2",
+        "potato": "4",
+        "tomato": "2",
+        "corn": "3",
+        "wheat": "2",
+        "strawberry": "1"
+      },
+      "chestSpend": "1080",
+      "chestResults": [
+        {
+          "id": "trial",
+          "price": "1080",
+          "count": 10,
+          "pool": {
+            "rows": [
+              {
+                "id": "carrot",
+                "weight": 100
+              },
+              {
+                "id": "potato",
+                "weight": 100
+              },
+              {
+                "id": "tomato",
+                "weight": 100
+              },
+              {
+                "id": "corn",
+                "weight": 60
+              },
+              {
+                "id": "strawberry",
+                "weight": 60
+              },
+              {
+                "id": "wheat",
+                "weight": 60
+              },
+              {
+                "id": "apple",
+                "weight": 30
+              }
+            ],
+            "total": 510
+          },
+          "rows": [
+            {
+              "crop": "tomato",
+              "roll": 204,
+              "draw": 204,
+              "first": false,
+              "before": "1",
+              "after": "2",
+              "from": 1,
+              "to": 1,
+              "cursor": "13"
+            },
+            {
+              "crop": "potato",
+              "roll": 154,
+              "draw": 154,
+              "first": false,
+              "before": "1",
+              "after": "2",
+              "from": 1,
+              "to": 1,
+              "cursor": "14"
+            },
+            {
+              "crop": "potato",
+              "roll": 183,
+              "draw": 183,
+              "first": false,
+              "before": "2",
+              "after": "3",
+              "from": 1,
+              "to": 2,
+              "cursor": "15"
+            },
+            {
+              "crop": "carrot",
+              "roll": 70,
+              "draw": 70,
+              "first": false,
+              "before": "1",
+              "after": "2",
+              "from": 1,
+              "to": 1,
+              "cursor": "16"
+            },
+            {
+              "crop": "potato",
+              "roll": 172,
+              "draw": 172,
+              "first": false,
+              "before": "3",
+              "after": "4",
+              "from": 2,
+              "to": 2,
+              "cursor": "17"
+            },
+            {
+              "crop": "apple",
+              "roll": 481,
+              "draw": 481,
+              "first": false,
+              "before": "1",
+              "after": "2",
+              "from": 1,
+              "to": 1,
+              "cursor": "18"
+            },
+            {
+              "crop": "wheat",
+              "roll": 470,
+              "draw": 470,
+              "first": false,
+              "before": "1",
+              "after": "2",
+              "from": 1,
+              "to": 1,
+              "cursor": "19"
+            },
+            {
+              "crop": "carrot",
+              "roll": 48,
+              "draw": 48,
+              "first": false,
+              "before": "2",
+              "after": "3",
+              "from": 1,
+              "to": 2,
+              "cursor": "20"
+            },
+            {
+              "crop": "corn",
+              "roll": 328,
+              "draw": 328,
+              "first": false,
+              "before": "1",
+              "after": "2",
+              "from": 1,
+              "to": 1,
+              "cursor": "21"
+            },
+            {
+              "crop": "corn",
+              "roll": 306,
+              "draw": 306,
+              "first": false,
+              "before": "2",
+              "after": "3",
+              "from": 1,
+              "to": 2,
+              "cursor": "22"
+            }
+          ],
+          "revision": 1
+        }
+      ],
       "seconds": 5400,
       "rush": true,
-      "automation": false,
+      "automation": true,
       "storageCapacity": 400,
       "pairedStoreLevelTarget": 0,
       "milestones": [
@@ -1075,173 +2047,228 @@
         },
         {
           "id": "land_2",
-          "seconds": 36,
-          "cash": "30",
+          "seconds": 31,
+          "cash": "10",
           "cost": "150"
         },
         {
           "id": "lucky_tutorial_preserved",
-          "seconds": 46,
-          "cash": "100"
+          "seconds": 45,
+          "cash": "90"
         },
         {
           "id": "tier_2",
-          "seconds": 71,
-          "cash": "60",
+          "seconds": 61,
+          "cash": "50",
           "cost": "200"
         },
         {
           "id": "apple_gift",
-          "seconds": 71,
-          "cash": "60"
+          "seconds": 61,
+          "cash": "50"
+        },
+        {
+          "id": "discovery_potato",
+          "seconds": 85,
+          "cash": "290"
         },
         {
           "id": "land_3",
-          "seconds": 111,
+          "seconds": 97,
           "cash": "110",
           "cost": "300"
         },
         {
+          "id": "discovery_tomato",
+          "seconds": 109,
+          "cash": "230"
+        },
+        {
           "id": "tier_3",
-          "seconds": 199,
+          "seconds": 173,
           "cash": "70",
           "cost": "800"
         },
         {
           "id": "restaurant_delivery",
-          "seconds": 199,
+          "seconds": 173,
           "cash": "70"
         },
         {
+          "id": "discovery_corn",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
+          "id": "discovery_wheat",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
           "id": "land_4",
-          "seconds": 238,
-          "cash": "180",
+          "seconds": 218,
+          "cash": "190",
           "cost": "600"
         },
         {
           "id": "chicken_placed",
-          "seconds": 238,
-          "cash": "180"
+          "seconds": 218,
+          "cash": "190"
         },
         {
-          "id": "juicer",
-          "seconds": 292,
-          "cash": "125",
-          "cost": "1200"
+          "id": "chest_10",
+          "seconds": 248,
+          "cash": "110",
+          "cost": "1080"
+        },
+        {
+          "id": "discovery_strawberry",
+          "seconds": 278,
+          "cash": "560"
         },
         {
           "id": "rush_announced",
           "seconds": 300,
-          "cash": "230"
+          "cash": "840"
+        },
+        {
+          "id": "juicer",
+          "seconds": 331,
+          "cash": "210",
+          "cost": "1200"
+        },
+        {
+          "id": "sprinkler",
+          "seconds": 331,
+          "cash": "110",
+          "cost": "100"
+        },
+        {
+          "id": "auto_planter",
+          "seconds": 334,
+          "cash": "110",
+          "cost": "400"
+        },
+        {
+          "id": "harvester",
+          "seconds": 343,
+          "cash": "170",
+          "cost": "1500"
         },
         {
           "id": "land_5",
-          "seconds": 328,
-          "cash": "150",
+          "seconds": 350,
+          "cash": "130",
           "cost": "1000"
         },
         {
           "id": "land_6",
-          "seconds": 341,
-          "cash": "130",
+          "seconds": 362,
+          "cash": "600",
           "cost": "1500"
         },
         {
           "id": "land_7",
-          "seconds": 358,
-          "cash": "200",
+          "seconds": 392,
+          "cash": "240",
           "cost": "2200"
         },
         {
+          "id": "auto_stocker",
+          "seconds": 485,
+          "cash": "120",
+          "cost": "2500"
+        },
+        {
           "id": "land_8",
-          "seconds": 418,
-          "cash": "580",
+          "seconds": 599,
+          "cash": "460",
           "cost": "3000"
         },
         {
           "id": "land_9",
-          "seconds": 595,
-          "cash": "140",
+          "seconds": 728,
+          "cash": "310",
           "cost": "4000"
         },
         {
           "id": "land_10",
-          "seconds": 925,
-          "cash": "100",
+          "seconds": 1061,
+          "cash": "110",
           "cost": "5200"
         },
         {
           "id": "grand_opening",
-          "seconds": 2524,
+          "seconds": 2555,
           "cash": "30",
           "cost": "20000"
         },
         {
           "id": "first_export_accepted",
-          "seconds": 2524,
+          "seconds": 2555,
           "cash": "30",
-          "quota": "36"
+          "quota": "42"
         },
         {
           "id": "first_export_delivered",
-          "seconds": 2705,
-          "cash": "12332"
+          "seconds": 2738,
+          "cash": "15114"
         },
         {
           "id": "first_research",
-          "seconds": 2705,
-          "cash": "12332"
+          "seconds": 2738,
+          "cash": "15114"
         }
       ],
       "snapshots": [
         {
           "seconds": 60,
-          "cash": "200",
+          "cash": "250",
           "revenue": "400",
-          "spent": "200",
+          "spent": "150",
           "retailUnits": "10",
           "owned": 2,
           "tier": 1,
           "stage": "family",
           "pairedStoreLevel": 0,
           "stock": "0",
-          "cycles": 4,
+          "cycles": 5,
           "distinctSku": 1
         },
         {
           "seconds": 300,
-          "cash": "270",
-          "revenue": "3890",
-          "spent": "3620",
-          "retailUnits": "78",
+          "cash": "840",
+          "revenue": "3970",
+          "spent": "3130",
+          "retailUnits": "80",
           "owned": 4,
           "tier": 3,
           "stage": "family",
           "pairedStoreLevel": 0,
-          "stock": "0",
-          "cycles": 37,
+          "stock": "3",
+          "cycles": 38,
           "distinctSku": 3
         },
         {
           "seconds": 600,
-          "cash": "170",
-          "revenue": "17100",
-          "spent": "16930",
-          "retailUnits": "290",
-          "owned": 9,
+          "cash": "460",
+          "revenue": "16990",
+          "spent": "16530",
+          "retailUnits": "286",
+          "owned": 8,
           "tier": 3,
           "stage": "family",
           "pairedStoreLevel": 0,
-          "stock": "127",
-          "cycles": 118,
+          "stock": "106",
+          "cycles": 112,
           "distinctSku": 7
         },
         {
           "seconds": 900,
-          "cash": "5000",
-          "revenue": "23490",
-          "spent": "18490",
-          "retailUnits": "390",
+          "cash": "3150",
+          "revenue": "23680",
+          "spent": "20530",
+          "retailUnits": "386",
           "owned": 9,
           "tier": 3,
           "stage": "family",
@@ -1252,10 +2279,10 @@
         },
         {
           "seconds": 1800,
-          "cash": "10990",
-          "revenue": "35490",
-          "spent": "24500",
-          "retailUnits": "690",
+          "cash": "9950",
+          "revenue": "35680",
+          "spent": "25730",
+          "retailUnits": "686",
           "owned": 10,
           "tier": 3,
           "stage": "family",
@@ -1266,25 +2293,25 @@
         },
         {
           "seconds": 3600,
-          "cash": "67097",
-          "revenue": "119682",
-          "spent": "52585",
-          "retailUnits": "2008",
+          "cash": "73100",
+          "revenue": "118855",
+          "spent": "45755",
+          "retailUnits": "1984",
           "owned": 10,
           "tier": 4,
           "stage": "growing",
           "pairedStoreLevel": 0,
           "stock": "399",
-          "cycles": 680,
+          "cycles": 678,
           "distinctSku": 7
         }
       ],
       "final": {
-        "cash": "166058",
-        "revenue": "226333",
-        "retail": "225181",
-        "export": "1152",
-        "spent": "60275",
+        "cash": "178342",
+        "revenue": "224102",
+        "retail": "222758",
+        "export": "1344",
+        "spent": "45760",
         "owned": 10,
         "tier": 4,
         "stage": "growing",
@@ -1292,13 +2319,13 @@
         "pairedStoreLevelSpend": "0",
         "cycles": 1072,
         "produced": {
-          "carrot": "2740",
-          "apple": "174",
-          "egg": "54",
+          "carrot": "2852",
+          "apple": "186",
+          "egg": "50",
           "apple_juice": "20",
-          "tomato": "1020",
-          "corn": "492",
-          "wheat": "432"
+          "tomato": "875",
+          "corn": "480",
+          "wheat": "438"
         },
         "gift": {
           "apple": "3"
@@ -1308,16 +2335,16 @@
           "apple": "60"
         },
         "sold": {
-          "carrot": "2095",
-          "apple": "112",
-          "egg": "53",
+          "carrot": "2199",
+          "apple": "126",
+          "egg": "50",
           "apple_juice": "19",
-          "tomato": "933",
-          "corn": "482",
-          "wheat": "114"
+          "tomato": "801",
+          "corn": "474",
+          "wheat": "115"
         },
         "exported": {
-          "carrot": "36"
+          "carrot": "42"
         },
         "protected": {
           "carrot": "1"
@@ -1327,16 +2354,1348 @@
           "apple": "3",
           "egg": "0",
           "apple_juice": "0",
-          "tomato": "84",
+          "tomato": "73",
           "corn": "0",
-          "wheat": "312"
+          "wheat": "323"
         },
         "shelf": {
-          "carrot": "596",
-          "apple": "2",
+          "carrot": "598",
+          "apple": "0",
           "egg": "0",
           "apple_juice": "0",
           "tomato": "1",
+          "corn": "0",
+          "wheat": "0"
+        },
+        "sourcePending": {
+          "field-0": {
+            "sku": "carrot",
+            "quantity": "0"
+          },
+          "field-1": {
+            "sku": "carrot",
+            "quantity": "0"
+          },
+          "field-2": {
+            "sku": "apple",
+            "quantity": "0"
+          },
+          "field-3": {
+            "sku": "tomato",
+            "quantity": "0"
+          },
+          "field-4": {
+            "sku": "corn",
+            "quantity": "6"
+          },
+          "field-5": {
+            "sku": "wheat",
+            "quantity": "0"
+          },
+          "field-6": {
+            "sku": "carrot",
+            "quantity": "4"
+          },
+          "field-7": {
+            "sku": "tomato",
+            "quantity": "0"
+          },
+          "field-8": {
+            "sku": "corn",
+            "quantity": "0"
+          },
+          "egg": {
+            "sku": "egg",
+            "quantity": "0"
+          },
+          "juicer": {
+            "sku": "apple_juice",
+            "quantity": "1"
+          }
+        }
+      },
+      "conservation": "cash and every product reconciled at all one-second boundaries"
+    },
+    {
+      "id": "ten_duplicates",
+      "controller": "V3_REFERENCE_1S",
+      "chestCount": 10,
+      "seed": 1,
+      "duplicateOnly": true,
+      "seedCopies": {
+        "carrot": "11",
+        "apple": "1",
+        "potato": "1",
+        "tomato": "1",
+        "corn": "1",
+        "wheat": "1",
+        "strawberry": "1"
+      },
+      "chestSpend": "1080",
+      "chestResults": [
+        {
+          "id": "trial",
+          "price": "1080",
+          "count": 10,
+          "pool": {
+            "rows": [
+              {
+                "id": "carrot",
+                "weight": 100
+              },
+              {
+                "id": "potato",
+                "weight": 100
+              },
+              {
+                "id": "tomato",
+                "weight": 100
+              },
+              {
+                "id": "corn",
+                "weight": 60
+              },
+              {
+                "id": "strawberry",
+                "weight": 60
+              },
+              {
+                "id": "wheat",
+                "weight": 60
+              },
+              {
+                "id": "apple",
+                "weight": 30
+              }
+            ],
+            "total": 510
+          },
+          "rows": [
+            {
+              "crop": "carrot",
+              "roll": 0,
+              "draw": 204,
+              "first": false,
+              "before": "1",
+              "after": "2",
+              "from": 1,
+              "to": 1,
+              "cursor": "13"
+            },
+            {
+              "crop": "carrot",
+              "roll": 0,
+              "draw": 154,
+              "first": false,
+              "before": "2",
+              "after": "3",
+              "from": 1,
+              "to": 2,
+              "cursor": "14"
+            },
+            {
+              "crop": "carrot",
+              "roll": 0,
+              "draw": 183,
+              "first": false,
+              "before": "3",
+              "after": "4",
+              "from": 2,
+              "to": 2,
+              "cursor": "15"
+            },
+            {
+              "crop": "carrot",
+              "roll": 0,
+              "draw": 70,
+              "first": false,
+              "before": "4",
+              "after": "5",
+              "from": 2,
+              "to": 2,
+              "cursor": "16"
+            },
+            {
+              "crop": "carrot",
+              "roll": 0,
+              "draw": 172,
+              "first": false,
+              "before": "5",
+              "after": "6",
+              "from": 2,
+              "to": 3,
+              "cursor": "17"
+            },
+            {
+              "crop": "carrot",
+              "roll": 0,
+              "draw": 481,
+              "first": false,
+              "before": "6",
+              "after": "7",
+              "from": 3,
+              "to": 3,
+              "cursor": "18"
+            },
+            {
+              "crop": "carrot",
+              "roll": 0,
+              "draw": 470,
+              "first": false,
+              "before": "7",
+              "after": "8",
+              "from": 3,
+              "to": 3,
+              "cursor": "19"
+            },
+            {
+              "crop": "carrot",
+              "roll": 0,
+              "draw": 48,
+              "first": false,
+              "before": "8",
+              "after": "9",
+              "from": 3,
+              "to": 3,
+              "cursor": "20"
+            },
+            {
+              "crop": "carrot",
+              "roll": 0,
+              "draw": 328,
+              "first": false,
+              "before": "9",
+              "after": "10",
+              "from": 3,
+              "to": 4,
+              "cursor": "21"
+            },
+            {
+              "crop": "carrot",
+              "roll": 0,
+              "draw": 306,
+              "first": false,
+              "before": "10",
+              "after": "11",
+              "from": 4,
+              "to": 4,
+              "cursor": "22"
+            }
+          ],
+          "revision": 1
+        }
+      ],
+      "seconds": 5400,
+      "rush": true,
+      "automation": true,
+      "storageCapacity": 400,
+      "pairedStoreLevelTarget": 0,
+      "milestones": [
+        {
+          "id": "first_sale",
+          "seconds": 15,
+          "cash": "40"
+        },
+        {
+          "id": "land_2",
+          "seconds": 31,
+          "cash": "10",
+          "cost": "150"
+        },
+        {
+          "id": "lucky_tutorial_preserved",
+          "seconds": 45,
+          "cash": "90"
+        },
+        {
+          "id": "tier_2",
+          "seconds": 61,
+          "cash": "50",
+          "cost": "200"
+        },
+        {
+          "id": "apple_gift",
+          "seconds": 61,
+          "cash": "50"
+        },
+        {
+          "id": "discovery_potato",
+          "seconds": 85,
+          "cash": "290"
+        },
+        {
+          "id": "land_3",
+          "seconds": 97,
+          "cash": "110",
+          "cost": "300"
+        },
+        {
+          "id": "discovery_tomato",
+          "seconds": 109,
+          "cash": "230"
+        },
+        {
+          "id": "tier_3",
+          "seconds": 173,
+          "cash": "70",
+          "cost": "800"
+        },
+        {
+          "id": "restaurant_delivery",
+          "seconds": 173,
+          "cash": "70"
+        },
+        {
+          "id": "discovery_corn",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
+          "id": "discovery_wheat",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
+          "id": "land_4",
+          "seconds": 218,
+          "cash": "190",
+          "cost": "600"
+        },
+        {
+          "id": "chicken_placed",
+          "seconds": 218,
+          "cash": "190"
+        },
+        {
+          "id": "chest_10",
+          "seconds": 248,
+          "cash": "110",
+          "cost": "1080"
+        },
+        {
+          "id": "discovery_strawberry",
+          "seconds": 278,
+          "cash": "560"
+        },
+        {
+          "id": "rush_announced",
+          "seconds": 300,
+          "cash": "840"
+        },
+        {
+          "id": "juicer",
+          "seconds": 331,
+          "cash": "210",
+          "cost": "1200"
+        },
+        {
+          "id": "sprinkler",
+          "seconds": 331,
+          "cash": "110",
+          "cost": "100"
+        },
+        {
+          "id": "auto_planter",
+          "seconds": 334,
+          "cash": "110",
+          "cost": "400"
+        },
+        {
+          "id": "harvester",
+          "seconds": 343,
+          "cash": "170",
+          "cost": "1500"
+        },
+        {
+          "id": "land_5",
+          "seconds": 350,
+          "cash": "130",
+          "cost": "1000"
+        },
+        {
+          "id": "land_6",
+          "seconds": 362,
+          "cash": "600",
+          "cost": "1500"
+        },
+        {
+          "id": "auto_stocker",
+          "seconds": 392,
+          "cash": "260",
+          "cost": "2500"
+        },
+        {
+          "id": "land_7",
+          "seconds": 479,
+          "cash": "320",
+          "cost": "2200"
+        },
+        {
+          "id": "land_8",
+          "seconds": 587,
+          "cash": "550",
+          "cost": "3000"
+        },
+        {
+          "id": "land_9",
+          "seconds": 725,
+          "cash": "490",
+          "cost": "4000"
+        },
+        {
+          "id": "land_10",
+          "seconds": 1019,
+          "cash": "130",
+          "cost": "5200"
+        },
+        {
+          "id": "grand_opening",
+          "seconds": 2204,
+          "cash": "10",
+          "cost": "20000"
+        },
+        {
+          "id": "first_export_accepted",
+          "seconds": 2204,
+          "cash": "10",
+          "quota": "46"
+        },
+        {
+          "id": "first_export_delivered",
+          "seconds": 2394,
+          "cash": "15402"
+        },
+        {
+          "id": "first_research",
+          "seconds": 2394,
+          "cash": "15402"
+        }
+      ],
+      "snapshots": [
+        {
+          "seconds": 60,
+          "cash": "250",
+          "revenue": "400",
+          "spent": "150",
+          "retailUnits": "10",
+          "owned": 2,
+          "tier": 1,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "0",
+          "cycles": 5,
+          "distinctSku": 1
+        },
+        {
+          "seconds": 300,
+          "cash": "840",
+          "revenue": "3970",
+          "spent": "3130",
+          "retailUnits": "80",
+          "owned": 4,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "3",
+          "cycles": 39,
+          "distinctSku": 3
+        },
+        {
+          "seconds": 600,
+          "cash": "830",
+          "revenue": "17360",
+          "spent": "16530",
+          "retailUnits": "293",
+          "owned": 8,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "95",
+          "cycles": 113,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 900,
+          "cash": "3370",
+          "revenue": "23900",
+          "spent": "20530",
+          "retailUnits": "393",
+          "owned": 9,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "400",
+          "cycles": 208,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 1800,
+          "cash": "13170",
+          "revenue": "38900",
+          "spent": "25730",
+          "retailUnits": "693",
+          "owned": 10,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "400",
+          "cycles": 280,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 3600,
+          "cash": "92084",
+          "revenue": "137834",
+          "spent": "45750",
+          "retailUnits": "2225",
+          "owned": 10,
+          "tier": 4,
+          "stage": "growing",
+          "pairedStoreLevel": 0,
+          "stock": "399",
+          "cycles": 732,
+          "distinctSku": 7
+        }
+      ],
+      "final": {
+        "cash": "196489",
+        "revenue": "242239",
+        "retail": "240767",
+        "export": "1472",
+        "spent": "45750",
+        "owned": 10,
+        "tier": 4,
+        "stage": "growing",
+        "pairedStoreLevel": 0,
+        "pairedStoreLevelSpend": "0",
+        "cycles": 1128,
+        "produced": {
+          "carrot": "2976",
+          "apple": "240",
+          "egg": "48",
+          "apple_juice": "19",
+          "tomato": "935",
+          "corn": "492",
+          "wheat": "450"
+        },
+        "gift": {
+          "apple": "3"
+        },
+        "consumed": {
+          "carrot": "8",
+          "apple": "57"
+        },
+        "sold": {
+          "carrot": "2317",
+          "apple": "183",
+          "egg": "46",
+          "apple_juice": "18",
+          "tomato": "881",
+          "corn": "481",
+          "wheat": "99"
+        },
+        "exported": {
+          "carrot": "46"
+        },
+        "protected": {
+          "carrot": "1"
+        },
+        "inventory": {
+          "carrot": "0",
+          "apple": "3",
+          "egg": "0",
+          "apple_juice": "0",
+          "tomato": "45",
+          "corn": "0",
+          "wheat": "351"
+        },
+        "shelf": {
+          "carrot": "599",
+          "apple": "0",
+          "egg": "0",
+          "apple_juice": "0",
+          "tomato": "0",
+          "corn": "0",
+          "wheat": "0"
+        },
+        "sourcePending": {
+          "field-0": {
+            "sku": "carrot",
+            "quantity": "0"
+          },
+          "field-1": {
+            "sku": "carrot",
+            "quantity": "1"
+          },
+          "field-2": {
+            "sku": "apple",
+            "quantity": "0"
+          },
+          "field-3": {
+            "sku": "tomato",
+            "quantity": "4"
+          },
+          "field-4": {
+            "sku": "corn",
+            "quantity": "6"
+          },
+          "field-5": {
+            "sku": "wheat",
+            "quantity": "0"
+          },
+          "field-6": {
+            "sku": "carrot",
+            "quantity": "4"
+          },
+          "field-7": {
+            "sku": "tomato",
+            "quantity": "5"
+          },
+          "field-8": {
+            "sku": "corn",
+            "quantity": "5"
+          },
+          "egg": {
+            "sku": "egg",
+            "quantity": "2"
+          },
+          "juicer": {
+            "sku": "apple_juice",
+            "quantity": "1"
+          }
+        }
+      },
+      "conservation": "cash and every product reconciled at all one-second boundaries"
+    },
+    {
+      "id": "without_rush",
+      "controller": "V3_REFERENCE_1S",
+      "chestCount": 0,
+      "seed": 1,
+      "duplicateOnly": false,
+      "seedCopies": {
+        "carrot": "1",
+        "apple": "1",
+        "potato": "1",
+        "tomato": "1",
+        "corn": "1",
+        "wheat": "1",
+        "strawberry": "1"
+      },
+      "chestSpend": "0",
+      "chestResults": [],
+      "seconds": 5400,
+      "rush": false,
+      "automation": true,
+      "storageCapacity": 400,
+      "pairedStoreLevelTarget": 0,
+      "milestones": [
+        {
+          "id": "first_sale",
+          "seconds": 15,
+          "cash": "40"
+        },
+        {
+          "id": "land_2",
+          "seconds": 31,
+          "cash": "10",
+          "cost": "150"
+        },
+        {
+          "id": "lucky_tutorial_preserved",
+          "seconds": 45,
+          "cash": "90"
+        },
+        {
+          "id": "tier_2",
+          "seconds": 61,
+          "cash": "50",
+          "cost": "200"
+        },
+        {
+          "id": "apple_gift",
+          "seconds": 61,
+          "cash": "50"
+        },
+        {
+          "id": "discovery_potato",
+          "seconds": 85,
+          "cash": "290"
+        },
+        {
+          "id": "land_3",
+          "seconds": 97,
+          "cash": "110",
+          "cost": "300"
+        },
+        {
+          "id": "discovery_tomato",
+          "seconds": 109,
+          "cash": "230"
+        },
+        {
+          "id": "tier_3",
+          "seconds": 173,
+          "cash": "70",
+          "cost": "800"
+        },
+        {
+          "id": "restaurant_delivery",
+          "seconds": 173,
+          "cash": "70"
+        },
+        {
+          "id": "discovery_corn",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
+          "id": "discovery_wheat",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
+          "id": "land_4",
+          "seconds": 218,
+          "cash": "190",
+          "cost": "600"
+        },
+        {
+          "id": "chicken_placed",
+          "seconds": 218,
+          "cash": "190"
+        },
+        {
+          "id": "juicer",
+          "seconds": 257,
+          "cash": "110",
+          "cost": "1200"
+        },
+        {
+          "id": "sprinkler",
+          "seconds": 266,
+          "cash": "130",
+          "cost": "100"
+        },
+        {
+          "id": "discovery_strawberry",
+          "seconds": 278,
+          "cash": "340"
+        },
+        {
+          "id": "auto_planter",
+          "seconds": 290,
+          "cash": "660",
+          "cost": "400"
+        },
+        {
+          "id": "harvester",
+          "seconds": 359,
+          "cash": "155",
+          "cost": "1500"
+        },
+        {
+          "id": "land_5",
+          "seconds": 386,
+          "cash": "100",
+          "cost": "1000"
+        },
+        {
+          "id": "land_6",
+          "seconds": 455,
+          "cash": "130",
+          "cost": "1500"
+        },
+        {
+          "id": "land_7",
+          "seconds": 536,
+          "cash": "130",
+          "cost": "2200"
+        },
+        {
+          "id": "auto_stocker",
+          "seconds": 638,
+          "cash": "110",
+          "cost": "2500"
+        },
+        {
+          "id": "land_8",
+          "seconds": 779,
+          "cash": "110",
+          "cost": "3000"
+        },
+        {
+          "id": "land_9",
+          "seconds": 995,
+          "cash": "110",
+          "cost": "4000"
+        },
+        {
+          "id": "land_10",
+          "seconds": 1385,
+          "cash": "110",
+          "cost": "5200"
+        },
+        {
+          "id": "grand_opening",
+          "seconds": 2879,
+          "cash": "30",
+          "cost": "20000"
+        },
+        {
+          "id": "first_export_accepted",
+          "seconds": 2879,
+          "cash": "30",
+          "quota": "40"
+        },
+        {
+          "id": "first_export_delivered",
+          "seconds": 3067,
+          "cash": "14780"
+        },
+        {
+          "id": "first_research",
+          "seconds": 3067,
+          "cash": "14780"
+        }
+      ],
+      "snapshots": [
+        {
+          "seconds": 60,
+          "cash": "250",
+          "revenue": "400",
+          "spent": "150",
+          "retailUnits": "10",
+          "owned": 2,
+          "tier": 1,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "0",
+          "cycles": 5,
+          "distinctSku": 1
+        },
+        {
+          "seconds": 300,
+          "cash": "780",
+          "revenue": "4530",
+          "spent": "3750",
+          "retailUnits": "80",
+          "owned": 4,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "0",
+          "cycles": 39,
+          "distinctSku": 4
+        },
+        {
+          "seconds": 600,
+          "cash": "1530",
+          "revenue": "11480",
+          "spent": "9950",
+          "retailUnits": "180",
+          "owned": 7,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "144",
+          "cycles": 100,
+          "distinctSku": 4
+        },
+        {
+          "seconds": 900,
+          "cash": "2830",
+          "revenue": "18280",
+          "spent": "15450",
+          "retailUnits": "280",
+          "owned": 8,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "400",
+          "cycles": 180,
+          "distinctSku": 4
+        },
+        {
+          "seconds": 1800,
+          "cash": "5630",
+          "revenue": "30280",
+          "spent": "24650",
+          "retailUnits": "580",
+          "owned": 10,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "400",
+          "cycles": 257,
+          "distinctSku": 4
+        },
+        {
+          "seconds": 3600,
+          "cash": "52541",
+          "revenue": "97226",
+          "spent": "44685",
+          "retailUnits": "1662",
+          "owned": 10,
+          "tier": 4,
+          "stage": "growing",
+          "pairedStoreLevel": 0,
+          "stock": "399",
+          "cycles": 611,
+          "distinctSku": 7
+        }
+      ],
+      "final": {
+        "cash": "160742",
+        "revenue": "205432",
+        "retail": "204152",
+        "export": "1280",
+        "spent": "44690",
+        "owned": 10,
+        "tier": 4,
+        "stage": "growing",
+        "pairedStoreLevel": 0,
+        "pairedStoreLevelSpend": "0",
+        "cycles": 1004,
+        "produced": {
+          "carrot": "2680",
+          "apple": "168",
+          "egg": "56",
+          "apple_juice": "22",
+          "tomato": "835",
+          "corn": "438",
+          "wheat": "396"
+        },
+        "gift": {
+          "apple": "3"
+        },
+        "consumed": {
+          "carrot": "8",
+          "apple": "66"
+        },
+        "sold": {
+          "carrot": "2028",
+          "apple": "102",
+          "egg": "54",
+          "apple_juice": "21",
+          "corn": "434",
+          "tomato": "727",
+          "wheat": "96"
+        },
+        "exported": {
+          "carrot": "40"
+        },
+        "protected": {
+          "carrot": "1"
+        },
+        "inventory": {
+          "carrot": "0",
+          "apple": "3",
+          "egg": "0",
+          "apple_juice": "0",
+          "tomato": "99",
+          "corn": "0",
+          "wheat": "297"
+        },
+        "shelf": {
+          "carrot": "598",
+          "apple": "0",
+          "egg": "0",
+          "apple_juice": "0",
+          "corn": "0",
+          "tomato": "1",
+          "wheat": "0"
+        },
+        "sourcePending": {
+          "field-0": {
+            "sku": "carrot",
+            "quantity": "1"
+          },
+          "field-1": {
+            "sku": "carrot",
+            "quantity": "0"
+          },
+          "field-2": {
+            "sku": "apple",
+            "quantity": "0"
+          },
+          "field-3": {
+            "sku": "tomato",
+            "quantity": "5"
+          },
+          "field-4": {
+            "sku": "corn",
+            "quantity": "0"
+          },
+          "field-5": {
+            "sku": "wheat",
+            "quantity": "3"
+          },
+          "field-6": {
+            "sku": "carrot",
+            "quantity": "4"
+          },
+          "field-7": {
+            "sku": "tomato",
+            "quantity": "3"
+          },
+          "field-8": {
+            "sku": "corn",
+            "quantity": "4"
+          },
+          "egg": {
+            "sku": "egg",
+            "quantity": "2"
+          },
+          "juicer": {
+            "sku": "apple_juice",
+            "quantity": "1"
+          }
+        }
+      },
+      "conservation": "cash and every product reconciled at all one-second boundaries"
+    },
+    {
+      "id": "small_warehouse",
+      "controller": "V3_REFERENCE_1S",
+      "chestCount": 0,
+      "seed": 1,
+      "duplicateOnly": false,
+      "seedCopies": {
+        "carrot": "1",
+        "apple": "1",
+        "potato": "1",
+        "tomato": "1",
+        "corn": "1",
+        "wheat": "1",
+        "strawberry": "1"
+      },
+      "chestSpend": "0",
+      "chestResults": [],
+      "seconds": 5400,
+      "rush": true,
+      "automation": true,
+      "storageCapacity": 100,
+      "pairedStoreLevelTarget": 0,
+      "milestones": [
+        {
+          "id": "first_sale",
+          "seconds": 15,
+          "cash": "40"
+        },
+        {
+          "id": "land_2",
+          "seconds": 31,
+          "cash": "10",
+          "cost": "150"
+        },
+        {
+          "id": "lucky_tutorial_preserved",
+          "seconds": 45,
+          "cash": "90"
+        },
+        {
+          "id": "tier_2",
+          "seconds": 61,
+          "cash": "50",
+          "cost": "200"
+        },
+        {
+          "id": "apple_gift",
+          "seconds": 61,
+          "cash": "50"
+        },
+        {
+          "id": "discovery_potato",
+          "seconds": 85,
+          "cash": "290"
+        },
+        {
+          "id": "land_3",
+          "seconds": 97,
+          "cash": "110",
+          "cost": "300"
+        },
+        {
+          "id": "discovery_tomato",
+          "seconds": 109,
+          "cash": "230"
+        },
+        {
+          "id": "tier_3",
+          "seconds": 173,
+          "cash": "70",
+          "cost": "800"
+        },
+        {
+          "id": "restaurant_delivery",
+          "seconds": 173,
+          "cash": "70"
+        },
+        {
+          "id": "discovery_corn",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
+          "id": "discovery_wheat",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
+          "id": "land_4",
+          "seconds": 218,
+          "cash": "190",
+          "cost": "600"
+        },
+        {
+          "id": "chicken_placed",
+          "seconds": 218,
+          "cash": "190"
+        },
+        {
+          "id": "juicer",
+          "seconds": 257,
+          "cash": "110",
+          "cost": "1200"
+        },
+        {
+          "id": "sprinkler",
+          "seconds": 266,
+          "cash": "130",
+          "cost": "100"
+        },
+        {
+          "id": "discovery_strawberry",
+          "seconds": 278,
+          "cash": "340"
+        },
+        {
+          "id": "auto_planter",
+          "seconds": 290,
+          "cash": "660",
+          "cost": "400"
+        },
+        {
+          "id": "rush_announced",
+          "seconds": 300,
+          "cash": "780"
+        },
+        {
+          "id": "harvester",
+          "seconds": 333,
+          "cash": "130",
+          "cost": "1500"
+        },
+        {
+          "id": "land_5",
+          "seconds": 341,
+          "cash": "210",
+          "cost": "1000"
+        },
+        {
+          "id": "land_6",
+          "seconds": 352,
+          "cash": "150",
+          "cost": "1500"
+        },
+        {
+          "id": "land_7",
+          "seconds": 370,
+          "cash": "140",
+          "cost": "2200"
+        },
+        {
+          "id": "auto_stocker",
+          "seconds": 455,
+          "cash": "135",
+          "cost": "2500"
+        },
+        {
+          "id": "land_8",
+          "seconds": 548,
+          "cash": "140",
+          "cost": "3000"
+        },
+        {
+          "id": "land_9",
+          "seconds": 746,
+          "cash": "130",
+          "cost": "4000"
+        },
+        {
+          "id": "land_10",
+          "seconds": 1136,
+          "cash": "130",
+          "cost": "5200"
+        },
+        {
+          "id": "grand_opening",
+          "seconds": 2627,
+          "cash": "10",
+          "cost": "20000"
+        },
+        {
+          "id": "first_export_accepted",
+          "seconds": 2627,
+          "cash": "10",
+          "quota": "40"
+        },
+        {
+          "id": "first_export_delivered",
+          "seconds": 2815,
+          "cash": "15410"
+        },
+        {
+          "id": "first_research",
+          "seconds": 2815,
+          "cash": "15410"
+        }
+      ],
+      "snapshots": [
+        {
+          "seconds": 60,
+          "cash": "250",
+          "revenue": "400",
+          "spent": "150",
+          "retailUnits": "10",
+          "owned": 2,
+          "tier": 1,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "0",
+          "cycles": 5,
+          "distinctSku": 1
+        },
+        {
+          "seconds": 300,
+          "cash": "780",
+          "revenue": "4530",
+          "spent": "3750",
+          "retailUnits": "80",
+          "owned": 4,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "0",
+          "cycles": 39,
+          "distinctSku": 4
+        },
+        {
+          "seconds": 600,
+          "cash": "1710",
+          "revenue": "17160",
+          "spent": "15450",
+          "retailUnits": "284",
+          "owned": 8,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "100",
+          "cycles": 115,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 900,
+          "cash": "2170",
+          "revenue": "21620",
+          "spent": "19450",
+          "retailUnits": "384",
+          "owned": 9,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "100",
+          "cycles": 141,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 1800,
+          "cash": "8970",
+          "revenue": "33620",
+          "spent": "24650",
+          "retailUnits": "684",
+          "owned": 10,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "100",
+          "cycles": 217,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 3600,
+          "cash": "68394",
+          "revenue": "113054",
+          "spent": "44660",
+          "retailUnits": "1934",
+          "owned": 10,
+          "tier": 4,
+          "stage": "growing",
+          "pairedStoreLevel": 0,
+          "stock": "99",
+          "cycles": 602,
+          "distinctSku": 7
+        }
+      ],
+      "final": {
+        "cash": "174857",
+        "revenue": "219517",
+        "retail": "218237",
+        "export": "1280",
+        "spent": "44660",
+        "owned": 10,
+        "tier": 4,
+        "stage": "growing",
+        "pairedStoreLevel": 0,
+        "pairedStoreLevelSpend": "0",
+        "cycles": 997,
+        "produced": {
+          "carrot": "2656",
+          "apple": "168",
+          "egg": "44",
+          "apple_juice": "18",
+          "tomato": "830",
+          "corn": "438",
+          "wheat": "396"
+        },
+        "gift": {
+          "apple": "3"
+        },
+        "consumed": {
+          "carrot": "8",
+          "apple": "54"
+        },
+        "sold": {
+          "carrot": "2006",
+          "apple": "114",
+          "egg": "42",
+          "apple_juice": "17",
+          "tomato": "821",
+          "corn": "437",
+          "wheat": "297"
+        },
+        "exported": {
+          "carrot": "40"
+        },
+        "protected": {
+          "carrot": "1"
+        },
+        "inventory": {
+          "carrot": "0",
+          "apple": "3",
+          "egg": "0",
+          "apple_juice": "0",
+          "tomato": "0",
+          "corn": "0",
+          "wheat": "96"
+        },
+        "shelf": {
+          "carrot": "597",
+          "apple": "0",
+          "egg": "0",
+          "apple_juice": "0",
+          "tomato": "2",
           "corn": "0",
           "wheat": "0"
         },
@@ -1359,11 +3718,11 @@
           },
           "field-4": {
             "sku": "corn",
-            "quantity": "6"
+            "quantity": "0"
           },
           "field-5": {
             "sku": "wheat",
-            "quantity": "6"
+            "quantity": "3"
           },
           "field-6": {
             "sku": "carrot",
@@ -1371,7 +3730,376 @@
           },
           "field-7": {
             "sku": "tomato",
+            "quantity": "5"
+          },
+          "field-8": {
+            "sku": "corn",
+            "quantity": "1"
+          },
+          "egg": {
+            "sku": "egg",
+            "quantity": "2"
+          },
+          "juicer": {
+            "sku": "apple_juice",
+            "quantity": "1"
+          }
+        }
+      },
+      "conservation": "cash and every product reconciled at all one-second boundaries"
+    },
+    {
+      "id": "active_manual_no_tool_purchase",
+      "controller": "V3_REFERENCE_1S",
+      "chestCount": 0,
+      "seed": 1,
+      "duplicateOnly": false,
+      "seedCopies": {
+        "carrot": "1",
+        "apple": "1",
+        "potato": "1",
+        "tomato": "1",
+        "corn": "1",
+        "wheat": "1",
+        "strawberry": "1"
+      },
+      "chestSpend": "0",
+      "chestResults": [],
+      "seconds": 5400,
+      "rush": true,
+      "automation": false,
+      "storageCapacity": 400,
+      "pairedStoreLevelTarget": 0,
+      "milestones": [
+        {
+          "id": "first_sale",
+          "seconds": 15,
+          "cash": "40"
+        },
+        {
+          "id": "land_2",
+          "seconds": 31,
+          "cash": "10",
+          "cost": "150"
+        },
+        {
+          "id": "lucky_tutorial_preserved",
+          "seconds": 45,
+          "cash": "90"
+        },
+        {
+          "id": "tier_2",
+          "seconds": 61,
+          "cash": "50",
+          "cost": "200"
+        },
+        {
+          "id": "apple_gift",
+          "seconds": 61,
+          "cash": "50"
+        },
+        {
+          "id": "discovery_potato",
+          "seconds": 85,
+          "cash": "290"
+        },
+        {
+          "id": "land_3",
+          "seconds": 97,
+          "cash": "110",
+          "cost": "300"
+        },
+        {
+          "id": "discovery_tomato",
+          "seconds": 109,
+          "cash": "230"
+        },
+        {
+          "id": "tier_3",
+          "seconds": 173,
+          "cash": "70",
+          "cost": "800"
+        },
+        {
+          "id": "restaurant_delivery",
+          "seconds": 173,
+          "cash": "70"
+        },
+        {
+          "id": "discovery_corn",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
+          "id": "discovery_wheat",
+          "seconds": 209,
+          "cash": "550"
+        },
+        {
+          "id": "land_4",
+          "seconds": 218,
+          "cash": "190",
+          "cost": "600"
+        },
+        {
+          "id": "chicken_placed",
+          "seconds": 218,
+          "cash": "190"
+        },
+        {
+          "id": "juicer",
+          "seconds": 257,
+          "cash": "110",
+          "cost": "1200"
+        },
+        {
+          "id": "discovery_strawberry",
+          "seconds": 278,
+          "cash": "440"
+        },
+        {
+          "id": "land_5",
+          "seconds": 290,
+          "cash": "160",
+          "cost": "1000"
+        },
+        {
+          "id": "rush_announced",
+          "seconds": 300,
+          "cash": "280"
+        },
+        {
+          "id": "land_6",
+          "seconds": 335,
+          "cash": "110",
+          "cost": "1500"
+        },
+        {
+          "id": "land_7",
+          "seconds": 352,
+          "cash": "210",
+          "cost": "2200"
+        },
+        {
+          "id": "land_8",
+          "seconds": 378,
+          "cash": "120",
+          "cost": "3000"
+        },
+        {
+          "id": "land_9",
+          "seconds": 500,
+          "cash": "260",
+          "cost": "4000"
+        },
+        {
+          "id": "land_10",
+          "seconds": 704,
+          "cash": "120",
+          "cost": "5200"
+        },
+        {
+          "id": "grand_opening",
+          "seconds": 2111,
+          "cash": "0",
+          "cost": "20000"
+        },
+        {
+          "id": "first_export_accepted",
+          "seconds": 2111,
+          "cash": "0",
+          "quota": "36"
+        },
+        {
+          "id": "first_export_delivered",
+          "seconds": 2292,
+          "cash": "13792"
+        },
+        {
+          "id": "first_research",
+          "seconds": 2292,
+          "cash": "13792"
+        }
+      ],
+      "snapshots": [
+        {
+          "seconds": 60,
+          "cash": "250",
+          "revenue": "400",
+          "spent": "150",
+          "retailUnits": "10",
+          "owned": 2,
+          "tier": 1,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "0",
+          "cycles": 5,
+          "distinctSku": 1
+        },
+        {
+          "seconds": 300,
+          "cash": "280",
+          "revenue": "4530",
+          "spent": "4250",
+          "retailUnits": "80",
+          "owned": 5,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "0",
+          "cycles": 38,
+          "distinctSku": 4
+        },
+        {
+          "seconds": 600,
+          "cash": "2680",
+          "revenue": "17630",
+          "spent": "14950",
+          "retailUnits": "299",
+          "owned": 9,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "164",
+          "cycles": 128,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 900,
+          "cash": "3840",
+          "revenue": "23990",
+          "spent": "20150",
+          "retailUnits": "399",
+          "owned": 10,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "400",
+          "cycles": 209,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 1800,
+          "cash": "15840",
+          "revenue": "35990",
+          "spent": "20150",
+          "retailUnits": "699",
+          "owned": 10,
+          "tier": 3,
+          "stage": "family",
+          "pairedStoreLevel": 0,
+          "stock": "400",
+          "cycles": 284,
+          "distinctSku": 7
+        },
+        {
+          "seconds": 3600,
+          "cash": "99387",
+          "revenue": "139572",
+          "spent": "40185",
+          "retailUnits": "2293",
+          "owned": 10,
+          "tier": 4,
+          "stage": "growing",
+          "pairedStoreLevel": 0,
+          "stock": "399",
+          "cycles": 740,
+          "distinctSku": 7
+        }
+      ],
+      "final": {
+        "cash": "205924",
+        "revenue": "246109",
+        "retail": "244957",
+        "export": "1152",
+        "spent": "40185",
+        "owned": 10,
+        "tier": 4,
+        "stage": "growing",
+        "pairedStoreLevel": 0,
+        "pairedStoreLevelSpend": "0",
+        "cycles": 1128,
+        "produced": {
+          "carrot": "2808",
+          "apple": "192",
+          "egg": "54",
+          "apple_juice": "20",
+          "tomato": "1140",
+          "corn": "534",
+          "wheat": "462"
+        },
+        "gift": {
+          "apple": "3"
+        },
+        "consumed": {
+          "carrot": "8",
+          "apple": "60"
+        },
+        "sold": {
+          "carrot": "2162",
+          "apple": "132",
+          "egg": "52",
+          "apple_juice": "19",
+          "tomato": "1090",
+          "corn": "530",
+          "wheat": "108"
+        },
+        "exported": {
+          "carrot": "36"
+        },
+        "protected": {
+          "carrot": "1"
+        },
+        "inventory": {
+          "carrot": "0",
+          "apple": "3",
+          "egg": "0",
+          "apple_juice": "0",
+          "tomato": "42",
+          "corn": "0",
+          "wheat": "354"
+        },
+        "shelf": {
+          "carrot": "596",
+          "apple": "0",
+          "egg": "0",
+          "apple_juice": "0",
+          "tomato": "3",
+          "corn": "0",
+          "wheat": "0"
+        },
+        "sourcePending": {
+          "field-0": {
+            "sku": "carrot",
+            "quantity": "3"
+          },
+          "field-1": {
+            "sku": "carrot",
             "quantity": "0"
+          },
+          "field-2": {
+            "sku": "apple",
+            "quantity": "0"
+          },
+          "field-3": {
+            "sku": "tomato",
+            "quantity": "0"
+          },
+          "field-4": {
+            "sku": "corn",
+            "quantity": "0"
+          },
+          "field-5": {
+            "sku": "wheat",
+            "quantity": "0"
+          },
+          "field-6": {
+            "sku": "carrot",
+            "quantity": "2"
+          },
+          "field-7": {
+            "sku": "tomato",
+            "quantity": "5"
           },
           "field-8": {
             "sku": "corn",
@@ -1379,7 +4107,7 @@
           },
           "egg": {
             "sku": "egg",
-            "quantity": "1"
+            "quantity": "2"
           },
           "juicer": {
             "sku": "apple_juice",
@@ -1392,6 +4120,20 @@
     {
       "id": "paired_store_levels",
       "controller": "V3_REFERENCE_1S",
+      "chestCount": 0,
+      "seed": 1,
+      "duplicateOnly": false,
+      "seedCopies": {
+        "carrot": "1",
+        "apple": "1",
+        "potato": "1",
+        "tomato": "1",
+        "corn": "1",
+        "wheat": "1",
+        "strawberry": "1"
+      },
+      "chestSpend": "0",
+      "chestResults": [],
       "seconds": 5400,
       "rush": true,
       "automation": true,
@@ -1405,324 +4147,349 @@
         },
         {
           "id": "land_2",
-          "seconds": 36,
-          "cash": "30",
+          "seconds": 31,
+          "cash": "10",
           "cost": "150"
         },
         {
           "id": "lucky_tutorial_preserved",
-          "seconds": 46,
-          "cash": "100"
+          "seconds": 45,
+          "cash": "90"
         },
         {
           "id": "tier_2",
-          "seconds": 71,
-          "cash": "60",
+          "seconds": 61,
+          "cash": "50",
           "cost": "200"
         },
         {
           "id": "apple_gift",
-          "seconds": 71,
-          "cash": "60"
+          "seconds": 61,
+          "cash": "50"
+        },
+        {
+          "id": "discovery_potato",
+          "seconds": 85,
+          "cash": "290"
         },
         {
           "id": "land_3",
-          "seconds": 111,
+          "seconds": 97,
           "cash": "110",
           "cost": "300"
         },
         {
+          "id": "discovery_tomato",
+          "seconds": 109,
+          "cash": "230"
+        },
+        {
           "id": "tier_3",
-          "seconds": 199,
+          "seconds": 173,
           "cash": "70",
           "cost": "800"
         },
         {
           "id": "restaurant_delivery",
-          "seconds": 199,
+          "seconds": 173,
           "cash": "70"
         },
         {
           "id": "paired_store_level_1",
-          "seconds": 208,
-          "cash": "120",
+          "seconds": 182,
+          "cash": "130",
           "cost": "60"
         },
         {
           "id": "paired_store_level_2",
-          "seconds": 213,
-          "cash": "104",
+          "seconds": 187,
+          "cash": "124",
           "cost": "86"
         },
         {
           "id": "paired_store_level_3",
-          "seconds": 220,
-          "cash": "130",
+          "seconds": 192,
+          "cash": "120",
           "cost": "124"
         },
         {
+          "id": "discovery_corn",
+          "seconds": 198,
+          "cash": "280"
+        },
+        {
+          "id": "discovery_wheat",
+          "seconds": 198,
+          "cash": "280"
+        },
+        {
           "id": "paired_store_level_4",
-          "seconds": 226,
-          "cash": "114",
+          "seconds": 198,
+          "cash": "104",
           "cost": "176"
         },
         {
           "id": "paired_store_level_5",
-          "seconds": 233,
-          "cash": "202",
+          "seconds": 207,
+          "cash": "132",
           "cost": "252"
         },
         {
           "id": "paired_store_level_6",
-          "seconds": 237,
-          "cash": "242",
+          "seconds": 216,
+          "cash": "132",
           "cost": "360"
         },
         {
-          "id": "paired_store_level_7",
-          "seconds": 241,
-          "cash": "128",
-          "cost": "514"
-        },
-        {
           "id": "land_4",
-          "seconds": 249,
-          "cash": "108",
+          "seconds": 222,
+          "cash": "172",
           "cost": "600"
         },
         {
           "id": "chicken_placed",
-          "seconds": 249,
-          "cash": "108"
+          "seconds": 222,
+          "cash": "172"
+        },
+        {
+          "id": "paired_store_level_7",
+          "seconds": 227,
+          "cash": "258",
+          "cost": "514"
+        },
+        {
+          "id": "discovery_strawberry",
+          "seconds": 234,
+          "cash": "658"
         },
         {
           "id": "paired_store_level_8",
-          "seconds": 263,
-          "cash": "114",
+          "seconds": 238,
+          "cash": "124",
           "cost": "734"
         },
         {
           "id": "paired_store_level_9",
-          "seconds": 278,
-          "cash": "124",
+          "seconds": 257,
+          "cash": "154",
           "cost": "1050"
         },
         {
           "id": "rush_announced",
           "seconds": 300,
-          "cash": "714"
+          "cash": "1084"
         },
         {
           "id": "juicer",
-          "seconds": 323,
-          "cash": "114",
+          "seconds": 303,
+          "cash": "164",
           "cost": "1200"
         },
         {
           "id": "sprinkler",
-          "seconds": 332,
-          "cash": "164",
+          "seconds": 304,
+          "cash": "104",
           "cost": "100"
         },
         {
           "id": "auto_planter",
-          "seconds": 347,
-          "cash": "194",
+          "seconds": 319,
+          "cash": "154",
           "cost": "400"
         },
         {
           "id": "harvester",
-          "seconds": 365,
-          "cash": "224",
+          "seconds": 358,
+          "cash": "184",
           "cost": "1500"
         },
         {
           "id": "land_5",
-          "seconds": 384,
-          "cash": "124",
+          "seconds": 372,
+          "cash": "104",
           "cost": "1000"
         },
         {
           "id": "land_6",
-          "seconds": 424,
-          "cash": "164",
+          "seconds": 401,
+          "cash": "144",
           "cost": "1500"
         },
         {
           "id": "land_7",
-          "seconds": 474,
-          "cash": "104",
+          "seconds": 447,
+          "cash": "284",
           "cost": "2200"
         },
         {
           "id": "auto_stocker",
-          "seconds": 509,
-          "cash": "254",
+          "seconds": 478,
+          "cash": "104",
           "cost": "2500"
         },
         {
           "id": "land_8",
-          "seconds": 551,
-          "cash": "114",
+          "seconds": 514,
+          "cash": "154",
           "cost": "3000"
         },
         {
           "id": "land_9",
-          "seconds": 598,
-          "cash": "164",
+          "seconds": 567,
+          "cash": "294",
           "cost": "4000"
         },
         {
           "id": "land_10",
-          "seconds": 655,
-          "cash": "129",
+          "seconds": 614,
+          "cash": "464",
           "cost": "5200"
         },
         {
           "id": "grand_opening",
-          "seconds": 841,
-          "cash": "54",
+          "seconds": 787,
+          "cash": "4",
           "cost": "20000"
         },
         {
           "id": "first_export_accepted",
-          "seconds": 841,
-          "cash": "54",
+          "seconds": 787,
+          "cash": "4",
           "quota": "40"
         },
         {
           "id": "first_export_delivered",
-          "seconds": 1027,
-          "cash": "20024"
+          "seconds": 973,
+          "cash": "21974"
         },
         {
           "id": "first_research",
-          "seconds": 1027,
-          "cash": "20024"
+          "seconds": 973,
+          "cash": "21974"
         }
       ],
       "snapshots": [
         {
           "seconds": 60,
-          "cash": "200",
+          "cash": "250",
           "revenue": "400",
-          "spent": "200",
+          "spent": "150",
           "retailUnits": "10",
           "owned": 2,
           "tier": 1,
           "stage": "family",
           "pairedStoreLevel": 0,
           "stock": "0",
-          "cycles": 4,
+          "cycles": 5,
           "distinctSku": 1
         },
         {
           "seconds": 300,
-          "cash": "714",
-          "revenue": "6490",
-          "spent": "5776",
-          "retailUnits": "143",
+          "cash": "1164",
+          "revenue": "6570",
+          "spent": "5406",
+          "retailUnits": "145",
           "owned": 4,
           "tier": 3,
           "stage": "family",
           "pairedStoreLevel": 9,
           "stock": "3",
-          "cycles": 37,
+          "cycles": 38,
           "distinctSku": 3
         },
         {
           "seconds": 600,
-          "cash": "434",
-          "revenue": "24950",
-          "spent": "24516",
-          "retailUnits": "453",
+          "cash": "3674",
+          "revenue": "26480",
+          "spent": "22806",
+          "retailUnits": "480",
           "owned": 9,
           "tier": 3,
           "stage": "family",
           "pairedStoreLevel": 9,
           "stock": "0",
-          "cycles": 106,
+          "cycles": 112,
           "distinctSku": 7
         },
         {
           "seconds": 900,
-          "cash": "5694",
-          "revenue": "58120",
-          "spent": "52426",
-          "retailUnits": "1016",
+          "cash": "12644",
+          "revenue": "60650",
+          "spent": "48006",
+          "retailUnits": "1049",
           "owned": 10,
           "tier": 4,
           "stage": "growing",
           "pairedStoreLevel": 9,
           "stock": "3",
-          "cycles": 228,
+          "cycles": 237,
           "distinctSku": 7
         },
         {
           "seconds": 1800,
-          "cash": "106844",
-          "revenue": "167935",
-          "spent": "61091",
-          "retailUnits": "2785",
+          "cash": "123165",
+          "revenue": "171251",
+          "spent": "48086",
+          "retailUnits": "2834",
           "owned": 10,
           "tier": 4,
           "stage": "growing",
           "pairedStoreLevel": 9,
           "stock": "0",
-          "cycles": 607,
+          "cycles": 617,
           "distinctSku": 7
         },
         {
           "seconds": 3600,
-          "cash": "308274",
-          "revenue": "386685",
-          "spent": "78411",
-          "retailUnits": "6366",
+          "cash": "341551",
+          "revenue": "389837",
+          "spent": "48286",
+          "retailUnits": "6411",
           "owned": 10,
           "tier": 4,
           "stage": "growing",
           "pairedStoreLevel": 9,
           "stock": "3",
-          "cycles": 1364,
+          "cycles": 1373,
           "distinctSku": 7
         }
       ],
       "final": {
-        "cash": "510598",
-        "revenue": "606359",
-        "retail": "605079",
+        "cash": "560637",
+        "revenue": "609123",
+        "retail": "607843",
         "export": "1280",
-        "spent": "95761",
+        "spent": "48486",
         "owned": 10,
         "tier": 4,
         "stage": "growing",
         "pairedStoreLevel": 9,
         "pairedStoreLevelSpend": "3356",
-        "cycles": 2121,
+        "cycles": 2130,
         "produced": {
-          "carrot": "4444",
+          "carrot": "4460",
           "apple": "288",
-          "egg": "228",
-          "apple_juice": "94",
-          "tomato": "2720",
-          "corn": "1416",
-          "wheat": "1092"
+          "egg": "230",
+          "apple_juice": "95",
+          "tomato": "2735",
+          "corn": "1422",
+          "wheat": "1098"
         },
         "gift": {
           "apple": "3"
         },
         "consumed": {
           "carrot": "8",
-          "apple": "282"
+          "apple": "285"
         },
         "sold": {
-          "carrot": "4395",
-          "apple": "9",
-          "egg": "228",
-          "apple_juice": "94",
-          "tomato": "2720",
-          "corn": "1416",
-          "wheat": "1092"
+          "carrot": "4411",
+          "apple": "6",
+          "egg": "230",
+          "apple_juice": "95",
+          "tomato": "2735",
+          "corn": "1422",
+          "wheat": "1098"
         },
         "exported": {
           "carrot": "40"
@@ -1800,6 +4567,20 @@
     {
       "id": "paired_store_levels_without_rush",
       "controller": "V3_REFERENCE_1S",
+      "chestCount": 0,
+      "seed": 1,
+      "duplicateOnly": false,
+      "seedCopies": {
+        "carrot": "1",
+        "apple": "1",
+        "potato": "1",
+        "tomato": "1",
+        "corn": "1",
+        "wheat": "1",
+        "strawberry": "1"
+      },
+      "chestSpend": "0",
+      "chestResults": [],
       "seconds": 5400,
       "rush": false,
       "automation": true,
@@ -1813,319 +4594,344 @@
         },
         {
           "id": "land_2",
-          "seconds": 36,
-          "cash": "30",
+          "seconds": 31,
+          "cash": "10",
           "cost": "150"
         },
         {
           "id": "lucky_tutorial_preserved",
-          "seconds": 46,
-          "cash": "100"
+          "seconds": 45,
+          "cash": "90"
         },
         {
           "id": "tier_2",
-          "seconds": 71,
-          "cash": "60",
+          "seconds": 61,
+          "cash": "50",
           "cost": "200"
         },
         {
           "id": "apple_gift",
-          "seconds": 71,
-          "cash": "60"
+          "seconds": 61,
+          "cash": "50"
+        },
+        {
+          "id": "discovery_potato",
+          "seconds": 85,
+          "cash": "290"
         },
         {
           "id": "land_3",
-          "seconds": 111,
+          "seconds": 97,
           "cash": "110",
           "cost": "300"
         },
         {
+          "id": "discovery_tomato",
+          "seconds": 109,
+          "cash": "230"
+        },
+        {
           "id": "tier_3",
-          "seconds": 199,
+          "seconds": 173,
           "cash": "70",
           "cost": "800"
         },
         {
           "id": "restaurant_delivery",
-          "seconds": 199,
+          "seconds": 173,
           "cash": "70"
         },
         {
           "id": "paired_store_level_1",
-          "seconds": 208,
-          "cash": "120",
+          "seconds": 182,
+          "cash": "130",
           "cost": "60"
         },
         {
           "id": "paired_store_level_2",
-          "seconds": 213,
-          "cash": "104",
+          "seconds": 187,
+          "cash": "124",
           "cost": "86"
         },
         {
           "id": "paired_store_level_3",
-          "seconds": 220,
-          "cash": "130",
+          "seconds": 192,
+          "cash": "120",
           "cost": "124"
         },
         {
+          "id": "discovery_corn",
+          "seconds": 198,
+          "cash": "280"
+        },
+        {
+          "id": "discovery_wheat",
+          "seconds": 198,
+          "cash": "280"
+        },
+        {
           "id": "paired_store_level_4",
-          "seconds": 226,
-          "cash": "114",
+          "seconds": 198,
+          "cash": "104",
           "cost": "176"
         },
         {
           "id": "paired_store_level_5",
-          "seconds": 233,
-          "cash": "202",
+          "seconds": 207,
+          "cash": "132",
           "cost": "252"
         },
         {
           "id": "paired_store_level_6",
-          "seconds": 237,
-          "cash": "242",
+          "seconds": 216,
+          "cash": "132",
           "cost": "360"
         },
         {
-          "id": "paired_store_level_7",
-          "seconds": 241,
-          "cash": "128",
-          "cost": "514"
-        },
-        {
           "id": "land_4",
-          "seconds": 249,
-          "cash": "108",
+          "seconds": 222,
+          "cash": "172",
           "cost": "600"
         },
         {
           "id": "chicken_placed",
-          "seconds": 249,
-          "cash": "108"
+          "seconds": 222,
+          "cash": "172"
+        },
+        {
+          "id": "paired_store_level_7",
+          "seconds": 227,
+          "cash": "258",
+          "cost": "514"
+        },
+        {
+          "id": "discovery_strawberry",
+          "seconds": 234,
+          "cash": "658"
         },
         {
           "id": "paired_store_level_8",
-          "seconds": 263,
-          "cash": "114",
+          "seconds": 238,
+          "cash": "124",
           "cost": "734"
         },
         {
           "id": "paired_store_level_9",
-          "seconds": 278,
-          "cash": "124",
+          "seconds": 257,
+          "cash": "154",
           "cost": "1050"
         },
         {
           "id": "juicer",
-          "seconds": 323,
-          "cash": "114",
+          "seconds": 303,
+          "cash": "164",
           "cost": "1200"
         },
         {
           "id": "sprinkler",
-          "seconds": 333,
-          "cash": "164",
+          "seconds": 304,
+          "cash": "104",
           "cost": "100"
         },
         {
           "id": "auto_planter",
-          "seconds": 347,
-          "cash": "114",
+          "seconds": 319,
+          "cash": "154",
           "cost": "400"
         },
         {
           "id": "harvester",
-          "seconds": 365,
-          "cash": "144",
+          "seconds": 359,
+          "cash": "104",
           "cost": "1500"
         },
         {
           "id": "land_5",
-          "seconds": 384,
-          "cash": "124",
+          "seconds": 373,
+          "cash": "104",
           "cost": "1000"
         },
         {
           "id": "land_6",
-          "seconds": 424,
-          "cash": "164",
+          "seconds": 401,
+          "cash": "144",
           "cost": "1500"
         },
         {
           "id": "land_7",
-          "seconds": 474,
-          "cash": "104",
+          "seconds": 447,
+          "cash": "264",
           "cost": "2200"
         },
         {
           "id": "auto_stocker",
-          "seconds": 509,
-          "cash": "254",
+          "seconds": 478,
+          "cash": "104",
           "cost": "2500"
         },
         {
           "id": "land_8",
-          "seconds": 551,
-          "cash": "114",
+          "seconds": 514,
+          "cash": "154",
           "cost": "3000"
         },
         {
           "id": "land_9",
-          "seconds": 598,
-          "cash": "164",
+          "seconds": 567,
+          "cash": "294",
           "cost": "4000"
         },
         {
           "id": "land_10",
-          "seconds": 655,
-          "cash": "129",
+          "seconds": 615,
+          "cash": "614",
           "cost": "5200"
         },
         {
           "id": "grand_opening",
-          "seconds": 841,
-          "cash": "54",
+          "seconds": 787,
+          "cash": "4",
           "cost": "20000"
         },
         {
           "id": "first_export_accepted",
-          "seconds": 841,
-          "cash": "54",
+          "seconds": 787,
+          "cash": "4",
           "quota": "40"
         },
         {
           "id": "first_export_delivered",
-          "seconds": 1027,
-          "cash": "20024"
+          "seconds": 973,
+          "cash": "21974"
         },
         {
           "id": "first_research",
-          "seconds": 1027,
-          "cash": "20024"
+          "seconds": 973,
+          "cash": "21974"
         }
       ],
       "snapshots": [
         {
           "seconds": 60,
-          "cash": "200",
+          "cash": "250",
           "revenue": "400",
-          "spent": "200",
+          "spent": "150",
           "retailUnits": "10",
           "owned": 2,
           "tier": 1,
           "stage": "family",
           "pairedStoreLevel": 0,
           "stock": "0",
-          "cycles": 4,
+          "cycles": 5,
           "distinctSku": 1
         },
         {
           "seconds": 300,
-          "cash": "714",
-          "revenue": "6490",
-          "spent": "5776",
-          "retailUnits": "143",
+          "cash": "1164",
+          "revenue": "6570",
+          "spent": "5406",
+          "retailUnits": "145",
           "owned": 4,
           "tier": 3,
           "stage": "family",
           "pairedStoreLevel": 9,
           "stock": "3",
-          "cycles": 37,
+          "cycles": 38,
           "distinctSku": 3
         },
         {
           "seconds": 600,
-          "cash": "434",
-          "revenue": "24950",
-          "spent": "24516",
-          "retailUnits": "453",
+          "cash": "3674",
+          "revenue": "26480",
+          "spent": "22806",
+          "retailUnits": "480",
           "owned": 9,
           "tier": 3,
           "stage": "family",
           "pairedStoreLevel": 9,
           "stock": "0",
-          "cycles": 106,
+          "cycles": 112,
           "distinctSku": 7
         },
         {
           "seconds": 900,
-          "cash": "5694",
-          "revenue": "58120",
-          "spent": "52426",
-          "retailUnits": "1016",
+          "cash": "12644",
+          "revenue": "60650",
+          "spent": "48006",
+          "retailUnits": "1049",
           "owned": 10,
           "tier": 4,
           "stage": "growing",
           "pairedStoreLevel": 9,
           "stock": "3",
-          "cycles": 228,
+          "cycles": 237,
           "distinctSku": 7
         },
         {
           "seconds": 1800,
-          "cash": "106844",
-          "revenue": "167935",
-          "spent": "61091",
-          "retailUnits": "2785",
+          "cash": "123165",
+          "revenue": "171251",
+          "spent": "48086",
+          "retailUnits": "2834",
           "owned": 10,
           "tier": 4,
           "stage": "growing",
           "pairedStoreLevel": 9,
           "stock": "0",
-          "cycles": 607,
+          "cycles": 617,
           "distinctSku": 7
         },
         {
           "seconds": 3600,
-          "cash": "308274",
-          "revenue": "386685",
-          "spent": "78411",
-          "retailUnits": "6366",
+          "cash": "341551",
+          "revenue": "389837",
+          "spent": "48286",
+          "retailUnits": "6411",
           "owned": 10,
           "tier": 4,
           "stage": "growing",
           "pairedStoreLevel": 9,
           "stock": "3",
-          "cycles": 1364,
+          "cycles": 1373,
           "distinctSku": 7
         }
       ],
       "final": {
-        "cash": "510598",
-        "revenue": "606359",
-        "retail": "605079",
+        "cash": "560637",
+        "revenue": "609123",
+        "retail": "607843",
         "export": "1280",
-        "spent": "95761",
+        "spent": "48486",
         "owned": 10,
         "tier": 4,
         "stage": "growing",
         "pairedStoreLevel": 9,
         "pairedStoreLevelSpend": "3356",
-        "cycles": 2121,
+        "cycles": 2130,
         "produced": {
-          "carrot": "4444",
+          "carrot": "4460",
           "apple": "288",
-          "egg": "228",
-          "apple_juice": "94",
-          "tomato": "2720",
-          "corn": "1416",
-          "wheat": "1092"
+          "egg": "230",
+          "apple_juice": "95",
+          "tomato": "2735",
+          "corn": "1422",
+          "wheat": "1098"
         },
         "gift": {
           "apple": "3"
         },
         "consumed": {
           "carrot": "8",
-          "apple": "282"
+          "apple": "285"
         },
         "sold": {
-          "carrot": "4395",
-          "apple": "9",
-          "egg": "228",
-          "apple_juice": "94",
-          "tomato": "2720",
-          "corn": "1416",
-          "wheat": "1092"
+          "carrot": "4411",
+          "apple": "6",
+          "egg": "230",
+          "apple_juice": "95",
+          "tomato": "2735",
+          "corn": "1422",
+          "wheat": "1098"
         },
         "exported": {
           "carrot": "40"

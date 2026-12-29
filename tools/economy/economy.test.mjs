@@ -84,7 +84,7 @@ test('legal early Store Levels expose an expansion path below the novice pacing 
   assert.deepEqual(upgrades.map(x=>x.cost),['60','86','124','176','252','360','514','734','1050'])
   assert.equal(r.final.pairedStoreLevelSpend,'3356')
   assert.equal(r.final.pairedStoreLevel,9)
-  assert.equal(expansion?.seconds,841,'This measured V3_REFERENCE_1S path must remain visible when pacing changes')
+  assert.equal(expansion?.seconds,787,'This measured V3_REFERENCE_1S path must remain visible when pacing changes')
   assert.equal(expansion.cost,'20000')
   assert.equal(r.final.cash,(BigInt(r.final.retail)+BigInt(r.final.export)-BigInt(r.final.spent)).toString())
   assert.equal(r.milestones.filter(x=>x.id==='grand_opening').length,1)
@@ -105,4 +105,112 @@ test('catalog restockers sustain base retail using fixed tier productivity', asy
  for(const key of ['restockMinimumUnitsPerSecond','restockTierBasis','restockVerticalBranch','restockRushMultiplier']){
   const bad=structuredClone(balance);bad.employee[key]=null;assert.ok(validateBalance(bad).some(e=>e.includes('Restock')))
  }
+})
+
+import { level, open, pick, poolFor, starterBook } from './chests.mjs'
+
+const quote={id:'batch',count:10,price:1080n,revision:0,epoch:1}
+const trial=()=>({cash:1080n,spent:0n,eligible:new Set(['carrot','potato','apple']),book:starterBook([1,2,3,4])})
+
+test('every interval pays exactly one real seed at its published weight',()=>{
+ const pool=poolFor(new Set(balance.crops.map(c=>c.id)))
+ const counts={}
+ for(let i=0;i<pool.total;i++){
+  const id=pick(pool,i)
+  counts[id]=(counts[id]??0)+1
+ }
+ assert.equal(Object.keys(counts).length,17)
+ for(const crop of balance.crops)assert.equal(counts[crop.id],balance.seedChests.weights[crop.rarity])
+ assert.throws(()=>poolFor(new Set()),/EMPTY_POOL/)
+ for(const mutate of [r=>r.weights.Secret=0,r=>r.ten=1,r=>r.productionCost=1,r=>r.discoveryPaidUnits=0,r=>r.duplicateThresholds.reverse()]){
+  const b=structuredClone(balance);mutate(b.seedChests);assert.ok(validateBalance(b).length)
+ }
+})
+
+test('one publication, ten ordered rewards, first vs duplicates, persisted cursor and replay',()=>{
+ const s=trial(),before=structuredClone(s)
+ for(const [change,pattern] of [[{price:120n},/QUOTE/],[{count:2},/COUNT/],[{revision:1},/STALE/],[{epoch:2},/READ_ONLY/]]){
+  assert.throws(()=>open(s,{...quote,...change}),pattern)
+  assert.deepEqual(s,before)
+ }
+ assert.throws(()=>open(s,quote,{abort:true}),/ABORT/)
+ assert.deepEqual(s,before)
+ const receipt=open(s,quote)
+ assert.equal(receipt.rows.length,10)
+ assert.ok(receipt.rows.some(x=>x.first))
+ const check={carrot:1n}
+ for(const row of receipt.rows){
+  assert.equal(row.first,!check[row.crop])
+  check[row.crop]=(check[row.crop]??0n)+1n
+  assert.equal(row.after,check[row.crop])
+ }
+ assert.deepEqual(s.book.copies,check)
+ assert.equal(s.book.cursor.draws,22n)
+ assert.equal(s.cash,0n);assert.equal(s.spent,1080n)
+ const reload=structuredClone(s)
+ assert.deepEqual(open(reload,quote),receipt)
+ assert.throws(()=>open(reload,{...quote,id:'racing'}),/STALE/)
+ assert.throws(()=>open(reload,{...quote,id:'next',revision:1}),/FUNDS/)
+ assert.throws(()=>open(reload,{...quote,count:1}),/ID_CONFLICT/)
+ assert.deepEqual(reload,s)
+ const singles=trial();singles.cash=1200n
+ const rows=Array.from({length:10},(_,i)=>open(singles,{...quote,id:String(i),price:120n,count:1,revision:i}).rows[0])
+ assert.deepEqual(rows,receipt.rows)
+ assert.deepEqual(singles.book.cursor,s.book.cursor)
+})
+
+test('a thousand duplicate rolls cross several levels without blocking six paid types',()=>{
+ const s=trial()
+ s.cash=108000n
+ for(let i=0;i<100;i++){
+  const receipt=open(s,{...quote,id:String(i),revision:i},{duplicateOnly:true})
+  if(!i)assert.deepEqual(receipt.rows.map(x=>x.to),[1,2,2,2,3,3,3,3,4,4])
+ }
+ assert.equal(s.cash,0n);assert.equal(s.book.copies.carrot,1001n);assert.equal(level(1001n),6)
+ // Separate legal zero-start campaign, no synthetic stress funds.
+ for(const chestCount of [0,10]){
+  const result=runController({seconds:5400,rush:false,chestCount,duplicateOnly:true})
+  assert.ok(result.milestones.some(x=>x.id==='grand_opening'))
+  assert.ok(Object.keys(result.final.sold).filter(id=>result.final.sold[id]>0n).length>=6)
+  assert.equal(result.chestSpend,chestCount?'1080':'0')
+  for(const id of ['carrot','potato','tomato','apple','corn','wheat'])assert.ok(result.seedCopies[id]>0n)
+ }
+})
+
+test('zero-start retail witness funds 1000 duplicates, then earns both SKU predicates',()=>{
+ const s={cash:0n,spent:0n,book:starterBook([1,2,3,4]),eligible:new Set(['carrot'])}
+ const sold=new Map(),discovery=new Map()
+ let units=0,earned=0n
+ function qualify(id){s.eligible.add(id);discovery.set(id,units+balance.seedChests.discoveryPaidUnits)}
+ // Serial ordinary cycles. Wait for every unit to clear T1 or better before
+ // replanting. This witness measures feasibility only, with no time claim.
+ function cycle(id,protect=0){
+  assert.ok(s.book.copies[id]>0n)
+  const c=balance.crops.find(x=>x.id===id)
+  const qty=c.baseYield-protect
+  const pay=BigInt(qty*c.salePrice)
+  s.cash+=pay;earned+=pay;units+=qty;sold.set(id,(sold.get(id)??0)+qty)
+  for(const [crop,at] of discovery)if(units>=at&&!s.book.copies[crop])s.book.copies[crop]=1n
+ }
+ function buy(price,min){
+  while(s.cash<BigInt(price)||units<min)cycle('carrot')
+  s.cash-=BigInt(price);s.spent+=BigInt(price)
+ }
+ for(let i=0;i<100;i++){
+  while(s.cash<quote.price)cycle('carrot')
+  open(s,{...quote,id:String(i),revision:i},{duplicateOnly:true})
+ }
+ assert.equal(s.cash,0n)
+ assert.equal(s.book.copies.carrot,1001n)
+ buy(balance.land.homePriceByOrdinal[1],4);qualify('potato');cycle('carrot',1)
+ buy(balance.storeTiers[1].price,8);qualify('tomato');qualify('apple')
+ s.book.copies.apple=1n
+ buy(balance.storeTiers[2].price,20);qualify('corn')
+ // Two full carrot harvests go to the restaurant, never the sales ledger.
+ assert.equal(2*balance.crops[0].baseYield,8);qualify('wheat')
+ for(let i=0;i<3;i++)cycle('carrot')
+ for(const id of ['potato','tomato','apple','corn','wheat'])cycle(id)
+ assert.equal(sold.size,6)
+ for(const e of balance.expansions)assert.ok(sold.size>=e.soldSkuCount)
+ assert.equal(s.cash+s.spent,earned)
 })

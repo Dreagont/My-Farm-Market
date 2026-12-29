@@ -33,6 +33,7 @@ try {
       await page.getByLabel('Farm name').fill('Đồi xanh');
       await page.getByRole('button', { name: 'Confirm' }).click();
       await page.getByRole('button', { name: /Plant carrots/ }).waitFor();
+      await page.getByText(/Free starter chest · Carrot unlocked/).waitFor();
       await page.reload();
       await page.getByRole('button', { name: 'Continue' }).waitFor();
       assert.equal(await footer.innerText(), buildId);

@@ -71,7 +71,7 @@ test('WEB-02 create, plant, harvest, shelf, sale, reload and WEB-03 explicit imp
   const fresh = JSON.parse(text).save;
   expect(fresh.wallet.coins).toBe('0');
   expect(fresh.world.maps.farm_home.ownedPlotIds).toHaveLength(1);
-  expect(fresh.grants['grant.initial_carrot_seed']).toBe(true);
+  expect(fresh.seedBook.starter).toBe('carrot');
   await button(page, 'Plant carrots · Free').click();
   await expect(panel(page)).toContainText('Carrots ready');
   await button(page, 'Harvest').click({ timeout: 24000 });
@@ -129,7 +129,6 @@ test('SAVE-01/02 WEB-04 CF-P01.14 read-only, voluntary handoff, close and resume
   Object.assign(fixture.save.wallet, { coins: '160', lifetimeRetailRevenue: '160' });
   Object.assign(fixture.save.stats, { sold: '4', harvested: '4', masteryXp: '12' });
   fixture.save.header.sequence = '1';
-  fixture.save.grants['grant.initial_carrot_seed'] = false;
   await button(page, 'Back to title').click();
   await upload(page, JSON.stringify(fixture));
   await button(page, 'Confirm import').click();
@@ -186,7 +185,7 @@ for (const fault of ['abort', 'quota'] as const)
     await expect(button(page, 'Plant carrots · Free')).toBeEnabled();
     await page.reload();
     await expect(button(page, 'Continue')).toBeVisible({ timeout: 30000 });
-    expect(JSON.parse((await disk(page)).main).save.grants['grant.initial_carrot_seed']).toBe(true);
+    expect(JSON.parse((await disk(page)).main).save.seedBook.starter).toBe('carrot');
   });
 test('SAVE-07 CF-P01.11 damaged current and then both records, no automatic reset', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });

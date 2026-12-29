@@ -21,8 +21,8 @@ export function harvest(s: GameState, f: Field) {
   const mutation = drawBelow(f.rng, 10000) < clearGoldenBps;
   const grams = size[2] + drawBelow(f.rng, size[3] - size[2] + 1);
   drawBelow(f.rng, 1); // only carrot unlocked in the starter pool
-  if (outcome === 'seed') s.stats.carrotSeeds++;
-  if (outcome === 'secret') s.stats.galaxySeeds++;
+  if (outcome === 'seed') s.seedBook.carrotDuplicates++;
+  if (outcome === 'secret') s.seedBook.galaxyCopies++;
   const sample = {
     id: crop.cycleId,
     size: outcome === 'giant' ? sizes[3][0] : size[0],

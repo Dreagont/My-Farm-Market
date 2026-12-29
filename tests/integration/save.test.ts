@@ -41,7 +41,6 @@ it('F40_SAVE_VERSIONS NUM-01 SAVE-09 full exact schema with sample, order, RNG a
   ];
   s.stats.harvested = 3n;
   s.header.sequence = 1n;
-  s.grants['grant.initial_carrot_seed'] = false;
   const text = exportSave(s, 0);
   expect(importSave(text)).toEqual(s);
   expect(importSave(text).wallet.coins).toBe(10n ** 24n - 1n);
@@ -78,7 +77,7 @@ it('F41_SAVE_FAULTS CF-P01.07 abort on put success rolls back current, backup, g
   expect(await a.dispatch(request, 1)).toMatchObject({ code: 'SAVE_FAILED' });
   expect(a.blocked).toBe(true);
   expect(await snapshot(db)).toEqual(disk);
-  expect(a.state?.grants['grant.initial_carrot_seed']).toBe(true);
+  expect(a.state?.seedBook.starter).toBe('carrot');
 });
 it('CF-P01.08 immediate receipt survives reopen, no duplicate effect, dirty flush at 10s', async () => {
   expect(await a.dispatch(request, 0)).toMatchObject({ durability: 'committed' });
@@ -117,4 +116,30 @@ it('SAVE-07 validate and restore only after confirmation, preserve broken bytes'
   expect((await snapshot(db)).main).toBe('{broken');
   await a.replace(result.backups[0]!.state, disk.main);
   expect((await snapshot(db)).damaged).toBe('{broken');
+});
+
+it('imports strict 3.0.0 profiles without replay, refund, reroll or in-flight speed changes', () => {
+  const prior = JSON.parse(exportSave(F00_NEW(), 0));
+  prior.contentVersion = '3.0.0';
+  const s = prior.save;
+  delete s.seedBook;
+  s.automation.autoBuySeeds = false;
+  s.grants['grant.initial_carrot_seed'] = true;
+  Object.assign(s.stats, { carrotSeeds: '0', galaxySeeds: '0' });
+  expect(importSave(JSON.stringify(prior))).toEqual(F00_NEW());
+  s.grants['grant.initial_carrot_seed'] = false;
+  expect(() => importSave(JSON.stringify(prior))).toThrow();
+  s.header.sequence = '2';
+  Object.assign(s.stats, { carrotSeeds: '5', galaxySeeds: '2', sold: '4', harvested: '4' });
+  Object.assign(s.wallet, { coins: '150', lifetimeRetailRevenue: '160', lifetimeSpending: '10' });
+  s.fields[0].crop = { kind: 'growing', cycleId: 'cycle:2', cropId: 'carrot', seedSource: 'coins',
+    yieldSnapshot: '4', requiredQ: '150000000', progressQ: '500' };
+  const migrated = importSave(JSON.stringify(prior));
+  expect(migrated.seedBook).toEqual({ starter: 'carrot', carrotDuplicates: 5n, galaxyCopies: 2n });
+  expect(migrated.header.farmName).toBe('Vườn nhà');
+  expect(migrated.wallet).toMatchObject({ coins: 150n, lifetimeSpending: 10n });
+  expect(migrated.fields[0]?.crop).toMatchObject({ requiredQ: 150000000n, progressQ: 500n });
+  expect(importSave(exportSave(migrated, 0))).toEqual(migrated);
+  prior.contentVersion = '3.1.1';
+  expect(() => importSave(JSON.stringify(prior))).toThrow();
 });
