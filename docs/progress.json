@@ -2,7 +2,7 @@
   "checkpoint": {
     "phase": "P15",
     "task": "P15.01",
-    "identity": "P01 verified on the preview build. Stop before P15.",
+    "identity": "P01 deployed at 9a0d111, tag v3-p01. Stop before P15.",
     "build": "0.1.0-e51ad94b19e1",
     "content": "3.0.0 / WEB_BALANCE_V3",
     "schema": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
@@ -22,8 +22,9 @@
       "Use the post-deployment smoke job to check the exact published ID and browser reload."
     ],
     "results": [
-      "55 Vitest, 60 documentation and validator cases, tag regression, content, typecheck, lint, Vite and Chromium checks. Browser and headless states matched.",
-      "Desktop and narrow mobile reviewed in P01_FOUNDATION. The sprout border fits, literal farm name wraps, confirmation is distinct from Back and the recovery action remains visible."
+      "Dev CI 52491876096 and main CI 52492612344 passed 55 Vitest, 60 documentation checks, tag regression, content, typecheck, lint, Vite and 14 Chromium cases. Browser and headless states matched.",
+      "Desktop and narrow mobile reviewed in P01_FOUNDATION. The sprout border fits, literal farm name wraps, confirmation is distinct from Back and the recovery action remains visible.",
+      "Pages 52493017203, smoke job 162395884394 verified legacy cash, preview build 0.1.0-e51ad94b19e1, new farm and reload."
     ],
     "defects": [
       "Full F53 replay awaits P17/P18. No real device, power-cut or later-schema migration certification."
@@ -71,10 +72,10 @@
       }
     },
     "P01": {
-      "status": "VERIFIED",
+      "status": "DEPLOYED",
       "evidence": {
         "build": "0.1.0-e51ad94b19e1",
-        "utc": "2026-12-29T09:30:14.006Z",
+        "utc": "2026-12-29T09:40:44.240Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -88,9 +89,9 @@
           "docs/evidence/p01/recovery.png",
           "docs/evidence/p01/damaged.png"
         ],
-        "result": "P01 starter profile, atomic save and title recovery verified on the built preview.",
+        "result": "P01 accepted at 9a0d111 and published through Pages. Live build and reload verified.",
         "scope": "Shared deterministic simulation, commands and ledger, JSON transfer, guarded IndexedDB and two-tab recovery.",
-        "automated": "55 Vitest, 60 documentation and validator cases, tag regression, content, typecheck, lint, Vite and Chromium checks. Browser and headless states matched.",
+        "automated": "Dev CI 52491876096 and main CI 52492612344 passed 55 Vitest, 60 documentation checks, tag regression, content, typecheck, lint, Vite and 14 Chromium cases. Browser and headless states matched.",
         "manual": "Opened desktop and mobile captures from the production preview. Confirmed the mobile emblem correction, literal text, transfer choice and recovery controls.",
         "save": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
         "balance": "WEB_BALANCE_V3 unchanged. No catalog or acceptance edits.",
@@ -103,7 +104,10 @@
           "Cancel, reject and confirm imports with byte comparisons.",
           "Transfer authority and buy the second plot.",
           "Inject abort, quota and damaged snapshots and verify recovery."
-        ]
+        ],
+        "url": "https://dreagont.github.io/My-Farm-Market/preview/",
+        "workflow": "https://github.com/Dreagont/My-Farm-Market/actions/runs/52493017203",
+        "liveBuild": "0.1.0-e51ad94b19e1"
       }
     },
     "P02": {

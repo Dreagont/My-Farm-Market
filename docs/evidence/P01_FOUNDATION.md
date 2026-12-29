@@ -44,3 +44,9 @@ The implementation reviewer opened all eight PNGs under [p01](p01/title.png). De
 - `tests/integration/save.test.ts` injects storage errors and tests the schema in fake-indexeddb.
 - `tests/e2e/profile.spec.ts` uses real Chromium IDB and `tests/fixtures/replay.ts` replays the actual UI log.
 - `npm run test:negative` returned PASS after introducing and correcting the controlled faults in a disposable copy.
+
+## Publication evidence
+
+The accepted application and evidence at 9a0d111b2392a0949d3f8d6cc321fe95e6c242b7 passed [development CI](https://github.com/Dreagont/My-Farm-Market/actions/runs/52491876096) and [main CI](https://github.com/Dreagont/My-Farm-Market/actions/runs/52492612344). Each reported 55 headless tests, 60 validator cases, one tag regression and 14 Chromium cases. The immutable annotated v3-p01 tag resolves to this commit.
+
+[Pages smoke job](https://github.com/Dreagont/My-Farm-Market/actions/runs/52493017203/job/162395884394) reported PASS on 2026-12-29 UTC for build `0.1.0-e51ad94b19e1`. Its clean Chromium context checked the public metadata against the approved artifact, opened the legacy root, matched the [preview](https://dreagont.github.io/My-Farm-Market/preview/) footer, created a local farm and saw Continue after reload. The Cloud proxy refused direct Pages requests with HTTP 403. Live evidence comes from the existing site's Actions pipeline. No publisher or repository settings changed.

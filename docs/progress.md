@@ -6,7 +6,7 @@
 
 **26/268 VERIFIED hoặc DEPLOYED. Tiếp theo P15.01**
 
-Checkpoint P15 / [P15.01](phases/P15/TASKS.md#task-p15-01) · P01 verified on the preview build. Stop before P15.
+Checkpoint P15 / [P15.01](phases/P15/TASKS.md#task-p15-01) · P01 deployed at 9a0d111, tag v3-p01. Stop before P15.
 
 - Build — 0.1.0-e51ad94b19e1
 - Content — 3.0.0 / WEB_BALANCE_V3
@@ -36,8 +36,9 @@ Use the existing preview, one global ledger and lease-guarded snapshots. Preserv
 
 ## Observed results
 
-- 55 Vitest, 60 documentation and validator cases, tag regression, content, typecheck, lint, Vite and Chromium checks. Browser and headless states matched.
+- Dev CI 52491876096 and main CI 52492612344 passed 55 Vitest, 60 documentation checks, tag regression, content, typecheck, lint, Vite and 14 Chromium cases. Browser and headless states matched.
 - Desktop and narrow mobile reviewed in P01_FOUNDATION. The sprout border fits, literal farm name wraps, confirmation is distinct from Back and the recovery action remains visible.
+- Pages 52493017203, smoke job 162395884394 verified legacy cash, preview build 0.1.0-e51ad94b19e1, new farm and reload.
 
 ## Defects and limits
 
