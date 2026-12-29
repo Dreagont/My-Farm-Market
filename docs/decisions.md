@@ -1,26 +1,71 @@
-# Sổ quyết định
+# Sổ quyết định · My Farm Market V3.0
 
-Các quyết định sản phẩm D01–D12 nằm ở [§1.6](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L151-L167). Bản web 2.0.1 bổ sung ba quyết định dưới đây vào WEB_BALANCE_V2. Các điều kiện triển khai nằm trong Master Plan.
+Ngày revision: 29/12/2026. Baseline được audit là `e9fab5b`: GDD 2.1, Master 2.0.1, 15 phases và 208 tasks. [GDD V3](../MY_FARM_MARKET_GDD.md), [Master §0.2](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-0.2) và các nguồn chuyên trách sở hữu luật hiện hành. Bảng dưới ghi quyết định, lý do và tác động. Các mốc thời gian/hiệu năng chưa đo vẫn là target.
 
-## Quyết định thiết kế ngày 29/12/2026
+## Quyết định cũ được giữ
 
-| ID và phase | Luật đã chốt | Lý do và cách xác minh |
+| ID | Luật tiếp tục có hiệu lực | Điều chỉnh V3 nếu có |
 |---|---|---|
-| SPEC-01 · P04.07, P09.01, P11.03 | [Seed Shop §5.4](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1102-L1121) cho mỗi giống Legendary được chọn 1 gói giảm 10% mỗi kỳ 5 phút. | Cả hai giống đều là cây lâu năm. Một gói đủ để bắt đầu trồng, giá thường vẫn luôn có khi đã mở. So stock riêng từng giống, reload và giao dịch sát biên kỳ theo [catalog](economy/CONTENT_CATALOG.md). |
-| SPEC-02 · P08.12 | [VIP §6.11](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1564-L1572) mở quyền hướng dẫn từ tier 4, đợi đủ 2 món thường cùng SKU tại một nguồn hợp lệ và hết bận mới phát. | Người chơi không thấy yêu cầu bất khả thi hoặc mất thời gian khi đang gom hàng. Thử các biến thể 1+1, nguồn bị khóa sau preview, quyền gọi lại và hết hạn theo [khách](gameplay/CUSTOMERS.md). |
-| SPEC-03 · P10.03, P12.04, P14.01 | [Lịch §9.14C](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2689-L2696) chỉ xét mốc phút đang hoạt động. Tách [VIP-OFF-01](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3335) thành hai nhánh độc lập cùng ID. | Rush 60 giây thực đã hết sau một giờ. Nhánh vắng ngắn kiểm lượt mới phải đợi Rush và đủ 90 giây sau phát. Đối chiếu [mốc UTC](testing/INTEGRATION_TESTS.md#vip-off-01). |
+| D01 | Có bộ default đủ cụ thể để triển khai; không đẩy mọi quyết định sang phase sau | WEB_BALANCE_V3 JSON và bảng sinh thay nguồn balance V2 |
+| D02 | Offline 8 giờ chỉ là fixture; không giới hạn số ngày vắng | Thêm fixture 365 ngày, bao phủ toàn doanh nghiệp nhiều map |
+| D03 | Xây sản phẩm đầy đủ; P14 là release gate cuối | Chèn P15–P19 theo dependency |
+| D04 | Dùng BigInt và batch; visual object count hữu hạn | Tối đa 72 nguồn sản xuất; chỉ active map render |
+| D05 | Rush/export chỉ trả từ ledger thật; combo chỉ là phản hồi | Crew, retail và expansion cũng theo causal contract |
+| D06 | Tool mở chức năng cơ bản; research nâng policy/capacity, không khóa trùng | Global tool entitlement không cần mua lại theo map |
+| D07 | Quota/giá được snapshot khi nhận đơn; nâng máy chỉ rút ETA | Không reroll khi đổi map hoặc migration |
+| D08 | Hủy đơn khi đầy kho đưa hàng vào `reclaim.pending`, không xóa | Inventory vẫn là một bản chung |
+| D09 | Cycle/RNG/receipt chốt trước animation; reload không roll lại | Áp dụng cả celebration và rare reveal sau chuyển map |
+| D10 | Giữ stable task IDs, ledger, acceptance và start/resume prompts | Canonical workflow có 20 phases, 268 tasks và 12 project skills |
+| D11 | Cooldown export theo work clock ngăn dispatch vô hạn cùng timestamp | Internal logistics có zero latency vẫn giữ cooldown export |
+| D12 | Depot giữ ID/level khi cất nguồn trống và ngừng; đặt lại miễn phí | Expansion dùng migration riêng, được chuyển nguồn đang chạy |
 
-Chưa có schema game phát hành để migration. Khi triển khai, lưu lượng ưu đãi đã mua theo giống/kỳ, trạng thái đã xem và xử lý của tutorial, snapshot và hạn UTC của offer đã phát. Không khôi phục lượt thường chờ qua lần ẩn/đóng tab. Giữ công thức Marketing, giá gốc, lịch Rush và xác suất hiện hành.
+## SPEC-01–03 tiếp tục giữ
 
-## Tổ chức công việc
-
-| ID | Quyết định | Lý do và tác động |
+| ID | Luật | Nguồn và kiểm tra |
 |---|---|---|
-| OPS-01 | Giữ tên hai nguồn ở root. Master Plan gốc 2.0 còn trong [Git](https://github.com/Dreagont/My-Farm-Market/blob/a9f83e13ac9871245827599457a2f02e623fe47b/MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md). Phiên bản đang kiểm là 2.0.1 và GDD 2.1. | URL cũ và số dòng còn dùng được. Không nhân bản vào docs/source. Công cụ so SHA-256 sau chuẩn hóa CRLF, phân biệt mục thật với heading trong template. |
-| OPS-02 | Dùng [progress.json](progress.json) làm sổ thực thi. Sinh progress.md, PHASE_STATUS, phase và bảng tra từ nguồn bằng sync. | Tránh cập nhật hai lần. Khởi tạo trước P00 theo yêu cầu điều phối, P00.01 vẫn phải kiểm checkout và Pages mới. |
-| OPS-03 | Giữ nguyên phụ thuộc §10. Bổ sung thứ tự nội bộ và 208 ca CF trong [tasks.txt](../tools/validation/tasks.txt). | Agent có thể làm phần độc lập khi bị chặn. CF bổ sung, không thay thế ma trận §11. Bộ mã INV ở §3.11 độc lập với Test ID cùng chữ ở §11.3. |
-| OPS-04 | Đặt IN_REVIEW giữa IMPLEMENTED và VERIFIED. Phân biệt kiểm tra cấu trúc bằng chứng với đánh giá bằng mắt và chạy game. | Xác minh live cần URL, workflow và build khớp. P00.05 giữ cách viết tên script trong bản gốc, khi triển khai chọn tên chạy được thống nhất trong package, CI và README. |
+| SPEC-01 | Mỗi giống Legendary đã mở và được chọn có 1 gói giảm 10% mỗi kỳ 5 phút. Giá thường vẫn mua riêng; counter theo giống/kỳ, reload không reset | [Catalog](economy/CONTENT_CATALOG.md), Master §5.4; P04.07/P09.01/P11.03 |
+| SPEC-02 | VIP hướng dẫn từ T4, đợi ít nhất 2 món thường cùng SKU ở một nguồn hợp lệ và hết bận; 90 giây chỉ tính từ lúc phát offer | [Customers](gameplay/CUSTOMERS.md), Master §6.11; P08.12 |
+| SPEC-03 | VIP thường chỉ xét mốc phút active; lượt pending không đi qua absence. VIP-OFF-01 có hai nhánh vắng dài/ngắn độc lập | [Integration Tests](testing/INTEGRATION_TESTS.md#vip-off-01), Master §9.14; P10.03/P12.04/P14.01 |
 
-## Cách ghi quyết định tiếp theo
+Chưa có production schema phát hành để giả định migration save của người chơi thật. Khi triển khai, phải lưu grant, offer, stock snapshot và deadline rõ ràng. Demo money không trở thành tài sản của người chơi.
 
-Nêu ID, ngày và task. Gắn dòng đặc tả, vấn đề, phương án chọn, lựa chọn bị loại và lý do. Ghi config trước/sau, schema, tác động lên vụ/mẻ/đơn đang chạy, migration, test/fixture, kết quả và cách quay lại. Nếu liên quan sản phẩm chưa được chốt, ghi đề xuất trong [vấn đề mở](KNOWN_ISSUES.md) trước khi coi là luật. Xem [§12.5](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3657-L3675).
+## Quyết định V3
+
+| ID | Quyết định | Lý do, trade-off và kiểm chứng |
+|---|---|---|
+| V3-01 | Web 2D, single-player, TypeScript strict, Vite, PixiJS 8, HTML, IndexedDB và Pages; không backend/rebirth | Giữ yêu cầu khóa của người dùng. Roblox, 6 servers, studs và Robux chỉ còn trong lịch sử Git |
+| V3-02 | Stable map IDs là `farm_home`, `market` và `ranch`; home đổi kind từ family → mixed → crop | Giữ cảm giác vùng đất cũ cùng stable entity/cycle/location references; kiểm bằng MAP/SIM-MAP cases |
+| V3-03 | 12 shared plots → 36 shared plots → 36 crop + 36 animal; bắt đầu với 1 owned plot | Tách eligible, owned và occupied. Validator kiểm các nguồn cùng tuân thủ mô hình |
+| V3-04 | Store/processor/warehouse dùng service zones riêng; crop/pen dùng production plots | Retail có quy mô thật mà không tiêu diện tích trồng. Service bays hữu hạn tạo giới hạn riêng |
+| V3-05 | Home 64 × 56 → 96 × 80, ranch 96 × 80, market 128 × 112; tile 16 px, footprint plot 6 × 6, pitch 8 | Có geometry, đường đi, landmarks và khả năng cull cụ thể. [World JSON](design/world-layout.v3.json) kiểm overlap/reachability |
+| V3-06 | Grand Opening cần T3, 10 đất home, 250 retail units, 3 SKU, 40.000 recognized revenue và fee 20.000 | Không circular Export gate, không bắt lấp đầy layout hoặc mua nhân viên. Fee đã bao gồm T4; kiểm bằng MIG cases |
+| V3-07 | Great Ranch cần T6, 30 đất home, 6 SKU, route 3, 5 triệu revenue và fee 2 triệu; giữ T6 | Không đòi T7/route 4 trước ranch. Route 4 và T7 là mục tiêu tiếp theo, không được grant miễn phí |
+| V3-08 | Ranch cấp `max(6, deployedPenCount)` đất và giữ mọi đất home; packed pens không tăng grant | Chuyển đủ 36 pens mà không ép bán vật nuôi; giải phóng đất crop thật. Có fixtures cho 0/9/36 pens |
+| V3-09 | Expansion là atomic save transaction với quote, layout/balance guards, revision/epoch CAS, backup, report và idempotency | Animation sau commit, có Skip. Ordinary sale không vô hiệu quote; confirm dùng latest `expectedRevision`. Asset error không rollback kinh tế |
+| V3-10 | Một global inventory, wallet và clock; internal transport có zero latency | Không sao chép stock để diễn xe; giảm click giữa map. Cooldown của phương tiện export vẫn giữ |
+| V3-11 | Map switch là view intent; warm target 200–400 ms; map nền chỉ chạy simulation | Không reload/reset. Camera/zoom theo map, token hủy load cũ, cleanup/refcount; có tests cho 100 switches, context và memory |
+| V3-12 | Retail có 9 tiers với floor, capacity, fixtures, lanes và crew riêng; giữ Store Levels | Layout, assignment và stock thật quyết định sale. Cosmetic NPC không tính tiền; logical reachability vẫn hiệu lực khi map unload |
+| V3-13 | Hiring trả một lần, không payroll khi offline; training cap 10, nhưng cấp hệ thống không cap | Quản lý vừa sức và giữ uncapped absence. Nhân viên có ID, role và actual work counters |
+| V3-14 | Restocker tier rate là `max(2, tierRate/catalogBaselineRestockers)`, nhân `R(checkoutLevel)` và training đúng một lần | Fixed rate 2 món/giây khiến crew T9 chỉ đạt 16 món/giây so với checkout 250. Rate rational theo tier đủ base throughput; mẫu số không dùng headcount hiện tại. Rush không tăng staff speed, nên vẫn cần tích hàng |
+| V3-15 | Giữ 6 species cũ cùng Golden Hen; thêm pig/truffle, feed quality, habitat và mastery trong V1.0 | Goat được giữ. Premium feed có cost/floor trade-off; comfort không decay khi vắng. Breeding, genetics và random traits được hoãn |
+| V3-16 | Giữ 17 crops, 6 recipes và công thức số cũ; đổi land, store và expansion riêng | Không nhân đồng loạt cost lên 2 lần. Giữ hai bước floor crop: wheat L2 với bonus 10% phải cho 7, không phải 8. Có versioned regression |
+| V3-17 | First 30 tập trung Family và preview; Export/Research sau Grand Opening | Giảm overload, giữ đủ 19 tutorial IDs/quyền. `tut.buy_plot_3` đổi semantics sang production plot 2; `tut.store_4` hoàn qua expansion |
+| V3-18 | Expansion 1 có mục tiêu 45–90 phút cho người mới; không minimum timer hoặc giới hạn nhịp | Baseline model đạt 47–55 phút; chiến lược flow + checkout sớm hợp lệ đạt 14:01. Ghi nhận optimized path, không sửa giá để ép target. Great Ranch 8–16 giờ chưa được model/playtest xác minh |
+| V3-19 | Pixel art nguyên bản, terrain 16 × 16, camera chữ nhật, palette/ramp theo 2 PNG thật | Ảnh duyệt style; layout, giá và text theo spec. Giữ bytes gốc và provenance, không dùng private Library IDs |
+| V3-20 | PixiJS 8 WebGL là production default; light, shadow, water và selective bloom; UI tách world post-processing | API được kiểm theo official docs. WebGPU cần `gpuProgram` và parity riêng. Low có fallback chủ đích; High/Ultra không âm thầm bỏ hiệu ứng |
+| V3-21 | Asset manifest tách planned/approved và có source, export, frame, pivot, collision, license đầy đủ | Concept background không thay game assets; không dùng fake files. Required asset thiếu file/approval phải fail release gate. Slice có trước mass production |
+| V3-22 | P15 foundation và P16 slice ở đầu workflow; P17 opening, P18 ranch, P19 graphics | Giữ 208 IDs cũ, thêm 60 tasks. P03.13 chuẩn bị artifact; P16.12 cutover, tránh cycle trong graph |
+| V3-23 | Canonical `v3-model.json` thay parser dùng pinned SHA/số dòng và 3 file `.txt` nguồn cũ | Generator tạo 5 trang/phase cùng trace, mapping, matrix và status. Hand docs dùng stable anchors; trace dùng dòng hiện thời. Có negative drift tests |
+| V3-24 | 12 skills tại `.agents/skills`; AGENTS chọn skill theo công việc | Official discovery đã được kiểm; auto-activation trong ChatGPT web chưa được xác minh. Có fallback đọc thủ công; không cài personal config |
+| V3-25 | Tách docs/tool/model checks khỏi gameplay, visual và performance evidence | 268 tasks vẫn PLANNED. Reviewer đọc source/implementation; tools không chứng minh log trung thực. Thay đổi lớn cần independent review |
+| V3-26 | T4 có 1 chilled fixture trong 8 kệ; T5 mở department lớn | Milk/cheese mở ở T4 nên phải có fixture phù hợp tại T4. Fixture collider 2 × 1 dùng cùng geometry; asset usage được kiểm |
+
+## Source ownership và thao tác dự án
+
+`tools/validation/v3-model.json` sở hữu task, dependency và mapping; `docs/progress.json` sở hữu trạng thái và evidence. `tools/economy` sinh balance/model report; `tools/assets` kiểm manifest và world geometry. Phải sửa source thay vì sửa output để qua check. Các quyết định OPS-01/03 cũ về pinned source SHA và `tasks.txt` đã được V3-23 thay thế. OPS-02 về source ledger và OPS-04 về IN_REVIEW/evidence thật vẫn giữ.
+
+Đợt revision được phép commit/push sau kiểm tra; không force push, xóa lịch sử, deploy hoặc triển khai gameplay. Project đã thuộc Git nên deliverables được giữ trong repo, tránh tạo bản Library khác dễ lệch.
+
+## Ghi quyết định tiếp theo
+
+Ghi ID, ngày, task, nguồn yêu cầu, vấn đề, lựa chọn, lý do, trade-off, config/schema trước và sau, cùng ảnh hưởng tới vụ, mẻ và đơn đang chạy. Gắn fixture, test, evidence và đường recovery. Target chưa đo phải giữ đúng nhãn; không biến mục tiêu thành số liệu thực.

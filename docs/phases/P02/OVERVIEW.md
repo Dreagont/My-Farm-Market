@@ -2,36 +2,55 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-**Phụ thuộc:** P01. **Đầu ra:** map một farm có tọa độ, đi lại và tương tác chính xác trên PC/mobile; layout có khả năng chứa toàn bộ 36 ô.
+**Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
-## Dữ liệu cần mở
+## Design intent
 
-Đọc [nguyên mục P02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2822-L2850) và [quy tắc thực thi](../../rules/AUTONOMOUS_EXECUTION.md). Kiểm biên bản [P01](../P01/ACCEPTANCE.md) và đối chiếu implementation trước khi nối.
+Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-Tra theo từng dòng trong TASKS. Các hướng dẫn liên quan gồm [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · [VFX](../../design/VFX.md).
+## Expected experience
 
-## Luồng cần bảo vệ
+Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-Kiểm tra state headless và lifecycle. Pointer → screen/world → path endpoint → xác minh target → command qua app.
+## Scope and integration
 
-Chỉ thay các module của task đang làm và phần tích hợp cần thiết cho luồng trên. Đối chiếu [ranh giới](../../architecture/MODULE_BOUNDARIES.md), [hợp đồng lệnh](../../architecture/COMMAND_SYSTEM.md) và [giới hạn](../../rules/HARD_CONSTRAINTS.md). Ghi mapping nếu dùng lại module khác tên.
+Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-## Save và rủi ro hồi quy
+Đọc [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · [VFX](../../design/VFX.md) · [RENDERING_ARCHITECTURE](../../design/RENDERING_ARCHITECTURE.md) · [MULTI_MAP_ARCHITECTURE](../../architecture/MULTI_MAP_ARCHITECTURE.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+
+## Authoritative flow
+
+Authoritative map registry → activeMapId → acquire bundle → mount one scene → camera/input → command. Inactive maps remain in the one simulation; presentation leases do not own gameplay.
+
+## Save and regression
 
 Camera và path tạm không tạo giao dịch. Mất context không reset save hoặc nhân lệnh pending.
 
-## Thao tác và hình ảnh
+## Interaction and visual review
 
 Thử chạm khi pan, pinch, modal, textbox, resize. So Y-sort, hitbox và điểm đứng tại cầu, shop, bến.
 
-## Ngân sách và giới hạn
+## Performance and constraints
 
 Profile culling khi zoom, DPR, bounds và khi đổi scene. Không giảm tốc di chuyển để giả khoảng cách.
 
-## Chuyển phase
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
 
-**Cửa đóng phase:** một người chưa biết game có thể tìm ruộng/quầy/shop bằng nhãn và đi tới bằng chuột hoặc chạm. Hình tạm được chấp nhận ở phase này nếu đọc được; đường vẽ và footprint cuối phải đúng.
+## Gate
 
-Chỉ đóng khi toàn bộ 12 task có bằng chứng đạt và walkthrough, checklist, biên bản phase đều đạt. Xem [điều kiện](../../rules/DEFINITION_OF_DONE.md).
+Tất cả 12 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_OF_DONE.md). Chạy walkthrough từ state hợp lệ, ghi giới hạn và review độc lập khi phù hợp. Tài liệu này mô tả yêu cầu, chưa chứng minh runtime đã chạy.
+
+- Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
+- Authoritative map registry → activeMapId → acquire bundle → mount one scene → camera/input → command. Inactive maps remain in the one simulation; presentation leases do not own gameplay.
+- Camera và path tạm không tạo giao dịch. Mất context không reset save hoặc nhân lệnh pending.
+- Thử chạm khi pan, pinch, modal, textbox, resize. So Y-sort, hitbox và điểm đứng tại cầu, shop, bến.
+- Profile culling khi zoom, DPR, bounds và khi đổi scene. Không giảm tốc di chuyển để giả khoảng cách.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
+
+## Resume
+
+Chạy `node tools/validation/run.mjs status`, chọn một task đủ điều kiện, rồi dùng `context TASK_ID`. Giữ ID/entity/revision và kiểm checkpoint/HEAD/diff. Khi phase chỉ còn review, status trả ID phase.

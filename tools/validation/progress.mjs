@@ -1,4 +1,4 @@
-import { existsSync, statSync } from 'node:fs'
+import { existsSync, statSync, readFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
 import { root, expect, read } from './model.mjs'
 
@@ -24,6 +24,14 @@ function proof(id,entry,model) {
   fields(id,e,'build utc review result')
   expect(/Z$/.test(e.utc) && Number.isFinite(Date.parse(e.utc)),id+' UTC không hợp lệ')
   expect(['self-review','independent'].includes(e.review),id+' sai loại review')
+  const contract=model.tasks.get(id)??model.phases.get(id)
+  if(contract.requiresIndependentReview) expect(e.review==='independent',id+' requires independent review')
+  if(e.review==='independent') {
+    fields(id,e,'reviewer reviewScope reviewedBuild')
+    expect(e.reviewedBuild===e.build,id+' independent review build mismatch')
+  }
+  if(contract.publicationEvidenceScope) expect(e.publicationScope===contract.publicationEvidenceScope,id+' publication scope must be '+contract.publicationEvidenceScope)
+
   expect(e.verdict==='PASS' && !/\b(fail(ed|ure)?|blocked|not[ _-]?run)\b|chưa đạt/i.test([e.result,e.checks,e.regression,e.automated,e.counterfactual].join(' ')),id+' evidence chưa đạt')
   files(id,e.files)
   expect(e.files.some(path=>path.startsWith('docs/evidence/')),id+' thiếu biên bản trong docs/evidence/')
@@ -31,22 +39,27 @@ function proof(id,entry,model) {
     fields(id,e,'intent counterfactual regression save visual checks')
     expect(e.checks.split(/\s+/).includes('CF-'+id),id+' thiếu kết quả CF-'+id)
     expect(e.visual==='inspected' || /^na: .+/.test(e.visual),id+' visual cần inspected hoặc na kèm lý do')
-    if (e.visual==='inspected' || visualTasks.has(id)) {
+    if (e.visual==='inspected' || model.tasks.get(id).requiresVisual) {
       expect(e.visual==='inspected' && e.files.some(f=>/\.(png|jpe?g|webp)$/i.test(f)),id+' thiếu ảnh đã xem')
       fields(id,e,'observations')
+      const images=e.files.filter(f=>/\.(png|jpe?g|webp)$/i.test(f))
+      for(const image of images) {
+        const bytes=readFileSync(resolve(root,image))
+        const png=bytes.length>=24&&bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))
+        const jpeg=bytes.length>=4&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255
+        const webp=bytes.length>=16&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP'
+        expect(png||jpeg||webp,id+' invalid image evidence '+image)
+      }
     }
   } else {
     fields(id,e,'scope automated manual save balance gaps next')
     expect(Array.isArray(e.smoke) && e.smoke.length>=3 && e.smoke.length<=8 && e.smoke.every(filled),id+' cần 3–8 bước smoke')
   }
-  if (entry.status==='DEPLOYED' || ['P00','P03','P03.13','P14','P14.13'].includes(id)) {
+  if (entry.status==='DEPLOYED' || ['P00','P03','P03.13','P16.12','P14','P14.13'].includes(id)) {
     fields(id,e,'url workflow liveBuild')
     expect(/^https:\/\/\S+$/.test(e.url) && e.liveBuild===e.build,id+' chưa khớp live build')
   }
 }
-
-// Known visible surfaces. Other tasks require images too whenever the diff affects the player.
-const visualTasks=new Set(('P00.07 P01.14 P02.02 P02.03 P02.10 P02.11 P03.08 P03.11 P04.09 P05.04 P05.09 P05.11 P06.07 P06.11 P07.13 P08.01 P09.15 P10.11 P11.12 P11.13 P12.10 P13.02 P13.03 P13.04 P13.05 P13.06 P13.07 P13.10 P13.11 P13.12 P13.13').split(' '))
 
 export function progress() {
   const raw=read('docs/progress.json')
@@ -112,6 +125,6 @@ export function inspect(model,db) {
   const ids=Object.keys(db.tasks)
   const verified=ids.filter(id=>approved(db.tasks[id].status))
   const done=Object.values(db.phases).every(p=>approved(p.status))
-  return {todo,blocked,verified,done,summary:verified.length+'/208 VERIFIED hoặc DEPLOYED. '+(todo.length?'Tiếp theo '+todo[0]+(model.phases.has(todo[0])?' (review và đóng phase)':''):done?'Đã qua mọi cổng.':'Chưa có việc đủ điều kiện. Xem blocker.')+
+  return {todo,blocked,verified,done,summary:verified.length+'/'+model.tasks.size+' VERIFIED hoặc DEPLOYED. '+(todo.length?'Tiếp theo '+todo[0]+(model.phases.has(todo[0])?' (review và đóng phase)':''):done?'Đã qua mọi cổng.':'Chưa có việc đủ điều kiện. Xem blocker.')+
     (blocked.length?' Bị chặn '+blocked.join(', '):'')}
 }

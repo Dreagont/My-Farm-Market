@@ -2,36 +2,55 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-**Phụ thuộc:** P09. **Đầu ra:** rời game có ý nghĩa; khi quay lại, kết quả chính xác và điểm nghẽn dễ hiểu.
+**Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P18](../P18/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
-## Dữ liệu cần mở
+## Design intent
 
-Đọc [nguyên mục P10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3070-L3102) và [quy tắc thực thi](../../rules/AUTONOMOUS_EXECUTION.md). Kiểm biên bản [P09](../P09/ACCEPTANCE.md) và đối chiếu implementation trước khi nối.
+Toàn doanh nghiệp tiếp tục mô phỏng khi vắng, báo cáo khớp tài sản thật và không giới hạn ngày.
 
-Tra theo từng dòng trong TASKS. Các hướng dẫn liên quan gồm [OFFLINE_SYSTEM](../../architecture/OFFLINE_SYSTEM.md) · [SIMULATION](../../architecture/SIMULATION.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [FIXTURES](../../testing/FIXTURES.md) · [AUTOMATION](../../gameplay/AUTOMATION.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md).
+## Expected experience
 
-## Luồng cần bảo vệ
+Toàn doanh nghiệp tiếp tục mô phỏng khi vắng, báo cáo khớp tài sản thật và không giới hạn ngày.
+
+## Scope and integration
+
+Toàn doanh nghiệp tiếp tục mô phỏng khi vắng, báo cáo khớp tài sản thật và không giới hạn ngày.
+
+Đọc [OFFLINE_SYSTEM](../../architecture/OFFLINE_SYSTEM.md) · [SIMULATION](../../architecture/SIMULATION.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [FIXTURES](../../testing/FIXTURES.md) · [AUTOMATION](../../gameplay/AUTOMATION.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+
+## Authoritative flow
 
 Kiểm tra schedule, owner và reducer online. Wall interval → phân đoạn → workQ → events → durable chunk → report.
 
-Chỉ thay các module của task đang làm và phần tích hợp cần thiết cho luồng trên. Đối chiếu [ranh giới](../../architecture/MODULE_BOUNDARIES.md), [hợp đồng lệnh](../../architecture/COMMAND_SYSTEM.md) và [giới hạn](../../rules/HARD_CONSTRAINTS.md). Ghi mapping nếu dùng lại module khác tên.
-
-## Save và rủi ro hồi quy
+## Save and regression
 
 Commit state, watermark và reportId cùng nhau. Kiểm bản config cũ, crash worker, lùi giờ và resume khi writer đổi.
 
-## Thao tác và hình ảnh
+## Interaction and visual review
 
 Progress nếu lâu, chi phí thật, nguyên nhân dừng, mẫu nổi bật và lựa chọn chờ. Nút đóng chỉ đánh dấu đã xem.
 
-## Ngân sách và giới hạn
+## Performance and constraints
 
 Đo 1/7/30 ngày, CPU, bộ nhớ và đoạn chặn UI. So engine chuẩn. Không cap hoặc thay RNG bằng kỳ vọng.
 
-## Chuyển phase
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
 
-**Cửa đóng phase:** người chơi có thể chọn đơn, cấu hình farm rồi đóng game; báo cáo quay lại nói đúng farm đã làm gì và vì sao có lúc ngừng.
+## Gate
 
-Chỉ đóng khi toàn bộ 16 task có bằng chứng đạt và walkthrough, checklist, biên bản phase đều đạt. Xem [điều kiện](../../rules/DEFINITION_OF_DONE.md).
+Tất cả 16 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_OF_DONE.md). Chạy walkthrough từ state hợp lệ, ghi giới hạn và review độc lập khi phù hợp. Tài liệu này mô tả yêu cầu, chưa chứng minh runtime đã chạy.
+
+- Toàn doanh nghiệp tiếp tục mô phỏng khi vắng, báo cáo khớp tài sản thật và không giới hạn ngày.
+- Kiểm tra schedule, owner và reducer online. Wall interval → phân đoạn → workQ → events → durable chunk → report.
+- Commit state, watermark và reportId cùng nhau. Kiểm bản config cũ, crash worker, lùi giờ và resume khi writer đổi.
+- Progress nếu lâu, chi phí thật, nguyên nhân dừng, mẫu nổi bật và lựa chọn chờ. Nút đóng chỉ đánh dấu đã xem.
+- Đo 1/7/30 ngày, CPU, bộ nhớ và đoạn chặn UI. So engine chuẩn. Không cap hoặc thay RNG bằng kỳ vọng.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
+
+## Resume
+
+Chạy `node tools/validation/run.mjs status`, chọn một task đủ điều kiện, rồi dùng `context TASK_ID`. Giữ ID/entity/revision và kiểm checkpoint/HEAD/diff. Khi phase chỉ còn review, status trả ID phase.

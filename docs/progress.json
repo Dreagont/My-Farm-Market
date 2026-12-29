@@ -2,27 +2,21 @@
   "checkpoint": {
     "phase": "P00",
     "task": "P00.01",
-    "identity": "a9f83e13ac9871245827599457a2f02e623fe47b + cập nhật Master Plan 2.0.1 (SPEC-01–03)",
-    "build": "Chưa kiểm tra Pages",
-    "content": "WEB_BALANCE_V2 theo Master Plan 2.0.1, chưa có runtime",
-    "schema": "Chưa triển khai",
+    "identity": "e9fab5b + V3.0 documentation/tool revision verified; implementation remains planned",
+    "build": "No new gameplay build or live deployment verified in this revision",
+    "content": "WEB_BALANCE_V3 design source; runtime implementation remains PLANNED",
+    "schema": "V3 schema specified; no production implementation certified",
     "changed": [
-      "AGENTS.md",
-      "MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md",
-      "docs/architecture/OFFLINE_SYSTEM.md",
-      "docs/design/SCREEN_SPECIFICATIONS.md",
-      "docs/economy/CONTENT_CATALOG.md",
-      "docs/gameplay/CUSTOMERS.md",
-      "docs/gameplay/EVENTS.md",
-      "docs/testing/INTEGRATION_TESTS.md",
-      "docs/decisions.md",
-      "docs/KNOWN_ISSUES.md",
-      "docs/progress.json",
-      "docs/progress.md",
-      "docs/REQUIREMENTS_TRACEABILITY.md",
+      "tools/validation/",
       "docs/phases/",
-      "tools/validation/model.mjs",
-      "tools/validation/tasks.txt"
+      "docs/rules/",
+      "docs/PROJECT_SKILLS.md",
+      ".agents/skills/",
+      "docs/progress.json",
+      "docs/REQUIREMENTS_TRACEABILITY.md",
+      "docs/V2_TO_V3_MAPPING.md",
+      "docs/testing/V3_TEST_MATRIX.md",
+      "docs/testing/VALIDATOR_TESTS.md"
     ],
     "decisions": [
       "OPS-01",
@@ -31,24 +25,33 @@
       "OPS-04",
       "SPEC-01",
       "SPEC-02",
-      "SPEC-03"
+      "SPEC-03",
+      "V3 stable task IDs and dependency-inserted phases",
+      "V3 canonical task model and generated views"
     ],
     "results": [
-      "Đã chốt SPEC-01–03 trong đặc tả. Các kịch bản áp dụng khi triển khai P04, P08–P12 và kiểm tra phát hành P14.",
-      "Node 24.24.0 · check đạt 15 phase, 208 task, 89 Test ID và 29 Fixture ID. audit xuất 4.145 dòng của hai nguồn.",
-      "node --test tools/validation/workflow.test.mjs · 7/7 nhóm kiểm tra công cụ tài liệu. Chưa có kết quả kiểm thử gameplay."
+      "Audited baseline: 15 phases, 208 tasks, 89 tests and 29 fixtures; 149 Markdown files and 4,535 internal links passed the original validator.",
+      "The original seven workflow test groups passed before edits.",
+      "V3 sync/check passed for 20 phases, 268 tasks, 157 case IDs, 35 fixture IDs, 27 request sections and 107 generated pages; integrated economy, manifest and layout checks passed.",
+      "Combined test run passed 60 tests: 16 documentation/workflow groups, nine economy groups and 35 asset/layout tests; no failures or skipped tests.",
+      "Independent architecture recheck found no remaining blocker in the reviewed model, evidence gates and P11 progression scope.",
+      "All 208 original task IDs are mapped; all 268 implementation records remain PLANNED. See docs/evidence/V3_REVISION_VALIDATION.md for actual scope and limits."
     ],
     "defects": [
-      "Không còn câu hỏi mở cho SPEC-01–03. Chưa kiểm bản live và chưa triển khai game mới."
+      "Runtime gameplay, production migrations, device performance, automatic skill discovery and V3 visual quality are not verified by documentation/tool tests.",
+      "The independent reference model exposes a legal 14:01 Grand Opening strategy; 45–90 minutes remains an uncalibrated novice target. Great Ranch and late-game timing still need implementation-stage verification."
     ],
-    "remaining": "P00–P14. Chưa có project TypeScript, fixture chạy được hoặc kết quả benchmark.",
-    "next": "Đọc nhánh, HEAD mới, diff, cây file, nguồn Pages và workflow. Ghi hiện trạng thật vào docs/baseline.md theo P00.01.",
+    "remaining": "Implement all 268 tasks in the 20-phase dependency graph; completing documentation does not complete implementation.",
+    "next": "Inspect current HEAD, diff, root demo, Pages configuration and workflow; record the actual baseline in docs/baseline.md for P00.01.",
     "docs": [
       "AGENTS.md",
       "docs/phases/P00/OVERVIEW.md",
       "docs/phases/P00/TASKS.md",
+      "docs/PROJECT_SKILLS.md",
       "docs/KNOWN_ISSUES.md",
-      "docs/decisions.md"
+      "docs/decisions.md",
+      "docs/evidence/V3_REVISION_VALIDATION.md",
+      "docs/V3_REVISION_REPORT.md"
     ]
   },
   "phases": {
@@ -95,6 +98,21 @@
       "status": "PLANNED"
     },
     "P14": {
+      "status": "PLANNED"
+    },
+    "P15": {
+      "status": "PLANNED"
+    },
+    "P16": {
+      "status": "PLANNED"
+    },
+    "P17": {
+      "status": "PLANNED"
+    },
+    "P18": {
+      "status": "PLANNED"
+    },
+    "P19": {
       "status": "PLANNED"
     }
   },
@@ -721,6 +739,186 @@
       "status": "PLANNED"
     },
     "P14.15": {
+      "status": "PLANNED"
+    },
+    "P15.01": {
+      "status": "PLANNED"
+    },
+    "P15.02": {
+      "status": "PLANNED"
+    },
+    "P15.03": {
+      "status": "PLANNED"
+    },
+    "P15.04": {
+      "status": "PLANNED"
+    },
+    "P15.05": {
+      "status": "PLANNED"
+    },
+    "P15.06": {
+      "status": "PLANNED"
+    },
+    "P15.07": {
+      "status": "PLANNED"
+    },
+    "P15.08": {
+      "status": "PLANNED"
+    },
+    "P15.09": {
+      "status": "PLANNED"
+    },
+    "P15.10": {
+      "status": "PLANNED"
+    },
+    "P15.11": {
+      "status": "PLANNED"
+    },
+    "P15.12": {
+      "status": "PLANNED"
+    },
+    "P16.01": {
+      "status": "PLANNED"
+    },
+    "P16.02": {
+      "status": "PLANNED"
+    },
+    "P16.03": {
+      "status": "PLANNED"
+    },
+    "P16.04": {
+      "status": "PLANNED"
+    },
+    "P16.05": {
+      "status": "PLANNED"
+    },
+    "P16.06": {
+      "status": "PLANNED"
+    },
+    "P16.07": {
+      "status": "PLANNED"
+    },
+    "P16.08": {
+      "status": "PLANNED"
+    },
+    "P16.09": {
+      "status": "PLANNED"
+    },
+    "P16.10": {
+      "status": "PLANNED"
+    },
+    "P16.11": {
+      "status": "PLANNED"
+    },
+    "P16.12": {
+      "status": "PLANNED"
+    },
+    "P17.01": {
+      "status": "PLANNED"
+    },
+    "P17.02": {
+      "status": "PLANNED"
+    },
+    "P17.03": {
+      "status": "PLANNED"
+    },
+    "P17.04": {
+      "status": "PLANNED"
+    },
+    "P17.05": {
+      "status": "PLANNED"
+    },
+    "P17.06": {
+      "status": "PLANNED"
+    },
+    "P17.07": {
+      "status": "PLANNED"
+    },
+    "P17.08": {
+      "status": "PLANNED"
+    },
+    "P17.09": {
+      "status": "PLANNED"
+    },
+    "P17.10": {
+      "status": "PLANNED"
+    },
+    "P17.11": {
+      "status": "PLANNED"
+    },
+    "P17.12": {
+      "status": "PLANNED"
+    },
+    "P18.01": {
+      "status": "PLANNED"
+    },
+    "P18.02": {
+      "status": "PLANNED"
+    },
+    "P18.03": {
+      "status": "PLANNED"
+    },
+    "P18.04": {
+      "status": "PLANNED"
+    },
+    "P18.05": {
+      "status": "PLANNED"
+    },
+    "P18.06": {
+      "status": "PLANNED"
+    },
+    "P18.07": {
+      "status": "PLANNED"
+    },
+    "P18.08": {
+      "status": "PLANNED"
+    },
+    "P18.09": {
+      "status": "PLANNED"
+    },
+    "P18.10": {
+      "status": "PLANNED"
+    },
+    "P18.11": {
+      "status": "PLANNED"
+    },
+    "P18.12": {
+      "status": "PLANNED"
+    },
+    "P19.01": {
+      "status": "PLANNED"
+    },
+    "P19.02": {
+      "status": "PLANNED"
+    },
+    "P19.03": {
+      "status": "PLANNED"
+    },
+    "P19.04": {
+      "status": "PLANNED"
+    },
+    "P19.05": {
+      "status": "PLANNED"
+    },
+    "P19.06": {
+      "status": "PLANNED"
+    },
+    "P19.07": {
+      "status": "PLANNED"
+    },
+    "P19.08": {
+      "status": "PLANNED"
+    },
+    "P19.09": {
+      "status": "PLANNED"
+    },
+    "P19.10": {
+      "status": "PLANNED"
+    },
+    "P19.11": {
+      "status": "PLANNED"
+    },
+    "P19.12": {
       "status": "PLANNED"
     }
   }

@@ -1,74 +1,243 @@
-# Tra cứu theo công việc
+# V3 document index
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-Đầu phiên đọc [AGENTS](../AGENTS.md), [checkpoint](progress.md), [phase](PHASE_STATUS.md), [quyết định](decisions.md) và [lỗi](KNOWN_ISSUES.md). Lấy task tiếp theo bằng node tools/validation/run.mjs status, sau đó dùng context P07.06 với ID thực tế. [Bảng theo task](REQUIREMENTS_TRACEABILITY.md) dẫn tới từng thẻ, hợp đồng và test. [Mục nguồn](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md) là bản chuẩn web. [GDD](../MY_FARM_MARKET_GDD.md) giải thích ý đồ theo §0.2.
+Đọc [AGENTS](../AGENTS.md), [START_HERE](../START_HERE.md), [progress](progress.md), [decisions](decisions.md) và [known issues](KNOWN_ISSUES.md). Dùng CLI status/context thay vì chọn task theo số phase.
 
-## Đường đọc
+## Source ownership
 
-Mỗi [phase](phases/PHASE_INDEX.md) có OVERVIEW cho phạm vi và rủi ro, TASKS cho module và phép thử, ACCEPTANCE cho walkthrough gốc, TEST_PLAN cho fixture và ID, REVIEW_CHECKLIST cho lần rà riêng. Sau khi chọn thẻ, đọc guide trực tiếp và theo liên kết tới mục nguồn. Nếu đổi state, đọc thêm data, command, save và bất biến §3.11. Đổi UI đọc selector, màn hình, input, art và Visual QA. Đổi lịch đọc simulation, offline và §9.14. Đổi giá đọc balance, công thức, first30 và §12.5. Dải phase là nơi thường dùng, không buộc mở mọi trang có cùng số.
+- [v3-model.json](../tools/validation/v3-model.json) owns all task/phase contracts, dependencies, mappings, required fields and V3 invariants.
+- Root GDD/Master Plan and hand-authored design guides own gameplay/design requirements. Their test tables retain original IDs.
+- V3_TEST_CASES, VISUAL_QA and PERFORMANCE own new test tables; generated phase pages and consolidated matrix read them directly.
+- progress.json owns runtime task status and evidence. The generator never marks an implementation done.
 
-| Guide | Tra khi cần | Mục nguồn chính | Phase thường dùng |
-|---|---|---|---|
-| [DESIGN_INTENT](rules/DESIGN_INTENT.md) | My Farm Market · Master plan triển khai web 2D single-player · Mục lục · Cách đọc, mức độ chốt và hiện trạng | intro · toc · 0 · 0.2 · 1 · 1.1 · 1.2 | 00-14 |
-| [HARD_CONSTRAINTS](rules/HARD_CONSTRAINTS.md) | Các nhãn phải dùng trong quá trình thực hiện · Sản phẩm cuối cùng phải có · Đâu là “hoàn chỉnh” trong từng giai đoạn | 0.3 · 0.5 · 1.3 · 1.4 · 1.5 · 1.6 | 00-14 |
-| [NO_SHORTCUTS](rules/NO_SHORTCUTS.md) | Checklist chống “làm xong giả” | 12.8 | 00-14 |
-| [QUALITY_STANDARDS](rules/QUALITY_STANDARDS.md) | Ma trận nghiệm thu và chất lượng · Cách đọc chương kiểm thử | 11 · 11.1 | 00-14 |
-| [CONTEXT_MANAGEMENT](rules/CONTEXT_MANAGEMENT.md) | Đọc theo công việc, không bắt mỗi phiên đọc lại toàn bộ · Hiện trạng repository đã đối chiếu khi viết tài liệu · Quy trình tiếp tục code, bàn giao và quản lý thay đổi | 0.1 · 0.4 · 12 · 12.1 · 12.2 · 12.9 · 12.10 | 00-14 |
-| [AUTONOMOUS_EXECUTION](rules/AUTONOMOUS_EXECUTION.md) | Lộ trình triển khai chi tiết P00–P14 · Cách thực hiện một phase · Ma trận tính năng và phase sở hữu | 10 · 10.0 · 10.1 · 12.3 · 12.7 | 00-14 |
-| [REVIEW_WORKFLOW](rules/REVIEW_WORKFLOW.md) | Mẫu bàn giao một phase | 12.4 | 00-14 |
-| [DEFINITION_OF_DONE](rules/DEFINITION_OF_DONE.md) | Bằng chứng bàn giao mỗi phase | 11.12 | 00-14 |
-| [SYSTEM_ARCHITECTURE](architecture/SYSTEM_ARCHITECTURE.md) | Kiến trúc thực thi và ranh giới module · Những quyết định đã chốt cho bản web · Trình tự khởi động và trạng thái lỗi | 2 · 2.1 · 2.3 | 00-14 |
-| [MODULE_BOUNDARIES](architecture/MODULE_BOUNDARIES.md) | Cấu trúc file bắt buộc và trách nhiệm cụ thể | 2.2 | 00-14 |
-| [DATA_CONTRACTS](architecture/DATA_CONTRACTS.md) | Kiểu dữ liệu và đơn vị đo · State tree phải lưu và dữ liệu được dựng lại · Quy tắc số nguyên và làm tròn | 2.4 · 2.5 · 3.4 · 3.11 | 01-14 |
-| [COMMAND_SYSTEM](architecture/COMMAND_SYSTEM.md) | API duy nhất cho gameplay · Hợp đồng các nhóm lệnh · Mã lỗi và cách UI phục hồi | 2.6 · 2.7 · 2.8 · 3 · 3.1 | 01-14 |
-| [SIMULATION](architecture/SIMULATION.md) | Thứ tự tại cùng một thời điểm · Hai loại thời gian và công thức hiệu suất · RNG và một lần xét mẫu mỗi vụ | 3.2 · 3.3 · 3.9 | 01-14 |
-| [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) | Lưu dữ liệu, phục hồi và mô phỏng offline · Database và version · Chính sách ghi và điều kiện thành công | 4 · 4.1 · 4.2 · 4.3 · 4.4 · 4.5 · 4.6 · 4.7 | 01-14 |
-| [OFFLINE_SYSTEM](architecture/OFFLINE_SYSTEM.md) | Xử lý đồng hồ và khoảng vắng · Offline không có trần thời gian · Thuật toán catch-up chuẩn | 4.8 · 4.9 · 4.10 · 4.11 · 4.12 · 4.13 · 4.15 | 01 07-12 14 |
-| [BALANCE](economy/BALANCE.md) | Danh mục nội dung và bộ thông số WEB_BALANCE_V2 · Cách hiểu các con số và nguồn quyết định · Cách dùng số liệu để sửa balance | 5 · 5.1 · 9.12 · 12.5 · 12.6 | 03-12 14 |
-| [CONTENT_CATALOG](economy/CONTENT_CATALOG.md) | Danh mục 17 giống có đủ đầu vào để code · Seed Shop, hàng cơ bản và hàng xoay vòng · Bộ vật tư và phần thưởng có thể cấp | 5.3 · 5.4 · 5.10 | 00 03-14 |
-| [ECONOMY_FORMULAS](economy/ECONOMY_FORMULAS.md) | Field Level, Factory Level và công thức số nguyên · Store Level và bảng điểm nghẽn | 7.8 · 7.9 | 03-12 14 |
-| [FIRST_30_MINUTES](economy/FIRST_30_MINUTES.md) | Kiểm tra ngân sách đầu game đã tính bằng controller tham chiếu · Buổi chơi 30 phút từ save mới | 7.14 · 11.7 | 03-08 14 |
-| [CORE_LOOP](gameplay/CORE_LOOP.md) | Luồng hàng dùng chung cho mọi hệ thống · Đặc tả gameplay từ lệnh người chơi đến kết quả kinh tế · Ví dụ xuyên suốt để kiểm tra bảo toàn hàng | 1.7 · 6 · 6.12 | 03-14 |
-| [FARMING](gameplay/FARMING.md) | Một chu kỳ ruộng và thời điểm chốt thông số | 6.1 | 03 04 06-12 |
-| [INVENTORY](gameplay/INVENTORY.md) | Các nơi một món hàng có thể nằm · Dự trữ nguyên liệu và ưu tiên nhận hàng · Phân bổ không mất phần lẻ | 3.5 · 3.6 · 3.7 · 5.6 | 01 03-12 14 |
-| [RETAIL](gameplay/RETAIL.md) | Chín tier cửa hàng và điều kiện chuyển tier · Bán lẻ, kệ và khách hàng · Shopping Rush và vé xe khách | 5.5 · 6.6 · 6.7 | 03-05 07-09 11 12 |
-| [CUSTOMERS](gameplay/CUSTOMERS.md) | Quầy bán hàng và NPC · VIP, đơn nhà hàng nhỏ và đường không bị kẹt | 3.8 · 6.11 | 03 05 07 08 12 13 |
-| [BUILDING](gameplay/BUILDING.md) | Fixture farm mới và chi phí đất · Cất, đặt lại và thay công trình khi kín đất | 5.2 · 6.13 | 02 04 07 09 11 |
-| [LUCKY_HARVEST](gameplay/LUCKY_HARVEST.md) | Lucky Harvest: một nhánh và tối đa một mẫu mỗi vụ | 6.2 | 06 08 10 11 14 |
-| [MUTATIONS](gameplay/MUTATIONS.md) | Size, khối lượng và giá trị mẫu · Chín mutation và bảng theo thời tiết | 6.3 · 6.4 | 06 09-13 |
-| [MEGA_CROP](gameplay/MEGA_CROP.md) | Mega Crop: tăng cân, chăm, nhổ và quyết định bán | 6.9 | 05 06 08 12 13 |
-| [COLLECTION](gameplay/COLLECTION.md) | Lưu sưu tập mà không tạo hàng triệu object · Collection, khóa mẫu và nén dữ liệu dài hạn | 3.10 · 6.5 | 06-13 |
-| [ANIMALS](gameplay/ANIMALS.md) | Vật nuôi: sáu loài và một biến thể hiếm | 5.7 | 07 09-11 |
-| [PROCESSING](gameplay/PROCESSING.md) | Sáu máy và công thức 1.0 · Chuồng, máy và bộ phân phối hàng | 5.8 · 6.10 | 07 09-11 |
-| [AUTOMATION](gameplay/AUTOMATION.md) | Bảy bậc tự động hóa và máy kéo chủ động | 5.9 | 07-11 |
-| [EXPORT](gameplay/EXPORT.md) | Xuất khẩu, nghiên cứu và progression không rebirth · Mở Export và mô hình ba thẻ đơn · Mười tuyến và quy mô tham chiếu | 7 · 7.1 · 7.2 · 7.3 · 7.4 · 7.5 · 7.6 · 7.7 | 08-12 14 |
-| [RESEARCH](gameplay/RESEARCH.md) | Research: ba nhánh, cấp lặp và các tiện ích | 7.11 | 08-11 |
-| [PROGRESSION](gameplay/PROGRESSION.md) | Crop Mastery, chuyên môn và Farm Rank · Galaxy sau tuyến 10 và bảo toàn mục tiêu dài hạn | 7.10 · 7.12 | 09 11 14 |
-| [EVENTS](gameplay/EVENTS.md) | Mystery Truck: ba món công khai và quà apple · Thời tiết và lịch sự kiện · Nhiệm vụ ngày, tuần và thành tích cá nhân | 6.8 · 9.9 · 9.10 · 9.14 | 05 06 08 10 12 13 |
-| [ONBOARDING](gameplay/ONBOARDING.md) | Chuỗi nhiệm vụ 30 phút: điều kiện mở, hoàn thành và phần thưởng · Hướng dẫn theo hành động và đường phục hồi · Quy tắc chống kẹt hướng dẫn | 7.13 · 8.20 · 8.21 | 03-08 12 14 |
-| [ART_DIRECTION](design/ART_DIRECTION.md) | Mỹ thuật, âm thanh, sự kiện và quan sát · Ngôn ngữ hình ảnh thống nhất · Mỹ thuật theo mốc progression | 9 · 9.1 · 9.5 | 02-14 |
-| [ASSET_PIPELINE](design/ASSET_PIPELINE.md) | Manifest asset bắt buộc | 9.2 | 00 02 06 09 11 13 14 |
-| [WORLD_DESIGN](design/WORLD_DESIGN.md) | Bản đồ, điều khiển, màn hình và hướng dẫn · Hệ tọa độ và dữ liệu bản đồ · Footprint, va chạm và dời công trình | 8 · 8.1 · 8.2 · 8.3 · 8.5 · 9.3 | 02 04 11 13 |
-| [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) | Quy tắc input chung · Khung giao diện và trạng thái chung · Hiển thị số lớn và giá trị dự đoán | 8.4 · 8.6 · 8.7 · 9.13 | 00-14 |
-| [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) | HUD và bảng mục tiêu · Panel ruộng và cây lâu năm · Kho, đồ khóa và hàng chờ nhận | 8.8 · 8.9 · 8.10 · 8.11 · 8.12 · 8.13 · 8.14 · 8.15 · 8.16 · 8.17 · 8.18 · 8.19 | 01-14 |
-| [ANIMATION](design/ANIMATION.md) | Animation có hợp đồng trạng thái | 9.4 | 02 03 05-08 13 |
-| [GAME_FEEL](design/GAME_FEEL.md) | Phân biệt ba loại phương tiện | 9.8 | 02-08 12-14 |
-| [VFX](design/VFX.md) | Ngân sách hình ảnh và cách giảm chất lượng | 9.6 | 02 05 06 11 12 13 |
-| [AUDIO](design/AUDIO.md) | Âm thanh gốc và phân lớp âm lượng | 9.7 | 00 13 14 |
-| [TEST_STRATEGY](testing/TEST_STRATEGY.md) | Kiểm tra content trước build | 11.6 | 00-14 |
-| [FIXTURES](testing/FIXTURES.md) | Fixture kỹ thuật tối thiểu trước khi nối nội dung lớn · Bộ fixture chuẩn | 4.14 · 11.2 | 01-14 |
-| [UNIT_TESTS](testing/UNIT_TESTS.md) | Bất biến kinh tế và simulation | 11.3 | 01-14 |
-| [INTEGRATION_TESTS](testing/INTEGRATION_TESTS.md) | Hợp đồng, chia hàng và nghiên cứu · Offline, lưu và khôi phục | 11.4 · 11.5 | 01-14 |
-| [E2E_TESTS](testing/E2E_TESTS.md) | E2E web và input tối thiểu | 11.9 | 00-14 |
-| [VISUAL_QA](testing/VISUAL_QA.md) | Ma trận thiết bị và viewport | 11.10 | 00-14 |
-| [GAMEPLAY_QA](testing/GAMEPLAY_QA.md) | Các nhánh người chơi phải thử | 11.8 | 03-14 |
-| [REGRESSION_TESTS](testing/REGRESSION_TESTS.md) | Chọn hồi quy theo rủi ro | — | 00-14 |
-| [PERFORMANCE](testing/PERFORMANCE.md) | Quan sát và số liệu dùng để chỉnh game · Ngân sách và đo hiệu năng | 9.11 · 11.11 | 02-14 |
-| [RELEASE_CHECKLIST](testing/RELEASE_CHECKLIST.md) | Điều kiện chặn release 1.0 | 11.13 | 00 03 14 |
+## Task routes
 
-## Tài liệu vận hành
+| Phase | Task source | Primary context |
+|---|---|---|
+| [P00](phases/P00/OVERVIEW.md) | [TASKS](phases/P00/TASKS.md) | [CONTEXT_MANAGEMENT](rules/CONTEXT_MANAGEMENT.md) · [SYSTEM_ARCHITECTURE](architecture/SYSTEM_ARCHITECTURE.md) · [MODULE_BOUNDARIES](architecture/MODULE_BOUNDARIES.md) · [TEST_STRATEGY](testing/TEST_STRATEGY.md) · [ASSET_PIPELINE](design/ASSET_PIPELINE.md) · [REVIEW_WORKFLOW](rules/REVIEW_WORKFLOW.md) |
+| [P01](phases/P01/OVERVIEW.md) | [TASKS](phases/P01/TASKS.md) | [DATA_CONTRACTS](architecture/DATA_CONTRACTS.md) · [SIMULATION](architecture/SIMULATION.md) · [COMMAND_SYSTEM](architecture/COMMAND_SYSTEM.md) · [INVENTORY](gameplay/INVENTORY.md) · [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) · [FIXTURES](testing/FIXTURES.md) · [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) · [SHARED_ECONOMY](architecture/SHARED_ECONOMY.md) |
+| [P15](phases/P15/OVERVIEW.md) | [TASKS](phases/P15/TASKS.md) | [VISUAL_TARGET](design/VISUAL_TARGET.md) · [PIXEL_ART_RULES](design/PIXEL_ART_RULES.md) · [ASSET_MANIFEST](design/ASSET_MANIFEST.md) · [ASSET_PIPELINE](design/ASSET_PIPELINE.md) · [RENDERING_ARCHITECTURE](design/RENDERING_ARCHITECTURE.md) · [LIGHTING](design/LIGHTING.md) · [WATER_SHADER](design/WATER_SHADER.md) · [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) · [MULTI_MAP_ARCHITECTURE](architecture/MULTI_MAP_ARCHITECTURE.md) |
+| [P02](phases/P02/OVERVIEW.md) | [TASKS](phases/P02/TASKS.md) | [WORLD_DESIGN](design/WORLD_DESIGN.md) · [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) · [VFX](design/VFX.md) · [RENDERING_ARCHITECTURE](design/RENDERING_ARCHITECTURE.md) · [MULTI_MAP_ARCHITECTURE](architecture/MULTI_MAP_ARCHITECTURE.md) |
+| [P03](phases/P03/OVERVIEW.md) | [TASKS](phases/P03/TASKS.md) | [CONTENT_CATALOG](economy/CONTENT_CATALOG.md) · [FARMING](gameplay/FARMING.md) · [SIMULATION](architecture/SIMULATION.md) · [INVENTORY](gameplay/INVENTORY.md) · [CUSTOMERS](gameplay/CUSTOMERS.md) · [RETAIL](gameplay/RETAIL.md) · [ONBOARDING](gameplay/ONBOARDING.md) · [ANIMATION](design/ANIMATION.md) · [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) · [WEB_BALANCE_V3](economy/WEB_BALANCE_V3.md) · [WORLD_PROGRESSION](gameplay/WORLD_PROGRESSION.md) |
+| [P16](phases/P16/OVERVIEW.md) | [TASKS](phases/P16/TASKS.md) | [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) · [ANIMATION](design/ANIMATION.md) · [CUSTOMERS](gameplay/CUSTOMERS.md) · [ASSET_MANIFEST](design/ASSET_MANIFEST.md) · [WORLD_DESIGN](design/WORLD_DESIGN.md) · [PROCESSING](gameplay/PROCESSING.md) · [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) · [GAME_FEEL](design/GAME_FEEL.md) · [RENDERING_ARCHITECTURE](design/RENDERING_ARCHITECTURE.md) · [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) · [REVIEW_WORKFLOW](rules/REVIEW_WORKFLOW.md) |
+| [P04](phases/P04/OVERVIEW.md) | [TASKS](phases/P04/TASKS.md) | [BUILDING](gameplay/BUILDING.md) · [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) · [WORLD_DESIGN](design/WORLD_DESIGN.md) · [RETAIL](gameplay/RETAIL.md) · [CONTENT_CATALOG](economy/CONTENT_CATALOG.md) · [INVENTORY](gameplay/INVENTORY.md) · [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) · [WEB_BALANCE_V3](economy/WEB_BALANCE_V3.md) · [SUPERMARKET_DESIGN](gameplay/SUPERMARKET_DESIGN.md) |
+| [P05](phases/P05/OVERVIEW.md) | [TASKS](phases/P05/TASKS.md) | [RETAIL](gameplay/RETAIL.md) · [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) · [MEGA_CROP](gameplay/MEGA_CROP.md) · [ANIMATION](design/ANIMATION.md) · [GAME_FEEL](design/GAME_FEEL.md) |
+| [P06](phases/P06/OVERVIEW.md) | [TASKS](phases/P06/TASKS.md) | [LUCKY_HARVEST](gameplay/LUCKY_HARVEST.md) · [SIMULATION](architecture/SIMULATION.md) · [MUTATIONS](gameplay/MUTATIONS.md) · [COLLECTION](gameplay/COLLECTION.md) · [EVENTS](gameplay/EVENTS.md) · [GAME_FEEL](design/GAME_FEEL.md) · [ANIMATION](design/ANIMATION.md) |
+| [P07](phases/P07/OVERVIEW.md) | [TASKS](phases/P07/TASKS.md) | [CUSTOMERS](gameplay/CUSTOMERS.md) · [ANIMALS](gameplay/ANIMALS.md) · [PROCESSING](gameplay/PROCESSING.md) · [INVENTORY](gameplay/INVENTORY.md) · [AUTOMATION](gameplay/AUTOMATION.md) · [FARMING](gameplay/FARMING.md) · [COMMAND_SYSTEM](architecture/COMMAND_SYSTEM.md) · [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) · [ONBOARDING](gameplay/ONBOARDING.md) · [ECONOMY_FORMULAS](economy/ECONOMY_FORMULAS.md) · [ANIMAL_FARM_DESIGN](gameplay/ANIMAL_FARM_DESIGN.md) |
+| [P17](phases/P17/OVERVIEW.md) | [TASKS](phases/P17/TASKS.md) | [BUSINESS_EXPANSION](gameplay/BUSINESS_EXPANSION.md) · [MAP_MIGRATION](architecture/MAP_MIGRATION.md) · [MULTI_MAP_ARCHITECTURE](architecture/MULTI_MAP_ARCHITECTURE.md) · [SUPERMARKET_DESIGN](gameplay/SUPERMARKET_DESIGN.md) · [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) · [V3_TEST_CASES](testing/V3_TEST_CASES.md) |
+| [P08](phases/P08/OVERVIEW.md) | [TASKS](phases/P08/TASKS.md) | [EXPORT](gameplay/EXPORT.md) · [INVENTORY](gameplay/INVENTORY.md) · [RESEARCH](gameplay/RESEARCH.md) · [CUSTOMERS](gameplay/CUSTOMERS.md) · [EVENTS](gameplay/EVENTS.md) · [ONBOARDING](gameplay/ONBOARDING.md) · [FIRST_30_MINUTES](economy/FIRST_30_MINUTES.md) · [WORLD_PROGRESSION](gameplay/WORLD_PROGRESSION.md) · [WEB_BALANCE_V3](economy/WEB_BALANCE_V3.md) |
+| [P09](phases/P09/OVERVIEW.md) | [TASKS](phases/P09/TASKS.md) | [CONTENT_CATALOG](economy/CONTENT_CATALOG.md) · [RETAIL](gameplay/RETAIL.md) · [ECONOMY_FORMULAS](economy/ECONOMY_FORMULAS.md) · [PROGRESSION](gameplay/PROGRESSION.md) · [EXPORT](gameplay/EXPORT.md) · [RESEARCH](gameplay/RESEARCH.md) · [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) · [WORLD_PROGRESSION](gameplay/WORLD_PROGRESSION.md) |
+| [P18](phases/P18/OVERVIEW.md) | [TASKS](phases/P18/TASKS.md) | [BUSINESS_EXPANSION](gameplay/BUSINESS_EXPANSION.md) · [MAP_MIGRATION](architecture/MAP_MIGRATION.md) · [ANIMAL_FARM_DESIGN](gameplay/ANIMAL_FARM_DESIGN.md) · [CROP_FARM_DESIGN](gameplay/CROP_FARM_DESIGN.md) · [WORLD_DESIGN](design/WORLD_DESIGN.md) · [SUPERMARKET_DESIGN](gameplay/SUPERMARKET_DESIGN.md) · [SHARED_ECONOMY](architecture/SHARED_ECONOMY.md) · [MULTI_MAP_ARCHITECTURE](architecture/MULTI_MAP_ARCHITECTURE.md) · [V3_TEST_CASES](testing/V3_TEST_CASES.md) |
+| [P10](phases/P10/OVERVIEW.md) | [TASKS](phases/P10/TASKS.md) | [OFFLINE_SYSTEM](architecture/OFFLINE_SYSTEM.md) · [SIMULATION](architecture/SIMULATION.md) · [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) · [FIXTURES](testing/FIXTURES.md) · [AUTOMATION](gameplay/AUTOMATION.md) · [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) |
+| [P11](phases/P11/OVERVIEW.md) | [TASKS](phases/P11/TASKS.md) | [WORLD_DESIGN](design/WORLD_DESIGN.md) · [RETAIL](gameplay/RETAIL.md) · [CONTENT_CATALOG](economy/CONTENT_CATALOG.md) · [MUTATIONS](gameplay/MUTATIONS.md) · [PROCESSING](gameplay/PROCESSING.md) · [ANIMALS](gameplay/ANIMALS.md) · [AUTOMATION](gameplay/AUTOMATION.md) · [EXPORT](gameplay/EXPORT.md) · [PROGRESSION](gameplay/PROGRESSION.md) · [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) · [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) · [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) · [VFX](design/VFX.md) · [CROP_FARM_DESIGN](gameplay/CROP_FARM_DESIGN.md) · [SUPERMARKET_DESIGN](gameplay/SUPERMARKET_DESIGN.md) · [ANIMAL_FARM_DESIGN](gameplay/ANIMAL_FARM_DESIGN.md) |
+| [P12](phases/P12/OVERVIEW.md) | [TASKS](phases/P12/TASKS.md) | [EVENTS](gameplay/EVENTS.md) · [MUTATIONS](gameplay/MUTATIONS.md) · [EXPORT](gameplay/EXPORT.md) · [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) · [ONBOARDING](gameplay/ONBOARDING.md) |
+| [P19](phases/P19/OVERVIEW.md) | [TASKS](phases/P19/TASKS.md) | [GRAPHICS_PRESETS](design/GRAPHICS_PRESETS.md) · [LIGHTING](design/LIGHTING.md) · [SHADOWS](design/SHADOWS.md) · [WATER_SHADER](design/WATER_SHADER.md) · [VFX](design/VFX.md) · [POST_PROCESSING](design/POST_PROCESSING.md) · [MULTI_MAP_ARCHITECTURE](architecture/MULTI_MAP_ARCHITECTURE.md) · [ANIMATION](design/ANIMATION.md) · [PERFORMANCE](testing/PERFORMANCE.md) · [SUPERMARKET_DESIGN](gameplay/SUPERMARKET_DESIGN.md) · [PERFORMANCE_BUDGET](design/PERFORMANCE_BUDGET.md) · [VISUAL_QA](testing/VISUAL_QA.md) |
+| [P13](phases/P13/OVERVIEW.md) | [TASKS](phases/P13/TASKS.md) | [ASSET_PIPELINE](design/ASSET_PIPELINE.md) · [ART_DIRECTION](design/ART_DIRECTION.md) · [ANIMATION](design/ANIMATION.md) · [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) · [VFX](design/VFX.md) · [AUDIO](design/AUDIO.md) · [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) · [VISUAL_QA](testing/VISUAL_QA.md) · [PERFORMANCE](testing/PERFORMANCE.md) · [ASSET_MANIFEST](design/ASSET_MANIFEST.md) |
+| [P14](phases/P14/OVERVIEW.md) | [TASKS](phases/P14/TASKS.md) | [QUALITY_STANDARDS](rules/QUALITY_STANDARDS.md) · [FIRST_30_MINUTES](economy/FIRST_30_MINUTES.md) · [BALANCE](economy/BALANCE.md) · [ECONOMY_FORMULAS](economy/ECONOMY_FORMULAS.md) · [VISUAL_QA](testing/VISUAL_QA.md) · [PERFORMANCE](testing/PERFORMANCE.md) · [SAVE_SYSTEM](architecture/SAVE_SYSTEM.md) · [TEST_STRATEGY](testing/TEST_STRATEGY.md) · [RELEASE_CHECKLIST](testing/RELEASE_CHECKLIST.md) · [SYSTEM_ARCHITECTURE](architecture/SYSTEM_ARCHITECTURE.md) · [DEFINITION_OF_DONE](rules/DEFINITION_OF_DONE.md) |
 
-[Bắt đầu](../START_HERE.md) · [Prompt triển khai](../MASTER_EXECUTION_PROMPT.md) · [Khôi phục](../RESUME_PROMPT.md) · [CLI và định dạng bằng chứng](../tools/validation/README.md).
+## Documents
 
-Mốc hình ảnh có [môi trường](../references/environment/README.md), [UI](../references/ui/README.md), [nhân vật](../references/characters/README.md) và [asset](../references/assets/README.md).
+| Path | Role |
+|---|---|
+| [MASTER_EXECUTION_PROMPT.md](../MASTER_EXECUTION_PROMPT.md) | Hand-authored contract, evidence or operating guide |
+| [MY_FARM_MARKET_GDD.md](../MY_FARM_MARKET_GDD.md) | Hand-authored contract, evidence or operating guide |
+| [RESUME_PROMPT.md](../RESUME_PROMPT.md) | Hand-authored contract, evidence or operating guide |
+| [START_HERE.md](../START_HERE.md) | Hand-authored contract, evidence or operating guide |
+| [docs/DOCUMENT_INDEX.md](DOCUMENT_INDEX.md) | Hand-authored contract, evidence or operating guide |
+| [docs/KNOWN_ISSUES.md](KNOWN_ISSUES.md) | Hand-authored contract, evidence or operating guide |
+| [docs/PHASE_STATUS.md](PHASE_STATUS.md) | Generated; edit its source and sync |
+| [docs/PROJECT_SKILLS.md](PROJECT_SKILLS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) | Generated; edit its source and sync |
+| [docs/V2_TO_V3_MAPPING.md](V2_TO_V3_MAPPING.md) | Generated; edit its source and sync |
+| [docs/V3_REVISION_REPORT.md](V3_REVISION_REPORT.md) | Hand-authored contract, evidence or operating guide |
+| [docs/architecture/COMMAND_SYSTEM.md](architecture/COMMAND_SYSTEM.md) | Hand-authored contract, evidence or operating guide |
+| [docs/architecture/DATA_CONTRACTS.md](architecture/DATA_CONTRACTS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/architecture/MAP_MIGRATION.md](architecture/MAP_MIGRATION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/architecture/MODULE_BOUNDARIES.md](architecture/MODULE_BOUNDARIES.md) | Hand-authored contract, evidence or operating guide |
+| [docs/architecture/MULTI_MAP_ARCHITECTURE.md](architecture/MULTI_MAP_ARCHITECTURE.md) | Hand-authored contract, evidence or operating guide |
+| [docs/architecture/OFFLINE_SYSTEM.md](architecture/OFFLINE_SYSTEM.md) | Hand-authored contract, evidence or operating guide |
+| [docs/architecture/SAVE_SYSTEM.md](architecture/SAVE_SYSTEM.md) | Hand-authored contract, evidence or operating guide |
+| [docs/architecture/SHARED_ECONOMY.md](architecture/SHARED_ECONOMY.md) | Hand-authored contract, evidence or operating guide |
+| [docs/architecture/SIMULATION.md](architecture/SIMULATION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/architecture/SYSTEM_ARCHITECTURE.md](architecture/SYSTEM_ARCHITECTURE.md) | Hand-authored contract, evidence or operating guide |
+| [docs/decisions.md](decisions.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/ANIMATION.md](design/ANIMATION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/ART_DIRECTION.md](design/ART_DIRECTION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/ASSET_MANIFEST.md](design/ASSET_MANIFEST.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/ASSET_PIPELINE.md](design/ASSET_PIPELINE.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/AUDIO.md](design/AUDIO.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/GAME_FEEL.md](design/GAME_FEEL.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/GRAPHICS_PRESETS.md](design/GRAPHICS_PRESETS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/LIGHTING.md](design/LIGHTING.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/PERFORMANCE_BUDGET.md](design/PERFORMANCE_BUDGET.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/PIXEL_ART_RULES.md](design/PIXEL_ART_RULES.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/POST_PROCESSING.md](design/POST_PROCESSING.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/REFERENCE_GENERATION_PROMPTS.md](design/REFERENCE_GENERATION_PROMPTS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/RENDERING_ARCHITECTURE.md](design/RENDERING_ARCHITECTURE.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/SCREEN_SPECIFICATIONS.md](design/SCREEN_SPECIFICATIONS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/SHADOWS.md](design/SHADOWS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/UI_DESIGN_SYSTEM.md](design/UI_DESIGN_SYSTEM.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/VFX.md](design/VFX.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/VISUAL_TARGET.md](design/VISUAL_TARGET.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/VISUAL_VERTICAL_SLICE.md](design/VISUAL_VERTICAL_SLICE.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/WATER_SHADER.md](design/WATER_SHADER.md) | Hand-authored contract, evidence or operating guide |
+| [docs/design/WORLD_DESIGN.md](design/WORLD_DESIGN.md) | Hand-authored contract, evidence or operating guide |
+| [docs/economy/BALANCE.md](economy/BALANCE.md) | Hand-authored contract, evidence or operating guide |
+| [docs/economy/CONTENT_CATALOG.md](economy/CONTENT_CATALOG.md) | Hand-authored contract, evidence or operating guide |
+| [docs/economy/ECONOMY_FORMULAS.md](economy/ECONOMY_FORMULAS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/economy/ECONOMY_MODEL_REPORT.md](economy/ECONOMY_MODEL_REPORT.md) | Hand-authored contract, evidence or operating guide |
+| [docs/economy/FIRST_30_MINUTES.md](economy/FIRST_30_MINUTES.md) | Hand-authored contract, evidence or operating guide |
+| [docs/economy/WEB_BALANCE_V3.md](economy/WEB_BALANCE_V3.md) | Hand-authored contract, evidence or operating guide |
+| [docs/evidence/V3_REVISION_VALIDATION.md](evidence/V3_REVISION_VALIDATION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/ANIMALS.md](gameplay/ANIMALS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/ANIMAL_FARM_DESIGN.md](gameplay/ANIMAL_FARM_DESIGN.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/AUTOMATION.md](gameplay/AUTOMATION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/BUILDING.md](gameplay/BUILDING.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/BUSINESS_EXPANSION.md](gameplay/BUSINESS_EXPANSION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/COLLECTION.md](gameplay/COLLECTION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/CORE_LOOP.md](gameplay/CORE_LOOP.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/CROP_FARM_DESIGN.md](gameplay/CROP_FARM_DESIGN.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/CUSTOMERS.md](gameplay/CUSTOMERS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/EVENTS.md](gameplay/EVENTS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/EXPORT.md](gameplay/EXPORT.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/FARMING.md](gameplay/FARMING.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/INVENTORY.md](gameplay/INVENTORY.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/LUCKY_HARVEST.md](gameplay/LUCKY_HARVEST.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/MEGA_CROP.md](gameplay/MEGA_CROP.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/MUTATIONS.md](gameplay/MUTATIONS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/ONBOARDING.md](gameplay/ONBOARDING.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/PROCESSING.md](gameplay/PROCESSING.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/PROGRESSION.md](gameplay/PROGRESSION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/RESEARCH.md](gameplay/RESEARCH.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/RETAIL.md](gameplay/RETAIL.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/SUPERMARKET_DESIGN.md](gameplay/SUPERMARKET_DESIGN.md) | Hand-authored contract, evidence or operating guide |
+| [docs/gameplay/WORLD_PROGRESSION.md](gameplay/WORLD_PROGRESSION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/phases/P00/ACCEPTANCE.md](phases/P00/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P00/OVERVIEW.md](phases/P00/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P00/REVIEW_CHECKLIST.md](phases/P00/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P00/TASKS.md](phases/P00/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P00/TEST_PLAN.md](phases/P00/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P01/ACCEPTANCE.md](phases/P01/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P01/OVERVIEW.md](phases/P01/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P01/REVIEW_CHECKLIST.md](phases/P01/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P01/TASKS.md](phases/P01/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P01/TEST_PLAN.md](phases/P01/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P02/ACCEPTANCE.md](phases/P02/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P02/OVERVIEW.md](phases/P02/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P02/REVIEW_CHECKLIST.md](phases/P02/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P02/TASKS.md](phases/P02/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P02/TEST_PLAN.md](phases/P02/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P03/ACCEPTANCE.md](phases/P03/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P03/OVERVIEW.md](phases/P03/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P03/REVIEW_CHECKLIST.md](phases/P03/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P03/TASKS.md](phases/P03/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P03/TEST_PLAN.md](phases/P03/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P04/ACCEPTANCE.md](phases/P04/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P04/OVERVIEW.md](phases/P04/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P04/REVIEW_CHECKLIST.md](phases/P04/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P04/TASKS.md](phases/P04/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P04/TEST_PLAN.md](phases/P04/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P05/ACCEPTANCE.md](phases/P05/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P05/OVERVIEW.md](phases/P05/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P05/REVIEW_CHECKLIST.md](phases/P05/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P05/TASKS.md](phases/P05/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P05/TEST_PLAN.md](phases/P05/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P06/ACCEPTANCE.md](phases/P06/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P06/OVERVIEW.md](phases/P06/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P06/REVIEW_CHECKLIST.md](phases/P06/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P06/TASKS.md](phases/P06/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P06/TEST_PLAN.md](phases/P06/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P07/ACCEPTANCE.md](phases/P07/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P07/OVERVIEW.md](phases/P07/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P07/REVIEW_CHECKLIST.md](phases/P07/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P07/TASKS.md](phases/P07/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P07/TEST_PLAN.md](phases/P07/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P08/ACCEPTANCE.md](phases/P08/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P08/OVERVIEW.md](phases/P08/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P08/REVIEW_CHECKLIST.md](phases/P08/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P08/TASKS.md](phases/P08/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P08/TEST_PLAN.md](phases/P08/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P09/ACCEPTANCE.md](phases/P09/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P09/OVERVIEW.md](phases/P09/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P09/REVIEW_CHECKLIST.md](phases/P09/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P09/TASKS.md](phases/P09/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P09/TEST_PLAN.md](phases/P09/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P10/ACCEPTANCE.md](phases/P10/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P10/OVERVIEW.md](phases/P10/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P10/REVIEW_CHECKLIST.md](phases/P10/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P10/TASKS.md](phases/P10/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P10/TEST_PLAN.md](phases/P10/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P11/ACCEPTANCE.md](phases/P11/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P11/OVERVIEW.md](phases/P11/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P11/REVIEW_CHECKLIST.md](phases/P11/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P11/TASKS.md](phases/P11/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P11/TEST_PLAN.md](phases/P11/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P12/ACCEPTANCE.md](phases/P12/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P12/OVERVIEW.md](phases/P12/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P12/REVIEW_CHECKLIST.md](phases/P12/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P12/TASKS.md](phases/P12/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P12/TEST_PLAN.md](phases/P12/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P13/ACCEPTANCE.md](phases/P13/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P13/OVERVIEW.md](phases/P13/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P13/REVIEW_CHECKLIST.md](phases/P13/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P13/TASKS.md](phases/P13/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P13/TEST_PLAN.md](phases/P13/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P14/ACCEPTANCE.md](phases/P14/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P14/OVERVIEW.md](phases/P14/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P14/REVIEW_CHECKLIST.md](phases/P14/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P14/TASKS.md](phases/P14/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P14/TEST_PLAN.md](phases/P14/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P15/ACCEPTANCE.md](phases/P15/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P15/OVERVIEW.md](phases/P15/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P15/REVIEW_CHECKLIST.md](phases/P15/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P15/TASKS.md](phases/P15/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P15/TEST_PLAN.md](phases/P15/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P16/ACCEPTANCE.md](phases/P16/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P16/OVERVIEW.md](phases/P16/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P16/REVIEW_CHECKLIST.md](phases/P16/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P16/TASKS.md](phases/P16/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P16/TEST_PLAN.md](phases/P16/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P17/ACCEPTANCE.md](phases/P17/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P17/OVERVIEW.md](phases/P17/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P17/REVIEW_CHECKLIST.md](phases/P17/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P17/TASKS.md](phases/P17/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P17/TEST_PLAN.md](phases/P17/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P18/ACCEPTANCE.md](phases/P18/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P18/OVERVIEW.md](phases/P18/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P18/REVIEW_CHECKLIST.md](phases/P18/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P18/TASKS.md](phases/P18/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P18/TEST_PLAN.md](phases/P18/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/P19/ACCEPTANCE.md](phases/P19/ACCEPTANCE.md) | Generated; edit its source and sync |
+| [docs/phases/P19/OVERVIEW.md](phases/P19/OVERVIEW.md) | Generated; edit its source and sync |
+| [docs/phases/P19/REVIEW_CHECKLIST.md](phases/P19/REVIEW_CHECKLIST.md) | Generated; edit its source and sync |
+| [docs/phases/P19/TASKS.md](phases/P19/TASKS.md) | Generated; edit its source and sync |
+| [docs/phases/P19/TEST_PLAN.md](phases/P19/TEST_PLAN.md) | Generated; edit its source and sync |
+| [docs/phases/PHASE_INDEX.md](phases/PHASE_INDEX.md) | Generated; edit its source and sync |
+| [docs/progress.md](progress.md) | Generated; edit its source and sync |
+| [docs/rules/AUTONOMOUS_EXECUTION.md](rules/AUTONOMOUS_EXECUTION.md) | Hand-authored contract, evidence or operating guide |
+| [docs/rules/CONTEXT_MANAGEMENT.md](rules/CONTEXT_MANAGEMENT.md) | Hand-authored contract, evidence or operating guide |
+| [docs/rules/DEFINITION_OF_DONE.md](rules/DEFINITION_OF_DONE.md) | Hand-authored contract, evidence or operating guide |
+| [docs/rules/DESIGN_INTENT.md](rules/DESIGN_INTENT.md) | Hand-authored contract, evidence or operating guide |
+| [docs/rules/HARD_CONSTRAINTS.md](rules/HARD_CONSTRAINTS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/rules/NO_SHORTCUTS.md](rules/NO_SHORTCUTS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/rules/QUALITY_STANDARDS.md](rules/QUALITY_STANDARDS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/rules/REVIEW_WORKFLOW.md](rules/REVIEW_WORKFLOW.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/E2E_TESTS.md](testing/E2E_TESTS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/FIXTURES.md](testing/FIXTURES.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/GAMEPLAY_QA.md](testing/GAMEPLAY_QA.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/INTEGRATION_TESTS.md](testing/INTEGRATION_TESTS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/PERFORMANCE.md](testing/PERFORMANCE.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/REGRESSION_TESTS.md](testing/REGRESSION_TESTS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/RELEASE_CHECKLIST.md](testing/RELEASE_CHECKLIST.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/TEST_STRATEGY.md](testing/TEST_STRATEGY.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/UNIT_TESTS.md](testing/UNIT_TESTS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/V3_TEST_CASES.md](testing/V3_TEST_CASES.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/V3_TEST_MATRIX.md](testing/V3_TEST_MATRIX.md) | Generated; edit its source and sync |
+| [docs/testing/VALIDATOR_TESTS.md](testing/VALIDATOR_TESTS.md) | Hand-authored contract, evidence or operating guide |
+| [docs/testing/VISUAL_QA.md](testing/VISUAL_QA.md) | Hand-authored contract, evidence or operating guide |
+| [tools/validation/README.md](../tools/validation/README.md) | Hand-authored contract, evidence or operating guide |
+
+## References and skills
+
+[Approved art](../references/approved/ART_STYLE_MASTER.png) · [Endgame style](../references/approved/FARM_ENDGAME_REFERENCE.png) · [Project skills](PROJECT_SKILLS.md) · [Start prompt](../MASTER_EXECUTION_PROMPT.md) · [Resume prompt](../RESUME_PROMPT.md)

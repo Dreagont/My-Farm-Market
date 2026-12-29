@@ -1,38 +1,39 @@
-# P07 · Kiểm thử
+# P07 · Test plan
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Chạy ca tương ứng với diff, thử lại từ dữ liệu sạch và kiểm cổng gốc trước khi đóng. Mã §11 chỉ phép kiểm trong bảng gốc. Khi thiếu hệ thống ở phase sau, ghi rõ phần chưa chạy và phase phải chạy lại. P14 đối chiếu toàn ma trận.
-
-## Thiết lập
+## Setup
 
 Dựng chuỗi 5 ô §10/P07, chạy lại F10 ở P09. Kiểm tra reserve, pending, order tutorial. Apple → giữ 3 → start trừ 3 → 1 juice → kệ → sale. Tranh nguồn với máy thứ hai.
 
 Lưu recipe snapshot, feed, ngân sách và output chờ. Ngắt lúc kho đầy, dời máy và reload hai lần.
 
-Dựng theo [MACHINE_01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L991) · [F01_EARLY_STORE](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3258) · [F22_PROTECTED_PILES](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3265). Với fixture giai đoạn sau chỉ dùng tiền điều kiện có thể tạo hợp lệ. Tra [fixture kỹ thuật và trạng thái](../../testing/FIXTURES.md).
+Dùng [F01_EARLY_STORE](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2783) · [F22_PROTECTED_PILES](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2790); nếu chưa có fixture thực thi thì dựng qua builder hợp lệ và ghi rõ. Fixture trong đặc tả chưa phải test đã chạy.
 
-## Ma trận nguồn
+## Required cases
 
-| ID | Thao tác | Kết quả yêu cầu | Cổng gốc |
-|---|---|---|---|
-| [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3286) | Mua/tạo/chuyển/bán/giao trong một log | Theo SKU: nguồn+số đầu=số cuối+tiêu+hàng ra; recipe có ledger input/output riêng | P03/P07/P08 |
-| [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3279) | Advance một lần vs nhiều chunk đến cùng timestamp | State kinh tế giống nhau; không trả thưởng lại ở biên | P01/P10 |
-| [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3435) | Kệ trống/máy thiếu hàng/kho đầy/xe chưa về | Mỗi trạng thái có lý do và một action sửa được | web |
-| [MACH-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3300) | Máy ép bắt đầu 3 táo → 1 nước, dời giữa mẻ | Đầu vào chỉ trừ một lần; đầu ra đúng một | P07 |
-| [MACH-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3301) | Đổi recipe khi mẻ đang chạy | Mẻ cũ hoàn tất theo snapshot; chỉ mẻ sau đổi | P07 |
-| [INV-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3288) | Đầu ra đầy kho rồi giải phóng chỗ | Hàng chờ được nhận đúng một lần; không mất qty | P07 |
-| [OFF-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3346) | Auto-buy có budget, vắng 7 ngày | Chi không vượt ngân sách đã đặt; dừng đúng khi không đủ | P10 |
-| [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3292) | Manual Harvest và Harvester cùng cycleId | Một lô, một lần Lucky, một lượt mastery | P03/P07 |
-| [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3287) | Khóa mẫu rồi bật mọi automation | Mẫu vẫn ở vị trí bảo vệ, không bán/ép/giao | P06/P11 |
-| [BUILD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3289) | Cất máy đang chạy/ruộng có vụ/pending | Từ chối, giữ nguyên vật phẩm, progress và vị trí | P04/P07 |
-| [BUILD-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3291) | Cất công trình hợp lệ rồi đặt lại | Cùng ID/level, không hoàn hoặc trừ tiền, automation để tắt | P04/P07 |
+| ID | Hợp đồng nguồn | Cổng nguồn |
+|---|---|---|
+| [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813) |  Mua/tạo/chuyển/bán/giao trong một log  /  Theo SKU: nguồn+số đầu=số cuối+tiêu+hàng ra; recipe có ledger input/output riêng  /  P03/P07/P08  | P03 · P07 · P08 |
+| [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2806) |  Advance một lần vs nhiều chunk đến cùng timestamp  /  State kinh tế giống nhau; không trả thưởng lại ở biên  /  P01/P10  | P01 · P10 |
+| [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2968) |  Kệ trống/máy thiếu hàng/kho đầy/xe chưa về  /  Mỗi trạng thái có lý do và một action sửa được  | — |
+| [MACH-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2827) |  Máy ép bắt đầu 3 táo → 1 nước, dời giữa mẻ  /  Đầu vào chỉ trừ một lần; đầu ra đúng một  /  P07  | P07 |
+| [MACH-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2828) |  Đổi recipe khi mẻ đang chạy  /  Mẻ cũ hoàn tất theo snapshot; chỉ mẻ sau đổi  /  P07  | P07 |
+| [INV-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2815) |  Đầu ra đầy kho rồi giải phóng chỗ  /  Hàng chờ được nhận đúng một lần; không mất qty  /  P07  | P07 |
+| [OFF-05](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2877) |  Auto-buy có budget, vắng 7 ngày  /  Chi không vượt ngân sách đã đặt; dừng đúng khi không đủ  /  P10  | P10 |
+| [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2819) |  Manual Harvest và Harvester cùng cycleId  /  Một lô, một lần Lucky, một lượt mastery  /  P03/P07  | P03 · P07 |
+| [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2814) |  Khóa mẫu rồi bật mọi automation  /  Mẫu vẫn ở vị trí bảo vệ, không bán/ép/giao  /  P06/P11  | P06 · P11 |
+| [BUILD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2816) |  Cất máy đang chạy/ruộng có vụ/pending  /  Từ chối, giữ nguyên vật phẩm, progress và vị trí  /  P04/P07  | P04 · P07 |
+| [BUILD-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2818) |  Cất công trình hợp lệ rồi đặt lại  /  Cùng ID/level, không hoàn hoặc trừ tiền, automation để tắt  /  P04/P07  | P04 · P07 |
+| [MAP-04](../../testing/V3_TEST_CASES.md#L31) |  Máy đã tiêu 3 apple, output 1 juice, 30 giây work; kho đầy  /  Switch ở giây 15, complete rồi unload/reload map  /  Cùng batch ID/progress; apple không bị trừ lần hai; chỉ 1 juice pending; chỉ nguồn đó dừng  /  P07 P17 P18  | P07 · P17 · P18 |
+| [LOG-01](../../testing/V3_TEST_CASES.md#L80) |  120 apple từ home, reserve 20 cho market, export 25%, quota còn 10  /  Router trong cả ba active views; consumer xuyên map  /  reserve 20 + escrow 10 + free/shelf 90 = 120; mỗi món một physical owner; không copy inventory theo map  /  P07 P17 P18  | P07 · P17 · P18 |
+| [LOG-03](../../testing/V3_TEST_CASES.md#L82) |  Ranch tạo milk tại t 10; cheese machine đủ input khác và policy bật  /  Advance qua t 10 khi xem từng map; pause truck animation  /  Milk đổi location tại t 10, không internal travel delay; recipe tiêu một lần; export cooldown giữ riêng  /  P07 P17 P18  | P07 · P17 · P18 |
 
-## Thử phản chứng
+## Counterfactuals
 
-| Task | Thay điều kiện và kiểm kết quả |
+| Task | Thay điều kiện và so kết quả |
 |---|---|
 | [P07.01](TASKS.md#task-p07-01) | Giao 7 rồi đủ 8 carrot trước khi có Export → chỉ đủ 8 mới nhận kit một lần. |
 | [P07.02](TASKS.md#task-p07-02) | Cắt feed giữa hai chu kỳ rồi thêm lại → không chết hoặc sản xuất miễn phí. |
@@ -51,10 +52,10 @@ Dựng theo [MACHINE_01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L991) · 
 | [P07.15](TASKS.md#task-p07-15) | Khóa toàn bộ input → actual giảm dù capacity lý thuyết giữ nguyên. |
 | [P07.16](TASKS.md#task-p07-16) | Cùng output nhưng kệ là nút thắt → gợi ý đổi theo bottleneck, không spam tăng yield. |
 
-## Walkthrough và hồi quy
+## Regression and recording
 
 Phân biệt máy thiếu input, bị chặn và tắt. Từ cảnh báo phải tới được nơi sửa. Chơi chuỗi 5 ô.
 
 Đo throughput thực và tiềm năng tách biệt. Không polling từng món, không cấp đầu vào dự phòng giả.
 
-Theo [Visual QA](../../testing/VISUAL_QA.md) khi có hình ảnh. Chạy [hồi quy](../../testing/REGRESSION_TESTS.md), ghi build, setup, seed, lệnh, kết quả thực, ảnh đã đọc và giới hạn. Rà [nghiệm thu](ACCEPTANCE.md) trước khi đóng.
+Giữ build/schema/content/seed/timeline; so toàn bộ authoritative state, không chỉ số ví. Lưu lỗi, ảnh đã mở, kết quả đã chạy và phần chưa kiểm; xem [V3 matrix](../../testing/V3_TEST_MATRIX.md).

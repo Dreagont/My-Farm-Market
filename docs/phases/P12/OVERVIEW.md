@@ -2,36 +2,55 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-**Phụ thuộc:** P11. **Đầu ra:** có nhịp chơi ngắn và dài đa dạng; đổi kỳ không làm mất thưởng, bỏ lỡ sự kiện không khóa tiến trình.
+**Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P11](../P11/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
-## Dữ liệu cần mở
+## Design intent
 
-Đọc [nguyên mục P12](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3133-L3160) và [quy tắc thực thi](../../rules/AUTONOMOUS_EXECUTION.md). Kiểm biên bản [P11](../P11/ACCEPTANCE.md) và đối chiếu implementation trước khi nối.
+Thời tiết, sự kiện và nhiệm vụ bổ sung nhịp chơi mà không khóa tiến trình chính.
 
-Tra theo từng dòng trong TASKS. Các hướng dẫn liên quan gồm [EVENTS](../../gameplay/EVENTS.md) · [MUTATIONS](../../gameplay/MUTATIONS.md) · [EXPORT](../../gameplay/EXPORT.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [ONBOARDING](../../gameplay/ONBOARDING.md).
+## Expected experience
 
-## Luồng cần bảo vệ
+Thời tiết, sự kiện và nhiệm vụ bổ sung nhịp chơi mà không khóa tiến trình chính.
+
+## Scope and integration
+
+Thời tiết, sự kiện và nhiệm vụ bổ sung nhịp chơi mà không khóa tiến trình chính.
+
+Đọc [EVENTS](../../gameplay/EVENTS.md) · [MUTATIONS](../../gameplay/MUTATIONS.md) · [EXPORT](../../gameplay/EXPORT.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [ONBOARDING](../../gameplay/ONBOARDING.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+
+## Authoritative flow
 
 Kiểm tra UTC, ưu tiên sự kiện và entitlement. Epoch → snapshot → hành động → deadline/claim → lịch sử.
 
-Chỉ thay các module của task đang làm và phần tích hợp cần thiết cho luồng trên. Đối chiếu [ranh giới](../../architecture/MODULE_BOUNDARIES.md), [hợp đồng lệnh](../../architecture/COMMAND_SYSTEM.md) và [giới hạn](../../rules/HARD_CONSTRAINTS.md). Ghi mapping nếu dùng lại module khác tên.
-
-## Save và rủi ro hồi quy
+## Save and regression
 
 Lưu grantId, quyền đã earned và watermark. Thử hai phía nửa đêm, qua tuần, lùi đồng hồ và bỏ sự kiện.
 
-## Thao tác và hình ảnh
+## Interaction and visual review
 
 Khi Rush, VIP và xe trùng, không giật camera. Đọc hạn, giá, đóng góp và kết quả hoàn trước xác nhận.
 
-## Ngân sách và giới hạn
+## Performance and constraints
 
 Đo số bản ghi sau nhiều kỳ. Không replay từng thông báo, không xóa quyền chưa claim để giảm bộ nhớ.
 
-## Chuyển phase
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
 
-**Cửa đóng phase:** ngày và tuần tạo mục tiêu phụ rõ ràng; progression chính vẫn có đường hoàn thành khi người chơi bỏ qua sự kiện.
+## Gate
 
-Chỉ đóng khi toàn bộ 13 task có bằng chứng đạt và walkthrough, checklist, biên bản phase đều đạt. Xem [điều kiện](../../rules/DEFINITION_OF_DONE.md).
+Tất cả 13 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_OF_DONE.md). Chạy walkthrough từ state hợp lệ, ghi giới hạn và review độc lập khi phù hợp. Tài liệu này mô tả yêu cầu, chưa chứng minh runtime đã chạy.
+
+- Thời tiết, sự kiện và nhiệm vụ bổ sung nhịp chơi mà không khóa tiến trình chính.
+- Kiểm tra UTC, ưu tiên sự kiện và entitlement. Epoch → snapshot → hành động → deadline/claim → lịch sử.
+- Lưu grantId, quyền đã earned và watermark. Thử hai phía nửa đêm, qua tuần, lùi đồng hồ và bỏ sự kiện.
+- Khi Rush, VIP và xe trùng, không giật camera. Đọc hạn, giá, đóng góp và kết quả hoàn trước xác nhận.
+- Đo số bản ghi sau nhiều kỳ. Không replay từng thông báo, không xóa quyền chưa claim để giảm bộ nhớ.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
+
+## Resume
+
+Chạy `node tools/validation/run.mjs status`, chọn một task đủ điều kiện, rồi dùng `context TASK_ID`. Giữ ID/entity/revision và kiểm checkpoint/HEAD/diff. Khi phase chỉ còn review, status trả ID phase.

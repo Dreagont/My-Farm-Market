@@ -1,37 +1,56 @@
-# P08 · Xuất khẩu đầu tiên, RP, VIP và trọn hành trình 30 phút
+# P08 · Xuất khẩu, RP, VIP và hướng dẫn sau Grand Opening
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-**Phụ thuộc:** P07. **Đầu ra:** một phiên đầu hoàn chỉnh từ save trắng đến nghiên cứu đầu, với khả năng chơi sai thứ tự mà vẫn tiến.
+**Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P17](../P17/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
-## Dữ liệu cần mở
+## Design intent
 
-Đọc [nguyên mục P08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3006-L3038) và [quy tắc thực thi](../../rules/AUTONOMOUS_EXECUTION.md). Kiểm biên bản [P07](../P07/ACCEPTANCE.md) và đối chiếu implementation trước khi nối.
+Sau Grand Opening, người chơi giao xuất khẩu và mua nghiên cứu đầu tiên bằng thành quả sản xuất.
 
-Tra theo từng dòng trong TASKS. Các hướng dẫn liên quan gồm [EXPORT](../../gameplay/EXPORT.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [RESEARCH](../../gameplay/RESEARCH.md) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [EVENTS](../../gameplay/EVENTS.md) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [FIRST_30_MINUTES](../../economy/FIRST_30_MINUTES.md).
+## Expected experience
 
-## Luồng cần bảo vệ
+Sau Grand Opening, người chơi giao xuất khẩu và mua nghiên cứu đầu tiên bằng thành quả sản xuất.
 
-Kiểm tra ba SKU đã bán và tier. Nguồn sau reserve → escrow → dispatch → receipt/RP → Research. Đối chiếu tutorial theo action.
+## Scope and integration
 
-Chỉ thay các module của task đang làm và phần tích hợp cần thiết cho luồng trên. Đối chiếu [ranh giới](../../architecture/MODULE_BOUNDARIES.md), [hợp đồng lệnh](../../architecture/COMMAND_SYSTEM.md) và [giới hạn](../../rules/HARD_CONSTRAINTS.md). Ghi mapping nếu dùng lại module khác tên.
+Sau Grand Opening, người chơi giao xuất khẩu và mua nghiên cứu đầu tiên bằng thành quả sản xuất.
 
-## Save và rủi ro hồi quy
+Đọc [EXPORT](../../gameplay/EXPORT.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [RESEARCH](../../gameplay/RESEARCH.md) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [EVENTS](../../gameplay/EVENTS.md) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [FIRST_30_MINUTES](../../economy/FIRST_30_MINUTES.md) · [WORLD_PROGRESSION](../../gameplay/WORLD_PROGRESSION.md) · [WEB_BALANCE_V3](../../economy/WEB_BALANCE_V3.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+
+## Authoritative flow
+
+Kiểm Stage 2, supermarket T4 và ba SKU đã bán. Shared available → escrow → dispatch → receipt/RP → Research. Giữ tutorial ID, chuyển milestone khỏi first 30.
+
+## Save and regression
 
 Snapshot khi Accept, giữ remainder và terminal outcome. Thử cancel khi đầy, crash trước hoạt cảnh.
 
-## Thao tác và hình ảnh
+## Interaction and visual review
 
 Thấy quota, ETA, lý do rate 0, hướng phục hồi và thay đổi sau mua node. Chơi lại bỏ xe/giữ Mega.
 
-## Ngân sách và giới hạn
+## Performance and constraints
 
-Đo mốc first30 với thao tác thật. Không đổi giá để đạt giờ, không dùng grant ngoài thiết kế hoặc Lucky thuận lợi.
+Đo hành trình sau Grand Opening theo WEB_BALANCE_V3; first 30 kết thúc Family Farm tự động và expansion preview.
 
-## Chuyển phase
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
 
-**Cửa đóng phase:** chơi từ 0 tới research đầu bằng UI thật; giá trị tiền/hàng đúng ledger; không cần dev menu hoặc may mắn; đây là mốc phiên đầu đầy đủ, chưa phải kết thúc 1.0.
+## Gate
 
-Chỉ đóng khi toàn bộ 16 task có bằng chứng đạt và walkthrough, checklist, biên bản phase đều đạt. Xem [điều kiện](../../rules/DEFINITION_OF_DONE.md).
+Tất cả 16 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_OF_DONE.md). Chạy walkthrough từ state hợp lệ, ghi giới hạn và review độc lập khi phù hợp. Tài liệu này mô tả yêu cầu, chưa chứng minh runtime đã chạy.
+
+- Sau Grand Opening, người chơi giao xuất khẩu và mua nghiên cứu đầu tiên bằng thành quả sản xuất.
+- Kiểm Stage 2, supermarket T4 và ba SKU đã bán. Shared available → escrow → dispatch → receipt/RP → Research. Giữ tutorial ID, chuyển milestone khỏi first 30.
+- Snapshot khi Accept, giữ remainder và terminal outcome. Thử cancel khi đầy, crash trước hoạt cảnh.
+- Thấy quota, ETA, lý do rate 0, hướng phục hồi và thay đổi sau mua node. Chơi lại bỏ xe/giữ Mega.
+- Đo hành trình sau Grand Opening theo WEB_BALANCE_V3; first 30 kết thúc Family Farm tự động và expansion preview.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
+
+## Resume
+
+Chạy `node tools/validation/run.mjs status`, chọn một task đủ điều kiện, rồi dùng `context TASK_ID`. Giữ ID/entity/revision và kiểm checkpoint/HEAD/diff. Khi phase chỉ còn review, status trả ID phase.

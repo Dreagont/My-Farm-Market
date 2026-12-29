@@ -1,29 +1,27 @@
-# P00 · Kiểm thử
+# P00 · Test plan
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Chạy ca tương ứng với diff, thử lại từ dữ liệu sạch và kiểm cổng gốc trước khi đóng. Mã §11 chỉ phép kiểm trong bảng gốc. Khi thiếu hệ thống ở phase sau, ghi rõ phần chưa chạy và phase phải chạy lại. P14 đối chiếu toàn ma trận.
-
-## Thiết lập
+## Setup
 
 Đối chiếu git status, log, branch, tree và Pages thực. HTML demo + entry preview → Vite base → dist → CI → URL và buildId.
 
 Chưa có save thật. Ghi hiện trạng, khả năng rollback và đường tách DB trước P03. Không nhập 1.250.
 
-Dùng checkout sạch, bản demo đã lưu, base /My-Farm-Market/ và artifact thử. Chưa dùng save game.
+Dùng —; nếu chưa có fixture thực thi thì dựng qua builder hợp lệ và ghi rõ. Fixture trong đặc tả chưa phải test đã chạy.
 
-## Ma trận nguồn
+## Required cases
 
-| ID | Thao tác | Kết quả yêu cầu | Cổng gốc |
-|---|---|---|---|
-| [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3278) | Cùng seed/commands, render 30/60/120 FPS | Ví, hàng, đơn, record và RNG giống nhau | P01, mọi lần sửa scheduler |
-| [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3424) | Mở `/My-Farm-Market/`, refresh, mở preview và asset | JS/font/atlas/worker/audio không 404; không dùng base path nhầm | web |
+| ID | Hợp đồng nguồn | Cổng nguồn |
+|---|---|---|
+| [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805) |  Cùng seed/commands, render 30/60/120 FPS  /  Ví, hàng, đơn, record và RNG giống nhau  /  P01, mọi lần sửa scheduler  | P01 |
+| [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957) |  Mở `/My-Farm-Market/`, refresh, mở preview và asset  /  JS/font/atlas/worker/audio không 404; không dùng base path nhầm  | — |
 
-## Thử phản chứng
+## Counterfactuals
 
-| Task | Thay điều kiện và kiểm kết quả |
+| Task | Thay điều kiện và so kết quả |
 |---|---|
 | [P00.01](TASKS.md#task-p00-01) | Đổi HEAD trong checkout thử → biên bản lấy SHA mới và phát hiện diff cũ. |
 | [P00.02](TASKS.md#task-p00-02) | Mở lại snapshot trước scaffold → khớp byte demo và hai nguồn. |
@@ -38,10 +36,10 @@ Dùng checkout sạch, bản demo đã lưu, base /My-Farm-Market/ và artifact 
 | [P00.11](TASKS.md#task-p00-11) | Bỏ quyền dùng một sprite khỏi manifest thử → rà soát chặn đưa vào release. |
 | [P00.12](TASKS.md#task-p00-12) | Mở hướng dẫn từ checkout sạch và phục hồi artifact cũ ở môi trường thử → xem đúng build. |
 
-## Walkthrough và hồi quy
+## Regression and recording
 
 Mở hai URL dưới base. Cố tình lỗi một asset, đọc Loading, Retry và nhận diện build.
 
 Đo cold load riêng với thời gian sẵn điều khiển. Không thêm service worker, không dùng script exit 0 rỗng.
 
-Theo [Visual QA](../../testing/VISUAL_QA.md) khi có hình ảnh. Chạy [hồi quy](../../testing/REGRESSION_TESTS.md), ghi build, setup, seed, lệnh, kết quả thực, ảnh đã đọc và giới hạn. Rà [nghiệm thu](ACCEPTANCE.md) trước khi đóng.
+Giữ build/schema/content/seed/timeline; so toàn bộ authoritative state, không chỉ số ví. Lưu lỗi, ảnh đã mở, kết quả đã chạy và phần chưa kiểm; xem [V3 matrix](../../testing/V3_TEST_MATRIX.md).

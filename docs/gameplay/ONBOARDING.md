@@ -1,6 +1,6 @@
 # Hướng dẫn theo sự kiện và đường phục hồi
 
-P03.09–P03.10, P06.10, P07.01, P07.14, P08.13–P08.16 và P12.13. Ghép từng `tut.*` trong [19 mốc, điều kiện và quyền](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1949-L1982) với [sự kiện hoàn thành và đường phục hồi](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2373-L2414). Dùng cùng ID cho selector và theo dõi tiến độ. Xem [phương pháp đo](../economy/FIRST_30_MINUTES.md).
+P03.09–P03.10, P06.10, P07.01, P07.14, P08.13–P08.16 và P12.13. Ghép từng `tut.*` trong [19 quest, điều kiện và quyền V3](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-7.13) với [sự kiện hoàn thành và đường phục hồi](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-8.20). Dùng cùng ID cho selector và theo dõi tiến độ. Xem [phương pháp đo](../economy/FIRST_30_MINUTES.md).
 
 ## Đừng đồng nhất lời nhắc với điều kiện
 
@@ -10,7 +10,11 @@ Ghim tối đa một mục tiêu chính từ gieo → bán → đất → quầy
 
 ## Đường đi khác phải thử
 
-- `F00_NEW`, `WEB-02` và `FARM-03`. Bỏ hướng dẫn, mua ô 3 ở vị trí khác, thu giống khác trước carrot, reload. Chỉ lần thu carrot hợp lệ đầu sau mở ô mới thay một món bằng Golden.
-- Mở tier 2 và ô 3, bỏ qua Truck. Nhận `grant.tut.apple_gift` tại Seed Shop rồi quay lại xe. Chỉ có một cây giống và ba apple dự trữ. Bỏ giữ rồi bán thì trồng lại, không nhận thêm.
+- `F00_NEW`, `WEB-02` và `FARM-03`. Bỏ hướng dẫn, mua ô sản xuất thứ hai ở vị trí khác, thu giống khác trước carrot, reload. Chỉ lần thu carrot hợp lệ đầu sau mở ô mới thay một món bằng Golden.
+- Mở tier 2 và ô sản xuất thứ hai, bỏ qua Truck. Nhận `grant.tut.apple_gift` tại Seed Shop rồi quay lại xe. Chỉ có một cây giống và ba apple dự trữ. Bỏ giữ rồi bán thì trồng lại, không nhận thêm.
 - Không mua tier 3 trước Rush, từ chối VIP, trưng bày Mega và không bán Golden. Dùng nguồn bán thường. Kẹt chỗ đặt chuồng thì giữ kit. Đổi hết nguồn carrot thì chỉ cách trồng lại để giao nhà hàng.
-- `EXP-09` và `RES-01`. Giao trước khi panel Research được giới thiệu, reload rồi mở lại. RP vẫn đúng một lần, có thể mua ngay khi đủ. Ghi bước và nơi khôi phục từng nhánh theo [ma trận ngoại lệ](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3405-L3418).
+- `EXP-09` và `RES-01`. Giao trước khi panel Research được giới thiệu, reload rồi mở lại. RP vẫn đúng một lần, có thể mua ngay khi đủ. Ghi bước và nơi khôi phục từng nhánh theo [ma trận ngoại lệ](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-11.8).
+
+## Thay đổi stage và onboarding V3
+
+First 30 ưu tiên Family và Expansion Preview. `tut.store_4` hoàn khi Grand Opening commit, không phải một lần UpgradeStore riêng. `tut.buy_plot_3` giữ ID legacy nhưng nghĩa là production plot thứ hai giá150. VIP/Export/Research theo sau expansion, không ép ở phút30. Store Level sớm vẫn là lựa chọn hợp lệ, không khóa bằng timer để giữ nhịp chuẩn. Great Ranch và map switcher dùng tutorial theo sự kiện stage/entity thật; Skip cinematic không bỏ grant hoặc quest. Các entitlement cũ và mới có ID riêng, relocation không reset offered/granted/completed. Xem [Business Expansion](BUSINESS_EXPANSION.md) và [World Progression](WORLD_PROGRESSION.md).

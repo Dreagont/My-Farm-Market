@@ -1,47 +1,45 @@
-# P09 · Kiểm thử
+# P09 · Test plan
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Chạy ca tương ứng với diff, thử lại từ dữ liệu sạch và kiểm cổng gốc trước khi đóng. Mã §11 chỉ phép kiểm trong bảng gốc. Khi thiếu hệ thống ở phase sau, ghi rõ phần chưa chạy và phase phải chạy lại. P14 đối chiếu toàn ma trận.
-
-## Thiết lập
+## Setup
 
 Khai báo ID tuyến và nguồn cùng graph trước, rà mở khóa tích hợp khi đủ tuyến. Kiểm tra các điểm neo và graph nguồn. Quote → mua → thay rate → ETA mới → template lặp theo cooldown.
 
 Giữ quota cũ và lợi ích nâng cấp. Thử supply chung táo/nước, hoàn đơn và đếm sai Rank.
 
-Dựng theo [NUM_BIGINT_01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L984) · [ORDER_COOLDOWN_01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L993) · [F10_MIDGAME](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3262) · [F21_HUGE_NUMBERS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3264). Với fixture giai đoạn sau chỉ dùng tiền điều kiện có thể tạo hợp lệ. Tra [fixture kỹ thuật và trạng thái](../../testing/FIXTURES.md).
+Dùng [F10_MIDGAME](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2787) · [F21_HUGE_NUMBERS](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2789); nếu chưa có fixture thực thi thì dựng qua builder hợp lệ và ghi rõ. Fixture trong đặc tả chưa phải test đã chạy.
 
-## Ma trận nguồn
+## Required cases
 
-| ID | Thao tác | Kết quả yêu cầu | Cổng gốc |
-|---|---|---|---|
-| [BUILD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3290) | Cất kho phụ khi cap mới nhỏ hơn hoặc bằng used | Nhỏ hơn thì từ chối; bằng thì hợp lệ, không mất hàng khóa | P09 |
-| [NUM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3285) | Đi qua mọi mốc yield và sau level 1.000 | Yield tăng đơn điệu, đúng mốc neo, không 0/NaN | P09/P11 |
-| [MACH-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3302) | Factory Level tăng batch nhưng đầu vào thiếu | Chỉ chạy lượng mẻ đủ nguyên liệu; không tạo phần thiếu | P09 |
-| [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3299) | Cùng hàng và elapsed, 8 hoặc 16 NPC hiển thị | Doanh thu và qty bán bằng nhau | P03/P13 |
-| [NUM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3284) | Mua 10/100/Max cấp so với mua từng cấp | Tổng giá, level và tiền dư bằng nhau | P09 |
-| [PROG-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3307) | Bán/chia lại hàng đã thu | Không tăng mastery vụ | P09 |
-| [PROG-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3306) | Chi tiêu lớn, hoàn tiền, nhận quà | Rank doanh thu không giảm; quà/refund không làm rank tăng | P09 |
-| [EXP-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3319) | Nhận đơn, nâng năng suất rồi giao | Quota/thưởng giữ nguyên, ETA có thể giảm | P08/P09 |
-| [EXP-14](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3327) | Hoàn 5 chuyến thường, chưa làm đơn mốc | Tuyến kế vẫn khóa; thẻ chỉ rõ đơn mốc còn thiếu | P09/P11 |
-| [EXP-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3320) | Đơn táo+nước táo dùng chung nguồn | ETA xét táo bị tiêu làm nước; không dùng cùng một táo hai lần | P09 |
-| [EXP-12](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3325) | Nhận/fill đơn kế khi xe quay đầu | Được gom hàng; ETA=max(đủ hàng, xe sẵn sàng) | P09 |
-| [EXP-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3323) | Một Express Ready và nguồn mới đủ đơn kế trong 30 giây; bật lặp Express | Mỗi chuyến mới ID, không vượt cooldown 60 giây sản xuất/chuyến | P09 |
-| [EXP-11](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3324) | Ready khi xe chưa về; bấm giao liên tục | Không giao sớm; UI giữ Ready và countdown; không mất hàng | P09 |
-| [EXP-13](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3326) | Tutorial dùng cooldown 0 rồi lặp | Chỉ lượt tutorial 0; mẫu lặp thường chịu cooldown phù hợp | P08/P09 |
-| [RES-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3330) | Hiệu suất offline đạt 90%, mua tiếp nhánh | Không vượt trần; lựa chọn công suất đúng content | P09 |
-| [RES-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3331) | Bật Auto Dispatch sau 3 chuyến | Không bị khóa thêm bởi Research chưa mua | P09 |
-| [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3435) | Kệ trống/máy thiếu hàng/kho đầy/xe chưa về | Mỗi trạng thái có lý do và một action sửa được | web |
-| [NUM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3283) | Ví 10²⁴, trừ 1 rồi export/import | Còn đúng 10²⁴−1 | P01/P09 |
-| [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3286) | Mua/tạo/chuyển/bán/giao trong một log | Theo SKU: nguồn+số đầu=số cuối+tiêu+hàng ra; recipe có ledger input/output riêng | P03/P07/P08 |
-| [EXP-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3321) | Đơn thường qua 24 h; event hết hạn ở biên | Thường vẫn Active; event hoàn hàng theo luật đúng timestamp | P09/P12 |
+| ID | Hợp đồng nguồn | Cổng nguồn |
+|---|---|---|
+| [BUILD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2817) |  Cất kho phụ khi cap mới nhỏ hơn hoặc bằng used  /  Nhỏ hơn thì từ chối; bằng thì hợp lệ, không mất hàng khóa  /  P09  | P09 |
+| [NUM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2812) |  Đi qua mọi mốc yield và sau level 1.000  /  Yield tăng đơn điệu, đúng mốc neo, không 0/NaN  /  P09/P11  | P09 · P11 |
+| [MACH-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2829) |  Factory Level tăng batch nhưng đầu vào thiếu  /  Chỉ chạy lượng mẻ đủ nguyên liệu; không tạo phần thiếu  /  P09  | P09 |
+| [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2826) |  Cùng hàng và elapsed, 8 hoặc 16 NPC hiển thị  /  Doanh thu và qty bán bằng nhau  /  P03/P13  | P03 · P13 |
+| [NUM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2811) |  Mua 10/100/Max cấp so với mua từng cấp  /  Tổng giá, level và tiền dư bằng nhau  /  P09  | P09 |
+| [PROG-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2834) |  Bán/chia lại hàng đã thu  /  Không tăng mastery vụ  /  P09  | P09 |
+| [PROG-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2833) |  Chi tiêu lớn, hoàn tiền, nhận quà  /  Rank doanh thu không giảm; quà/refund không làm rank tăng  /  P09  | P09 |
+| [EXP-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2848) |  Nhận đơn, nâng năng suất rồi giao  /  Quota/thưởng giữ nguyên, ETA có thể giảm  /  P08/P09  | P08 · P09 |
+| [EXP-14](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2856) |  Hoàn 5 chuyến thường, chưa làm đơn mốc  /  Tuyến kế vẫn khóa; thẻ chỉ rõ đơn mốc còn thiếu  /  P09/P11  | P09 · P11 |
+| [EXP-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2849) |  Đơn táo+nước táo dùng chung nguồn  /  ETA xét táo bị tiêu làm nước; không dùng cùng một táo hai lần  /  P09  | P09 |
+| [EXP-12](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2854) |  Nhận/fill đơn kế khi xe quay đầu  /  Được gom hàng; ETA=max(đủ hàng, xe sẵn sàng)  /  P09  | P09 |
+| [EXP-10](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2852) |  Một Express Ready và nguồn mới đủ đơn kế trong 30 giây; bật lặp Express  /  Mỗi chuyến mới ID, không vượt cooldown 60 giây sản xuất/chuyến  /  P09  | P09 |
+| [EXP-11](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2853) |  Ready khi xe chưa về; bấm giao liên tục  /  Không giao sớm; UI giữ Ready và countdown; không mất hàng  /  P09  | P09 |
+| [EXP-13](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2855) |  Tutorial dùng cooldown 0 rồi lặp  /  Chỉ lượt tutorial 0; mẫu lặp thường chịu cooldown phù hợp  /  P08/P09  | P08 · P09 |
+| [RES-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2859) |  Hiệu suất offline đạt 90%, mua tiếp nhánh  /  Không vượt trần; lựa chọn công suất đúng content  /  P09  | P09 |
+| [RES-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2860) |  Bật Auto Dispatch sau 3 chuyến  /  Không bị khóa thêm bởi Research chưa mua  /  P09  | P09 |
+| [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2968) |  Kệ trống/máy thiếu hàng/kho đầy/xe chưa về  /  Mỗi trạng thái có lý do và một action sửa được  | — |
+| [NUM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2810) |  Ví 10²⁴, trừ 1 rồi export/import  /  Còn đúng 10²⁴−1  /  P01/P09  | P01 · P09 |
+| [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813) |  Mua/tạo/chuyển/bán/giao trong một log  /  Theo SKU: nguồn+số đầu=số cuối+tiêu+hàng ra; recipe có ledger input/output riêng  /  P03/P07/P08  | P03 · P07 · P08 |
+| [EXP-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2850) |  Đơn thường qua 24 h; event hết hạn ở biên  /  Thường vẫn Active; event hoàn hàng theo luật đúng timestamp  /  P09/P12  | P09 · P12 |
 
-## Thử phản chứng
+## Counterfactuals
 
-| Task | Thay điều kiện và kiểm kết quả |
+| Task | Thay điều kiện và so kết quả |
 |---|---|
 | [P09.01](TASKS.md#task-p09-01) | Gỡ nguồn mở của một giống → validator báo đích không thể tới dù sprite đủ. Khi cả hai Legendary có ưu đãi, mua thanh long rồi reload → thanh long còn 0, khế sao còn 1. Xem §5.4. |
 | [P09.02](TASKS.md#task-p09-02) | Tạo điều kiện mở tự phụ thuộc → phát hiện vòng, không cấp free để vượt. |
@@ -60,10 +58,10 @@ Dựng theo [NUM_BIGINT_01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L984) 
 | [P09.15](TASKS.md#task-p09-15) | Đổi chia xuất 0→100% → kế hoạch chỉ rõ thiếu hàng bán nếu có. |
 | [P09.16](TASKS.md#task-p09-16) | Giữ rate 120/30/60, giảm chỗ trống từ 300 xuống 150 → ETA đầy từ 10 xuống 5 phút. |
 
-## Walkthrough và hồi quy
+## Regression and recording
 
 Xem trước Buy Max, thời gian hoàn vốn, nguyên nhân nghẽn, công suất và kế hoạch trước khi rời.
 
 Đo tìm Max và mức tăng object ở số lớn. Không lặp theo qty hoặc biến số rút gọn thành giá giao dịch.
 
-Theo [Visual QA](../../testing/VISUAL_QA.md) khi có hình ảnh. Chạy [hồi quy](../../testing/REGRESSION_TESTS.md), ghi build, setup, seed, lệnh, kết quả thực, ảnh đã đọc và giới hạn. Rà [nghiệm thu](ACCEPTANCE.md) trước khi đóng.
+Giữ build/schema/content/seed/timeline; so toàn bộ authoritative state, không chỉ số ví. Lưu lỗi, ảnh đã mở, kết quả đã chạy và phần chưa kiểm; xem [V3 matrix](../../testing/V3_TEST_MATRIX.md).

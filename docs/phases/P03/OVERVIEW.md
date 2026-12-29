@@ -2,36 +2,55 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-**Phụ thuộc:** P01–P02. **Đầu ra:** vòng gameplay đầu tiên có inventory thật, retail thật và save thật; thay bản mới vào URL chính sau khi đạt.
+**Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
-## Dữ liệu cần mở
+## Design intent
 
-Đọc [nguyên mục P03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2851-L2889) và [quy tắc thực thi](../../rules/AUTONOMOUS_EXECUTION.md). Kiểm biên bản [P01](../P01/ACCEPTANCE.md) · [P02](../P02/ACCEPTANCE.md) và đối chiếu implementation trước khi nối.
+Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-Tra theo từng dòng trong TASKS. Các hướng dẫn liên quan gồm [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [FARMING](../../gameplay/FARMING.md) · [SIMULATION](../../architecture/SIMULATION.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [RETAIL](../../gameplay/RETAIL.md) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [ANIMATION](../../design/ANIMATION.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md).
+## Expected experience
 
-## Luồng cần bảo vệ
+Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
+
+## Scope and integration
+
+Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
+
+Đọc [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [FARMING](../../gameplay/FARMING.md) · [SIMULATION](../../architecture/SIMULATION.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [RETAIL](../../gameplay/RETAIL.md) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [ANIMATION](../../design/ANIMATION.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [WEB_BALANCE_V3](../../economy/WEB_BALANCE_V3.md) · [WORLD_PROGRESSION](../../gameplay/WORLD_PROGRESSION.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+
+## Authoritative flow
 
 Kiểm tra quyền gieo, kho và target. Plant → cycle → Harvest → storage → StockShelf → sale → wallet → receipt → NPC.
 
-Chỉ thay các module của task đang làm và phần tích hợp cần thiết cho luồng trên. Đối chiếu [ranh giới](../../architecture/MODULE_BOUNDARIES.md), [hợp đồng lệnh](../../architecture/COMMAND_SYSTEM.md) và [giới hạn](../../rules/HARD_CONSTRAINTS.md). Ghi mapping nếu dùng lại module khác tên.
-
-## Save và rủi ro hồi quy
+## Save and regression
 
 Giữ cycleId, quyền gieo, kệ và remainder qua reload. Thử crash sau sale. Tách DB preview và release.
 
-## Thao tác và hình ảnh
+## Interaction and visual review
 
 Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Đi và chạm thật từ F00 tới sale.
 
-## Ngân sách và giới hạn
+## Performance and constraints
 
 So 30/60/120 FPS, NPC 0/8/16 và không FX. Đo sale đầu bằng thời gian thực. Không hạ duration để bù UI.
 
-## Chuyển phase
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
 
-**Cửa đóng phase:** user có thể chơi, reload và tiếp tục; không còn thu trực tiếp thành tiền; game mới được đưa lên main URL chỉ khi vòng này đạt.
+## Gate
 
-Chỉ đóng khi toàn bộ 13 task có bằng chứng đạt và walkthrough, checklist, biên bản phase đều đạt. Xem [điều kiện](../../rules/DEFINITION_OF_DONE.md).
+Tất cả 13 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_OF_DONE.md). Chạy walkthrough từ state hợp lệ, ghi giới hạn và review độc lập khi phù hợp. Tài liệu này mô tả yêu cầu, chưa chứng minh runtime đã chạy.
+
+- Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
+- Kiểm tra quyền gieo, kho và target. Plant → cycle → Harvest → storage → StockShelf → sale → wallet → receipt → NPC.
+- Giữ cycleId, quyền gieo, kệ và remainder qua reload. Thử crash sau sale. Tách DB preview và release.
+- Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Đi và chạm thật từ F00 tới sale.
+- So 30/60/120 FPS, NPC 0/8/16 và không FX. Đo sale đầu bằng thời gian thực. Không hạ duration để bù UI.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
+
+## Resume
+
+Chạy `node tools/validation/run.mjs status`, chọn một task đủ điều kiện, rồi dùng `context TASK_ID`. Giữ ID/entity/revision và kiểm checkpoint/HEAD/diff. Khi phase chỉ còn review, status trả ID phase.

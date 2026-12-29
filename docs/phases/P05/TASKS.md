@@ -1,177 +1,514 @@
-# P05 · Công việc theo §10
+# P05 · Task contracts V3
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Mỗi thẻ kế thừa mục tiêu, luồng vào → ra, quy tắc save và UI trong [tổng quan](OVERVIEW.md). Đọc điều kiện đạt cùng [nghiệm thu](ACCEPTANCE.md), [chống làm tắt](../../rules/NO_SHORTCUTS.md) và [chuẩn bằng chứng](../../rules/DEFINITION_OF_DONE.md).
-
-Làm theo thứ tự dưới đây. “Đầu vào” ghi phụ thuộc bổ sung trong phase, luôn cần cổng phase trước. Xác định trường state thay đổi từ hành động và kết quả cần đạt. Với UI, tài liệu hoặc công cụ, chứng minh không tự thay state kinh tế. Lưu cả kết quả chuẩn lẫn phép thử CF. ID §11 là ca liên quan, áp dụng theo phạm vi đã có trong [kế hoạch test](TEST_PLAN.md).
+Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
 <a id="task-p05-01"></a>
 
 ### P05.01 · `src/sim/events/rush.ts`
 
-Rush state Idle/WaitingForStock/Warning/Active/Summary theo config
+**Dependencies:** —; cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Tutorial ticket tồn tại đến lúc thực sự dùng, không mất vì hết hàng
+**Source:** [RETAIL](../../gameplay/RETAIL.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** cổng đầu phase · [§6.7](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1446-L1467) · [RETAIL](../../gameplay/RETAIL.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2923)
+**Design intent:** Thực hiện Rush state Idle/WaitingForStock/Warning/Active/Summary theo config để bảo vệ trải nghiệm của P05.
 
-**CF-P05.01** Bán hết trước khi gọi Rush → vé chưa dùng không mất.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3297)
+**Required implementation:** Rush state Idle/WaitingForStock/Warning/Active/Summary theo config
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Bán hết trước khi gọi Rush → vé chưa dùng không mất.
+
+**Acceptance criteria:** Tutorial ticket tồn tại đến lúc thực sự dùng, không mất vì hết hàng
+
+**Counterfactual tests · CF-P05.01:** Bán hết trước khi gọi Rush → vé chưa dùng không mất.
+
+**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2824)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.01 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p05-02"></a>
 
 ### P05.02 · Rush scheduler
 
-Điều kiện vào lượt: đã có sale và có hàng; báo 30 s, active 60 s
+**Dependencies:** [P05.01](TASKS.md#task-p05-01); cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Không tự chạy lượt miễn phí khi kho+kệ 0
+**Source:** [RETAIL](../../gameplay/RETAIL.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P05.01 · [§6.7](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1446-L1467) · [RETAIL](../../gameplay/RETAIL.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2924)
+**Design intent:** Thực hiện Điều kiện vào lượt: đã có sale và có hàng; báo 30 s, active 60 s để bảo vệ trải nghiệm của P05.
 
-**CF-P05.02** Chờ qua mốc khi chưa có sale → không khởi chạy bằng giờ đơn thuần.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3297)
+**Required implementation:** Điều kiện vào lượt: đã có sale và có hàng; báo 30 s, active 60 s
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Chờ qua mốc khi chưa có sale → không khởi chạy bằng giờ đơn thuần.
+
+**Acceptance criteria:** Không tự chạy lượt miễn phí khi kho+kệ 0
+
+**Counterfactual tests · CF-P05.02:** Chờ qua mốc khi chưa có sale → không khởi chạy bằng giờ đơn thuần.
+
+**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2824)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.02 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p05-03"></a>
 
 ### P05.03 · Retail modifiers/view
 
-Hệ số công suất tối đa ×10, 15 lượt khách theo nhóm; combo không là tiền
+**Dependencies:** [P05.02](TASKS.md#task-p05-02); cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Đếm đúng units sold, không tiền nếu không hàng
+**Source:** [RETAIL](../../gameplay/RETAIL.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P05.02 · [§6.7](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1446-L1467) · [RETAIL](../../gameplay/RETAIL.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2925)
+**Design intent:** Thực hiện Hệ số công suất tối đa ×10, 15 lượt khách theo nhóm; combo không là tiền để bảo vệ trải nghiệm của P05.
 
-**CF-P05.03** Tăng NPC nhưng chỉ có một món → không trả tiền combo hoặc lượt dư.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3297) · [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3299)
+**Required implementation:** Hệ số công suất tối đa ×10, 15 lượt khách theo nhóm; combo không là tiền
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Tăng NPC nhưng chỉ có một món → không trả tiền combo hoặc lượt dư.
+
+**Acceptance criteria:** Đếm đúng units sold, không tiền nếu không hàng
+
+**Counterfactual tests · CF-P05.03:** Tăng NPC nhưng chỉ có một món → không trả tiền combo hoặc lượt dư.
+
+**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2824) · [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2826)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.03 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p05-04"></a>
 
 ### P05.04 · RushPanel/selectors
 
-Restock nhanh, cảnh báo kệ trống, tách actual và potential demand
+**Dependencies:** [P05.03](TASKS.md#task-p05-03); cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Người chơi bổ sung hàng ngay trong event
+**Source:** [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P05.03 · [§8.11](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2224-L2237) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2926)
+**Design intent:** Thực hiện Restock nhanh, cảnh báo kệ trống, tách actual và potential demand để bảo vệ trải nghiệm của P05.
 
-**CF-P05.04** Chỉ tiếp kệ nửa sau event → tách rõ nhu cầu hụt và lượng bán thật.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3435)
+**Required implementation:** Restock nhanh, cảnh báo kệ trống, tách actual và potential demand
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Chỉ tiếp kệ nửa sau event → tách rõ nhu cầu hụt và lượng bán thật.
+
+**Acceptance criteria:** Người chơi bổ sung hàng ngay trong event
+
+**Counterfactual tests · CF-P05.04:** Chỉ tiếp kệ nửa sau event → tách rõ nhu cầu hụt và lượng bán thật.
+
+**Regression tests:** [UI-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2968)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.04 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p05-05"></a>
 
 ### P05.05 · RushReport
 
-Summary units/revenue/emptyShelfTime/gợi ý đầu tư
+**Dependencies:** [P05.03](TASKS.md#task-p05-03); cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Tổng khớp ledger, không claim thêm tiền từ nút Xong
+**Source:** [RETAIL](../../gameplay/RETAIL.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P05.03 · [§6.7](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1446-L1467) · [RETAIL](../../gameplay/RETAIL.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2927)
+**Design intent:** Thực hiện Summary units/revenue/emptyShelfTime/gợi ý đầu tư để bảo vệ trải nghiệm của P05.
 
-**CF-P05.05** Đóng/mở summary hai lần → tổng receipt không đổi, không thưởng thêm.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3297)
+**Required implementation:** Summary units/revenue/emptyShelfTime/gợi ý đầu tư
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Đóng/mở summary hai lần → tổng receipt không đổi, không thưởng thêm.
+
+**Acceptance criteria:** Tổng khớp ledger, không claim thêm tiền từ nút Xong
+
+**Counterfactual tests · CF-P05.05:** Đóng/mở summary hai lần → tổng receipt không đổi, không thưởng thêm.
+
+**Regression tests:** [SHOP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2824)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.05 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p05-06"></a>
 
 ### P05.06 · `src/sim/mega/`
 
-Mega pedestal ngoài 36 ô, một crop active, cycleId và progress
+**Dependencies:** —; cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Không chiếm slot đất, không nhầm specimen Giant
+**Source:** [MEGA_CROP](../../gameplay/MEGA_CROP.md) · **V2→V3:** updated — Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.
 
-**Đầu vào** cổng đầu phase · [§6.9](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1484-L1522) · [MEGA_CROP](../../gameplay/MEGA_CROP.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2928)
+**Design intent:** Bảo đảm không chiếm slot và không sinh cycle mới khi đổi stage.
 
-**CF-P05.06** Đặt bệ trên map có lưới 36 ô, thử lại F20 ở P11 → bệ vẫn riêng, không có chu kỳ thứ hai đồng thời.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [MEGA-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3303)
+**Required implementation:** Một Mega pedestal riêng tại farm_home, ngoài các production slots 12/36; giữ entity ID khi farm đổi kind.
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
+- Không làm sai phép đối chứng: Expand Family→Mixed→Crop khi Mega đang chạy → một pedestal, cùng cycle/progress/pending choice.
+
+**Acceptance criteria:** Không chiếm slot và không sinh cycle mới khi đổi stage.
+
+**Counterfactual tests · CF-P05.06:** Expand Family→Mixed→Crop khi Mega đang chạy → một pedestal, cùng cycle/progress/pending choice.
+
+**Regression tests:** [MEGA-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2830)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.06 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p05-07"></a>
 
 ### P05.07 · Mega clock/content
 
-Gieo Mega và tăng trưởng đủ cẩu sau 7 phút cơ bản cho lượt đầu
+**Dependencies:** [P05.06](TASKS.md#task-p05-06); cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Không cần thao tác xã hội hoặc mua đồ bắt buộc
+**Source:** [MEGA_CROP](../../gameplay/MEGA_CROP.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P05.06 · [§6.9](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1484-L1522) · [MEGA_CROP](../../gameplay/MEGA_CROP.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2929)
+**Design intent:** Thực hiện Gieo Mega và tăng trưởng đủ cẩu sau 7 phút cơ bản cho lượt đầu để bảo vệ trải nghiệm của P05.
 
-**CF-P05.07** Không chăm lượt đầu → đủ cẩu theo thời gian cơ bản 7 phút.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3279)
+**Required implementation:** Gieo Mega và tăng trưởng đủ cẩu sau 7 phút cơ bản cho lượt đầu
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Không chăm lượt đầu → đủ cẩu theo thời gian cơ bản 7 phút.
+
+**Acceptance criteria:** Không cần thao tác xã hội hoặc mua đồ bắt buộc
+
+**Counterfactual tests · CF-P05.07:** Không chăm lượt đầu → đủ cẩu theo thời gian cơ bản 7 phút.
+
+**Regression tests:** [SIM-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2806)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.07 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p05-08"></a>
 
 ### P05.08 · MegaPanel/commands
 
-Water/feed/fertilize theo ngân sách và công thức mục 6, preview trước tiêu
+**Dependencies:** [P05.07](TASKS.md#task-p05-07); cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Chỉ lấy hàng rảnh; không lấy shelf/escrow/locked
+**Source:** [MEGA_CROP](../../gameplay/MEGA_CROP.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P05.07 · [§6.9](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1484-L1522) · [MEGA_CROP](../../gameplay/MEGA_CROP.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2930)
+**Design intent:** Thực hiện Water/feed/fertilize theo ngân sách và công thức mục 6, preview trước tiêu để bảo vệ trải nghiệm của P05.
 
-**CF-P05.08** Feed khi chỉ có sample khóa hoặc hàng escrow → không tiêu.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [MEGA-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3305)
+**Required implementation:** Water/feed/fertilize theo ngân sách và công thức mục 6, preview trước tiêu
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Feed khi chỉ có sample khóa hoặc hàng escrow → không tiêu.
+
+**Acceptance criteria:** Chỉ lấy hàng rảnh; không lấy shelf/escrow/locked
+
+**Counterfactual tests · CF-P05.08:** Feed khi chỉ có sample khóa hoặc hàng escrow → không tiêu.
+
+**Regression tests:** [MEGA-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2832)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.08 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p05-09"></a>
 
 ### P05.09 · MegaRenderer
 
-Mốc 1/10/100/1000/10000 kg; visual scale có trần
+**Dependencies:** [P05.07](TASKS.md#task-p05-07); cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Tăng số cân lớn không che toàn map
+**Source:** [MEGA_CROP](../../gameplay/MEGA_CROP.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P05.07 · [§6.9](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1484-L1522) · [MEGA_CROP](../../gameplay/MEGA_CROP.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2931)
+**Design intent:** Thực hiện Mốc 1/10/100/1000/10000 kg; visual scale có trần để bảo vệ trải nghiệm của P05.
 
-**CF-P05.09** Đổi cân nặng qua 10.000 kg → số thật tăng, bounds hiển thị chịu trần.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [§11.11](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3457-L3469)
+**Required implementation:** Mốc 1/10/100/1000/10000 kg; visual scale có trần
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Đổi cân nặng qua 10.000 kg → số thật tăng, bounds hiển thị chịu trần.
+
+**Acceptance criteria:** Tăng số cân lớn không che toàn map
+
+**Counterfactual tests · CF-P05.09:** Đổi cân nặng qua 10.000 kg → số thật tăng, bounds hiển thị chịu trần.
+
+**Regression tests:** [§11.11](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2994)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.09 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p05-10"></a>
 
 ### P05.10 · Mega harvest transaction
 
-Harvest latch trước cutscene, PendingChoice, Sell/Display
+**Dependencies:** [P05.07](TASKS.md#task-p05-07); cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Crash giữa cẩu và chọn mở lại một lựa chọn
+**Source:** [MEGA_CROP](../../gameplay/MEGA_CROP.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P05.07 · [§6.9](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1484-L1522) · [MEGA_CROP](../../gameplay/MEGA_CROP.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2932)
+**Design intent:** Thực hiện Harvest latch trước cutscene, PendingChoice, Sell/Display để bảo vệ trải nghiệm của P05.
 
-**CF-P05.10** Reload giữa cẩu và Resolve → một PendingChoice, không tự bán.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [MEGA-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3303) · [MEGA-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3304)
+**Required implementation:** Harvest latch trước cutscene, PendingChoice, Sell/Display
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Reload giữa cẩu và Resolve → một PendingChoice, không tự bán.
+
+**Acceptance criteria:** Crash giữa cẩu và chọn mở lại một lựa chọn
+
+**Counterfactual tests · CF-P05.10:** Reload giữa cẩu và Resolve → một PendingChoice, không tự bán.
+
+**Regression tests:** [MEGA-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2830) · [MEGA-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2831)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.10 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p05-11"></a>
 
 ### P05.11 · CraneScene/RecordPanel
 
-Cutscene cẩu có skip, kỷ lục cũ/mới, bệ dùng lại
+**Dependencies:** [P05.10](TASKS.md#task-p05-10); cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Skip không reroll hoặc bán tự động
+**Source:** [ANIMATION](../../design/ANIMATION.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P05.10 · [§9.4](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2481-L2497) · [ANIMATION](../../design/ANIMATION.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2933)
+**Design intent:** Thực hiện Cutscene cẩu có skip, kỷ lục cũ/mới, bệ dùng lại để bảo vệ trải nghiệm của P05.
 
-**CF-P05.11** Skip hai lần rồi trưng bày → không trả tiền hay reroll.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [MEGA-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3304) · [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3434)
+**Required implementation:** Cutscene cẩu có skip, kỷ lục cũ/mới, bệ dùng lại
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Skip hai lần rồi trưng bày → không trả tiền hay reroll.
+
+**Acceptance criteria:** Skip không reroll hoặc bán tự động
+
+**Counterfactual tests · CF-P05.11:** Skip hai lần rồi trưng bày → không trả tiền hay reroll.
+
+**Regression tests:** [MEGA-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2831) · [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2967)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.11 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p05-12"></a>
 
 ### P05.12 · Event coordinator
 
-Chồng event: xe hàng không giật camera; không hai Rush đồng thời
+**Dependencies:** [P05.03](TASKS.md#task-p05-03) · [P05.10](TASKS.md#task-p05-10); cần các cổng phase [P04](../P04/OVERVIEW.md).
 
-**Đạt khi** Một summary không đè một lựa chọn Mega quan trọng
+**Source:** [GAME_FEEL](../../design/GAME_FEEL.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P05.03, P05.10 · [§9.8](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2549-L2558) · [GAME_FEEL](../../design/GAME_FEEL.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2934)
+**Design intent:** Thực hiện Chồng event: xe hàng không giật camera; không hai Rush đồng thời để bảo vệ trải nghiệm của P05.
 
-**CF-P05.12** Ép xe ghé khi chọn Mega → không giật camera hoặc làm mất lựa chọn.
+**Expected experience:** Rush và Mega Crop tạo lựa chọn và khoảnh khắc đáng nhớ từ trạng thái kinh tế thật.
 
-**Đối chiếu** [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3280)
+**Required implementation:** Chồng event: xe hàng không giật camera; không hai Rush đồng thời
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Ép xe ghé khi chọn Mega → không giật camera hoặc làm mất lựa chọn.
+
+**Acceptance criteria:** Một summary không đè một lựa chọn Mega quan trọng
+
+**Counterfactual tests · CF-P05.12:** Ép xe ghé khi chọn Mega → không giật camera hoặc làm mất lựa chọn.
+
+**Regression tests:** [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2807)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P05.12 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.

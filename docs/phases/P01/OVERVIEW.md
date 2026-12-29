@@ -2,36 +2,55 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-**Phụ thuộc:** P00. **Đầu ra:** state độc lập hình ảnh, lệnh có kiểm tra, save/load/import/backup và một tab ghi. Farm có thể được kiểm tra headless trước khi dựng đầy đủ map.
+**Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P00](../P00/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
-## Dữ liệu cần mở
+## Design intent
 
-Đọc [nguyên mục P01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2785-L2821) và [quy tắc thực thi](../../rules/AUTONOMOUS_EXECUTION.md). Kiểm biên bản [P00](../P00/ACCEPTANCE.md) và đối chiếu implementation trước khi nối.
+Một hồ sơ giữ tài sản và tiến trình chính xác qua reload, lỗi lưu và nhiều tab.
 
-Tra theo từng dòng trong TASKS. Các hướng dẫn liên quan gồm [DATA_CONTRACTS](../../architecture/DATA_CONTRACTS.md) · [SIMULATION](../../architecture/SIMULATION.md) · [COMMAND_SYSTEM](../../architecture/COMMAND_SYSTEM.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [FIXTURES](../../testing/FIXTURES.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md).
+## Expected experience
 
-## Luồng cần bảo vệ
+Một hồ sơ giữ tài sản và tiến trình chính xác qua reload, lỗi lưu và nhiều tab.
+
+## Scope and integration
+
+Một hồ sơ giữ tài sản và tiến trình chính xác qua reload, lỗi lưu và nhiều tab.
+
+Đọc [DATA_CONTRACTS](../../architecture/DATA_CONTRACTS.md) · [SIMULATION](../../architecture/SIMULATION.md) · [COMMAND_SYSTEM](../../architecture/COMMAND_SYSTEM.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [FIXTURES](../../testing/FIXTURES.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [SHARED_ECONOMY](../../architecture/SHARED_ECONOMY.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+
+## Authoritative flow
 
 Kiểm tra bootstrap P00 và chiều import. JSON/clock/intent → validate → reducer/RNG → ledger → CAS → selector.
 
-Chỉ thay các module của task đang làm và phần tích hợp cần thiết cho luồng trên. Đối chiếu [ranh giới](../../architecture/MODULE_BOUNDARIES.md), [hợp đồng lệnh](../../architecture/COMMAND_SYSTEM.md) và [giới hạn](../../rules/HARD_CONSTRAINTS.md). Ghi mapping nếu dùng lại module khác tên.
-
-## Save và rủi ro hồi quy
+## Save and regression
 
 Tách schema/content/revision/epoch. Làm hỏng current, backup, quota và tab cũ. Chỉ báo bền sau complete.
 
-## Thao tác và hình ảnh
+## Interaction and visual review
 
 Title, khôi phục và preview import phải có đường quay lại. Thử tab read-only, cảnh báo lưu và tên farm dạng text.
 
-## Ngân sách và giới hạn
+## Performance and constraints
 
 Đo replay chia đoạn, số bản ghi, không lặp qua từng món hoặc ghi DB mỗi frame.
 
-## Chuyển phase
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
 
-**Cửa đóng phase:** P03 có thể dùng chung contract cho thu và bán; các phase sau không cần tự sáng tạo cơ chế save.
+## Gate
 
-Chỉ đóng khi toàn bộ 14 task có bằng chứng đạt và walkthrough, checklist, biên bản phase đều đạt. Xem [điều kiện](../../rules/DEFINITION_OF_DONE.md).
+Tất cả 14 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_OF_DONE.md). Chạy walkthrough từ state hợp lệ, ghi giới hạn và review độc lập khi phù hợp. Tài liệu này mô tả yêu cầu, chưa chứng minh runtime đã chạy.
+
+- Một hồ sơ giữ tài sản và tiến trình chính xác qua reload, lỗi lưu và nhiều tab.
+- Kiểm tra bootstrap P00 và chiều import. JSON/clock/intent → validate → reducer/RNG → ledger → CAS → selector.
+- Tách schema/content/revision/epoch. Làm hỏng current, backup, quota và tab cũ. Chỉ báo bền sau complete.
+- Title, khôi phục và preview import phải có đường quay lại. Thử tab read-only, cảnh báo lưu và tên farm dạng text.
+- Đo replay chia đoạn, số bản ghi, không lặp qua từng món hoặc ghi DB mỗi frame.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
+
+## Resume
+
+Chạy `node tools/validation/run.mjs status`, chọn một task đủ điều kiện, rồi dùng `context TASK_ID`. Giữ ID/entity/revision và kiểm checkpoint/HEAD/diff. Khi phase chỉ còn review, status trả ID phase.

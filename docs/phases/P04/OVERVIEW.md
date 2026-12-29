@@ -2,36 +2,55 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-**Phụ thuộc:** P03. **Đầu ra:** kinh tế có lựa chọn đầu tư; người chơi tự mở đất, gieo nhiều loại và nâng quầy.
+**Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P16](../P16/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
-## Dữ liệu cần mở
+## Design intent
 
-Đọc [nguyên mục P04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2890-L2916) và [quy tắc thực thi](../../rules/AUTONOMOUS_EXECUTION.md). Kiểm biên bản [P03](../P03/ACCEPTANCE.md) và đối chiếu implementation trước khi nối.
+Dùng lợi nhuận mở Family Farm và lựa chọn giống/công trình trong 12 ô dùng chung.
 
-Tra theo từng dòng trong TASKS. Các hướng dẫn liên quan gồm [BUILDING](../../gameplay/BUILDING.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [RETAIL](../../gameplay/RETAIL.md) · [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md).
+## Expected experience
 
-## Luồng cần bảo vệ
+Dùng lợi nhuận mở Family Farm và lựa chọn giống/công trình trong 12 ô dùng chung.
 
-Kiểm tra đất, alloc và kệ từ P03. Chọn ô → kiểm cạnh, footprint, giá → mua/đặt → thay nguồn cung → kệ theo epoch.
+## Scope and integration
 
-Chỉ thay các module của task đang làm và phần tích hợp cần thiết cho luồng trên. Đối chiếu [ranh giới](../../architecture/MODULE_BOUNDARIES.md), [hợp đồng lệnh](../../architecture/COMMAND_SYSTEM.md) và [giới hạn](../../rules/HARD_CONSTRAINTS.md). Ghi mapping nếu dùng lại module khác tên.
+Dùng lợi nhuận mở Family Farm và lựa chọn giống/công trình trong 12 ô dùng chung.
 
-## Save và rủi ro hồi quy
+Đọc [BUILDING](../../gameplay/BUILDING.md) · [SCREEN_SPECIFICATIONS](../../design/SCREEN_SPECIFICATIONS.md) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [RETAIL](../../gameplay/RETAIL.md) · [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [INVENTORY](../../gameplay/INVENTORY.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [WEB_BALANCE_V3](../../economy/WEB_BALANCE_V3.md) · [SUPERMARKET_DESIGN](../../gameplay/SUPERMARKET_DESIGN.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+
+## Authoritative flow
+
+Family Farm 1→12 ô dùng chung; placement và adjacency theo WORLD_DESIGN; retail có footprint riêng. Quote → revalidate → commit → observable production.
+
+## Save and regression
 
 Giữ identity và vụ khi dời. Thử cất đang chạy, hủy placement, reload khi shop đổi kỳ và nâng quầy đầy.
 
-## Thao tác và hình ảnh
+## Interaction and visual review
 
 Hiện giá, số dư sau mua, ô hợp lệ, nguyên nhân từ chối. Test hẹp với kho đầy và bảng stock.
 
-## Ngân sách và giới hạn
+## Performance and constraints
 
-Đo tính lại vùng đặt khi kéo trên 36 ô. Không quét từng món, không reset mẻ để dời.
+Profile kéo/preview12 ô Family Farm và validator 36 ô Mixed Farm; không quét từng đơn vị inventory.
 
-## Chuyển phase
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
 
-**Cửa đóng phase:** mở ô 3 bằng doanh thu thường, mua tier 2/tier 3 theo đường kinh tế, biết giống nào mình có thể mua; mọi hành động thất bại giữ nguyên tiền/hàng.
+## Gate
 
-Chỉ đóng khi toàn bộ 12 task có bằng chứng đạt và walkthrough, checklist, biên bản phase đều đạt. Xem [điều kiện](../../rules/DEFINITION_OF_DONE.md).
+Tất cả 12 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_OF_DONE.md). Chạy walkthrough từ state hợp lệ, ghi giới hạn và review độc lập khi phù hợp. Tài liệu này mô tả yêu cầu, chưa chứng minh runtime đã chạy.
+
+- Dùng lợi nhuận mở Family Farm và lựa chọn giống/công trình trong 12 ô dùng chung.
+- Family Farm 1→12 ô dùng chung; placement và adjacency theo WORLD_DESIGN; retail có footprint riêng. Quote → revalidate → commit → observable production.
+- Giữ identity và vụ khi dời. Thử cất đang chạy, hủy placement, reload khi shop đổi kỳ và nâng quầy đầy.
+- Hiện giá, số dư sau mua, ô hợp lệ, nguyên nhân từ chối. Test hẹp với kho đầy và bảng stock.
+- Profile kéo/preview12 ô Family Farm và validator 36 ô Mixed Farm; không quét từng đơn vị inventory.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
+
+## Resume
+
+Chạy `node tools/validation/run.mjs status`, chọn một task đủ điều kiện, rồi dùng `context TASK_ID`. Giữ ID/entity/revision và kiểm checkpoint/HEAD/diff. Khi phase chỉ còn review, status trả ID phase.

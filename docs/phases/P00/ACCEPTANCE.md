@@ -1,20 +1,35 @@
-# P00 · Nghiệm thu
+# P00 · Acceptance
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Đối chiếu từng điều kiện ở [thẻ task](TASKS.md) và toàn bộ đoạn sau từ [§10/P00](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2749-L2784). Giữ số gốc, ghi sai lệch và nguyên nhân. Trường hợp đòi hệ thống về sau phải ghi rõ phase kiểm tiếp.
+## Phase outcomes
 
-**Chi tiết deploy phải chốt trong phase này**
+- Một checkout sạch khởi động và có đường kiểm chứng build; công việc cũ được giữ nguyên.
+- Đối chiếu git status, log, branch, tree và Pages thực. HTML demo + entry preview → Vite base → dist → CI → URL và buildId.
+- Chưa có save thật. Ghi hiện trạng, khả năng rollback và đường tách DB trước P03. Không nhập 1.250.
+- Mở hai URL dưới base. Cố tình lỗi một asset, đọc Loading, Retry và nhận diện build.
+- Đo cold load riêng với thời gian sẵn điều khiển. Không thêm service worker, không dùng script exit 0 rỗng.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
 
-- Chọn Node LTS tương thích với phiên bản Vite thực tế tại lúc code; ghi phiên bản vào repo và CI. Không để môi trường local và CI trôi độc lập.
-- Giữ root là demo đến P03. Bản mới ở `/My-Farm-Market/preview/`; không tuyên bố có preview riêng từng PR nếu pipeline chưa tạo nó.
-- Nếu Pages đang phục vụ từ branch, chỉ chuyển sang Actions sau khi build artifact đã sẵn và kiểm tra quyền. Thiếu quyền Settings/workflow thì hoàn thành phần code có thể làm, ghi rõ bước bị chặn.
-- Asset import qua bundler hoặc base URL; kiểm tra font, atlas JSON/PNG, worker và audio cùng dưới đường dẫn con.
-- Không dùng `vite preview` làm máy chủ production. Pages phục vụ artifact tĩnh; không có tiến trình Node cần chạy 24/7.
-- Không thêm service worker ở P00. Cache phiên bản sai dễ làm khó chẩn đoán trong giai đoạn đang đổi schema.
+## Task acceptance
 
-**Walkthrough nghiệm thu:** checkout sạch → npm ci → build → preview dưới base repo → mở root → mở preview → thay một dòng chữ có build ID → CI → deploy → kiểm tra build ID tại URL thật.
+| Task | Kết quả cần quan sát |
+|---|---|
+| [P00.01](TASKS.md#task-p00-01) | Ghi commit gốc, file có sẵn, hành vi demo, trạng thái build/deploy đã biết |
+| [P00.02](TASKS.md#task-p00-02) | Có cách xem lại đúng mã gốc; không ghi đè thay đổi ngoài phạm vi |
+| [P00.03](TASKS.md#task-p00-03) | Cài bằng npm ci trên checkout sạch, build được |
+| [P00.04](TASKS.md#task-p00-04) | Module mẫu import một chiều; không có gameplay trong renderer |
+| [P00.05](TASKS.md#task-p00-05) | Mỗi script chạy đúng việc, lỗi trả exit code khác 0 |
+| [P00.06](TASKS.md#task-p00-06) | Cả hai URL hoạt động dưới đường dẫn repo, không giả định origin root |
+| [P00.07](TASKS.md#task-p00-07) | Thấy build ID, lỗi tải có Retry, không trắng màn hình |
+| [P00.08](TASKS.md#task-p00-08) | Fixture content sai làm test thất bại với ID gây lỗi |
+| [P00.09](TASKS.md#task-p00-09) | Một lỗi cố ý trên nhánh thử chặn check; bỏ lỗi sau khi kiểm chứng |
+| [P00.10](TASKS.md#task-p00-10) | Workflow phát hành có artifact và URL; không lộ khóa hoặc file tạm |
+| [P00.11](TASKS.md#task-p00-11) | Không tạo file ảnh giả hoặc coi concept là sprite runtime; mọi asset có origin và approval. |
+| [P00.12](TASKS.md#task-p00-12) | Người khác làm lại được từ checkout sạch |
 
-**Cửa đóng phase:** demo gốc còn truy cập được; preview không 404; không nhầm “push thành công” với “deploy thành công”; P01 có project và hệ test dùng được.
+## Required evidence
+
+Tất cả task phải VERIFIED/DEPLOYED theo [DoD](../../rules/DEFINITION_OF_DONE.md), cùng build hoặc có phân tích tương thích rõ. Phase cần smoke 3–8 bước, automated/manual/save/balance/gaps/next và review thật. Không đánh dấu gameplay, hình ảnh, hiệu năng hay live đạt chỉ vì tài liệu hoặc validator pass.

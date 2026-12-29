@@ -2,36 +2,55 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-**Phụ thuộc:** P13. **Đầu ra:** release được kiểm chứng, nêu rõ môi trường hỗ trợ, số liệu và lỗi còn lại.
+**Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P13](../P13/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
-## Dữ liệu cần mở
+## Design intent
 
-Đọc [nguyên mục P14](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3188-L3215) và [quy tắc thực thi](../../rules/AUTONOMOUS_EXECUTION.md). Kiểm biên bản [P13](../P13/ACCEPTANCE.md) và đối chiếu implementation trước khi nối.
+Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.
 
-Tra theo từng dòng trong TASKS. Các hướng dẫn liên quan gồm [QUALITY_STANDARDS](../../rules/QUALITY_STANDARDS.md) · [FIRST_30_MINUTES](../../economy/FIRST_30_MINUTES.md) · [BALANCE](../../economy/BALANCE.md) · [ECONOMY_FORMULAS](../../economy/ECONOMY_FORMULAS.md) · [VISUAL_QA](../../testing/VISUAL_QA.md) · [PERFORMANCE](../../testing/PERFORMANCE.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [TEST_STRATEGY](../../testing/TEST_STRATEGY.md) · [RELEASE_CHECKLIST](../../testing/RELEASE_CHECKLIST.md) · [SYSTEM_ARCHITECTURE](../../architecture/SYSTEM_ARCHITECTURE.md) · [DEFINITION_OF_DONE](../../rules/DEFINITION_OF_DONE.md).
+## Expected experience
 
-## Luồng cần bảo vệ
+Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.
+
+## Scope and integration
+
+Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.
+
+Đọc [QUALITY_STANDARDS](../../rules/QUALITY_STANDARDS.md) · [FIRST_30_MINUTES](../../economy/FIRST_30_MINUTES.md) · [BALANCE](../../economy/BALANCE.md) · [ECONOMY_FORMULAS](../../economy/ECONOMY_FORMULAS.md) · [VISUAL_QA](../../testing/VISUAL_QA.md) · [PERFORMANCE](../../testing/PERFORMANCE.md) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [TEST_STRATEGY](../../testing/TEST_STRATEGY.md) · [RELEASE_CHECKLIST](../../testing/RELEASE_CHECKLIST.md) · [SYSTEM_ARCHITECTURE](../../architecture/SYSTEM_ARCHITECTURE.md) · [DEFINITION_OF_DONE](../../rules/DEFINITION_OF_DONE.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+
+## Authoritative flow
 
 Kiểm tra lịch sử schema, artifact và phạm vi 1.0. Candidate → ma trận → sửa → chạy lại → HTTPS/buildId → diễn tập phục hồi.
 
-Chỉ thay các module của task đang làm và phần tích hợp cần thiết cho luồng trên. Đối chiếu [ranh giới](../../architecture/MODULE_BOUNDARIES.md), [hợp đồng lệnh](../../architecture/COMMAND_SYSTEM.md) và [giới hạn](../../rules/HARD_CONSTRAINTS.md). Ghi mapping nếu dùng lại module khác tên.
-
-## Save và rủi ro hồi quy
+## Save and regression
 
 Chạy từng schema đã phát hành, tương lai và hỏng. Rollback chỉ khi tương thích, nếu không thử hotfix.
 
-## Thao tác và hình ảnh
+## Interaction and visual review
 
 Chạy các nhánh người mới và endgame trên ma trận. Ghi tách emulation, người thật, môi trường chưa có.
 
-## Ngân sách và giới hạn
+## Performance and constraints
 
-Đo p95 desktop 16,7 ms, mobile 33,3 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.
+Đo p95 desktop 16.7 ms, mobile 33.3 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.
 
-## Chuyển phase
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
 
-**Cửa đóng phase:** người thực hiện cung cấp commit/build/URL, phạm vi đã kiểm thử, dữ liệu cân bằng, giới hạn còn lại và hướng dẫn backup. Tài liệu tiến độ phân biệt rõ đã code, đã test và đã lên web.
+## Gate
 
-Chỉ đóng khi toàn bộ 15 task có bằng chứng đạt và walkthrough, checklist, biên bản phase đều đạt. Xem [điều kiện](../../rules/DEFINITION_OF_DONE.md).
+Tất cả 15 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_OF_DONE.md). Chạy walkthrough từ state hợp lệ, ghi giới hạn và review độc lập khi phù hợp. Tài liệu này mô tả yêu cầu, chưa chứng minh runtime đã chạy.
+
+- Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.
+- Kiểm tra lịch sử schema, artifact và phạm vi 1.0. Candidate → ma trận → sửa → chạy lại → HTTPS/buildId → diễn tập phục hồi.
+- Chạy từng schema đã phát hành, tương lai và hỏng. Rollback chỉ khi tương thích, nếu không thử hotfix.
+- Chạy các nhánh người mới và endgame trên ma trận. Ghi tách emulation, người thật, môi trường chưa có.
+- Đo p95 desktop 16.7 ms, mobile 33.3 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
+
+## Resume
+
+Chạy `node tools/validation/run.mjs status`, chọn một task đủ điều kiện, rồi dùng `context TASK_ID`. Giữ ID/entity/revision và kiểm checkpoint/HEAD/diff. Khi phase chỉ còn review, status trả ID phase.

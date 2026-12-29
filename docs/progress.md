@@ -1,69 +1,62 @@
-# My Farm Market · Checkpoint
+# My Farm Market · V3 checkpoint
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Dữ liệu cập nhật](progress.json) · [Lệnh cập nhật](../tools/validation/README.md) · [Cổng phase](PHASE_STATUS.md)
+[Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**0/208 VERIFIED hoặc DEPLOYED. Tiếp theo P00.01**
+**0/268 VERIFIED hoặc DEPLOYED. Tiếp theo P00.01**
 
-Checkpoint P00 / [P00.01](phases/P00/TASKS.md#task-p00-01) · a9f83e13ac9871245827599457a2f02e623fe47b + cập nhật Master Plan 2.0.1 (SPEC-01–03)
+Checkpoint P00 / [P00.01](phases/P00/TASKS.md#task-p00-01) · e9fab5b + V3.0 documentation/tool revision verified; implementation remains planned
 
-- Build — Chưa kiểm tra Pages
-- Content — WEB_BALANCE_V2 theo Master Plan 2.0.1, chưa có runtime
-- Schema — Chưa triển khai
-- Đang làm — —
-- Đã code, chưa xác minh — —
-- Đã kiểm — —
-- Đã lên live — —
-- Bị chặn — —
+- Build — No new gameplay build or live deployment verified in this revision
+- Content — WEB_BALANCE_V3 design source; runtime implementation remains PLANNED
+- Schema — V3 schema specified; no production implementation certified
 
-## Bước cụ thể
+## Next action
 
-Đọc nhánh, HEAD mới, diff, cây file, nguồn Pages và workflow. Ghi hiện trạng thật vào docs/baseline.md theo P00.01.
+Inspect current HEAD, diff, root demo, Pages configuration and workflow; record the actual baseline in docs/baseline.md for P00.01.
 
-Còn lại — P00–P14. Chưa có project TypeScript, fixture chạy được hoặc kết quả benchmark.
+Remaining — Implement all 268 tasks in the 20-phase dependency graph; completing documentation does not complete implementation.
 
-[AGENTS](../AGENTS.md) · [OVERVIEW](phases/P00/OVERVIEW.md) · [TASKS](phases/P00/TASKS.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md) · [decisions](decisions.md)
+## Changed
 
-## Tệp đã thay đổi
-
-- AGENTS.md
-- MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md
-- docs/architecture/OFFLINE_SYSTEM.md
-- docs/design/SCREEN_SPECIFICATIONS.md
-- docs/economy/CONTENT_CATALOG.md
-- docs/gameplay/CUSTOMERS.md
-- docs/gameplay/EVENTS.md
-- docs/testing/INTEGRATION_TESTS.md
-- docs/decisions.md
-- docs/KNOWN_ISSUES.md
-- docs/progress.json
-- docs/progress.md
-- docs/REQUIREMENTS_TRACEABILITY.md
+- tools/validation/
 - docs/phases/
-- tools/validation/model.mjs
-- tools/validation/tasks.txt
+- docs/rules/
+- docs/PROJECT_SKILLS.md
+- .agents/skills/
+- docs/progress.json
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/V2_TO_V3_MAPPING.md
+- docs/testing/V3_TEST_MATRIX.md
+- docs/testing/VALIDATOR_TESTS.md
 
-## Quyết định
+## Decisions
 
-OPS-01 · OPS-02 · OPS-03 · OPS-04 · SPEC-01 · SPEC-02 · SPEC-03 · [Sổ quyết định](decisions.md)
+OPS-01 · OPS-02 · OPS-03 · OPS-04 · SPEC-01 · SPEC-02 · SPEC-03 · V3 stable task IDs and dependency-inserted phases · V3 canonical task model and generated views · [Decision log](decisions.md)
 
-## Kết quả gần nhất
+## Observed results
 
-- Đã chốt SPEC-01–03 trong đặc tả. Các kịch bản áp dụng khi triển khai P04, P08–P12 và kiểm tra phát hành P14.
-- Node 24.24.0 · check đạt 15 phase, 208 task, 89 Test ID và 29 Fixture ID. audit xuất 4.145 dòng của hai nguồn.
-- node --test tools/validation/workflow.test.mjs · 7/7 nhóm kiểm tra công cụ tài liệu. Chưa có kết quả kiểm thử gameplay.
+- Audited baseline: 15 phases, 208 tasks, 89 tests and 29 fixtures; 149 Markdown files and 4,535 internal links passed the original validator.
+- The original seven workflow test groups passed before edits.
+- V3 sync/check passed for 20 phases, 268 tasks, 157 case IDs, 35 fixture IDs, 27 request sections and 107 generated pages; integrated economy, manifest and layout checks passed.
+- Combined test run passed 60 tests: 16 documentation/workflow groups, nine economy groups and 35 asset/layout tests; no failures or skipped tests.
+- Independent architecture recheck found no remaining blocker in the reviewed model, evidence gates and P11 progression scope.
+- All 208 original task IDs are mapped; all 268 implementation records remain PLANNED. See docs/evidence/V3_REVISION_VALIDATION.md for actual scope and limits.
 
-## Lỗi và giới hạn
+## Defects and limits
 
-- Không còn câu hỏi mở cho SPEC-01–03. Chưa kiểm bản live và chưa triển khai game mới.
+- Runtime gameplay, production migrations, device performance, automatic skill discovery and V3 visual quality are not verified by documentation/tool tests.
+- The independent reference model exposes a legal 14:01 Grand Opening strategy; 45–90 minutes remains an uncalibrated novice target. Great Ranch and late-game timing still need implementation-stage verification.
 
-[Tra lỗi](KNOWN_ISSUES.md)
+## Context
 
-## Việc bị chặn
+[AGENTS](../AGENTS.md) · [OVERVIEW](phases/P00/OVERVIEW.md) · [TASKS](phases/P00/TASKS.md) · [PROJECT_SKILLS](PROJECT_SKILLS.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md) · [decisions](decisions.md) · [V3_REVISION_VALIDATION](evidence/V3_REVISION_VALIDATION.md) · [V3_REVISION_REPORT](V3_REVISION_REPORT.md)
 
-Chưa có.
+## Blocked
 
-## Bằng chứng task
+Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime đã kiểm.
 
-Chưa có.
+## Verified task evidence
+
+Chưa có task gameplay VERIFIED. Hoàn thành revision tài liệu không hoàn thành các task implementation.

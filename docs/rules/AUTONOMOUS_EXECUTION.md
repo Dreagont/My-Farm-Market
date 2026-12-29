@@ -24,6 +24,13 @@ Mục tiêu của một vòng là đưa được một hành vi đến bằng ch
 
 Phân biệt thiếu quyền, môi trường, thiếu dữ liệu thiết kế và lỗi code. Tái hiện, ghi nguyên nhân, thử giải pháp khác trong phạm vi. Không lặp nguyên lệnh thất bại nếu điều kiện không đổi. Ghi BLOCKED cho đúng task, giữ phase đang làm nếu còn nhánh khả thi. Chỉ chặn cả phase khi đã hết nhánh độc lập hoặc biên bản phase bị chặn. Không tự nhảy qua dependency.
 
-Ví dụ thiếu quyền Settings cho Pages ở P00.10. Vẫn chuẩn bị artifact, thử base và ghi phần publish chưa xác minh. Nếu P00.11 còn mở thì làm tiếp. Có thể chuẩn bị art hoặc test theo [§12.7](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3686-L3698) sau khi thống nhất contract, giữ task phase sau ở trạng thái chờ. Không ghi DEPLOYED bằng kết quả localhost.
+Ví dụ thiếu quyền Settings cho Pages ở P00.10. Vẫn chuẩn bị artifact, thử base và ghi phần publish chưa xác minh. Nếu P00.11 còn mở thì làm tiếp. Có thể chuẩn bị art hoặc test theo [§12.7](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-12.7) sau khi thống nhất contract, giữ task phase sau ở trạng thái chờ. Không ghi DEPLOYED bằng kết quả localhost.
 
 Nếu hết việc khả thi, bàn giao blocker cụ thể, bằng chứng và điều kiện để thử lại. Khi phiên thực thi đã kết thúc cần mở phiên mới.
+
+
+## V3 execution routing
+
+Select the project-local skills named in [PROJECT_SKILLS](../PROJECT_SKILLS.md) for the actual task. If the environment does not automatically discover repository skills, read the matching `.agents/skills/<name>/SKILL.md` manually. This fallback does not claim the skill was installed in the user's personal environment.
+
+Use the dependency graph for the inserted P15/P16/P17/P18/P19 gates. Keep documentation revision work separate from future gameplay implementation. A design-only assignment updates documents, source models, tools and review records; it does not start gameplay or deploy merely because the future roadmap contains those actions.

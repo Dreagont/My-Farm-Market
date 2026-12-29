@@ -1,16 +1,16 @@
 # Thời tiết, lịch quảng trường và phần thưởng theo kỳ
 
-P05.01–P05.05, P06.09–P06.11, P08.13, P10.03 và P12.01–P12.13. Các mốc dưới đây là UTC thực. Áp [thứ tự sự kiện cùng timestamp](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L513-L533), kể cả lúc offline. Đổi timezone chỉ đổi phần hiển thị.
+P05.01–P05.05, P06.09–P06.11, P08.13, P10.03 và P12.01–P12.13. Các mốc dưới đây là UTC thực. Áp [thứ tự sự kiện cùng timestamp](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.2), kể cả lúc offline. Đổi timezone chỉ đổi phần hiển thị.
 
 ## Tách các lịch
 
 | Lịch | Đọc nguồn và kiểm tra |
 |---|---|
-| [Mystery Truck](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1468-L1482) | Mỗi 300 giây ghé 90 giây. Ba offer công khai ngoài quà apple, thiếu SKU thật thì chỉ hiện hai. Lưu `visitId`, ID offer và lượng đã mua. Hết hạn tại lúc xác nhận phải từ chối. |
-| [Ngày đêm và thời tiết](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2635-L2660) | Ánh sáng chu kỳ 20 phút. Thời tiết 12 phút gồm 9 phút Clear rồi 3 phút theo roll với gate chốt đầu kỳ. Không đủ gate thì Clear. Mưa tutorial 120 giây một lần, không thay seed. Mưa trùng chỉ ×1,2 một lần lên ruộng và Mega. |
-| [Quảng trường](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2662-L2687) | Mỗi kỳ 15 phút mở 5 phút đầu. Theo phần dư chia 4 lần lượt Black Friday, Night Market, Harvest Festival, Bus Visit. Mỗi loại trở lại sau 60 phút. |
-| [VIP](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2689-L2696) | Chỉ xét phút mới khi tab hoạt động sau tính bù. Rush Announced/Running hoặc VIP đang mở giữ tối đa một lượt chờ. Hết bận xét một lần, ẩn lại thì bỏ. Không bù phút đã lỡ. Xem [hai lần thử](../testing/INTEGRATION_TESTS.md#vip-off-01) và [khách](CUSTOMERS.md). |
-| [Daily, Weekly và cosmetic](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2698-L2733) | Sau lần bán đầu, mỗi bảng đúng ba slot. Chốt biến thể và thưởng lúc tạo. Tuần đổi thứ Hai 00:00 UTC. Ba achievement chỉ mở cosmetic. |
+| [Mystery Truck](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.8) | Mỗi 300 giây ghé 90 giây. Ba offer công khai ngoài quà apple, thiếu SKU thật thì chỉ hiện hai. Lưu `visitId`, ID offer và lượng đã mua. Hết hạn tại lúc xác nhận phải từ chối. |
+| [Ngày đêm và thời tiết](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-9.14) | Ánh sáng chu kỳ 20 phút. Thời tiết 12 phút gồm 9 phút Clear rồi 3 phút theo roll với gate chốt đầu kỳ. Không đủ gate thì Clear. Mưa tutorial 120 giây một lần, không thay seed. Mưa trùng chỉ ×1,2 một lần lên ruộng và Mega. |
+| [Quảng trường](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-9.14) | Mỗi kỳ 15 phút mở 5 phút đầu. Theo phần dư chia 4 lần lượt Black Friday, Night Market, Harvest Festival, Bus Visit. Mỗi loại trở lại sau 60 phút. |
+| [VIP](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-9.14) | Chỉ xét phút mới khi tab hoạt động sau tính bù. Rush Announced/Running hoặc VIP đang mở giữ tối đa một lượt chờ. Hết bận xét một lần, ẩn lại thì bỏ. Không bù phút đã lỡ. Xem [hai lần thử](../testing/INTEGRATION_TESTS.md#vip-off-01) và [khách](CUSTOMERS.md). |
+| [Daily, Weekly và cosmetic](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-9.14) | Sau lần bán đầu, mỗi bảng đúng ba slot. Chốt biến thể và thưởng lúc tạo. Tuần đổi thứ Hai 00:00 UTC. Ba achievement chỉ mở cosmetic. |
 
 ## Ca kiểm tra tại biên
 

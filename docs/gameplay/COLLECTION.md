@@ -1,6 +1,6 @@
 # Collection, quyền sở hữu và kỷ lục
 
-P06.06–P06.08, P06.12, P10.06 và P11.14. Đọc [mô hình vị trí](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L583-L609), [quy tắc gộp và migration](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L714-L726), [dữ liệu Collection](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1398-L1417) và [thẻ mẫu](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2277-L2284).
+P06.06–P06.08, P06.12, P10.06 và P11.14. Đọc [mô hình vị trí](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.5), [quy tắc gộp và migration](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.10), [dữ liệu Collection](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.5) và [thẻ mẫu](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-8.14).
 
 ## Tách lịch sử khỏi món đang có
 

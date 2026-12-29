@@ -1,0 +1,852 @@
+{
+  "balanceVersion": "WEB_BALANCE_V3",
+  "contentVersion": "3.0.0",
+  "status": "design-defaults-not-human-playtest",
+  "moneyUnit": "whole coin",
+  "quantityUnit": "whole product",
+  "bpsOne": 10000,
+  "starting": {
+    "cash": "0",
+    "rp": "0",
+    "ownedProductionPlots": 1,
+    "initialCarrotGrants": 1,
+    "storageCapacity": "400",
+    "storeTier": 1,
+    "employees": 0,
+    "autoBuySeeds": false,
+    "autoBuyFeed": false
+  },
+  "stages": [
+    {
+      "id": "family",
+      "maps": [
+        "farm_home"
+      ],
+      "homeCapacity": 12,
+      "ranchCapacity": 0,
+      "totalCapacity": 12,
+      "storeTiers": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "growing",
+      "maps": [
+        "farm_home",
+        "market"
+      ],
+      "homeCapacity": 36,
+      "ranchCapacity": 0,
+      "totalCapacity": 36,
+      "storeTiers": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "empire",
+      "maps": [
+        "farm_home",
+        "market",
+        "ranch"
+      ],
+      "homeCapacity": 36,
+      "ranchCapacity": 36,
+      "totalCapacity": 72,
+      "storeTiers": [
+        6,
+        9
+      ]
+    }
+  ],
+  "land": {
+    "homePriceByOrdinal": [
+      "0",
+      "150",
+      "300",
+      "600",
+      "1000",
+      "1500",
+      "2200",
+      "3000",
+      "4000",
+      "5200",
+      "6800",
+      "9000",
+      "25000",
+      "25000",
+      "25000",
+      "25000",
+      "25000",
+      "25000",
+      "80000",
+      "80000",
+      "80000",
+      "80000",
+      "80000",
+      "80000",
+      "200000",
+      "200000",
+      "200000",
+      "200000",
+      "200000",
+      "200000",
+      "500000",
+      "500000",
+      "500000",
+      "500000",
+      "500000",
+      "500000"
+    ],
+    "ranchPriceByOrdinal": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "50000",
+      "50000",
+      "50000",
+      "50000",
+      "50000",
+      "50000",
+      "125000",
+      "125000",
+      "125000",
+      "125000",
+      "125000",
+      "125000",
+      "300000",
+      "300000",
+      "300000",
+      "300000",
+      "300000",
+      "300000",
+      "750000",
+      "750000",
+      "750000",
+      "750000",
+      "750000",
+      "750000",
+      "1500000",
+      "1500000",
+      "1500000",
+      "1500000",
+      "1500000",
+      "1500000"
+    ],
+    "ranchExpansionMinimumGrant": 6,
+    "ranchGrantRule": "max(6, deployed_pen_footprint_count); ownership retained; granted ordinals skip future purchase prices"
+  },
+  "crops": [
+    {
+      "id": "carrot",
+      "rarity": "Common",
+      "perennial": false,
+      "cycleSeconds": 15,
+      "baseYield": 4,
+      "salePrice": 40,
+      "seedPrice": 10,
+      "unlock": "initial"
+    },
+    {
+      "id": "potato",
+      "rarity": "Common",
+      "perennial": false,
+      "cycleSeconds": 20,
+      "baseYield": 4,
+      "salePrice": 55,
+      "seedPrice": 20,
+      "unlock": "owned_home >= 2"
+    },
+    {
+      "id": "tomato",
+      "rarity": "Common",
+      "perennial": false,
+      "cycleSeconds": 20,
+      "baseYield": 5,
+      "salePrice": 60,
+      "seedPrice": 30,
+      "unlock": "tier >= 2"
+    },
+    {
+      "id": "corn",
+      "rarity": "Uncommon",
+      "perennial": false,
+      "cycleSeconds": 45,
+      "baseYield": 6,
+      "salePrice": 90,
+      "seedPrice": 60,
+      "unlock": "tier >= 3"
+    },
+    {
+      "id": "strawberry",
+      "rarity": "Uncommon",
+      "perennial": false,
+      "cycleSeconds": 45,
+      "baseYield": 6,
+      "salePrice": 110,
+      "seedPrice": 90,
+      "unlock": "apple_sold >= 5"
+    },
+    {
+      "id": "wheat",
+      "rarity": "Uncommon",
+      "perennial": false,
+      "cycleSeconds": 30,
+      "baseYield": 6,
+      "salePrice": 50,
+      "seedPrice": 30,
+      "unlock": "tut.restaurant complete"
+    },
+    {
+      "id": "watermelon",
+      "rarity": "Rare",
+      "perennial": false,
+      "cycleSeconds": 90,
+      "baseYield": 6,
+      "salePrice": 220,
+      "seedPrice": 160,
+      "unlock": "tier >= 4 and exports >= 1"
+    },
+    {
+      "id": "pumpkin",
+      "rarity": "Rare",
+      "perennial": false,
+      "cycleSeconds": 120,
+      "baseYield": 6,
+      "salePrice": 300,
+      "seedPrice": 220,
+      "unlock": "tier >= 4 and carrot_mastery >= 10"
+    },
+    {
+      "id": "apple",
+      "rarity": "Rare",
+      "perennial": true,
+      "cycleSeconds": 120,
+      "baseYield": 6,
+      "salePrice": 160,
+      "seedPrice": 300,
+      "unlock": "tut.apple_gift claimed or tier >= 2"
+    },
+    {
+      "id": "pineapple",
+      "rarity": "Epic",
+      "perennial": false,
+      "cycleSeconds": 240,
+      "baseYield": 8,
+      "salePrice": 650,
+      "seedPrice": 800,
+      "unlock": "tier >= 5 and route >= 2"
+    },
+    {
+      "id": "grape",
+      "rarity": "Epic",
+      "perennial": true,
+      "cycleSeconds": 300,
+      "baseYield": 8,
+      "salePrice": 900,
+      "seedPrice": 3500,
+      "unlock": "tier >= 5 and agri_yield >= 3"
+    },
+    {
+      "id": "mango",
+      "rarity": "Epic",
+      "perennial": true,
+      "cycleSeconds": 360,
+      "baseYield": 10,
+      "salePrice": 1200,
+      "seedPrice": 6000,
+      "unlock": "tier >= 6 and route >= 3"
+    },
+    {
+      "id": "dragon_fruit",
+      "rarity": "Legendary",
+      "perennial": true,
+      "cycleSeconds": 600,
+      "baseYield": 12,
+      "salePrice": 3500,
+      "seedPrice": 20000,
+      "unlock": "tier >= 6 and rank >= 5"
+    },
+    {
+      "id": "star_fruit",
+      "rarity": "Legendary",
+      "perennial": true,
+      "cycleSeconds": 900,
+      "baseYield": 12,
+      "salePrice": 5500,
+      "seedPrice": 45000,
+      "unlock": "tier >= 6 and route3_delivered >= 5"
+    },
+    {
+      "id": "moon_melon",
+      "rarity": "Mythic",
+      "perennial": false,
+      "cycleSeconds": 1200,
+      "baseYield": 16,
+      "salePrice": 18000,
+      "seedPrice": 60000,
+      "unlock": "tier >= 6 and any_mastery >= 50 and route >= 3"
+    },
+    {
+      "id": "sunflower_king",
+      "rarity": "Mythic",
+      "perennial": false,
+      "cycleSeconds": 1800,
+      "baseYield": 20,
+      "salePrice": 32000,
+      "seedPrice": 120000,
+      "unlock": "tier >= 7 and route >= 4"
+    },
+    {
+      "id": "galaxy_fruit",
+      "rarity": "Secret",
+      "perennial": true,
+      "cycleSeconds": 3600,
+      "baseYield": 24,
+      "salePrice": 100000,
+      "seedPrice": 1000000,
+      "unlock": "tier >= 9 and route >= 8"
+    }
+  ],
+  "animals": [
+    {
+      "id": "chicken",
+      "product": "egg",
+      "salePrice": 65,
+      "cycleSeconds": 45,
+      "baseYield": 2,
+      "feed": "feed_basic",
+      "feedQuantity": 1,
+      "buildPrice": 1500,
+      "unlock": "tut.restaurant complete"
+    },
+    {
+      "id": "cow",
+      "product": "milk",
+      "salePrice": 250,
+      "cycleSeconds": 90,
+      "baseYield": 3,
+      "feed": "feed_basic",
+      "feedQuantity": 3,
+      "buildPrice": 12000,
+      "unlock": "tier >= 4 and exports >= 1"
+    },
+    {
+      "id": "bee",
+      "product": "honey",
+      "salePrice": 420,
+      "cycleSeconds": 120,
+      "baseYield": 2,
+      "feed": "feed_flower",
+      "feedQuantity": 1,
+      "buildPrice": 25000,
+      "unlock": "tier >= 5 and exports >= 3"
+    },
+    {
+      "id": "sheep",
+      "product": "wool",
+      "salePrice": 900,
+      "cycleSeconds": 180,
+      "baseYield": 3,
+      "feed": "feed_basic",
+      "feedQuantity": 4,
+      "buildPrice": 80000,
+      "unlock": "stage == empire and tier >= 7"
+    },
+    {
+      "id": "duck",
+      "product": "duck_egg",
+      "salePrice": 280,
+      "cycleSeconds": 60,
+      "baseYield": 3,
+      "feed": "feed_basic",
+      "feedQuantity": 2,
+      "buildPrice": 60000,
+      "unlock": "stage == empire and tier >= 7"
+    },
+    {
+      "id": "goat",
+      "product": "goat_milk",
+      "salePrice": 700,
+      "cycleSeconds": 90,
+      "baseYield": 4,
+      "feed": "feed_basic",
+      "feedQuantity": 3,
+      "buildPrice": 120000,
+      "unlock": "stage == empire and tier >= 7 and route >= 4"
+    },
+    {
+      "id": "pig",
+      "product": "truffle",
+      "salePrice": 1800,
+      "cycleSeconds": 180,
+      "baseYield": 2,
+      "feed": "feed_basic",
+      "feedQuantity": 6,
+      "buildPrice": 180000,
+      "unlock": "stage == empire and tier >= 7 and route >= 4"
+    }
+  ],
+  "animalVariant": {
+    "id": "golden_hen",
+    "species": "chicken",
+    "product": "egg",
+    "baseYield": 4,
+    "feedQuantity": 2,
+    "conversionPrice": "2000000",
+    "unlock": "egg_sold >= 10000 and route >= 5",
+    "upgradePriceBasis": "chicken"
+  },
+  "feed": {
+    "feed_basic": 5,
+    "feed_flower": 10,
+    "premiumInputMultiplier": 2,
+    "premiumYieldBps": 12500,
+    "habitatMaximumLevel": 3,
+    "habitatYieldBpsPerLevel": 500,
+    "habitatCost": "ceil(buildPrice * (n+1)^2 / 4), n=0..2"
+  },
+  "recipes": [
+    {
+      "machine": "juicer",
+      "id": "apple_juice",
+      "inputs": {
+        "apple": 3
+      },
+      "salePrice": 600,
+      "cycleSeconds": 30,
+      "buildPrice": 1200,
+      "unlock": "apple gift claimed and tut.restaurant complete"
+    },
+    {
+      "machine": "bakery",
+      "id": "bread",
+      "inputs": {
+        "wheat": 2
+      },
+      "salePrice": 140,
+      "cycleSeconds": 45,
+      "buildPrice": 5000,
+      "unlock": "tier >= 4 and wheat harvested"
+    },
+    {
+      "machine": "cheese_maker",
+      "id": "cheese",
+      "inputs": {
+        "milk": 2
+      },
+      "salePrice": 700,
+      "cycleSeconds": 60,
+      "buildPrice": 15000,
+      "unlock": "tier >= 4 and cow owned"
+    },
+    {
+      "machine": "jam_pot",
+      "id": "strawberry_jam",
+      "inputs": {
+        "strawberry": 3
+      },
+      "salePrice": 480,
+      "cycleSeconds": 60,
+      "buildPrice": 75000,
+      "unlock": "stage == empire and tier >= 7"
+    },
+    {
+      "machine": "ice_cream_maker",
+      "id": "ice_cream",
+      "inputs": {
+        "milk": 1,
+        "apple": 1
+      },
+      "salePrice": 650,
+      "cycleSeconds": 90,
+      "buildPrice": 250000,
+      "unlock": "tier >= 7 and route >= 4"
+    },
+    {
+      "machine": "pizza_oven",
+      "id": "pizza",
+      "inputs": {
+        "bread": 1,
+        "cheese": 1,
+        "tomato": 1
+      },
+      "salePrice": 1400,
+      "cycleSeconds": 90,
+      "buildPrice": 1000000,
+      "unlock": "tier >= 8 and route >= 5"
+    }
+  ],
+  "storeTiers": [
+    {
+      "tier": 1,
+      "id": "wood_crate",
+      "name": "Vegetable Stand",
+      "stage": "family",
+      "price": 0,
+      "shelfCapacity": 10,
+      "rateNum": 1,
+      "rateDen": 5,
+      "shelfFixtures": 1,
+      "checkoutLanes": 1,
+      "employeeCapacity": 0,
+      "includedCrew": 0,
+      "footprint": [
+        4,
+        3
+      ],
+      "unlock": "initial",
+      "target": "first sale"
+    },
+    {
+      "tier": 2,
+      "id": "wood_table",
+      "name": "Wooden Market Stall",
+      "stage": "family",
+      "price": 200,
+      "shelfCapacity": 30,
+      "rateNum": 1,
+      "rateDen": 4,
+      "shelfFixtures": 2,
+      "checkoutLanes": 1,
+      "employeeCapacity": 0,
+      "includedCrew": 0,
+      "footprint": [
+        8,
+        5
+      ],
+      "unlock": "sold_units >= 8",
+      "target": "1–3 minutes"
+    },
+    {
+      "tier": 3,
+      "id": "roof_stall",
+      "name": "Small Grocery Store",
+      "stage": "family",
+      "price": 800,
+      "shelfCapacity": 100,
+      "rateNum": 1,
+      "rateDen": 3,
+      "shelfFixtures": 4,
+      "checkoutLanes": 1,
+      "employeeCapacity": 0,
+      "includedCrew": 0,
+      "footprint": [
+        14,
+        8
+      ],
+      "unlock": "sold_units >= 20",
+      "target": "4–10 minutes"
+    },
+    {
+      "tier": 4,
+      "id": "fruit_shop",
+      "name": "Town Supermarket",
+      "stage": "growing",
+      "price": 20000,
+      "shelfCapacity": 600,
+      "rateNum": 1,
+      "rateDen": 1,
+      "shelfFixtures": 8,
+      "checkoutLanes": 2,
+      "employeeCapacity": 6,
+      "includedCrew": 3,
+      "footprint": [
+        18,
+        16
+      ],
+      "unlock": "grand_opening",
+      "target": "45–90 minutes"
+    },
+    {
+      "tier": 5,
+      "id": "grocery_store",
+      "name": "Fresh Food Center",
+      "stage": "growing",
+      "price": 120000,
+      "shelfCapacity": 2000,
+      "rateNum": 3,
+      "rateDen": 1,
+      "shelfFixtures": 12,
+      "checkoutLanes": 3,
+      "employeeCapacity": 10,
+      "includedCrew": 5,
+      "footprint": [
+        26,
+        20
+      ],
+      "unlock": "exports >= 3",
+      "target": "2–4 hours"
+    },
+    {
+      "tier": 6,
+      "id": "mini_market",
+      "name": "Regional Supermarket",
+      "stage": "growing",
+      "price": 2500000,
+      "shelfCapacity": 8000,
+      "rateNum": 8,
+      "rateDen": 1,
+      "shelfFixtures": 20,
+      "checkoutLanes": 4,
+      "employeeCapacity": 14,
+      "includedCrew": 7,
+      "footprint": [
+        34,
+        26
+      ],
+      "unlock": "route >= 3",
+      "target": "5–10 hours"
+    },
+    {
+      "tier": 7,
+      "id": "supermarket",
+      "name": "Agricultural Supercenter",
+      "stage": "empire",
+      "price": 50000000,
+      "shelfCapacity": 30000,
+      "rateNum": 20,
+      "rateDen": 1,
+      "shelfFixtures": 32,
+      "checkoutLanes": 6,
+      "employeeCapacity": 20,
+      "includedCrew": 10,
+      "footprint": [
+        46,
+        32
+      ],
+      "unlock": "stage == empire and route >= 4",
+      "target": "12–30 hours"
+    },
+    {
+      "tier": 8,
+      "id": "hypermarket",
+      "name": "Hypermarket",
+      "stage": "empire",
+      "price": 2000000000,
+      "shelfCapacity": 100000,
+      "rateNum": 75,
+      "rateDen": 1,
+      "shelfFixtures": 48,
+      "checkoutLanes": 8,
+      "employeeCapacity": 28,
+      "includedCrew": 14,
+      "footprint": [
+        62,
+        40
+      ],
+      "unlock": "route >= 6",
+      "target": "multi-day target"
+    },
+    {
+      "tier": 9,
+      "id": "mega_market",
+      "name": "Mega Market",
+      "stage": "empire",
+      "price": 1000000000000,
+      "shelfCapacity": 300000,
+      "rateNum": 250,
+      "rateDen": 1,
+      "shelfFixtures": 72,
+      "checkoutLanes": 12,
+      "employeeCapacity": 36,
+      "includedCrew": 20,
+      "footprint": [
+        78,
+        48
+      ],
+      "unlock": "route >= 8",
+      "target": "long-term target"
+    }
+  ],
+  "employee": {
+    "payroll": false,
+    "hirePrice": {
+      "cashier": "3000",
+      "restocker": "2500",
+      "technician": "5000"
+    },
+    "trainingCost": "ceil(roleHirePrice * (n+1)^2 / 2)",
+    "trainingBonusBps": 500,
+    "maxRoleTrainingLevel": 10,
+    "technologyRole": "service diagnostic and queue policy support; no hidden yield",
+    "restockMinimumUnitsPerSecond": 2,
+    "restockTierBasis": "catalogIncludedCrewMinusCheckoutLanes",
+    "restockVerticalBranch": "checkout",
+    "restockRushMultiplier": 1
+  },
+  "automation": [
+    {
+      "id": "sprinkler",
+      "price": "100",
+      "unlock": "owned_home >= 2"
+    },
+    {
+      "id": "auto_planter",
+      "price": "400",
+      "unlock": "sprinkler and harvest_cycles >= 12"
+    },
+    {
+      "id": "harvester",
+      "price": "1500",
+      "unlock": "auto_planter and harvest_cycles >= 30"
+    },
+    {
+      "id": "auto_stocker",
+      "price": "2500",
+      "unlock": "harvester and distinct_retail_skus >= 3"
+    },
+    {
+      "id": "auto_feeder",
+      "price": "8000",
+      "unlock": "auto_stocker and deployed_pens >= 1"
+    },
+    {
+      "id": "drone",
+      "price": "150000",
+      "unlock": "auto_feeder and route >= 3"
+    },
+    {
+      "id": "farm_manager",
+      "price": "2000000",
+      "unlock": "drone and route >= 4"
+    },
+    {
+      "id": "tractor",
+      "price": "1800",
+      "unlock": "tier >= 3 and owned_home >= 4"
+    }
+  ],
+  "expansions": [
+    {
+      "id": "grand_opening",
+      "from": "family",
+      "to": "growing",
+      "cost": "20000",
+      "storeTier": 3,
+      "ownedHomePlots": 10,
+      "retailUnits": "250",
+      "soldSkuCount": 3,
+      "recognizedRevenue": "40000",
+      "route": 0,
+      "includesTier": 4,
+      "costBreakdown": {
+        "land": "9000",
+        "tier4": "8000",
+        "relocation": "3000"
+      }
+    },
+    {
+      "id": "great_ranch",
+      "from": "growing",
+      "to": "empire",
+      "cost": "2000000",
+      "storeTier": 6,
+      "ownedHomePlots": 30,
+      "retailUnits": "0",
+      "soldSkuCount": 6,
+      "recognizedRevenue": "5000000",
+      "route": 3,
+      "includesTier": null,
+      "costBreakdown": {
+        "land": "1400000",
+        "infrastructure": "400000",
+        "relocation": "200000"
+      }
+    }
+  ],
+  "fieldAnchors": [
+    {
+      "level": 1,
+      "yield": "4",
+      "nextLevelCost": "60"
+    },
+    {
+      "level": 10,
+      "yield": "25",
+      "nextLevelCost": "1500"
+    },
+    {
+      "level": 25,
+      "yield": "100",
+      "nextLevelCost": "15000"
+    },
+    {
+      "level": 50,
+      "yield": "500",
+      "nextLevelCost": "250000"
+    },
+    {
+      "level": 100,
+      "yield": "5000",
+      "nextLevelCost": "2500000"
+    },
+    {
+      "level": 250,
+      "yield": "50000",
+      "nextLevelCost": "100000000"
+    },
+    {
+      "level": 500,
+      "yield": "500000",
+      "nextLevelCost": "5000000000"
+    },
+    {
+      "level": 1000,
+      "yield": "10000000",
+      "nextLevelCost": "1000000000000"
+    }
+  ],
+  "offline": {
+    "baseEfficiencyBps": 7000,
+    "maximumEfficiencyBps": 9000,
+    "techOfflineBonusBps": 200,
+    "techOfflineMaxLevel": 10,
+    "absenceDayCap": null,
+    "oneGlobalWorkClock": true
+  },
+  "export": {
+    "routeQ": [
+      "1000",
+      "10000",
+      "100000",
+      "1000000",
+      "10000000",
+      "1000000000",
+      "1000000000000",
+      "1000000000000000",
+      "1000000000000000000",
+      "1000000000000000000000"
+    ],
+    "payoutBps": 8000,
+    "typeBps": {
+      "express": 400,
+      "standard": 10000,
+      "bulk": 60000
+    },
+    "cooldownWorkSeconds": {
+      "tutorial": 0,
+      "express": 60,
+      "standard": 180,
+      "bulk": 600
+    },
+    "rpMultipliers": {
+      "express": 1,
+      "standard": 4,
+      "bulk": 16
+    },
+    "researchNextCost": "10 * (n+1)^2",
+    "galaxyRatio": [
+      5,
+      4
+    ]
+  },
+  "sourceNotes": {
+    "preserved": "crop numeric catalog, recipes, ordinary animal prices, field anchors, research/export/RNG tables, SPEC-01..03",
+    "changed": "one starter plot; land curve; staged map gates; standalone retail capacities; service pads; employee roles; pig/truffle; feed/habitat choice; first30 milestone placement"
+  }
+}

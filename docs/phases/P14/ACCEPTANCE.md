@@ -1,13 +1,38 @@
-# P14 · Nghiệm thu
+# P14 · Acceptance
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Đối chiếu từng điều kiện ở [thẻ task](TASKS.md) và toàn bộ đoạn sau từ [§10/P14](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3188-L3215). Giữ số gốc, ghi sai lệch và nguyên nhân. Trường hợp đòi hệ thống về sau phải ghi rõ phase kiểm tiếp.
+## Phase outcomes
 
-**Lỗi chặn phát hành:** save mất/hỏng không phục hồi được; nhân tiền/RP/hàng; số âm; tiến trình bị kẹt; automation tiêu đồ khóa; crash/màn trắng ở môi trường hỗ trợ; thiếu nguồn mở nội dung 1.0; nội dung quan trọng còn là placeholder chưa dùng được.
+- Bản phát hành có bằng chứng gameplay, hình ảnh, hiệu năng và phục hồi tương ứng đúng build.
+- Kiểm tra lịch sử schema, artifact và phạm vi 1.0. Candidate → ma trận → sửa → chạy lại → HTTPS/buildId → diễn tập phục hồi.
+- Chạy từng schema đã phát hành, tương lai và hỏng. Rollback chỉ khi tương thích, nếu không thử hotfix.
+- Chạy các nhánh người mới và endgame trên ma trận. Ghi tách emulation, người thật, môi trường chưa có.
+- Đo p95 desktop 16.7 ms, mobile 33.3 ms, rò 30 phút, cold load và catch-up. Không suy FPS từ build.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
 
-**Có thể ghi trong known issues:** sai lệch hình ảnh nhỏ, thiết bị chưa đo hoặc chuyển cảnh chưa đẹp, với điều kiện không che giấu lỗi chặn chơi. Không tự hạ tiêu chí gameplay cốt lõi để đạt ngày phát hành.
+## Task acceptance
 
-**Cửa đóng phase:** người thực hiện cung cấp commit/build/URL, phạm vi đã kiểm thử, dữ liệu cân bằng, giới hạn còn lại và hướng dẫn backup. Tài liệu tiến độ phân biệt rõ đã code, đã test và đã lên web.
+| Task | Kết quả cần quan sát |
+|---|---|
+| [P14.01](TASKS.md#task-p14-01) | Mỗi ca có build, môi trường, kết quả và bằng chứng |
+| [P14.02](TASKS.md#task-p14-02) | Record first-30 automation and expansion preview separately from the 45–90 minute Grand Opening target and post-expansion research. Distinguish actual new players, agent-driven UI sessions and model/headless runs. Include a complete Family Farm → Growing Business → Agricultural Empire sequence and later-tier/route progression using legitimate commands; separate real UI/campaign evidence from model or fixture-only results. |
+| [P14.03](TASKS.md#task-p14-03) | Cashflow, throughput, ROI, opportunity cost and ETA explain each result. Report assumptions, blockers and deviations without retuning expected values simply to claim the target is met. Include a complete Family Farm → Growing Business → Agricultural Empire sequence and later-tier/route progression using legitimate commands; separate real UI/campaign evidence from model or fixture-only results. |
+| [P14.04](TASKS.md#task-p14-04) | Không có vòng lợi nhuận vô hạn từ mua, bán lại hoặc hoàn tiền |
+| [P14.05](TASKS.md#task-p14-05) | Môi trường chưa đo được ghi rõ |
+| [P14.06](TASKS.md#task-p14-06) | Ghi preset, viewport, thiết bị, kịch bản; không ghi FPS ước đoán |
+| [P14.07](TASKS.md#task-p14-07) | Báo runtime/memory riêng từng map và simulation; không bỏ features để đạt budget. |
+| [P14.08](TASKS.md#task-p14-08) | Save hợp lệ không tự reset; có đường phục hồi |
+| [P14.09](TASKS.md#task-p14-09) | Không mất hàng, nhân RP hoặc kẹt màn trắng không có lối ra |
+| [P14.10](TASKS.md#task-p14-10) | Mỗi mục mở và dùng được thực tế; số lượng ID không đủ để chứng minh hoàn thành. |
+| [P14.11](TASKS.md#task-p14-11) | Không gửi save/telemetry ra mạng khi chưa có tính năng được chấp nhận |
+| [P14.12](TASKS.md#task-p14-12) | Version code/content/schema rõ ràng |
+| [P14.13](TASKS.md#task-p14-13) | URL thật chạy đúng build; asset không 404 |
+| [P14.14](TASKS.md#task-p14-14) | Có quy trình cụ thể và artifact tham chiếu |
+| [P14.15](TASKS.md#task-p14-15) | Không giấu hạng mục bắt buộc chưa đạt dưới nhãn “hoàn thiện sau” |
+
+## Required evidence
+
+Tất cả task phải VERIFIED/DEPLOYED theo [DoD](../../rules/DEFINITION_OF_DONE.md), cùng build hoặc có phân tích tương thích rõ. Phase cần smoke 3–8 bước, automated/manual/save/balance/gaps/next và review thật. Không đánh dấu gameplay, hình ảnh, hiệu năng hay live đạt chỉ vì tài liệu hoặc validator pass.

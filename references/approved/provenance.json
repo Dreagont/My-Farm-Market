@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "references": [
+    {
+      "file": "ART_STYLE_MASTER.png",
+      "originalFilename": "Tiny Farm Market by the River.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "colorMode": "RGB",
+      "sha256": "1ee0190a4b9f1b0f190155325a70c8f43a0094ba20b3970422f2ba25bc4ce6dc",
+      "origin": "User-provided approved style concept from the My Farm Market discussion",
+      "copyMethod": "Exact bytes; no resizing, cropping, recoloring or sprite extraction",
+      "approvalScope": "Art style reference only; not gameplay geometry, runtime asset, screenshot or benchmark",
+      "inspectionDate": "2026-12-29",
+      "generationModel": "Not recorded in the supplied image metadata",
+      "runtimeRedistribution": "No runtime sprite reuse authorized by this record"
+    },
+    {
+      "file": "FARM_ENDGAME_REFERENCE.png",
+      "originalFilename": "Tier 9 Mega Farm Endgame.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "colorMode": "RGB",
+      "sha256": "2b5b468236056e5d98f488b9105171c9dd950888bbb70611f608dadf94494a2f",
+      "origin": "User-provided approved style concept from the My Farm Market discussion",
+      "copyMethod": "Exact bytes; no resizing, cropping, recoloring or sprite extraction",
+      "approvalScope": "Art style reference only; not gameplay geometry, runtime asset, screenshot or benchmark",
+      "inspectionDate": "2026-12-29",
+      "generationModel": "Not recorded in the supplied image metadata",
+      "runtimeRedistribution": "No runtime sprite reuse authorized by this record"
+    }
+  ]
+}

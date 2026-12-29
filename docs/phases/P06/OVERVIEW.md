@@ -2,36 +2,55 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-**Phụ thuộc:** P05. **Đầu ra:** chu kỳ thu có bất ngờ đúng xác suất, đồ hiếm được bảo vệ và xe hàng có stock thật.
+**Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** [P05](../P05/OVERVIEW.md). ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
-## Dữ liệu cần mở
+## Design intent
 
-Đọc [nguyên mục P06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2946-L2974) và [quy tắc thực thi](../../rules/AUTONOMOUS_EXECUTION.md). Kiểm biên bản [P05](../P05/ACCEPTANCE.md) và đối chiếu implementation trước khi nối.
+Thu được bất ngờ, giữ an toàn mẫu hiếm và hiểu nguồn/quyền sở hữu của chúng.
 
-Tra theo từng dòng trong TASKS. Các hướng dẫn liên quan gồm [LUCKY_HARVEST](../../gameplay/LUCKY_HARVEST.md) · [SIMULATION](../../architecture/SIMULATION.md) · [MUTATIONS](../../gameplay/MUTATIONS.md) · [COLLECTION](../../gameplay/COLLECTION.md) · [EVENTS](../../gameplay/EVENTS.md) · [GAME_FEEL](../../design/GAME_FEEL.md) · [ANIMATION](../../design/ANIMATION.md).
+## Expected experience
 
-## Luồng cần bảo vệ
+Thu được bất ngờ, giữ an toàn mẫu hiếm và hiểu nguồn/quyền sở hữu của chúng.
+
+## Scope and integration
+
+Thu được bất ngờ, giữ an toàn mẫu hiếm và hiểu nguồn/quyền sở hữu của chúng.
+
+Đọc [LUCKY_HARVEST](../../gameplay/LUCKY_HARVEST.md) · [SIMULATION](../../architecture/SIMULATION.md) · [MUTATIONS](../../gameplay/MUTATIONS.md) · [COLLECTION](../../gameplay/COLLECTION.md) · [EVENTS](../../gameplay/EVENTS.md) · [GAME_FEEL](../../design/GAME_FEEL.md) · [ANIMATION](../../design/ANIMATION.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+
+## Authoritative flow
 
 Kiểm tra chu kỳ, RNG và lock trước mọi đường tiêu. Roll → tách candidate → protect → pile/record. Hai nơi cấp táo dùng cùng grant.
 
-Chỉ thay các module của task đang làm và phần tích hợp cần thiết cho luồng trên. Đối chiếu [ranh giới](../../architecture/MODULE_BOUNDARIES.md), [hợp đồng lệnh](../../architecture/COMMAND_SYSTEM.md) và [giới hạn](../../rules/HARD_CONSTRAINTS.md). Ghi mapping nếu dùng lại module khác tên.
-
-## Save và rủi ro hồi quy
+## Save and regression
 
 Lưu sample và cursor trước FX. So reload trước và sau cấp, chạm biên kỳ và gộp pile có record.
 
-## Thao tác và hình ảnh
+## Interaction and visual review
 
 Đọc nguồn mẫu, cân nặng, khóa, xác nhận bán. Phân biệt ba loại xe bằng hình dạng.
 
-## Ngân sách và giới hạn
+## Performance and constraints
 
 So số object theo loại và lượng. Không gộp mất lock hoặc sửa phân phối production để tạo kết quả thử.
 
-## Chuyển phase
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
 
-**Cửa đóng phase:** collection có nguồn và hành động thực; người chơi chủ động quyết định với đồ hiếm; mystery không là lootbox trả tiền và không tạo quà vô hạn.
+## Gate
 
-Chỉ đóng khi toàn bộ 12 task có bằng chứng đạt và walkthrough, checklist, biên bản phase đều đạt. Xem [điều kiện](../../rules/DEFINITION_OF_DONE.md).
+Tất cả 12 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_OF_DONE.md). Chạy walkthrough từ state hợp lệ, ghi giới hạn và review độc lập khi phù hợp. Tài liệu này mô tả yêu cầu, chưa chứng minh runtime đã chạy.
+
+- Thu được bất ngờ, giữ an toàn mẫu hiếm và hiểu nguồn/quyền sở hữu của chúng.
+- Kiểm tra chu kỳ, RNG và lock trước mọi đường tiêu. Roll → tách candidate → protect → pile/record. Hai nơi cấp táo dùng cùng grant.
+- Lưu sample và cursor trước FX. So reload trước và sau cấp, chạm biên kỳ và gộp pile có record.
+- Đọc nguồn mẫu, cân nặng, khóa, xác nhận bán. Phân biệt ba loại xe bằng hình dạng.
+- So số object theo loại và lượng. Không gộp mất lock hoặc sửa phân phối production để tạo kết quả thử.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
+
+## Resume
+
+Chạy `node tools/validation/run.mjs status`, chọn một task đủ điều kiện, rồi dùng `context TASK_ID`. Giữ ID/entity/revision và kiểm checkpoint/HEAD/diff. Khi phase chỉ còn review, status trả ID phase.

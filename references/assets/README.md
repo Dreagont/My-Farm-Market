@@ -1,13 +1,9 @@
-# Hồ sơ nguồn và đối chiếu tài sản
+# Asset Production Metadata V3
 
-Thư mục này dùng để tra quyết định art và quyền sử dụng. Manifest chạy trong game thuộc [pipeline phát hành](../../docs/design/ASSET_PIPELINE.md). Khi có tài sản cụ thể, lưu hồ sơ hoặc trỏ đến hồ sơ có sẵn, tránh sao chép atlas và nguồn đóng gói.
+[manifest.v3.json](manifest.v3.json) is a machine-readable backlog of 248 planned original visual assets. It records IDs,categories,source/export paths,native sheet/frame sizes,pivots,states,collision/visual bounds,sorting,palette,shadows,atlas groups,provenance,usage and approval. None is marked approved or shipped by this specification. Missing future source/export files are intentional for planned work; no placeholder PNGs are created.
 
-| Dữ liệu cần ghi | Câu hỏi khi review |
-|---|---|
-| Tên, nguồn, người tạo hoặc công cụ, ngày, phạm vi quyền và nghĩa vụ ghi công | Được đóng gói hay chỉ dùng để tham khảo? Tệp nguồn có quyền chỉnh sửa không? |
-| ID manifest, content ID, phiên bản, trạng thái, đường dẫn nguồn và bản xuất | Từ một SKU có đi tới đúng icon và trạng thái world được không? Từ một atlas có tra ngược được tất cả nơi dùng không? |
-| Với hình, quy cách pixel, frame, pivot và ảnh so trên nền thật | Có lệch màu, bóng, cắt chân, mất dấu hoặc vi phạm bounds không? |
-| Với âm, Audio ID, ghi nhận sản xuất, loop, bus, thời lượng, giới hạn voice | Có khớp [§9.7](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2525-L2547), giữ quyền sử dụng và hoạt động khi tab ẩn/hiện không? |
-| Build và người duyệt, kết quả, giới hạn | Có bằng chứng xem hoặc nghe file cuối từ build, hay mới duyệt bản phác? |
+Run `node tools/assets/validate-manifest.mjs` from the repository root for structural validation. Run with `--release` to enforce required approvals; it is expected to fail until production and real review are complete. Schema details are in [ASSET_MANIFEST](../../docs/design/ASSET_MANIFEST.md), workflow in [ASSET_PIPELINE](../../docs/design/ASSET_PIPELINE.md). Do not edit a packed atlas while leaving its source stale.
 
-Bộ chưa rõ nguồn không đủ điều kiện phát hành. Không lấy hình và nhạc của game tham khảo đưa vào bản chạy.
+For every produced image, retain editable source,export,dimensions,palette,license/origin,reviewer and actual image-review evidence. Approved entries require real source/export and evidence files. Concepts and final gameplay sprites have separate approval scopes. Audio uses the separate production briefs and metadata defined in [AUDIO](../../docs/design/AUDIO.md), including source/rights,bus,duration,loop points and actual listening review.
+
+A copied commercial-game asset is not acceptable because it resembles the target style. Unknown rights or missing review evidence block release. Exact source images in `references/approved/` are style references only; they are not part of the runtime asset inventory.

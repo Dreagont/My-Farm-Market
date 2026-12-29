@@ -1,163 +1,232 @@
-import { test, before, after } from 'node:test'
+import {test,before,after} from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, cpSync } from 'node:fs'
-import { join } from 'node:path'
-import { tmpdir } from 'node:os'
-import { spawnSync } from 'node:child_process'
-import { root, master, gdd, load } from './model.mjs'
-import { links } from './check.mjs'
-import { progress, inspect } from './progress.mjs'
+import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,rmSync,cpSync,readdirSync} from 'node:fs'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
+import {spawnSync} from 'node:child_process'
+import {root,master,gdd,modelFile,economyFile,load,validateData,validateEconomyStages} from './model.mjs'
+import {links,obsoleteAssumptions} from './check.mjs'
+import {progress,inspect} from './progress.mjs'
 
-const model=load()
-const temp=mkdtempSync(join(tmpdir(),'farm-workflow-'))
-const ledger='docs/progress.json'
-const beforeRun=readFileSync(join(root,ledger))
-const file=f=>join(temp,f)
-const read=f=>readFileSync(file(f),'utf8')
-const write=(f,v)=>writeFileSync(file(f),v)
+const model=load(),temp=mkdtempSync(join(tmpdir(),'farm-v3-validation-'))
+const ledger='docs/progress.json',beforeRun=readFileSync(join(root,ledger))
+const path=file=>join(temp,file),read=file=>readFileSync(path(file),'utf8'),write=(file,value)=>writeFileSync(path(file),value)
 const run=(...args)=>spawnSync(process.execPath,['tools/validation/run.mjs',...args],{cwd:temp,encoding:'utf8'})
-function ok(...args) {
-  const result=run(...args)
-  assert.equal(result.status,0,result.stderr)
-  return result.stdout
+const ok=(...args)=>{const result=run(...args);assert.equal(result.status,0,result.stderr);return result.stdout}
+function rejectChange(file,change,pattern) {
+ const original=read(file)
+ try {
+  const altered=change(original);assert.notEqual(altered,original,'Mutation was ineffective: '+file)
+  write(file,altered);const result=run('docs-check')
+  assert.equal(result.status,1,result.stdout);assert.match(result.stderr,pattern)
+ } finally {write(file,original)}
 }
-function rejectChange(f,change,pattern) {
-  const original=read(f)
-  try {
-    const altered=change(original)
-    assert.notEqual(altered,original,'Fixture mutation ineffective '+f)
-    write(f,altered)
-    const result=run('check')
-    assert.equal(result.status,1)
-    assert.match(result.stderr,pattern)
-  } finally { write(f,original) }
-}
-const rejectProgress=(fn,pattern)=>rejectChange(ledger,raw=>{
-  const db=JSON.parse(raw)
-  fn(db)
-  return JSON.stringify(db)
-},pattern)
-
+const mutateModel=(change,pattern)=>rejectChange(modelFile,raw=>{const value=JSON.parse(raw);change(value);return JSON.stringify(value)},pattern)
+const mutateProgress=(change,pattern)=>rejectChange(ledger,raw=>{const value=JSON.parse(raw);change(value);return JSON.stringify(value)},pattern)
+const cloneData=()=>structuredClone(model.data)
+const assertBadModel=(change,pattern)=>{const value=cloneData();change(value);assert.throws(()=>validateData(value),pattern)}
 before(()=>{
-  for (const path of [master,gdd,'index.html','docs','references','tools/validation','AGENTS.md','START_HERE.md','MASTER_EXECUTION_PROMPT.md','RESUME_PROMPT.md']) {
-    cpSync(join(root,path),file(path),{recursive:true})
-  }
-  mkdirSync(file('docs/evidence'),{recursive:true})
-  write('docs/evidence/test.txt','Synthetic structural test only, not a game result.')
-  // Placeholder file for the path validator in the isolated fixture, never a visual review.
-  write('docs/evidence/path-only.png','synthetic path fixture')
+ for(const entry of readdirSync(root,{withFileTypes:true})) {
+  if(entry.isFile()&&/\.(md|html|json)$/.test(entry.name)||entry.isDirectory()&&['docs','references','tools','.agents'].includes(entry.name)) cpSync(join(root,entry.name),path(entry.name),{recursive:true})
+ }
+ mkdirSync(path('docs/evidence'),{recursive:true})
+ write('docs/evidence/test.txt','Synthetic isolated validator fixture. This is not gameplay, visual approval or a live result.\n')
+ writeFileSync(path('docs/evidence/test.png'),Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aG1sAAAAASUVORK5CYII=','base64'))
+ ok('sync')
 })
 after(()=>{
-  rmSync(temp,{recursive:true,force:true})
-  assert.deepEqual(readFileSync(join(root,ledger)),beforeRun)
+ rmSync(temp,{recursive:true,force:true})
+ assert.deepEqual(readFileSync(join(root,ledger)),beforeRun,'The real progress ledger must remain unchanged')
 })
-
-// Always start scenarios from a separate clean state even after real progress changes.
 function blank() {
-  const db=progress()
-  for (const map of [db.phases,db.tasks]) for (const id of Object.keys(map)) map[id]={status:'PLANNED'}
-  Object.assign(db.checkpoint,{phase:'P00',task:'P00.01',docs:['AGENTS.md'],next:'Đọc baseline từ checkout thử.'})
-  return db
+ const db=progress()
+ for(const records of [db.phases,db.tasks]) for(const id of Object.keys(records)) records[id]={status:'PLANNED'}
+ Object.assign(db.checkpoint,{phase:'P00',task:'P00.01',docs:['AGENTS.md'],next:'Inspect the actual checkout baseline for P00.01.'})
+ return db
 }
-const record=id=>({status:'VERIFIED', evidence:{
-  build:'isolated-fixture',liveBuild:'isolated-fixture',workflow:'test fixture',url:'https://example.invalid/',utc:'2026-12-29T00:00:00Z',review:'self-review',verdict:'PASS',
-  files:['docs/evidence/test.txt','docs/evidence/path-only.png'],result:'Synthetic gate reached',
-  ... (id.includes('.') ? {intent:'Synthetic action',checks:'CF-'+id+' passed',counterfactual:'Synthetic comparison',regression:'Fixture repeated',save:'No runtime',visual:'inspected',observations:'Structural test only'}
-    : {scope:'Synthetic stage',smoke:['load fixture','validate fields','check status'],automated:'Checked structure',manual:'Fixture data',save:'No runtime',balance:'No change',gaps:'Simulation only',next:'Advance test'})
+const evidenceRecord=id=>({status:'VERIFIED',evidence:{
+ build:'isolated-structural-fixture',liveBuild:'isolated-structural-fixture',workflow:'synthetic fixture, no deployment',url:'https://example.invalid/',utc:'2026-12-29T00:00:00Z',review:'self-review',verdict:'PASS',files:['docs/evidence/test.txt','docs/evidence/test.png'],result:'Synthetic evidence-shape gate reached',
+ publicationScope:['P03','P03.13'].includes(id)?'preview':'root',
+ ...(model.tasks.get(id)?.requiresIndependentReview?{review:'independent',reviewer:'Synthetic isolated reviewer fixture',reviewScope:'Validator metadata only; no actual visual approval',reviewedBuild:'isolated-structural-fixture'}:{}),
+ ...(id.includes('.')?{intent:'Synthetic contract check',checks:'CF-'+id+' passed',counterfactual:'Isolated mutation produced the required rejection',regression:'Structural fixture repeated',save:'No runtime save used',visual:'inspected',observations:'One-pixel structural fixture only; not a visual quality review'}:{scope:'Synthetic phase gate',smoke:['Load isolated fixture','Validate evidence fields','Read status output'],automated:'Structural checks executed',manual:'Synthetic metadata only',save:'No runtime save used',balance:'No balance change',gaps:'Not gameplay or live evidence',next:'Continue isolated workflow test'})
 }})
-test('baseline repo validates and a clean start selects P00.01',()=>{
-  ok('check')
-  const db=blank()
-  assert.equal(inspect(model,db).todo[0],'P00.01')
-  assert.match(ok('context','P00.01'),/docs\/baseline\.md/)
-  assert.match(ok('trace','G:68'),/LUCKY_HARVEST/)
-  assert.match(ok('trace','M:2986'),/P07\.06/)
-  assert.equal(run('context','P99.99').status,1)
-  assert.equal(run('trace','M:3740').status,1)
+function prepare(db,id) {
+ const completed=new Set()
+ function phase(phaseId) {
+  if(completed.has(phaseId)) return
+  const p=model.phases.get(phaseId)
+  for(const dep of p.deps) phase(dep)
+  db.phases[phaseId]={status:'IN_PROGRESS'}
+  for(const t of p.rows) task(t.id)
+  db.phases[phaseId]=evidenceRecord(phaseId);completed.add(phaseId)
+ }
+ function task(taskId) {
+  if(['VERIFIED','DEPLOYED'].includes(db.tasks[taskId].status)) return
+  const t=model.tasks.get(taskId)
+  for(const dep of model.phases.get(t.phase).deps) phase(dep)
+  for(const dep of t.deps) task(dep)
+  if(db.phases[t.phase].status==='PLANNED') db.phases[t.phase]={status:'IN_PROGRESS'}
+  db.tasks[taskId]=evidenceRecord(taskId)
+ }
+ const target=model.tasks.get(id)
+ for(const dep of model.phases.get(target.phase).deps) phase(dep)
+ db.phases[target.phase]={status:'IN_PROGRESS'}
+ for(const dep of target.deps) task(dep)
+ db.tasks[id]={status:'IN_PROGRESS'}
+ Object.assign(db.checkpoint,{phase:target.phase,task:id,next:'Continue '+id+' from the recorded authoritative boundary.'})
+}
+function withLedger(db,fn) {
+ const original=read(ledger)
+ try {write(ledger,JSON.stringify(db));ok('sync');fn()} finally {write(ledger,original);ok('sync')}
+}
+
+test('clean start, complete legacy mapping and dependency-inserted milestones',()=>{
+ ok('docs-check')
+ assert.equal(model.phases.size,20);assert.equal(model.tasks.size,268)
+ assert.equal(model.data.legacyIds.length,208)
+ for(const id of model.data.legacyIds) assert.ok(model.tasks.has(id),id)
+ assert.equal(model.data.legacyTestIds.length,89);assert.equal(model.data.legacyFixtureIds.length,29)
+ assert.equal(inspect(model,blank()).todo[0],'P00.01')
+ assert.match(ok('context','P17.03'),/atomic|commit|transaction/i)
+ assert.equal(run('context','P99.99').status,1)
+ assert.equal(run('trace','M:999999').status,1)
+ for(const [early,later] of [['P15','P02'],['P16','P04'],['P17','P08'],['P18','P10'],['P19','P13']]) assert.ok(model.phases.get(later).deps.includes(early))
 })
-test('rebuild views and resume at P07.06 after five accepted P07 tasks',()=>{
-  const original=read(ledger)
-  try {
-    const db=blank()
-    for (const p of model.phases.values()) {
-      if (p.id>'P07') break
-      db.phases[p.id]=p.id==='P07'?{status:'IN_PROGRESS'}:record(p.id)
-      for(const t of p.rows) if(t.id<'P07.06') db.tasks[t.id]=record(t.id)
-    }
-    db.tasks['P07.06']={status:'IN_PROGRESS'}
-    Object.assign(db.checkpoint,{phase:'P07',task:'P07.06',next:'Thử kho đầy rồi nhận lại một juice.'})
-    write(ledger,JSON.stringify(db))
-    ok('sync')
-    assert.match(ok('status'),/Tiếp theo P07\.06/)
-    assert.match(ok('context','P07.06'),/P07\.05 VERIFIED/)
-    assert.match(read('docs/progress.md'),/một juice/)
-    assert.match(read('docs/PHASE_STATUS.md'),/5\/16/)
-    db.tasks['P07.06']={status:'BLOCKED',reason:'Missing adapter',retry:'Restore adapter'}
-    write(ledger,JSON.stringify(db))
-    assert.match(ok('status'),/Tiếp theo P07\.07/)
-    for (const t of model.phases.get('P07').rows) db.tasks[t.id]=record(t.id)
-    write(ledger,JSON.stringify(db))
-    assert.match(ok('status'),/Tiếp theo P07 \(review và đóng phase\)/)
-  } finally {
-    write(ledger,original)
-    ok('sync')
-  }
+test('resume a real task ID mid-phase and expose independent work when blocked',()=>{
+ const db=blank();prepare(db,'P07.06')
+ withLedger(db,()=>{
+  assert.match(ok('status'),/Tiếp theo P07\.06/)
+  assert.match(ok('context','P07.06'),/P07\.05 VERIFIED/)
+  db.tasks['P07.06']={status:'BLOCKED',reason:'Missing adapter in isolated scenario',retry:'Restore the fixture adapter'}
+  write(ledger,JSON.stringify(db));assert.match(ok('status'),/P07\.07/)
+ })
 })
-test('P03.07 review rejects a timer which matches the first 40 coins',()=>{
-  // Supplied observations, no farming, sales code or environment simulated here.
-  const good=[{t:5,coins:40,sold:1,left:0},{t:10,coins:40,sold:1,left:0}]
-  const bad=[good[0],{t:10,coins:80,sold:1,left:0}]
-  const audit=(start,log)=>log.every(x=>x.coins===40*x.sold && x.sold+x.left===start && x.left>=0)
-  assert.equal(good[0].coins,bad[0].coins)
-  assert.ok(audit(1,good))
-  assert.equal(audit(1,bad),false)
-  assert.equal(audit(0,[{t:5,coins:40,sold:0,left:0}]),false)
+test('resume before and after expansion and after map switching keeps explicit context',()=>{
+ for(const id of ['P17.03','P17.06','P18.03','P18.09']) {
+  const db=blank();prepare(db,id)
+  withLedger(db,()=>{
+   assert.match(ok('status'),new RegExp('Tiếp theo '+id.replace('.','\\.')))
+   const context=ok('context',id)
+   assert.match(context,/migration|map|stage|expansion|Map|state/i)
+   assert.match(context,/Evidence/)
+  })
+ }
 })
-test('reject missing proof, negative outcome, missing screenshot and unverified live',()=>{
-  const mutate=(item)=>db=>{Object.assign(db,blank());db.phases.P00.status='IN_PROGRESS';db.tasks['P00.01']=item}
-  rejectProgress(mutate({status:'VERIFIED'}),/thiếu evidence/)
-  const item=record('P00.01')
-  item.evidence.result='FAIL'
-  rejectProgress(mutate(item),/chưa đạt/)
-  item.evidence.result='Fixture valid'
-  item.evidence.files.pop()
-  rejectProgress(mutate(item),/thiếu ảnh/)
-  item.evidence.visual='na: no visual change'
-  item.status='DEPLOYED'
-  delete item.evidence.url
-  rejectProgress(mutate(item),/thiếu url/)
-  item.evidence.files=['docs/evidence/absent.txt']
-  rejectProgress(mutate(item),/không tìm thấy file/)
+test('reject obsolete single-map and obsolete balance assumptions',()=>{
+ assert.throws(()=>obsoleteAssumptions('docs/test.md','một farm 6 × 6, mở từ 2 đến 36 ô'),/Outdated/)
+ assert.throws(()=>obsoleteAssumptions('docs/test.md','all three maps are rendered simultaneously'),/Outdated/)
+ for(const statement of ['Plot có ID `plot:r:c` với r,c từ 0 đến 5.','Một worker mô phỏng đủ 36 ô.','Stage 2 capacity=12','Stage 3 totalCapacity=36']) assert.throws(()=>obsoleteAssumptions('docs/test.md',statement),/Outdated namespace\/worker\/stage/)
+ assert.doesNotThrow(()=>obsoleteAssumptions('docs/test.md','Legacy V2 migration: Plot có ID `plot:r:c` is mapped to a map-qualified key.'))
+ assert.doesNotThrow(()=>obsoleteAssumptions('docs/history/V2.md','Một worker mô phỏng đủ 36 ô.'))
+
+ rejectChange('AGENTS.md',text=>text+'\nThe game uses one fixed farm for the entire progression.\n',/Outdated single-map/)
 })
-test('reject unearned phase, premature checkpoint, hidden independent work and bad dependencies',()=>{
-  for (const [change,re] of [
-    [db=>db.phases.P00.status='VERIFIED',/còn task/],
-    [db=>Object.assign(db.checkpoint,{phase:'P14',task:'P14.15'}),/vượt cổng/],
-    [db=>db.phases.P00={status:'BLOCKED',reason:'No permission',retry:'Read scope'},/việc độc lập/],
-    [db=>{ db.phases.P00.status='IN_PROGRESS';db.tasks['P00.02'].status='IN_PROGRESS' },/dependency/],
-    [db=>delete db.tasks['P14.15'],/P14.15/],
-    [db=>delete db.phases.P12,/P12/]
-  ]) rejectProgress(db=>{Object.assign(db,blank());change(db)},re)
-  const f='tools/validation/phases.txt'
-  rejectChange(f,s=>s.replace('P02|P01|','P02|P99|'),/Dependency/)
-  rejectChange(f,s=>s.replace('P02|P01|','P02|P03|'),/Cycle/)
-  rejectChange(f,s=>s.replace('P03|P01,P02|','P03|P02|'),/dependency khác/)
-  rejectChange('tools/validation/tasks.txt',s=>s.replace('- 0.4 12.2','2 0.4 12.2'),/Cycle/)
+test('reject conflicting capacities, missing stages and invalid map dependencies',()=>{
+ assertBadModel(d=>d.stages[0].sharedPlots=36,/Conflicting plot capacities/)
+ assertBadModel(d=>d.stages[2].cropPlots=72,/Conflicting plot capacities/)
+ assertBadModel(d=>d.stages.splice(1,1),/Missing business stages/)
+ assertBadModel(d=>d.stages[0].maps.push('ranch'),/Invalid map dependencies/)
+ assertBadModel(d=>d.maps.find(m=>m.id==='market').production=true,/separate footprint/)
+ assertBadModel(d=>d.maps.find(m=>m.id==='ranch').availableFrom=1,/Invalid map dependency registry/)
+ assertBadModel(d=>d.stages[0].storeTiers=[7,8,9],/Invalid business stage tier/)
+ assertBadModel(d=>d.stages[0].stateId='stage1',/Invalid persistent business stage ID/)
+ assertBadModel(d=>d.legacyTestIds.pop(),/Legacy 89 test/)
+ assertBadModel(d=>d.requirements[26].id='V3-01',/Missing or duplicate V3 request IDs/)
+ const balance=JSON.parse(read(economyFile))
+ assert.doesNotThrow(()=>validateEconomyStages(model.data,balance))
+ const altered=structuredClone(balance);altered.stages[1].homeCapacity=12
+ assert.throws(()=>validateEconomyStages(model.data,altered),/Conflicting economy\/model plot capacities/)
+ mutateModel(d=>d.stages[2].storeTiers=[7,8,9],/Invalid business stage tier/)
+
 })
-test('missing and duplicate Task IDs, changed evidence and stale output fail',()=>{
-  const f='docs/phases/P03/TASKS.md'
-  rejectChange(f,s=>s.replace('### P03.07','### absent'),/Thiếu task/)
-  rejectChange(f,s=>s+'\n### P03.07 · duplicate',/Trùng định nghĩa/)
-  rejectChange(f,s=>s.replace('4 món bán hết trả 160','4 món bán hết trả 999'),/Sai nội dung/)
-  rejectChange('docs/progress.md',s=>s+'drift',/lệch nguồn/)
-  rejectChange(ledger,s=>s.replace('"tasks":','"tasks":{"P00.01":{},"P00.01":{}}, "old":'),/Trùng định nghĩa/)
+test('reject every omitted migration field and invalid ranch ownership grant',()=>{
+ for(const key of model.data.migration.required) assertBadModel(d=>d.migration.required=d.migration.required.filter(x=>x!==key),new RegExp('Missing migration requirement '+key))
+ for(const key of model.data.migration.preserve) assertBadModel(d=>d.migration.preserve=d.migration.preserve.filter(x=>x!==key),new RegExp('Missing migration preservation '+key))
+ assertBadModel(d=>d.migration.landPolicy.ranchGrant='6',/Migration land ownership invalid/)
+ assertBadModel(d=>d.migration.landPolicy.homeOwnership='reset',/Migration land ownership invalid/)
 })
-test('broken local target, anchor, range, missing coverage, drift of both sources',()=>{
-  for(const target of ['docs/no-such.md','AGENTS.md#fake-anchor',master+'#L3700-L4000']) {
-    rejectChange('AGENTS.md',s=>s+'\n[bad]('+target+')',/liên kết hỏng/)
-  }
-  assert.equal(links(new Map([['A.md','~~~md\n[demo](missing.md)\n~~~\n']])),0)
-  rejectChange('docs/REQUIREMENTS_TRACEABILITY.md',s=>s.replace('#L1-L10)', '#L1-L9)'),/Khoảng nguồn thiếu/)
-  rejectChange('tools/validation/routes.txt',s=>s.replace('6.3 6.4','6.3'),/Chưa map/)
-  for(const source of [master,gdd]) rejectChange(source,s=>s.replace('My Farm Market','Altered source'),/khác mốc/)
+test('reject missing visual requirements and missing early visual dependencies',()=>{
+ assertBadModel(d=>d.visual.presets.pop(),/Missing visual graphics preset/)
+ assertBadModel(d=>d.visual.tilePixels=32,/Missing visual pixel/)
+ assertBadModel(d=>d.visual.references.pop(),/Missing visual approved references/)
+ assertBadModel(d=>d.phases.find(p=>p.id==='P04').deps=['P03'],/Missing milestone dependency/)
+ for(const id of ['P15','P16','P17','P18','P19']) assertBadModel(d=>d.phases.find(p=>p.id===id).deps=[],/Missing milestone prerequisite/)
+ assertBadModel(d=>d.tasks.find(t=>t.id==='P16.12').requiresIndependentReview=false,/Missing independent visual-slice gate/)
+ assertBadModel(d=>d.tasks.find(t=>t.id==='P03.13').publicationEvidenceScope='root',/Missing preview\/root publication scope/)
+})
+test('reject duplicate, missing and dangling task definitions',()=>{
+ assertBadModel(d=>d.tasks.push(structuredClone(d.tasks[0])),/Trùng định nghĩa task/)
+ assertBadModel(d=>d.tasks=d.tasks.filter(t=>t.id!=='P00.01'),/Thiếu task V2/)
+ assertBadModel(d=>d.requirements[0].tasks.push('P99.99'),/Missing task reference/)
+ assertBadModel(d=>d.v3FixtureIds.pop(),/Missing or duplicate V3 fixture manifest/)
+ assertBadModel(d=>d.phases[0].codes.push('F99_UNKNOWN'),/Unknown phase fixture/)
+ rejectChange('docs/testing/V3_TEST_CASES.md',text=>text.replace(/\| `F55_MAP_SWITCH_RACE` \|[^\n]*\n/,''),/Missing V3 fixture F55_MAP_SWITCH_RACE/)
+ rejectChange('docs/phases/P03/TASKS.md',text=>text+'\n### P03.07 · duplicate\n',/Trùng định nghĩa task/)
+ rejectChange('docs/phases/P03/TASKS.md',text=>text.replace('### P03.07','### absent'),/Thiếu task/)
+})
+test('reject dependency cycles and invalid phase ordering without weakening gates',()=>{
+ assertBadModel(d=>d.tasks.find(t=>t.id==='P00.01').deps=['P00.01'],/Cycle/)
+ assertBadModel(d=>d.phases.find(p=>p.id==='P15').deps=['P02'],/dependency order|Cycle/)
+ assertBadModel(d=>d.tasks.find(t=>t.id==='P00.01').deps=['P18.12'],/Cycle/)
+ assertBadModel(d=>d.tasks.find(t=>t.id==='P00.01').deps=['P99.99'],/Dependency không tồn tại/)
+})
+test('reject missing acceptance, counterfactuals, constraints and evidence fields',()=>{
+ for(const field of ['designIntent','expectedExperience','implementation','acceptance','counterfactual']) assertBadModel(d=>delete d.tasks[0][field],new RegExp('thiếu '+field))
+ for(const field of ['constraints','forbidden','regression','evidence']) assertBadModel(d=>d.tasks[0][field]=[],new RegExp('thiếu '+field))
+ rejectChange('docs/phases/P03/TASKS.md',text=>text.replace('**Acceptance criteria:**','**Removed field:**'),/missing acceptance\/quality field/)
+})
+test('reject unsupported VERIFIED and missing, negative or fake-image evidence',()=>{
+ mutateProgress(db=>{Object.assign(db,blank());db.phases.P00.status='IN_PROGRESS';db.tasks['P00.01']={status:'VERIFIED'}},/thiếu evidence/)
+ const db=blank();prepare(db,'P15.12');db.tasks['P15.12']=evidenceRecord('P15.12');db.tasks['P15.12'].evidence.files=['docs/evidence/test.txt'];db.tasks['P15.12'].evidence.visual='na: not inspected'
+ mutateProgress(value=>Object.assign(value,db),/thiếu ảnh/)
+ db.tasks['P15.12'].evidence.visual='inspected';db.tasks['P15.12'].evidence.files.push('docs/evidence/absent.png')
+ mutateProgress(value=>Object.assign(value,db),/không tìm thấy file/)
+ write('docs/evidence/fake.png','not an image');db.tasks['P15.12'].evidence.files=['docs/evidence/test.txt','docs/evidence/fake.png']
+ mutateProgress(value=>Object.assign(value,db),/invalid image evidence/)
+ db.tasks['P15.12']=evidenceRecord('P15.12');db.tasks['P15.12'].evidence.result='FAIL'
+ mutateProgress(value=>Object.assign(value,db),/chưa đạt/)
+ const reviewDb=blank();prepare(reviewDb,'P16.12');reviewDb.tasks['P16.12']=evidenceRecord('P16.12')
+ reviewDb.tasks['P16.12'].evidence.review='self-review'
+ mutateProgress(value=>Object.assign(value,reviewDb),/requires independent review/)
+ reviewDb.tasks['P16.12']=evidenceRecord('P16.12');reviewDb.tasks['P16.12'].evidence.reviewedBuild='other-build'
+ mutateProgress(value=>Object.assign(value,reviewDb),/independent review build mismatch/)
+ reviewDb.tasks['P16.12']=evidenceRecord('P16.12');delete reviewDb.tasks['P16.12'].evidence.reviewer
+ mutateProgress(value=>Object.assign(value,reviewDb),/thiếu reviewer/)
+ const previewDb=blank();prepare(previewDb,'P03.13');previewDb.tasks['P03.13']=evidenceRecord('P03.13');previewDb.tasks['P03.13'].evidence.publicationScope='root'
+ mutateProgress(value=>Object.assign(value,previewDb),/publication scope must be preview/)
+
+})
+test('reject premature phase closure, checkpoint and hiding independent work',()=>{
+ for(const [change,pattern] of [
+  [db=>db.phases.P00.status='VERIFIED',/còn task/],
+  [db=>Object.assign(db.checkpoint,{phase:'P18',task:'P18.03'}),/vượt cổng/],
+  [db=>db.phases.P00={status:'BLOCKED',reason:'Fixture blocker',retry:'Restore fixture'},/việc độc lập/],
+  [db=>{db.phases.P00.status='IN_PROGRESS';db.tasks['P00.02'].status='IN_PROGRESS'},/dependency/]
+ ]) mutateProgress(db=>{Object.assign(db,blank());change(db)},pattern)
+})
+test('reject broken links, anchors and current-source ranges',()=>{
+ for(const target of ['docs/absent-file.md','AGENTS.md#absent-anchor',master+'#L1-L999999']) rejectChange('AGENTS.md',text=>text+'\n[invalid]('+target+')\n',/liên kết hỏng/)
+ assert.equal(links(new Map([['A.md','```md\n[example](absent.md)\n```\n']])),0)
+})
+test('reject stale generated files and same-line source edits; generation is idempotent',()=>{
+ rejectChange('docs/progress.md',text=>text+'drift\n',/lệch nguồn/)
+ rejectChange('docs/phases/P03/TASKS.md',text=>text.replace('Counterfactual tests','Counterfeit tests'),/missing acceptance\/quality field/)
+ rejectChange(gdd,text=>text.replace('My Farm Market','My Farm Market altered'),/lệch nguồn/)
+ const first=read('docs/REQUIREMENTS_TRACEABILITY.md');ok('sync');assert.equal(read('docs/REQUIREMENTS_TRACEABILITY.md'),first)
+})
+test('critical skill forward checks follow migration and visual-review methods on adverse fixtures',()=>{
+ const migration=read('.agents/skills/save-and-migration-validation/SKILL.md')
+ assert.match(migration,/before, during and after/);assert.match(migration,/max\(6, occupiedPenCells\)/)
+ assertBadModel(d=>d.migration.required=d.migration.required.filter(x=>x!=='atomicCommit'),/Missing migration requirement atomicCommit/)
+ assertBadModel(d=>d.migration.landPolicy.ranchGrant='6',/Migration land ownership invalid/)
+ const visual=read('.agents/skills/visual-quality-review/SKILL.md');assert.match(visual,/Open the actual evidence/)
+ rejectChange('.agents/skills/gameplay-design-review/SKILL.md',text=>text.replace('## Workflow','## Removed method'),/Incomplete skill/)
+ rejectChange('.agents/skills/economy-simulation/SKILL.md',text=>text.replace('name: economy-simulation','name: unrelated'),/Invalid skill frontmatter/)
+})
+test('counterfactual review rejects a money timer despite a correct first sale',()=>{
+ // Fixed observations exercise a review predicate, not the unimplemented game.
+ const conserved=(start,rows)=>rows.every(row=>row.coins===40*row.sold&&row.sold+row.left===start&&row.left>=0)
+ assert.equal(conserved(1,[{coins:40,sold:1,left:0},{coins:40,sold:1,left:0}]),true)
+ assert.equal(conserved(1,[{coins:40,sold:1,left:0},{coins:80,sold:1,left:0}]),false)
+ assert.equal(conserved(0,[{coins:40,sold:0,left:0}]),false)
 })

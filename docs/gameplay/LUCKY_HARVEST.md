@@ -1,12 +1,12 @@
 # Lucky Harvest trong giao dịch thu
 
-P06.01–P06.05, P06.12, P10.06. Đọc [stream và thứ tự draw](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L662-L712), [bảng Lucky và quyền hướng dẫn](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1296-L1327), [ca bảo toàn chuẩn](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1574-L1587) và [thuộc tính mẫu](MUTATIONS.md).
+P06.01–P06.05, P06.12, P10.06. Đọc [stream và thứ tự draw](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.9), [bảng Lucky và quyền hướng dẫn](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.2), [ca bảo toàn chuẩn](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.12) và [thuộc tính mẫu](MUTATIONS.md).
 
 ## Một vụ chỉ có một cơ hội
 
 `Harvest` kiểm tra `cycleId` và trạng thái trước khi dùng RNG. Dùng stream của ruộng với thứ tự Lucky, size, mutation, weight và seed bonus, kể cả khi một thuộc tính sẽ bị ghi đè. Ghi kết quả, cursor, quyền đã dùng và lô trong cùng giao dịch. Nếu đang chờ chỗ trong kho, chỉ tiếp tục chuyển lô cũ.
 
-Sau mua ô thứ ba, lần thu **carrot hợp lệ tiếp theo** tiêu quyền Golden thay nhánh Lucky thông thường. Thu giống khác trước hoặc chạm ruộng chưa chín không được tiêu quyền. Hiệu ứng chỉ xuất hiện sau khi chốt. Cùng kết quả dù dùng tay, Tractor, Harvester hay tính bù.
+Sau mua ô sản xuất thứ hai (quest legacy `tut.buy_plot_3`), lần thu **carrot hợp lệ tiếp theo** tiêu quyền Golden thay nhánh Lucky thông thường. Thu giống khác trước hoặc chạm ruộng chưa chín không được tiêu quyền. Hiệu ứng chỉ xuất hiện sau khi chốt. Cùng kết quả dù dùng tay, Tractor, Harvester hay tính bù.
 
 ## Bộ phép thử cho sampler
 

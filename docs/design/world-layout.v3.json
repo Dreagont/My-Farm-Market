@@ -1,0 +1,4104 @@
+{
+  "schemaVersion": 3,
+  "tileSize": 16,
+  "coordinateConvention": "top-left, half-open rectangles [x,y,width,height]",
+  "plotGrid": {
+    "origin": [
+      8,
+      16
+    ],
+    "pitch": 8,
+    "cell": [
+      6,
+      6
+    ],
+    "rows": 6,
+    "columns": 6,
+    "outerLaneWidth": 2
+  },
+  "stages": [
+    {
+      "id": 1,
+      "maps": [
+        {
+          "id": "farm_home",
+          "kind": "family",
+          "size": [
+            64,
+            56
+          ]
+        }
+      ],
+      "eligibleRows": [
+        0,
+        1,
+        2
+      ],
+      "eligibleColumns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "productionCapacity": 12,
+      "storeTiers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 2,
+      "maps": [
+        {
+          "id": "farm_home",
+          "kind": "mixed",
+          "size": [
+            96,
+            80
+          ]
+        },
+        {
+          "id": "market",
+          "kind": "supermarket",
+          "size": [
+            128,
+            112
+          ]
+        }
+      ],
+      "productionCapacity": 36,
+      "storeTiers": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 3,
+      "maps": [
+        {
+          "id": "farm_home",
+          "kind": "crop",
+          "size": [
+            96,
+            80
+          ]
+        },
+        {
+          "id": "market",
+          "kind": "supermarket",
+          "size": [
+            128,
+            112
+          ]
+        },
+        {
+          "id": "ranch",
+          "kind": "animal",
+          "size": [
+            96,
+            80
+          ]
+        }
+      ],
+      "productionCapacity": 72,
+      "cropCapacity": 36,
+      "animalCapacity": 36,
+      "storeTiers": [
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "farmHome": {
+    "storeServiceLot": [
+      8,
+      4,
+      14,
+      8
+    ],
+    "processingArea": [
+      30,
+      4,
+      24,
+      8
+    ],
+    "processorBays": [
+      {
+        "id": "home.proc.00",
+        "rect": [
+          30,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.proc.01",
+        "rect": [
+          34,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.proc.02",
+        "rect": [
+          38,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.proc.03",
+        "rect": [
+          42,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.proc.04",
+        "rect": [
+          46,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.proc.05",
+        "rect": [
+          50,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.proc.06",
+        "rect": [
+          30,
+          8,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.proc.07",
+        "rect": [
+          34,
+          8,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.proc.08",
+        "rect": [
+          38,
+          8,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.proc.09",
+        "rect": [
+          42,
+          8,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.proc.10",
+        "rect": [
+          46,
+          8,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.proc.11",
+        "rect": [
+          50,
+          8,
+          4,
+          4
+        ]
+      }
+    ],
+    "warehouse": [
+      0,
+      40,
+      6,
+      10
+    ],
+    "auxiliaryWarehouseBays": [
+      {
+        "id": "home.storage.00",
+        "rect": [
+          1,
+          41,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "home.storage.01",
+        "rect": [
+          1,
+          45,
+          4,
+          4
+        ]
+      }
+    ],
+    "mega": [
+      0,
+      18,
+      6,
+      8
+    ],
+    "crane": [
+      0,
+      28,
+      6,
+      8
+    ],
+    "river": [
+      58,
+      0,
+      4,
+      80
+    ],
+    "bridge": [
+      56,
+      26,
+      8,
+      3
+    ],
+    "spawn": [
+      15,
+      14
+    ],
+    "gate": [
+      15,
+      52
+    ],
+    "shops": {
+      "seed": [
+        8,
+        44,
+        8,
+        6
+      ],
+      "equipment": [
+        20,
+        44,
+        8,
+        6
+      ],
+      "animal": [
+        32,
+        44,
+        8,
+        6
+      ]
+    },
+    "expandedShops": {
+      "seed": [
+        68,
+        8,
+        8,
+        6
+      ],
+      "equipment": [
+        80,
+        8,
+        8,
+        6
+      ],
+      "animal": [
+        68,
+        20,
+        8,
+        6
+      ],
+      "agriculturalResearch": [
+        80,
+        20,
+        10,
+        8
+      ]
+    },
+    "relocationNote": "At stage2 early NPC shop kiosks move to expandedShops before formerly blocked future production slots are revealed; shop IDs and offers persist."
+  },
+  "market": {
+    "storeOrigin": [
+      8,
+      16
+    ],
+    "warehouse": [
+      94,
+      16,
+      24,
+      24
+    ],
+    "processing": [
+      94,
+      44,
+      24,
+      24
+    ],
+    "export": [
+      94,
+      76,
+      24,
+      20
+    ],
+    "parking": [
+      8,
+      76,
+      72,
+      24
+    ],
+    "road": [
+      0,
+      102,
+      128,
+      8
+    ],
+    "spawn": [
+      18,
+      72
+    ],
+    "processorBays": [
+      {
+        "id": "market.proc.00",
+        "rect": [
+          94,
+          44,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.01",
+        "rect": [
+          98,
+          44,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.02",
+        "rect": [
+          102,
+          44,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.03",
+        "rect": [
+          106,
+          44,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.04",
+        "rect": [
+          110,
+          44,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.05",
+        "rect": [
+          114,
+          44,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.06",
+        "rect": [
+          94,
+          48,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.07",
+        "rect": [
+          98,
+          48,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.08",
+        "rect": [
+          102,
+          48,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.09",
+        "rect": [
+          106,
+          48,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.10",
+        "rect": [
+          110,
+          48,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.11",
+        "rect": [
+          114,
+          48,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.12",
+        "rect": [
+          94,
+          52,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.13",
+        "rect": [
+          98,
+          52,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.14",
+        "rect": [
+          102,
+          52,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.15",
+        "rect": [
+          106,
+          52,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.16",
+        "rect": [
+          110,
+          52,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.17",
+        "rect": [
+          114,
+          52,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.18",
+        "rect": [
+          94,
+          56,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.19",
+        "rect": [
+          98,
+          56,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.20",
+        "rect": [
+          102,
+          56,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.21",
+        "rect": [
+          106,
+          56,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.22",
+        "rect": [
+          110,
+          56,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.23",
+        "rect": [
+          114,
+          56,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.24",
+        "rect": [
+          94,
+          60,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.25",
+        "rect": [
+          98,
+          60,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.26",
+        "rect": [
+          102,
+          60,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.27",
+        "rect": [
+          106,
+          60,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.28",
+        "rect": [
+          110,
+          60,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.29",
+        "rect": [
+          114,
+          60,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.30",
+        "rect": [
+          94,
+          64,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.31",
+        "rect": [
+          98,
+          64,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.32",
+        "rect": [
+          102,
+          64,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.33",
+        "rect": [
+          106,
+          64,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.34",
+        "rect": [
+          110,
+          64,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.proc.35",
+        "rect": [
+          114,
+          64,
+          4,
+          4
+        ]
+      }
+    ],
+    "auxiliaryWarehouseBays": [
+      {
+        "id": "market.storage.00",
+        "rect": [
+          94,
+          16,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.01",
+        "rect": [
+          98,
+          16,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.02",
+        "rect": [
+          102,
+          16,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.03",
+        "rect": [
+          106,
+          16,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.04",
+        "rect": [
+          110,
+          16,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.05",
+        "rect": [
+          114,
+          16,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.06",
+        "rect": [
+          94,
+          20,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.07",
+        "rect": [
+          98,
+          20,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.08",
+        "rect": [
+          102,
+          20,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.09",
+        "rect": [
+          106,
+          20,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.10",
+        "rect": [
+          110,
+          20,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.11",
+        "rect": [
+          114,
+          20,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.12",
+        "rect": [
+          94,
+          24,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.13",
+        "rect": [
+          98,
+          24,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.14",
+        "rect": [
+          102,
+          24,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.15",
+        "rect": [
+          106,
+          24,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.16",
+        "rect": [
+          110,
+          24,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.17",
+        "rect": [
+          114,
+          24,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.18",
+        "rect": [
+          94,
+          28,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.19",
+        "rect": [
+          98,
+          28,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.20",
+        "rect": [
+          102,
+          28,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.21",
+        "rect": [
+          106,
+          28,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.22",
+        "rect": [
+          110,
+          28,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.23",
+        "rect": [
+          114,
+          28,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.24",
+        "rect": [
+          94,
+          32,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.25",
+        "rect": [
+          98,
+          32,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.26",
+        "rect": [
+          102,
+          32,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.27",
+        "rect": [
+          106,
+          32,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.28",
+        "rect": [
+          110,
+          32,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.29",
+        "rect": [
+          114,
+          32,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.30",
+        "rect": [
+          94,
+          36,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.31",
+        "rect": [
+          98,
+          36,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.32",
+        "rect": [
+          102,
+          36,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.33",
+        "rect": [
+          106,
+          36,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.34",
+        "rect": [
+          110,
+          36,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "market.storage.35",
+        "rect": [
+          114,
+          36,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  "ranch": {
+    "size": [
+      96,
+      80
+    ],
+    "river": [
+      60,
+      0,
+      4,
+      80
+    ],
+    "bridge": [
+      58,
+      64,
+      8,
+      4
+    ],
+    "spawn": [
+      15,
+      66
+    ],
+    "animalShop": [
+      70,
+      8,
+      12,
+      8
+    ],
+    "feedSilo": [
+      70,
+      22,
+      12,
+      10
+    ],
+    "remoteDepot": [
+      70,
+      60,
+      18,
+      12
+    ],
+    "research": [
+      70,
+      40,
+      14,
+      10
+    ],
+    "pond": [
+      70,
+      52,
+      14,
+      6
+    ]
+  },
+  "tiers": [
+    {
+      "tier": 1,
+      "outerSize": [
+        4,
+        3
+      ],
+      "retailInteriorSize": null,
+      "shelfCount": 1,
+      "checkoutLanes": 1,
+      "shelfTotalCapacity": 10,
+      "homeOrigin": [
+        8,
+        4
+      ],
+      "floorMode": "open_front_stall",
+      "entranceLocal": [
+        0,
+        2
+      ],
+      "shelfFixtures": [
+        {
+          "id": "t1.shelf.00",
+          "localRect": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "visualSize": [
+            2,
+            2
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        }
+      ],
+      "checkoutFixtures": [
+        {
+          "id": "t1.lane.00",
+          "localRect": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "externalQueueRect": [
+            18,
+            12,
+            2,
+            4
+          ],
+          "compactCounter": true,
+          "assetId": "fixture.checkout_compact"
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "outerSize": [
+        8,
+        5
+      ],
+      "retailInteriorSize": null,
+      "shelfCount": 2,
+      "checkoutLanes": 1,
+      "shelfTotalCapacity": 30,
+      "homeOrigin": [
+        8,
+        4
+      ],
+      "floorMode": "open_front_stall",
+      "entranceLocal": [
+        0,
+        4
+      ],
+      "shelfFixtures": [
+        {
+          "id": "t2.shelf.00",
+          "localRect": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "visualSize": [
+            2,
+            2
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t2.shelf.01",
+          "localRect": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "visualSize": [
+            2,
+            2
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        }
+      ],
+      "checkoutFixtures": [
+        {
+          "id": "t2.lane.00",
+          "localRect": [
+            6,
+            1,
+            2,
+            2
+          ],
+          "externalQueueRect": [
+            18,
+            12,
+            2,
+            4
+          ],
+          "compactCounter": false,
+          "assetId": "fixture.checkout"
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "outerSize": [
+        14,
+        8
+      ],
+      "retailInteriorSize": null,
+      "shelfCount": 4,
+      "checkoutLanes": 1,
+      "shelfTotalCapacity": 100,
+      "homeOrigin": [
+        8,
+        4
+      ],
+      "floorMode": "open_front_stall",
+      "entranceLocal": [
+        0,
+        7
+      ],
+      "shelfFixtures": [
+        {
+          "id": "t3.shelf.00",
+          "localRect": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "visualSize": [
+            2,
+            2
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t3.shelf.01",
+          "localRect": [
+            5,
+            1,
+            2,
+            1
+          ],
+          "visualSize": [
+            2,
+            2
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t3.shelf.02",
+          "localRect": [
+            1,
+            4,
+            2,
+            1
+          ],
+          "visualSize": [
+            2,
+            2
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t3.shelf.03",
+          "localRect": [
+            5,
+            4,
+            2,
+            1
+          ],
+          "visualSize": [
+            2,
+            2
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        }
+      ],
+      "checkoutFixtures": [
+        {
+          "id": "t3.lane.00",
+          "localRect": [
+            10,
+            4,
+            2,
+            2
+          ],
+          "externalQueueRect": [
+            18,
+            12,
+            2,
+            4
+          ],
+          "compactCounter": false,
+          "assetId": "fixture.checkout"
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "outerSize": [
+        18,
+        16
+      ],
+      "retailInteriorSize": [
+        14,
+        10
+      ],
+      "shelfCount": 8,
+      "checkoutLanes": 2,
+      "shelfTotalCapacity": 600,
+      "shelfFixtures": [
+        {
+          "id": "t4.shelf.00",
+          "localRect": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.fridge",
+          "temperatureZone": "chilled"
+        },
+        {
+          "id": "t4.shelf.01",
+          "localRect": [
+            6,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t4.shelf.02",
+          "localRect": [
+            10,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t4.shelf.03",
+          "localRect": [
+            2,
+            5,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t4.shelf.04",
+          "localRect": [
+            6,
+            5,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t4.shelf.05",
+          "localRect": [
+            10,
+            5,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t4.shelf.06",
+          "localRect": [
+            6,
+            8,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t4.shelf.07",
+          "localRect": [
+            10,
+            8,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        }
+      ],
+      "checkoutFixtures": [
+        {
+          "id": "t4.checkout.00",
+          "localRect": [
+            2,
+            12,
+            2,
+            2
+          ],
+          "queueRect": [
+            2,
+            8,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t4.checkout.01",
+          "localRect": [
+            8,
+            12,
+            2,
+            2
+          ],
+          "queueRect": [
+            8,
+            8,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        }
+      ],
+      "displayName": "Town Supermarket"
+    },
+    {
+      "tier": 5,
+      "outerSize": [
+        26,
+        20
+      ],
+      "retailInteriorSize": [
+        22,
+        14
+      ],
+      "shelfCount": 12,
+      "checkoutLanes": 3,
+      "shelfTotalCapacity": 2000,
+      "shelfFixtures": [
+        {
+          "id": "t5.shelf.00",
+          "localRect": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.fridge",
+          "temperatureZone": "chilled"
+        },
+        {
+          "id": "t5.shelf.01",
+          "localRect": [
+            6,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t5.shelf.02",
+          "localRect": [
+            10,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t5.shelf.03",
+          "localRect": [
+            14,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t5.shelf.04",
+          "localRect": [
+            2,
+            5,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t5.shelf.05",
+          "localRect": [
+            6,
+            5,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t5.shelf.06",
+          "localRect": [
+            10,
+            5,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t5.shelf.07",
+          "localRect": [
+            14,
+            5,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t5.shelf.08",
+          "localRect": [
+            2,
+            8,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t5.shelf.09",
+          "localRect": [
+            6,
+            8,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t5.shelf.10",
+          "localRect": [
+            10,
+            8,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t5.shelf.11",
+          "localRect": [
+            14,
+            8,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        }
+      ],
+      "checkoutFixtures": [
+        {
+          "id": "t5.checkout.00",
+          "localRect": [
+            2,
+            16,
+            2,
+            2
+          ],
+          "queueRect": [
+            2,
+            12,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t5.checkout.01",
+          "localRect": [
+            8,
+            16,
+            2,
+            2
+          ],
+          "queueRect": [
+            8,
+            12,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t5.checkout.02",
+          "localRect": [
+            14,
+            16,
+            2,
+            2
+          ],
+          "queueRect": [
+            14,
+            12,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        }
+      ],
+      "displayName": "Fresh Food Center"
+    },
+    {
+      "tier": 6,
+      "outerSize": [
+        34,
+        26
+      ],
+      "retailInteriorSize": [
+        30,
+        20
+      ],
+      "shelfCount": 20,
+      "checkoutLanes": 4,
+      "shelfTotalCapacity": 8000,
+      "shelfFixtures": [
+        {
+          "id": "t6.shelf.00",
+          "localRect": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.fridge",
+          "temperatureZone": "chilled"
+        },
+        {
+          "id": "t6.shelf.01",
+          "localRect": [
+            7,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.02",
+          "localRect": [
+            12,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.03",
+          "localRect": [
+            17,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.04",
+          "localRect": [
+            22,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.05",
+          "localRect": [
+            2,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.06",
+          "localRect": [
+            7,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.07",
+          "localRect": [
+            12,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.08",
+          "localRect": [
+            17,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.09",
+          "localRect": [
+            22,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.10",
+          "localRect": [
+            2,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.11",
+          "localRect": [
+            7,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.12",
+          "localRect": [
+            12,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.13",
+          "localRect": [
+            17,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.14",
+          "localRect": [
+            22,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.15",
+          "localRect": [
+            2,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.16",
+          "localRect": [
+            7,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.17",
+          "localRect": [
+            12,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.18",
+          "localRect": [
+            17,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t6.shelf.19",
+          "localRect": [
+            22,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        }
+      ],
+      "checkoutFixtures": [
+        {
+          "id": "t6.checkout.00",
+          "localRect": [
+            2,
+            22,
+            2,
+            2
+          ],
+          "queueRect": [
+            2,
+            18,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t6.checkout.01",
+          "localRect": [
+            9,
+            22,
+            2,
+            2
+          ],
+          "queueRect": [
+            9,
+            18,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t6.checkout.02",
+          "localRect": [
+            16,
+            22,
+            2,
+            2
+          ],
+          "queueRect": [
+            16,
+            18,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t6.checkout.03",
+          "localRect": [
+            23,
+            22,
+            2,
+            2
+          ],
+          "queueRect": [
+            23,
+            18,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        }
+      ],
+      "displayName": "Regional Supermarket"
+    },
+    {
+      "tier": 7,
+      "outerSize": [
+        46,
+        32
+      ],
+      "retailInteriorSize": [
+        42,
+        26
+      ],
+      "shelfCount": 32,
+      "checkoutLanes": 6,
+      "shelfTotalCapacity": 30000,
+      "shelfFixtures": [
+        {
+          "id": "t7.shelf.00",
+          "localRect": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.fridge",
+          "temperatureZone": "chilled"
+        },
+        {
+          "id": "t7.shelf.01",
+          "localRect": [
+            7,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.02",
+          "localRect": [
+            12,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.03",
+          "localRect": [
+            17,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.04",
+          "localRect": [
+            22,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.05",
+          "localRect": [
+            27,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.06",
+          "localRect": [
+            32,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.07",
+          "localRect": [
+            37,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.08",
+          "localRect": [
+            2,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.09",
+          "localRect": [
+            7,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.10",
+          "localRect": [
+            12,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.11",
+          "localRect": [
+            17,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.12",
+          "localRect": [
+            22,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.13",
+          "localRect": [
+            27,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.14",
+          "localRect": [
+            32,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.15",
+          "localRect": [
+            37,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.16",
+          "localRect": [
+            2,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.17",
+          "localRect": [
+            7,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.18",
+          "localRect": [
+            12,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.19",
+          "localRect": [
+            17,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.20",
+          "localRect": [
+            22,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.21",
+          "localRect": [
+            27,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.22",
+          "localRect": [
+            32,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.23",
+          "localRect": [
+            37,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.24",
+          "localRect": [
+            2,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.25",
+          "localRect": [
+            7,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.26",
+          "localRect": [
+            12,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.27",
+          "localRect": [
+            17,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.28",
+          "localRect": [
+            22,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.29",
+          "localRect": [
+            27,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.30",
+          "localRect": [
+            32,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t7.shelf.31",
+          "localRect": [
+            37,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        }
+      ],
+      "checkoutFixtures": [
+        {
+          "id": "t7.checkout.00",
+          "localRect": [
+            2,
+            28,
+            2,
+            2
+          ],
+          "queueRect": [
+            2,
+            24,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t7.checkout.01",
+          "localRect": [
+            8,
+            28,
+            2,
+            2
+          ],
+          "queueRect": [
+            8,
+            24,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t7.checkout.02",
+          "localRect": [
+            14,
+            28,
+            2,
+            2
+          ],
+          "queueRect": [
+            14,
+            24,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t7.checkout.03",
+          "localRect": [
+            20,
+            28,
+            2,
+            2
+          ],
+          "queueRect": [
+            20,
+            24,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t7.checkout.04",
+          "localRect": [
+            26,
+            28,
+            2,
+            2
+          ],
+          "queueRect": [
+            26,
+            24,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t7.checkout.05",
+          "localRect": [
+            32,
+            28,
+            2,
+            2
+          ],
+          "queueRect": [
+            32,
+            24,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        }
+      ],
+      "displayName": "Agricultural Supercenter"
+    },
+    {
+      "tier": 8,
+      "outerSize": [
+        62,
+        40
+      ],
+      "retailInteriorSize": [
+        58,
+        34
+      ],
+      "shelfCount": 48,
+      "checkoutLanes": 8,
+      "shelfTotalCapacity": 100000,
+      "shelfFixtures": [
+        {
+          "id": "t8.shelf.00",
+          "localRect": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.fridge",
+          "temperatureZone": "chilled"
+        },
+        {
+          "id": "t8.shelf.01",
+          "localRect": [
+            7,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.02",
+          "localRect": [
+            12,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.03",
+          "localRect": [
+            17,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.04",
+          "localRect": [
+            22,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.05",
+          "localRect": [
+            27,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.06",
+          "localRect": [
+            32,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.07",
+          "localRect": [
+            37,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.08",
+          "localRect": [
+            2,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.09",
+          "localRect": [
+            7,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.10",
+          "localRect": [
+            12,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.11",
+          "localRect": [
+            17,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.12",
+          "localRect": [
+            22,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.13",
+          "localRect": [
+            27,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.14",
+          "localRect": [
+            32,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.15",
+          "localRect": [
+            37,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.16",
+          "localRect": [
+            2,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.17",
+          "localRect": [
+            7,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.18",
+          "localRect": [
+            12,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.19",
+          "localRect": [
+            17,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.20",
+          "localRect": [
+            22,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.21",
+          "localRect": [
+            27,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.22",
+          "localRect": [
+            32,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.23",
+          "localRect": [
+            37,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.24",
+          "localRect": [
+            2,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.25",
+          "localRect": [
+            7,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.26",
+          "localRect": [
+            12,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.27",
+          "localRect": [
+            17,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.28",
+          "localRect": [
+            22,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.29",
+          "localRect": [
+            27,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.30",
+          "localRect": [
+            32,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.31",
+          "localRect": [
+            37,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.32",
+          "localRect": [
+            2,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.33",
+          "localRect": [
+            7,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.34",
+          "localRect": [
+            12,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.35",
+          "localRect": [
+            17,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.36",
+          "localRect": [
+            22,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.37",
+          "localRect": [
+            27,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.38",
+          "localRect": [
+            32,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.39",
+          "localRect": [
+            37,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.40",
+          "localRect": [
+            2,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.41",
+          "localRect": [
+            7,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.42",
+          "localRect": [
+            12,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.43",
+          "localRect": [
+            17,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.44",
+          "localRect": [
+            22,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.45",
+          "localRect": [
+            27,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.46",
+          "localRect": [
+            32,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t8.shelf.47",
+          "localRect": [
+            37,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        }
+      ],
+      "checkoutFixtures": [
+        {
+          "id": "t8.checkout.00",
+          "localRect": [
+            2,
+            36,
+            2,
+            2
+          ],
+          "queueRect": [
+            2,
+            32,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t8.checkout.01",
+          "localRect": [
+            9,
+            36,
+            2,
+            2
+          ],
+          "queueRect": [
+            9,
+            32,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t8.checkout.02",
+          "localRect": [
+            16,
+            36,
+            2,
+            2
+          ],
+          "queueRect": [
+            16,
+            32,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t8.checkout.03",
+          "localRect": [
+            23,
+            36,
+            2,
+            2
+          ],
+          "queueRect": [
+            23,
+            32,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t8.checkout.04",
+          "localRect": [
+            30,
+            36,
+            2,
+            2
+          ],
+          "queueRect": [
+            30,
+            32,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t8.checkout.05",
+          "localRect": [
+            37,
+            36,
+            2,
+            2
+          ],
+          "queueRect": [
+            37,
+            32,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t8.checkout.06",
+          "localRect": [
+            44,
+            36,
+            2,
+            2
+          ],
+          "queueRect": [
+            44,
+            32,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t8.checkout.07",
+          "localRect": [
+            51,
+            36,
+            2,
+            2
+          ],
+          "queueRect": [
+            51,
+            32,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        }
+      ],
+      "displayName": "Hypermarket"
+    },
+    {
+      "tier": 9,
+      "outerSize": [
+        78,
+        48
+      ],
+      "retailInteriorSize": [
+        74,
+        42
+      ],
+      "shelfCount": 72,
+      "checkoutLanes": 12,
+      "shelfTotalCapacity": 300000,
+      "shelfFixtures": [
+        {
+          "id": "t9.shelf.00",
+          "localRect": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.fridge",
+          "temperatureZone": "chilled"
+        },
+        {
+          "id": "t9.shelf.01",
+          "localRect": [
+            7,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.02",
+          "localRect": [
+            12,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.03",
+          "localRect": [
+            17,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.04",
+          "localRect": [
+            22,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.05",
+          "localRect": [
+            27,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.06",
+          "localRect": [
+            32,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.07",
+          "localRect": [
+            37,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.08",
+          "localRect": [
+            42,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.09",
+          "localRect": [
+            47,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.10",
+          "localRect": [
+            52,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.11",
+          "localRect": [
+            57,
+            2,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.12",
+          "localRect": [
+            2,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.13",
+          "localRect": [
+            7,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.14",
+          "localRect": [
+            12,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.15",
+          "localRect": [
+            17,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.16",
+          "localRect": [
+            22,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.17",
+          "localRect": [
+            27,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.18",
+          "localRect": [
+            32,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.19",
+          "localRect": [
+            37,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.20",
+          "localRect": [
+            42,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.21",
+          "localRect": [
+            47,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.22",
+          "localRect": [
+            52,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.23",
+          "localRect": [
+            57,
+            6,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.24",
+          "localRect": [
+            2,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.25",
+          "localRect": [
+            7,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.26",
+          "localRect": [
+            12,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.27",
+          "localRect": [
+            17,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.28",
+          "localRect": [
+            22,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.29",
+          "localRect": [
+            27,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.30",
+          "localRect": [
+            32,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.31",
+          "localRect": [
+            37,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.32",
+          "localRect": [
+            42,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.33",
+          "localRect": [
+            47,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.34",
+          "localRect": [
+            52,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.35",
+          "localRect": [
+            57,
+            10,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.36",
+          "localRect": [
+            2,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.37",
+          "localRect": [
+            7,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.38",
+          "localRect": [
+            12,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.39",
+          "localRect": [
+            17,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.40",
+          "localRect": [
+            22,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.41",
+          "localRect": [
+            27,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.42",
+          "localRect": [
+            32,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.43",
+          "localRect": [
+            37,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.44",
+          "localRect": [
+            42,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.45",
+          "localRect": [
+            47,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.46",
+          "localRect": [
+            52,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.47",
+          "localRect": [
+            57,
+            14,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.48",
+          "localRect": [
+            2,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.49",
+          "localRect": [
+            7,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.50",
+          "localRect": [
+            12,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.51",
+          "localRect": [
+            17,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.52",
+          "localRect": [
+            22,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.53",
+          "localRect": [
+            27,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.54",
+          "localRect": [
+            32,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.55",
+          "localRect": [
+            37,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.56",
+          "localRect": [
+            42,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.57",
+          "localRect": [
+            47,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.58",
+          "localRect": [
+            52,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.59",
+          "localRect": [
+            57,
+            18,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.60",
+          "localRect": [
+            2,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.61",
+          "localRect": [
+            7,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.62",
+          "localRect": [
+            12,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.63",
+          "localRect": [
+            17,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.64",
+          "localRect": [
+            22,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.65",
+          "localRect": [
+            27,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.66",
+          "localRect": [
+            32,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.67",
+          "localRect": [
+            37,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.68",
+          "localRect": [
+            42,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.69",
+          "localRect": [
+            47,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.70",
+          "localRect": [
+            52,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_produce",
+          "temperatureZone": "ambient"
+        },
+        {
+          "id": "t9.shelf.71",
+          "localRect": [
+            57,
+            22,
+            2,
+            1
+          ],
+          "assetId": "fixture.shelf_pantry",
+          "temperatureZone": "ambient"
+        }
+      ],
+      "checkoutFixtures": [
+        {
+          "id": "t9.checkout.00",
+          "localRect": [
+            2,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            2,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t9.checkout.01",
+          "localRect": [
+            8,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            8,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t9.checkout.02",
+          "localRect": [
+            14,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            14,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t9.checkout.03",
+          "localRect": [
+            20,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            20,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t9.checkout.04",
+          "localRect": [
+            26,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            26,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t9.checkout.05",
+          "localRect": [
+            32,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            32,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t9.checkout.06",
+          "localRect": [
+            38,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            38,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t9.checkout.07",
+          "localRect": [
+            44,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            44,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t9.checkout.08",
+          "localRect": [
+            50,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            50,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t9.checkout.09",
+          "localRect": [
+            56,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            56,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t9.checkout.10",
+          "localRect": [
+            62,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            62,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        },
+        {
+          "id": "t9.checkout.11",
+          "localRect": [
+            68,
+            44,
+            2,
+            2
+          ],
+          "queueRect": [
+            68,
+            40,
+            2,
+            4
+          ],
+          "assetId": "fixture.checkout"
+        }
+      ],
+      "displayName": "Mega Market"
+    }
+  ]
+}

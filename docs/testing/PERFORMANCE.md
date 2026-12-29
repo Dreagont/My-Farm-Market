@@ -1,14 +1,43 @@
-# Đo tải farm kín và thời gian tính bù
+# Performance Verification V3
 
-Dùng [§11.11](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3457-L3468), [ngân sách từng preset](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2509-L2523) và [ma trận thiết bị](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3442-L3455). P02.12 dựng giới hạn ban đầu. P09.16, P10.14 và P11.15 cung cấp dữ liệu nặng. P13.05 kiểm pool. P14.05–P14.07 đo trên build cuối. Mọi ngưỡng dưới đây là mục tiêu cần đo.
+## Targets and evidence status
 
-## Chuẩn bị và đo
+These are required implementation benchmarks, **not measured results**. The targets are defined in [PERFORMANCE_BUDGET](../design/PERFORMANCE_BUDGET.md), with the four preset limits in [GRAPHICS_PRESETS](../design/GRAPHICS_PRESETS.md) and lifecycle ownership in [RENDERING_ARCHITECTURE](../design/RENDERING_ARCHITECTURE.md). Only the active map has a Pixi scene, cosmetic navigation, active audio and GPU view resources; all owned maps continue the same authoritative simulation.
 
-- Ghi build, ngày UTC, browser/engine, OS, CPU/GPU nếu có, thiết bị thật hoặc giả lập, CSS viewport, DPR, chất lượng, seed và fixtureVersion. Cố định đoạn di chuyển và thao tác để so trước/sau.
-- Dùng F20 có đủ 36 ô chạy, tier 9 bán hàng, máy đang có mẻ, Rush cùng mưa. Trong 60 giây pan farm ↔ bến, mở kho và Export. Lưu chuỗi frame time, p95 và số mẫu. Mục tiêu desktop ≤16,7 ms, mobile ≤33,3 ms tại cấu hình tham chiếu đã ghi. Tách thời gian simulation, vẽ, UI layout và GC khi đo được.
-- Chạy 30 phút và quay về cảnh nhẹ. So NPC, particle, listener, worker, DOM và bộ nhớ lúc đầu, trong tải, khi trở về. Phân loại cache với leak. Thử thêm 100 lượt Rush/giao cho pool. Ghi rõ bất kỳ công cụ đo hay thiết bị nào thiếu.
-- Chuyển 1.000 đơn vị thành 10²¹ trong fixture đối chứng. Giữ số sprite trong cùng giới hạn. Mở danh sách hàng nghìn dòng, cuộn, xem chi tiết rồi trở lại. Đo DOM tồn tại, thời gian chọn và Buy Max ở level 1.000/5.000.
-- Chạy F30/F31 ở 1/7/30 ngày. Ghi elapsed xử lý, quãng UI bị chặn dài nhất, số chunk, bộ nhớ, tắc nghẽn nguồn và recovery khi ngắt worker. Nếu xử lý trên 1 giây phải có progress. So OFF_COMPARE_01 và OFF_LONG_01. Khoảng dài hơn dùng cùng quy tắc, không cắt ngày.
-- Đo riêng cold load, byte tải, thời gian tải và lúc điều khiển được. Thử lại trên thiết bị thật khả dụng theo §11.10, gồm 15 phút chơi kiểm nhiệt, dựng hình và âm thanh. Thiếu Android/iPhone ghi chưa kiểm.
+Measure desktop p95 frame intervals against 16.7 ms and suitable mobile against 33.3 ms, on explicitly recorded hardware and preset. A 60 FPS mobile mode uses the 16.7 ms target. Warm map switching targets 200–400 ms from selection to interactive view; cold network loading is reported separately. These targets may require tuning during implementation and are never claims about the current demo.
 
-Khi trượt mục tiêu, giữ nguyên kịch bản, tìm tầng tốn thời gian, sửa culling/pooling, virtualization hoặc batching rồi đo lại. So nội dung hiển thị, ảnh và ledger trước/sau. Không bỏ hệ thống hay giảm độ chính xác để đạt p95. Ghi kết quả sau sửa và giới hạn còn lại theo [release](RELEASE_CHECKLIST.md).
+## Common measurement protocol
+
+Use a release build with a fixed versioned fixture, deterministic command log and repeatable 60-second camera/input route. Record commit, date/time with timezone, browser/engine version, OS, CPU/GPU where available, actual device or emulation, viewport, DPR, preset, battery/power state where relevant, fixture version and seed. Preserve raw frame intervals and report sample count, p50, p95 and p99 rather than average FPS alone.
+
+Separate simulation time, render submission, GPU time when available, DOM/layout, uploads, garbage collection and input latency. Record active views, actors, particles, listeners, tickers, workers, DOM nodes, atlas references, render targets, estimated GPU bytes, peak/settled heap and resource ownership. A missing browser API is a stated measurement limitation, never a value of zero. PNG download size does not estimate GPU residency.
+
+Warm the scene, measure a stable window, run the stress action, return to the same baseline and let scheduled cleanup finish. Compare baseline and settled counters. Use heap snapshots when supported; do not call a retained intentional cache a leak, and do not excuse monotonically growing detached views as cache. Record thermal throttling and real-device limits; desktop emulation does not prove phone performance.
+
+## Required cases
+
+| ID | Setup / action | Expected result | Gate |
+|---|---|---|---|
+| `PERF-V3-01` | Simulate 36 crop cells and 36 animal cells across three maps with production, retail, processing and export at high levels; render each active map in turn. | Every map advances with the same exact ledger results regardless of view; frame and simulation timings are measured separately; only one rendered map exists; aggregate quantities do not create proportional sprites or work per item. | P18 |
+| `PERF-V3-02` | Run Tier 9 retail and Shopping Rush with maximum economic demand; record actors, queue tokens, checkout effects and frame traces in all presets. | Customer actors stay within 8/16/32/48 preset caps; employees within 4/8/12/16; economic sales remain identical; customer pooling and queue display stay bounded without omitting authoritative sales. | P13 |
+| `PERF-V3-03` | Fill the ranch with 36 pens and exercise every animal animation, habitat, feed and collection indicator. | Animal actors stay within 12/24/48/72 preset caps; invisible actors do not keep individual tickers; product output is independent of displayed population; p95 and animation cost are recorded. | P18 |
+| `PERF-V3-04` | Enable planting, feeding, collection, transport and retail automation across all maps; switch active views and compare the same command log. | Render, camera and pathfinding do not change simulation results; receipt coalescing remains bounded; automation is profiled without skipping economy work or precision; list virtualization handles large job histories. | P13 |
+| `PERF-V3-05` | Combine night lighting, water, heavy rain, rush, mutations and concurrent rewards; compare Low through Ultra and reduced motion. | Particle, light, render-target and texture limits match each preset; selective bloom and water costs are individually visible in traces; no per-frame allocation growth; complete fallback visuals remain available. | P19 |
+| `PERF-V3-06` | Traverse the densest farm and Tier 9 market for 60 seconds, repeatedly opening warehouse, research and export panels with very large quantities. | Desktop/mobile frame targets and input acknowledgment targets are evaluated on recorded hardware; virtual lists have bounded DOM; large-number formatting stays exact; culling does not hide actionable objects. | P13 |
+| `PERF-V3-07` | Run a 30-minute session with repeated harvest, shopping rush, deliveries, panels, weather and preset changes; return to the baseline view. | Settled resource counts plateau after warm-up; no accumulating listeners, detached scenes, audio voices or timers; temperature-related degradation is reported; no unbounded journal-to-toast replay occurs. | P14 |
+| `PERF-V3-08` | Switch among the three maps 100 times, including rapid repeated clicks, slow asset loads, load failure, cancel and reverse navigation. | Latest request alone mounts; stale completions release their leases; warm-switch latency is measured; shared atlas ownership remains valid; scene count returns to one and repeated-switch memory plateaus. | P18 |
+| `PERF-V3-09` | Record heap and the allocation ledger before loading, at peak and after switching/cleanup for all presets; resize repeatedly and open large UI lists. | Estimated GPU residency respects 64/96/160/256 MiB target budgets or has a documented measured exception; pooled render targets are byte-bounded; CPU caches are accounted separately; absent GPU APIs are disclosed. | P19 |
+| `PERF-V3-10` | Leave each map while its characters, particles, audio, loading promises and pooled targets are active; inspect ownership after disposal. | Inactive view owns no scene, input listener, ticker, active sound, pathfinding or unleased GPU target; shared textures are not destroyed while another consumer owns them; simulation of the unloaded map continues. | P15 |
+| `PERF-V3-11` | Induce WebGL context loss/restoration in development, background/resume, device resize and renderer initialization failure; test fallback and retry. | Authoritative state survives; a clear recoverable UI appears; resources rebuild once from the asset registry; no doubled listeners or rewards; shader capability failure selects the declared complete fallback. | P19 |
+
+## Offline and numeric stress
+
+Run the architectural offline-equivalence cases at 1, 7, 30 days and a longer duration, without imposing a maximum absence duration. Measure total catch-up time, longest main-thread block, chunk count, peak memory, checkpoint recovery and progress UI. Processing beyond one second must report progress and remain recoverable. Advancing a background map is not an offline mode switch. The architectural ledger comparison is the correctness gate; this document adds responsiveness evidence.
+
+Repeat suitable stress fixtures with unit values near and beyond ordinary Number precision. The number of sprites remains bounded when one thousand units becomes a vastly larger exact quantity. Opening detail, selecting an amount and Buy Max must preserve the authoritative type and rounding policy. Do not convert exact integers to floating point merely to improve a benchmark.
+
+## Reporting and remediation
+
+Store reports under `docs/performance/<commit>/<case>/` with traces, scenario script, hardware, metric definitions, comparison, diagnosis and limitations. If a target fails, profile the responsible layer, change a concrete mechanism such as batching, culling, pooling, update cadence or target resolution, then repeat the same trace and visual/ledger checks. Do not reduce simulated maps, silently cap absence, alter sale throughput, discard inventory or falsify screenshots to meet performance goals.
+
+A report records the measured result and whether the target passed. An unresolved miss needs an explicit owner and release decision. P14 reruns the relevant release candidate cases; passing a metadata validator or the legacy Canvas demo is not a substitute for these measurements.

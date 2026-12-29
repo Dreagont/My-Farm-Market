@@ -1,6 +1,6 @@
 # Quyền tự động hóa và giới hạn chi tiêu
 
-P07.07–P07.13, P09.12–P09.15, P10.07, P10.15, P11.07 và P11.13. Bảng [giá, điều kiện, preset và quyền](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1221-L1245) áp dụng toàn farm. Đọc [work và thời gian thực](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L535-L562) và [kế hoạch trước khi rời](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2323-L2334).
+P07.07–P07.13, P09.12–P09.15, P10.07, P10.15, P11.07 và P11.13. Bảng [giá, điều kiện, preset và quyền](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-5.9) áp dụng toàn farm. Đọc [work và thời gian thực](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.3) và [kế hoạch trước khi rời](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-8.17).
 
 ## Thử tắt từng công cụ trong cùng một bản lưu
 

@@ -1,12 +1,7 @@
-# Các pose và silhouette cần đối chiếu
+# Character References
 
-Đọc [§9.2–9.4](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2439-L2496) trước khi làm nhân vật. Lưu đường dẫn bộ frame, hướng, thời lượng, pivot và nguồn sử dụng của từng sheet đã duyệt. Đối chiếu khi đứng trước và sau vật thể cao.
+Prompt 14 is the planned original character sheet. No final character sheet or runtime sprite is approved yet.
 
-| Nhóm | Cảnh cần xem |
-|---|---|
-| Avatar | Bốn hướng đi/đứng, quay góc, tưới, thu, mang hàng. Mũ không thay collider chân 8×8, nhân vật sau mái vẫn thấy được |
-| Khách | Ít nhất bốn silhouette, tư thế đi, chọn, thanh toán, rời. So hai mật độ NPC trên cùng chuỗi receipt |
-| VIP | Ít nhất ba silhouette khác khách thường, hiện trạng thái chờ, giao dịch và rời. Thử hết hạn trong khi đang mở panel |
-| Chồng cảnh | Khách xuống bus, xe hàng đỗ, avatar đi ngang và nhân vật đứng trước xe. Không ai chặn điểm thao tác, cướp focus hoặc tạo sale từ pose |
+Review 16×24 native scale, four directions, stable foot pivots, distinct role silhouettes, carry attachments and work states. The player, cashier, restocker, rancher, driver and customer must remain readable at actual play size. All work animation is a projection of real state/receipts.
 
-Dùng [quy trình animation](../../docs/design/ANIMATION.md) để thử skip và replay. Cảnh tham khảo không tự chứng minh quyền đóng gói asset.
+Use the [approved style references](../approved/README.md), [prompt catalogue](../../docs/design/REFERENCE_GENERATION_PROMPTS.md), [art direction](../../docs/design/ART_DIRECTION.md) and [visual QA procedure](../../docs/testing/VISUAL_QA.md). Record real file paths, source/provenance, prompt or build context, reviewer and approval scope. Do not create a dummy image to fill this index.

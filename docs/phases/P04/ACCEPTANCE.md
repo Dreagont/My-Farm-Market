@@ -1,11 +1,35 @@
-# P04 · Nghiệm thu
+# P04 · Acceptance
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Đối chiếu từng điều kiện ở [thẻ task](TASKS.md) và toàn bộ đoạn sau từ [§10/P04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2890-L2916). Giữ số gốc, ghi sai lệch và nguyên nhân. Trường hợp đòi hệ thống về sau phải ghi rõ phase kiểm tiếp.
+## Phase outcomes
 
-**Trường hợp phải xử lý:** mua hết tiền nhưng còn cây chưa chín; muốn đổi apple khi đang lớn; dời ruộng sắp thu; nâng quầy khi đầy; market đổi giữa hai lần thanh toán; shop đổi kỳ khi panel đang mở.
+- Dùng lợi nhuận mở Family Farm và lựa chọn giống/công trình trong 12 ô dùng chung.
+- Family Farm 1→12 ô dùng chung; placement và adjacency theo WORLD_DESIGN; retail có footprint riêng. Quote → revalidate → commit → observable production.
+- Giữ identity và vụ khi dời. Thử cất đang chạy, hủy placement, reload khi shop đổi kỳ và nâng quầy đầy.
+- Hiện giá, số dư sau mua, ô hợp lệ, nguyên nhân từ chối. Test hẹp với kho đầy và bảng stock.
+- Profile kéo/preview12 ô Family Farm và validator 36 ô Mixed Farm; không quét từng đơn vị inventory.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
 
-**Cửa đóng phase:** mở ô 3 bằng doanh thu thường, mua tier 2/tier 3 theo đường kinh tế, biết giống nào mình có thể mua; mọi hành động thất bại giữ nguyên tiền/hàng.
+## Task acceptance
+
+| Task | Kết quả cần quan sát |
+|---|---|
+| [P04.01](TASKS.md#task-p04-01) | Adjacency 4 cạnh, giá không phụ thuộc tọa độ; chưa mở stage không mua vượt capacity. |
+| [P04.02](TASKS.md#task-p04-02) | Double-click chỉ mua một lần, không âm tiền |
+| [P04.03](TASKS.md#task-p04-03) | Mẻ/vụ không reset khi dời; cất chỉ khi nguồn đã trống/ngừng, đặt lại không hoàn tiền hoặc tạo bản sao |
+| [P04.04](TASKS.md#task-p04-04) | Mọi lỗi có overlay vị trí và lý do |
+| [P04.05](TASKS.md#task-p04-05) | Nâng Tier 2/3 giữ stock; gate tier 4 không bypass business expansion. |
+| [P04.06](TASKS.md#task-p04-06) | Apple ra lại quả; thay cây có xác nhận mất cây đang trồng; wheat không mở sớm sai điều kiện |
+| [P04.07](TASKS.md#task-p04-07) | Reload không đổi stock/kỳ hoặc phục hồi lượt mua |
+| [P04.08](TASKS.md#task-p04-08) | Chỉ áp giá khi sale; không cộng vào export tương lai |
+| [P04.09](TASKS.md#task-p04-09) | Đồ khóa/giữ trước không xuất hiện là hàng rảnh |
+| [P04.10](TASKS.md#task-p04-10) | Đầy kho giữ sản phẩm tại nguồn đúng quy tắc |
+| [P04.11](TASKS.md#task-p04-11) | Không gợi ý mua bằng tiền đang giữ cho giao dịch khác |
+| [P04.12](TASKS.md#task-p04-12) | Save cũ giữ đúng hàng/quầy/đất |
+
+## Required evidence
+
+Tất cả task phải VERIFIED/DEPLOYED theo [DoD](../../rules/DEFINITION_OF_DONE.md), cùng build hoặc có phân tích tương thích rõ. Phase cần smoke 3–8 bước, automated/manual/save/balance/gaps/next và review thật. Không đánh dấu gameplay, hình ảnh, hiệu năng hay live đạt chỉ vì tài liệu hoặc validator pass.

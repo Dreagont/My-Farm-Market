@@ -1,6 +1,6 @@
 # Khách tại quầy, xe khách và VIP
 
-P03.08, P05.03, P06.11, P08.12 và P12.04. Đọc [quầy và NPC](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L648-L660), [Rush](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1446-L1466), [đề nghị VIP](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1564-L1572), [giao diện](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2286-L2293) và [lịch VIP](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2689-L2696).
+P03.08, P05.03, P06.11, P08.12 và P12.04. Đọc [quầy và NPC](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.8), [Rush](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.7), [đề nghị VIP](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.11), [giao diện](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-8.15) và [lịch VIP](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-9.14).
 
 ## Kiểm tra hai chiều giữa hình ảnh và giao dịch
 
@@ -20,10 +20,10 @@ Từ tier 4, farm có quyền gặp VIP hướng dẫn. Khi tab hoạt động, 
 | 2 táo cùng kệ | Có thể phát đề nghị 2 táo. Người chơi phải chủ động chọn nguồn bán |
 | 6 táo rảnh trong kho | Chốt 2–5 táo một lần. Reload không đổi lượng, giá hoặc hạn |
 
-Đề nghị chốt từ 2 đến `min(5, available)` món theo nguồn hợp lệ. VIP hướng dẫn trả ×2 giá cơ bản, so với giá quầy có Market Demand. VIP thường áp Marketing theo [§7.9](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1828-L1833). Đếm 90 giây thực từ lúc phát. Không bắt bán cho VIP để mở Export.
+Đề nghị chốt từ 2 đến `min(5, available)` món theo nguồn hợp lệ. VIP hướng dẫn trả ×2 giá cơ bản, so với giá quầy có Market Demand. VIP thường áp Marketing theo [§7.9](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-7.9). Đếm 90 giây thực từ lúc phát. Không bắt bán cho VIP để mở Export.
 
 Đề nghị không đặt giữ hàng. Khi xác nhận, kiểm ID, hạn và lượng ở đúng nguồn đã chọn. Nếu thiếu, giữ nguyên đề nghị đến hạn, cho bổ sung hàng hoặc người chơi chọn lại nguồn đủ lượng. Không bán một phần, tự lấy đồ khóa hay tự chuyển nguồn. Hết hạn có ưu tiên tại đúng mốc. Bán thành công tăng tiền, thống kê SKU và doanh thu đúng một lần, không cấp RP.
 
 Khi đã xem đề nghị hướng dẫn, việc nhận, từ chối hoặc để hết hạn kết thúc bước này. Nếu chưa từng xem mà hết hạn, có thể chủ động gọi lại khi đủ điều kiện. Không tự mở lặp và không cấp quà.
 
-VIP thường dùng lượt theo phút UTC ở [§9.14C](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2689-L2696). Chỉ kiểm khi đang chơi sau tính bù. Nếu đang bận giữ tối đa một lượt chờ, ẩn tab thì bỏ lượt chờ. Thiếu nguồn khi xét thì bỏ lượt thường. Xem [hai nhánh VIP-OFF-01](../testing/INTEGRATION_TESTS.md#vip-off-01).
+VIP thường dùng lượt theo phút UTC ở [§9.14C](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-9.14). Chỉ kiểm khi đang chơi sau tính bù. Nếu đang bận giữ tối đa một lượt chờ, ẩn tab thì bỏ lượt chờ. Thiếu nguồn khi xét thì bỏ lượt thường. Xem [hai nhánh VIP-OFF-01](../testing/INTEGRATION_TESTS.md#vip-off-01).

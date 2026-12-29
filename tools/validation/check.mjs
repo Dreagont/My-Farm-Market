@@ -58,55 +58,87 @@ export function links(files) {
   return count
 }
 
+export function obsoleteAssumptions(file,text) {
+  if (/^(docs\/(evidence|history)\/)|V2_TO_V3_MAPPING\.md$/.test(file)) return
+  const patterns=[
+    /một farm 6\s*[×x]\s*6, mở từ 2 đến 36 ô/i,
+    /map một farm có tọa độ[^\n]*toàn bộ 36 ô/i,
+    /Tier 7–9[^\n]*giữ một ô chức năng/i,
+    /Giữ (?:nguyên )?`?WEB_BALANCE_V2`?\./i,
+    /one fixed farm for the entire progression/i,
+    /all three maps are rendered simultaneously/i,
+    /Stage\s*1[^\n]*capacity\s*[:=]\s*36/i
+  ]
+  for(const pattern of patterns) expect(!pattern.test(text),'Outdated single-map/balance assumption '+file+' '+pattern)
+  const declarations=[
+    /Plot có ID\s+`?plot:r:c`?/i,
+    /Một worker mô phỏng đủ\s*36\s*ô/i,
+    /Stage\s*2[^\n]*\b(?:capacity|totalPlots|totalCapacity)\s*[:=]\s*(?:12|72)\b/i,
+    /Stage\s*3[^\n]*\b(?:totalPlots|totalCapacity)\s*[:=]\s*(?:12|36)\b/i
+  ]
+  for(const line of text.split('\n')) {
+    // Explicit historical/migration examples are not declarations of the current contract.
+    if(/\b(?:V2|legacy|historical)\b|lịch sử|save cũ|old schema/i.test(line)) continue
+    for(const pattern of declarations) expect(!pattern.test(line),'Outdated namespace/worker/stage assumption '+file+' '+pattern)
+  }
+
+}
+
 export function coverage(m,files) {
   const seen=new Set()
-  for (const [file,text] of files) {
-    if (!/^docs\/phases\/P\d\d\/TASKS\.md$/.test(file)) continue
-    for (const hit of text.matchAll(/^### (P\d\d\.\d\d)\b/gm)) {
+  for(const [file,text] of files) {
+    if(!/^docs\/phases\/P\d\d\/TASKS\.md$/.test(file)) continue
+    for(const hit of text.matchAll(/^### (P\d\d\.\d\d)\b/gm)) {
       const id=hit[1]
       expect(!seen.has(id),'Trùng định nghĩa task '+id)
-      expect(m.tasks.has(id) && file.includes('/'+id.slice(0,3)+'/'),'Sai ID hoặc phase '+id)
+      expect(m.tasks.has(id)&&file.includes('/'+id.slice(0,3)+'/'),'Sai ID hoặc phase '+id)
       seen.add(id)
     }
   }
-  for (const t of m.tasks.values()) {
+  for(const t of m.tasks.values()) {
     expect(seen.has(t.id),'Thiếu task '+t.id)
-    const file=files.get('docs/phases/'+t.phase+'/TASKS.md')
-    const card=file.split('### '+t.id+' · ')[1]?.split('<a id=')[0]
-    for(const field of [t.action,t.module,t.accept,t.probe]) expect(card?.includes(field),'Sai nội dung hoặc evidence '+t.id)
+    const card=files.get('docs/phases/'+t.phase+'/TASKS.md')?.split('### '+t.id+' · ')[1]?.split('<a id=')[0]
+    for(const field of [t.implementation,t.module,t.acceptance,t.counterfactual,t.designIntent,t.expectedExperience]) expect(card?.includes(field),'Sai nội dung hoặc evidence '+t.id)
+    for(const field of ['Design intent','Expected experience','Required implementation','Hard constraints','Forbidden shortcuts','Acceptance criteria','Counterfactual tests','Regression tests','Evidence requirements']) expect(card?.includes(field),t.id+' missing acceptance/quality field '+field)
   }
   const trace=files.get('docs/REQUIREMENTS_TRACEABILITY.md')
-  for (const [file,lines] of [[master,m.mp],[gdd,m.gd]]) {
+  for(const [file,lines] of [[master,m.mp],[gdd,m.gd]]) {
     let cursor=1
-    for (const s of m.groups.filter(s=>s.file===file)) {
-      expect(s.start===cursor && s.end>=s.start && trace?.includes(file+'#L'+s.start+(s.start===s.end?'':'-L'+s.end)+')'),'Khoảng nguồn thiếu '+file+' '+cursor)
-      cursor=s.end+1
+    for(const section of m.groups.filter(s=>s.file===file)) {
+      expect(section.start===cursor && section.end>=section.start && trace?.includes(file+'#L'+section.start+(section.start===section.end?'':'-L'+section.end)+')'),'Khoảng nguồn thiếu '+file+' '+cursor)
+      cursor=section.end+1
     }
     expect(cursor===lines.length+1,'Chưa phủ hết '+file)
   }
-  for (const x of [...m.tests.values(),...m.fixtures.values()]) {
-    const ref='['+x.id+']('
-    const source=master+'#L'+x.at+')'
-    expect(trace.includes(ref+'../'+source),'Thiếu ID trong trace '+x.id)
-    expect([...files].some(([f,v])=>f.startsWith('docs/testing/') && v.includes(ref+'../../'+source)),'Thiếu ID trong testing '+x.id)
+  for(const requirement of m.data.requirements) {
+    expect(trace.includes(requirement.id),'Missing requirement trace '+requirement.id)
+    for(const file of requirement.documents) expect(files.get(file)?.trim().length>80,'Missing requirement document '+requirement.id+' '+file)
   }
-  for(const p of m.phases.values()) {
-    for(const t of p.rows) expect(m.sections.get(t.key).guide.owners.includes(p.id),t.id+' thiếu phase trong guide')
-    const end=m.mp.slice(p.rows.at(-1).at,p.end).join('\n').split('\n---')[0].trim()
-    expect(files.get('docs/phases/'+p.id+'/ACCEPTANCE.md')?.includes(end),p.id+' sai nghiệm thu nguồn')
+  for(const row of [...m.tests.values(),...m.fixtures.values()]) expect(trace.includes(row.id)&&trace.includes(relative('docs',row.file).split(sep).join('/')+'#L'+row.at+')'),'Thiếu test/fixture trace '+row.id)
+}
+
+export function verifySkills(m,files) {
+  const required=['Purpose','When to use','Required inputs','Professional method','Workflow','Common mistakes','Quality and verification','Outputs','Project references','Forward checks']
+  for(const name of m.data.skills) {
+    const file='.agents/skills/'+name+'/SKILL.md',text=files.get(file)
+    expect(text,'Missing project skill '+name)
+    expect(text.startsWith('---\n')&&text.includes('\nname: '+name+'\n')&&/\ndescription: .{25,}\n/.test(text),'Invalid skill frontmatter '+name)
+    for(const title of required) expect(text.includes('## '+title),'Incomplete skill '+name+' '+title)
+    expect(text.length>1800,'Generic or empty skill '+name)
+    expect(text.includes('USE')&&text.includes('SKIP'),'Missing skill forward checks '+name)
   }
 }
 
 export function verify(m,db,pages) {
   const all=new Map(markdown().map(f=>[f,read(f)]))
   checkDocs(db)
-  for (const name of [...pages.keys(),...m.guides.map(g=>g.file),'AGENTS.md','MASTER_EXECUTION_PROMPT.md','RESUME_PROMPT.md','START_HERE.md','docs/decisions.md','docs/KNOWN_ISSUES.md']) {
-    expect(all.get(name)?.trim().length>80,'Thiếu tài liệu hoặc file rỗng '+name)
-  }
+  for(const name of [...pages.keys(),...m.guides.map(g=>g.file),'AGENTS.md','MASTER_EXECUTION_PROMPT.md','RESUME_PROMPT.md','START_HERE.md','docs/decisions.md','docs/KNOWN_ISSUES.md']) expect(all.get(name)?.trim().length>80,'Thiếu tài liệu hoặc file rỗng '+name)
   coverage(m,all)
-  const n=links(all)
-  for(const [f,expected] of pages) expect(all.get(f)===expected,f+' lệch nguồn. Xem diff trước khi chạy sync.')
-  return {links:n,files:all.size}
+  verifySkills(m,all)
+  for(const [file,text] of all) obsoleteAssumptions(file,text)
+  const count=links(all)
+  for(const [file,expected] of pages) expect(all.get(file)===expected,file+' lệch nguồn. Xem diff trước khi chạy sync.')
+  return {links:count,files:all.size}
 }
 
 export function sync(pages) {

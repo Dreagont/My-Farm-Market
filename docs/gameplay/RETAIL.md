@@ -1,6 +1,6 @@
 # Kệ, công suất phục vụ và tiền bán
 
-P03.06–P03.09, P04.05, P04.08–P04.09, P05.01–P05.05, P09.06, P11.02. Xem [tích lũy công suất](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L648-L660), [tier và điều kiện](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1123-L1144), [giá và nhu cầu](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1419-L1444), [Rush](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1446-L1466) và [panel cửa hàng](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2224-L2236).
+P03.06–P03.09, P04.05, P04.08–P04.09, P05.01–P05.05, P09.06, P11.02. Xem [tích lũy công suất](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.8), [tier và điều kiện](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-5.5), [giá và nhu cầu](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.6), [Rush](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.7) và [panel cửa hàng](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-8.11).
 
 ## Một lần thanh toán
 
@@ -17,3 +17,7 @@ Dùng `F02_RUSH_READY`. Lượt hướng dẫn có sau lần bán đầu. Thiế
 Trong Rush, thử mua hạt rồi bổ sung hàng. Báo cáo phải lấy số món, doanh thu từ biên lai bán trong khoảng, thời gian kệ trống và một gợi ý. Chênh ví có chứa chi phí nên không thay được doanh thu. Combo hiển thị `min(50, soldUnitsDuringRush)`. Đóng báo cáo hai lần không đổi ví.
 
 Đối chiếu `SHOP-01` khi kệ trống, `SHOP-02` khi reload và `SHOP-03` khi đổi [số NPC](CUSTOMERS.md). Thử nâng tier khi kệ đầy, kiểm tra hàng, vị trí, các level và policy cũ. Rate mới chỉ tính từ lúc nâng.
+
+## Management và capacity V3
+
+[SUPERMARKET_DESIGN](SUPERMARKET_DESIGN.md) mở rộng luật này bằng layout/fixtures, category, staff, restock throughput, queue projection, reputation và diagnostics. Tier1–3 owner-run ở Family; T4+ có crew baseline thực trong commercial district. Tổng kệ là entitlement chia giữa fixture, không nhân lên khi kéo/thêm sprite. Global inventory/retail simulation tiếp tục ở map không active. Grand Opening cấp entitlement Rush riêng, chỉ tiêu bằng command khi có hàng và hết bận. Store Level theo§7.9 vẫn mua hợp lệ ở Family; preview phải cho thấy bottleneck và lợi ích thật, không giấu đường tối ưu để ép timing.

@@ -2,36 +2,55 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-**Phụ thuộc:** không. **Đầu ra:** repo có cấu trúc chạy/build/test, demo cũ vẫn truy cập được, bản mới có preview và pipeline có thể kiểm chứng. **Chưa thực hiện gameplay sâu.**
+**Nguồn task:** [v3-model.json](../../../tools/validation/v3-model.json) · **Phụ thuộc:** —. ID phase được giữ ổn định; thứ tự thực thi lấy từ dependency graph, không từ số ID.
 
-## Dữ liệu cần mở
+## Design intent
 
-Đọc [nguyên mục P00](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2749-L2784) và [quy tắc thực thi](../../rules/AUTONOMOUS_EXECUTION.md). Kiểm tra checkout thật và ghi nhận quyền Pages đang có.
+Một checkout sạch khởi động và có đường kiểm chứng build; công việc cũ được giữ nguyên.
 
-Tra theo từng dòng trong TASKS. Các hướng dẫn liên quan gồm [CONTEXT_MANAGEMENT](../../rules/CONTEXT_MANAGEMENT.md) · [SYSTEM_ARCHITECTURE](../../architecture/SYSTEM_ARCHITECTURE.md) · [MODULE_BOUNDARIES](../../architecture/MODULE_BOUNDARIES.md) · [TEST_STRATEGY](../../testing/TEST_STRATEGY.md) · [ASSET_PIPELINE](../../design/ASSET_PIPELINE.md) · [REVIEW_WORKFLOW](../../rules/REVIEW_WORKFLOW.md).
+## Expected experience
 
-## Luồng cần bảo vệ
+Một checkout sạch khởi động và có đường kiểm chứng build; công việc cũ được giữ nguyên.
+
+## Scope and integration
+
+Một checkout sạch khởi động và có đường kiểm chứng build; công việc cũ được giữ nguyên.
+
+Đọc [CONTEXT_MANAGEMENT](../../rules/CONTEXT_MANAGEMENT.md) · [SYSTEM_ARCHITECTURE](../../architecture/SYSTEM_ARCHITECTURE.md) · [MODULE_BOUNDARIES](../../architecture/MODULE_BOUNDARIES.md) · [TEST_STRATEGY](../../testing/TEST_STRATEGY.md) · [ASSET_PIPELINE](../../design/ASSET_PIPELINE.md) · [REVIEW_WORKFLOW](../../rules/REVIEW_WORKFLOW.md). Đọc thẻ task, nguồn và implementation thật trước khi sửa.
+
+## Authoritative flow
 
 Đối chiếu git status, log, branch, tree và Pages thực. HTML demo + entry preview → Vite base → dist → CI → URL và buildId.
 
-Chỉ thay các module của task đang làm và phần tích hợp cần thiết cho luồng trên. Đối chiếu [ranh giới](../../architecture/MODULE_BOUNDARIES.md), [hợp đồng lệnh](../../architecture/COMMAND_SYSTEM.md) và [giới hạn](../../rules/HARD_CONSTRAINTS.md). Ghi mapping nếu dùng lại module khác tên.
-
-## Save và rủi ro hồi quy
+## Save and regression
 
 Chưa có save thật. Ghi hiện trạng, khả năng rollback và đường tách DB trước P03. Không nhập 1.250.
 
-## Thao tác và hình ảnh
+## Interaction and visual review
 
 Mở hai URL dưới base. Cố tình lỗi một asset, đọc Loading, Retry và nhận diện build.
 
-## Ngân sách và giới hạn
+## Performance and constraints
 
 Đo cold load riêng với thời gian sẵn điều khiển. Không thêm service worker, không dùng script exit 0 rỗng.
 
-## Chuyển phase
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
 
-**Cửa đóng phase:** demo gốc còn truy cập được; preview không 404; không nhầm “push thành công” với “deploy thành công”; P01 có project và hệ test dùng được.
+## Gate
 
-Chỉ đóng khi toàn bộ 12 task có bằng chứng đạt và walkthrough, checklist, biên bản phase đều đạt. Xem [điều kiện](../../rules/DEFINITION_OF_DONE.md).
+Tất cả 12 task phải có bằng chứng theo [DoD](../../rules/DEFINITION_OF_DONE.md). Chạy walkthrough từ state hợp lệ, ghi giới hạn và review độc lập khi phù hợp. Tài liệu này mô tả yêu cầu, chưa chứng minh runtime đã chạy.
+
+- Một checkout sạch khởi động và có đường kiểm chứng build; công việc cũ được giữ nguyên.
+- Đối chiếu git status, log, branch, tree và Pages thực. HTML demo + entry preview → Vite base → dist → CI → URL và buildId.
+- Chưa có save thật. Ghi hiện trạng, khả năng rollback và đường tách DB trước P03. Không nhập 1.250.
+- Mở hai URL dưới base. Cố tình lỗi một asset, đọc Loading, Retry và nhận diện build.
+- Đo cold load riêng với thời gian sẵn điều khiển. Không thêm service worker, không dùng script exit 0 rỗng.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
+
+## Resume
+
+Chạy `node tools/validation/run.mjs status`, chọn một task đủ điều kiện, rồi dùng `context TASK_ID`. Giữ ID/entity/revision và kiểm checkpoint/HEAD/diff. Khi phase chỉ còn review, status trả ID phase.

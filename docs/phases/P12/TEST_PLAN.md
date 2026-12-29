@@ -1,37 +1,35 @@
-# P12 · Kiểm thử
+# P12 · Test plan
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Chạy ca tương ứng với diff, thử lại từ dữ liệu sạch và kiểm cổng gốc trước khi đóng. Mã §11 chỉ phép kiểm trong bảng gốc. Khi thiếu hệ thống ở phase sau, ghi rõ phần chưa chạy và phase phải chạy lại. P14 đối chiếu toàn ma trận.
-
-## Thiết lập
+## Setup
 
 Kiểm tra UTC, ưu tiên sự kiện và entitlement. Epoch → snapshot → hành động → deadline/claim → lịch sử.
 
 Lưu grantId, quyền đã earned và watermark. Thử hai phía nửa đêm, qua tuần, lùi đồng hồ và bỏ sự kiện.
 
-Dựng theo [CLOCK_01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L998) · [F20_FULL_FARM](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3263) · [F32_CALENDAR_BOUNDARY](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3268). Với fixture giai đoạn sau chỉ dùng tiền điều kiện có thể tạo hợp lệ. Tra [fixture kỹ thuật và trạng thái](../../testing/FIXTURES.md).
+Dùng [F20_FULL_FARM](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2788) · [F32_CALENDAR_BOUNDARY](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2793); nếu chưa có fixture thực thi thì dựng qua builder hợp lệ và ghi rõ. Fixture trong đặc tả chưa phải test đã chạy.
 
-## Ma trận nguồn
+## Required cases
 
-| ID | Thao tác | Kết quả yêu cầu | Cổng gốc |
-|---|---|---|---|
-| [OFF-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3350) | Clock lùi rồi tiến lại | Không giảm watermark, không nhận lại grant/kỳ | P10/P12 |
-| [LUCK-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3296) | Đổi chế độ full/reduced-quality | Distribution và state kinh tế không đổi | P06/P13 |
-| [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3280) | Buff hết, vụ chín, đơn đủ cùng timestamp | Thứ tự sự kiện đúng chương 3; kết quả ổn định | P05/P08/P10 |
-| [VIP-OFF-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3335) | Hai lần thử độc lập với VIP thường. A ẩn 60 phút giữa Rush. B ẩn ngắn rồi quay lại trước khi Rush kết thúc, đi qua mốc phút UTC khi đã active | A Rush cũ kết thúc, không bù 60 lượt. B chờ tối đa một lượt mới, xét một lần khi hết Rush hoặc bỏ nếu ẩn lại. Offer có đủ 90 giây thực từ lúc phát | P12 |
-| [EVENT-CAP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3332) | Black Friday trùng Rush | Checkout event multiplier ×10, không ×20; giá không bị BF nhân | P12 |
-| [NIGHT-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3333) | Offer snapshot mẫu đã khóa; đổi nguồn rồi bấm nhận | Yêu cầu xác nhận đúng mẫu; nguồn không còn hợp lệ thì fail, không thay mẫu/reroll | P12 |
-| [FEST-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3334) | Cargo chưa đủ tại deadline hoặc hoàn thành trước deadline | Chưa đủ hoàn cargo; hoàn thành giữ entitlement grant 110% base +2 phân, không RP/Rank | P12 |
-| [EXP-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3321) | Đơn thường qua 24 h; event hết hạn ở biên | Thường vẫn Active; event hoàn hàng theo luật đúng timestamp | P09/P12 |
-| [QUEST-ROLL-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3336) | Complete chưa claim rồi rollover ngày/tuần | Reward snapshot còn; fallback không đổi giữa kỳ và chưa Export không cấp RP | P12 |
-| [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3281) | Gửi lặp cùng commandId sau receipt | Không thay state lần hai; trả kết quả đã áp dụng | P01 |
+| ID | Hợp đồng nguồn | Cổng nguồn |
+|---|---|---|
+| [OFF-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2881) |  Clock lùi rồi tiến lại  /  Không giảm watermark, không nhận lại grant/kỳ  /  P10/P12  | P10 · P12 |
+| [LUCK-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2823) |  Đổi chế độ full/reduced-quality  /  Distribution và state kinh tế không đổi  /  P06/P13  | P06 · P13 |
+| [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2807) |  Buff hết, vụ chín, đơn đủ cùng timestamp  /  Thứ tự sự kiện đúng chương 3; kết quả ổn định  /  P05/P08/P10  | P05 · P08 · P10 |
+| [VIP-OFF-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2864) |  Hai lần thử độc lập với VIP thường. A ẩn 60 phút giữa Rush. B ẩn ngắn rồi quay lại trước khi Rush kết thúc, đi qua mốc phút UTC khi đã active  /  A Rush cũ kết thúc, không bù 60 lượt. B chờ tối đa một lượt mới, xét một lần khi hết Rush hoặc bỏ nếu ẩn lại. Offer có đủ 90 giây thực từ lúc phát  /  P12  | P12 |
+| [EVENT-CAP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2861) |  Black Friday trùng Rush  /  Checkout event multiplier ×10, không ×20; giá không bị BF nhân  /  P12  | P12 |
+| [NIGHT-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2862) |  Offer snapshot mẫu đã khóa; đổi nguồn rồi bấm nhận  /  Yêu cầu xác nhận đúng mẫu; nguồn không còn hợp lệ thì fail, không thay mẫu/reroll  /  P12  | P12 |
+| [FEST-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2863) |  Cargo chưa đủ tại deadline hoặc hoàn thành trước deadline  /  Chưa đủ hoàn cargo; hoàn thành giữ entitlement grant 110% base +2 phân, không RP/Rank  /  P12  | P12 |
+| [EXP-08](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2850) |  Đơn thường qua 24 h; event hết hạn ở biên  /  Thường vẫn Active; event hoàn hàng theo luật đúng timestamp  /  P09/P12  | P09 · P12 |
+| [QUEST-ROLL-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2865) |  Complete chưa claim rồi rollover ngày/tuần  /  Reward snapshot còn; fallback không đổi giữa kỳ và chưa Export không cấp RP  /  P12  | P12 |
+| [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2808) |  Gửi lặp cùng commandId sau receipt  /  Không thay state lần hai; trả kết quả đã áp dụng  /  P01  | P01 |
 
-## Thử phản chứng
+## Counterfactuals
 
-| Task | Thay điều kiện và kiểm kết quả |
+| Task | Thay điều kiện và so kết quả |
 |---|---|
 | [P12.01](TASKS.md#task-p12-01) | Cùng UTC khác timezone → cùng epoch và entitlement. |
 | [P12.02](TASKS.md#task-p12-02) | So phút 9 và phút 12 với FX tắt → đổi weather đúng biên thật. |
@@ -47,10 +45,10 @@ Dựng theo [CLOCK_01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L998) · [F
 | [P12.12](TASKS.md#task-p12-12) | Tăng lịch sử qua nhiều kỳ → gộp log không xóa earned entitlement. |
 | [P12.13](TASKS.md#task-p12-13) | Vắng 7 ngày, bỏ qua xe → nhận táo ở shop đúng một lần, còn nguồn hạt cơ bản. |
 
-## Walkthrough và hồi quy
+## Regression and recording
 
 Khi Rush, VIP và xe trùng, không giật camera. Đọc hạn, giá, đóng góp và kết quả hoàn trước xác nhận.
 
 Đo số bản ghi sau nhiều kỳ. Không replay từng thông báo, không xóa quyền chưa claim để giảm bộ nhớ.
 
-Theo [Visual QA](../../testing/VISUAL_QA.md) khi có hình ảnh. Chạy [hồi quy](../../testing/REGRESSION_TESTS.md), ghi build, setup, seed, lệnh, kết quả thực, ảnh đã đọc và giới hạn. Rà [nghiệm thu](ACCEPTANCE.md) trước khi đóng.
+Giữ build/schema/content/seed/timeline; so toàn bộ authoritative state, không chỉ số ví. Lưu lỗi, ảnh đã mở, kết quả đã chạy và phần chưa kiểm; xem [V3 matrix](../../testing/V3_TEST_MATRIX.md).

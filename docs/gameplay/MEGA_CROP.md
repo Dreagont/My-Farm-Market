@@ -1,6 +1,6 @@
 # Một cây kỷ lục và một quyết định sau khi nhổ
 
-P05.06–P05.12, P06.03, P12.03. Xem [toàn bộ thông số Mega](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1484-L1521), [lựa chọn của người chơi](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2268-L2284) và [phạm vi mutation P05](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2936-L2940). Bệ ở ngoài 36 ô, tách riêng với mẫu Giant của ruộng.
+P05.06–P05.12, P06.03, P12.03. Xem [toàn bộ thông số Mega](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.9), [lựa chọn của người chơi](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-8.14) và [phạm vi mutation P05](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-10). Bệ ở ngoài 36 ô, tách riêng với mẫu Giant của ruộng.
 
 ## Đường từ gieo tới nhận kết quả
 

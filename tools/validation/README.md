@@ -1,51 +1,71 @@
-# Kiểm tài liệu và tiến độ
+# V3 documentation, dependency and evidence validation
 
-Chạy từ root với Node 24.24.0 hoặc bản tương thích, không có dependency npm. Mỗi lệnh trả 0 nếu hoàn thành và khác 0 khi dữ liệu hoặc tham số sai. Theo dõi lỗi trên stderr. Dùng check để xác nhận toàn bộ, status chỉ đọc mô hình và tiến độ.
+Run from the repository root with a compatible Node.js runtime supporting ESM and `node:test`. These tools have no npm dependencies. The baseline was tested with Node 24.24.0; record the actual runtime when collecting new evidence.
 
-~~~sh
+```sh
 node tools/validation/run.mjs check
 node tools/validation/run.mjs status
-node tools/validation/run.mjs context P07.06
-node tools/validation/run.mjs trace M:2986
-node tools/validation/run.mjs trace G:68
+node tools/validation/run.mjs context P17.03
+node tools/validation/run.mjs trace M:42
 node tools/validation/run.mjs audit
 node --test tools/validation/workflow.test.mjs
-~~~
+```
 
-audit xuất TSV ra stdout với mỗi dòng nguồn một ID, kể cả dòng trắng. ref là địa chỉ gốc, key ghi ID chuyên biệt khi có. status là trạng thái task nếu có, còn lại tổng hợp từ các phase dùng mục đó. Đối chiếu ca kiểm trong checks bằng hợp đồng gốc trước khi dùng. Để lưu bảng cục bộ ngoài repo, chuyển stdout đến một file .tsv. trace in một dòng và nơi xử lý.
+`check` verifies all documentation plus the integrated economy and asset validators. `docs-check` explicitly limits execution to documentation, graph and evidence structure; it is used by isolated mutation tests. `status` and `context` read the current model/ledger without changing files. `audit` emits TSV for every current root GDD/Master Plan line; `trace` uses current line addresses, not permanent cross-version IDs.
 
-## Cập nhật sau mỗi nhóm nhỏ
+## Sources and generated files
 
-1. Đọc kết quả status cùng git status, HEAD, diff, commit và bằng chứng. status ưu tiên phần đang dở đủ điều kiện rồi đến task theo thứ tự nguồn. Khi chỉ thiếu cổng phase, nó trả ID phase. Nếu chỉ còn blocker, xem reason và retry.
-2. Ghi log hoặc biên bản thực tế trong `docs/evidence/`, kèm đường dẫn ảnh và artifact liên quan. Tạo thư mục lúc có biên bản đầu tiên. Không đưa save cá nhân, cookie hay token vào repo. Cập nhật [progress.json](../../docs/progress.json) và [lỗi](../../docs/KNOWN_ISSUES.md), [quyết định](../../docs/decisions.md) khi cần.
-3. Ghi status cho phase và task theo [DoD](../../docs/rules/DEFINITION_OF_DONE.md). Khi bắt đầu P00.01, đặt cả P00 và P00.01 là IN_PROGRESS. Khi chặn task, ghi reason và retry ngay trong bản ghi task. BLOCKED toàn phase chỉ khi không còn nhánh độc lập. Nếu đã có bằng chứng cũ, giữ biên bản và ghi lý do mở lại.
-4. Ghi checkpoint.phase, task, identity (SHA đã kiểm hoặc base + diff), build, content, schema, changed, decisions, results, defects, remaining, next và docs. Các trường danh sách giữ dạng mảng. Dùng next cho một hành động có file, đầu vào và kết quả mong đợi. Danh sách đã xong, đã kiểm và bị chặn lấy trực tiếp từ các bản ghi. Không sửa bản sinh bằng tay.
-5. Xem diff của trang sinh trước khi ghi lại. Nếu có chỉnh sửa chưa lưu vào nguồn, bảo toàn và chuyển về nguồn phù hợp. Chạy các lệnh sau rồi xem git diff lần cuối.
+| Source | Ownership |
+|---|---|
+| [v3-model.json](v3-model.json) | All 268 task contracts, 20 phases, dependency order, mappings, 27 request sections, retained/new case IDs, stage/migration/visual invariants and skill names |
+| Root GDD/Master Plan and hand-authored guides | Authoritative gameplay/design requirements and retained 89 tests / 29 fixtures |
+| [V3_TEST_CASES](../../docs/testing/V3_TEST_CASES.md), [VISUAL_QA](../../docs/testing/VISUAL_QA.md), [PERFORMANCE](../../docs/testing/PERFORMANCE.md) | New runtime case/fixture tables; the loader reads their real rows and current source positions |
+| [progress.json](../../docs/progress.json) | Runtime implementation status, blockers, checkpoint and actual evidence |
+| [model.mjs](model.mjs) | Model parsing, quality fields, full dependency graph, V3 invariants and cross-checks against the economy stage model |
+| [render.mjs](render.mjs) | Five pages per phase, roadmap/index, trace, mapping, consolidated test matrix and progress views |
+| [check.mjs](check.mjs) | Markdown links, task coverage, skill structure, obsolete assumptions and generated-output drift |
+| [progress.mjs](progress.mjs) | Status transitions, prerequisite gates and evidence shape |
 
-~~~sh
+The old `phases.txt`, `tasks.txt` and `routes.txt` sources were superseded by the canonical V3 model; their information is preserved in task contracts and the explicit V2→V3 mapping. Git history retains the audited baseline. Do not continue editing obsolete inputs or hand-edit generated outputs.
+
+## Updating a contract or checkpoint
+
+1. Inspect HEAD, staged/unstaged/untracked changes and the current task context. Preserve other work.
+2. Edit the appropriate canonical contract, test table or progress record. Keep original task IDs unless a mapped design change requires a split.
+3. Review any previous hand changes to generated pages and move valuable content to its real source before regeneration.
+4. Run the following commands and inspect the resulting diff:
+
+```sh
 node tools/validation/run.mjs sync
 node tools/validation/run.mjs check
 node tools/validation/run.mjs status
-~~~
+```
 
-## Định dạng bằng chứng
+`sync` writes only recognized generated pages, then validates them. It does not mark tasks complete, modify gameplay data, deploy or contact GitHub. A failing post-sync check is a real error to fix; do not suppress it. Documentary completion is separate from implementation progress.
 
-Khi chuyển VERIFIED hoặc DEPLOYED, thêm object evidence bên cạnh status. Dùng đường dẫn file tính từ root, file thực, không rỗng. Trường verdict chỉ ghi PASS sau khi đã xem xét nội dung. Ghi lỗi cũ và ca chưa chạy vào defects hoặc gaps, tách khỏi kết quả đạt cuối cùng.
+## Task quality fields
 
-| Trường | Cách ghi |
+Every canonical task contains designIntent, expectedExperience, implementation, constraints, forbidden, acceptance, counterfactual, regression and evidence, plus dependencies, source, visual/independent-review requirements and V2 mapping. New phases are inserted by dependency: P15 before P02, P16 before P04, P17 before P08, P18 before P10 and P19 before P13. Phase numbers are stable labels, not chronological order.
+
+## Evidence shape
+
+For VERIFIED or DEPLOYED, attach evidence to the task/phase record. Paths are repository-relative, real nonempty files. Include at least one report under `docs/evidence/`. Do not commit private saves, tokens or cookies.
+
+| Evidence | Required fields |
 |---|---|
-| build, utc, review, verdict, result | SHA hoặc build cụ thể, thời gian ISO UTC kết thúc bằng Z, self-review hoặc independent, PASS và kết quả đã quan sát. Với independent ghi tên/vai trò và phạm vi người kiểm trong biên bản. |
-| files | Mảng có ít nhất một biên bản trong docs/evidence/ cùng bằng chứng cụ thể. Không dùng mỗi tên file code làm biên bản. |
-| Task · intent, checks, counterfactual | Quan hệ nhân quả, lệnh thực đã chạy và kết quả. Trong checks để mã như `CF-P07.06` đứng riêng giữa các khoảng trắng. Ghi thay đổi đầu vào và số liệu quan sát trong counterfactual. |
-| Task · regression, save, visual | Ghi ca chạy lại và kết quả, tác động lưu và cách xác minh. Với visual dùng `inspected` cùng ảnh png/jpg/webp trong files và trường observations có viewport, nhận xét và lần kiểm lại. Nếu không thay đổi nhìn thấy, dùng `na: lý do cụ thể`. |
-| Phase · scope, smoke, automated, manual, save, balance, gaps, next | smoke là mảng 3–8 thao tác, các trường còn lại là chuỗi theo [§11.12](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3470-L3488). Kèm test ID, kết quả trên thiết bị, migration, giá trước/sau nếu có và giới hạn thực tế. |
-| Live · url, workflow, liveBuild | Bắt buộc cho DEPLOYED và các cổng thực sự yêu cầu bản live ở P00, P03, P03.13, P14.13 và P14. Ghi URL HTTPS, lần chạy workflow thành công và build đọc trên live khớp build đã kiểm. |
+| Common | build, utc ending in Z, review (`self-review` or `independent`), verdict PASS, result, files |
+| Task | intent, checks containing standalone `CF-TASK_ID`, counterfactual, regression, save and visual |
+| Independent review | reviewer, reviewScope and reviewedBuild matching build; mandatory when requiresIndependentReview is true, including P16.12 |
+| Visual task | visual=`inspected`, an actual image path in files, and observations describing viewport and what was inspected |
+| No visible change | visual=`na: specific reason`; this cannot override a task whose canonical contract requires visual evidence |
+| Phase | scope, automated, manual, save, balance, gaps, next and smoke array of 3–8 concrete steps |
+| Live gates/DEPLOYED | url HTTPS, workflow and liveBuild matching build; these fields still require real observation by the reviewer |
+| P03 / P03.13 versus P16.12 | publicationScope must be `preview` for P03/P03.13 and `root` for P16.12; preparing a verified preview does not mean the root cutover occurred |
 
-## Nguồn và trang sinh
+Every active/verified task requires its task and phase dependencies. An entire phase cannot be BLOCKED while an independent task in that phase remains eligible. Checkpoint fields include phase/task, identity, build/content/schema, changed, decisions, results, defects, remaining, next and docs.
 
-- [model.mjs](model.mjs) đọc hai nguồn khóa phiên bản, tách heading ngoài fence, đối chiếu ID và đồ thị. [phases.txt](phases.txt) khai báo luồng và cổng theo phase, [tasks.txt](tasks.txt) theo đúng thứ tự dòng §10 trong từng phase. Số trước mục hợp đồng là các task phụ thuộc trong cùng phase. Dấu gạch ngang đứng riêng là không có. [routes.txt](routes.txt) gán mỗi mục một guide chính. §10/Pxx có đích riêng.
-- [render.mjs](render.mjs) sinh 75 trang phase, PHASE_INDEX, DOCUMENT_INDEX, REQUIREMENTS_TRACEABILITY, progress và PHASE_STATUS. sync ghi lại các trang này rồi kiểm. Giữ nguyên các guide viết tay.
-- [progress.mjs](progress.mjs) kiểm điều kiện tiến độ. [check.mjs](check.mjs) kiểm nội dung, đường dẫn Markdown nội bộ, anchor, số dòng và bản sinh trôi khỏi nguồn. Không dò URL ngoài, đường dẫn mục tiêu nằm trong code span hoặc ngữ nghĩa hình ảnh. Trước khi nâng baseline phải đối chiếu lại hai bản, ID, mapping, fixture và bộ test, ghi quyết định. Không nới hash để che mất yêu cầu.
-- [Bộ test](workflow.test.mjs) phá dữ liệu trong bộ nhớ hoặc thư mục tạm tách biệt. Không ghi đè sổ thật. Các ca CF mô tả phép thử tương lai. Mô phỏng lỗi ý đồ dùng trace tổng hợp để kiểm cách phân biệt, không chạy game. Các validator gameplay phải xây theo [chiến lược](../../docs/testing/TEST_STRATEGY.md).
+## What these checks prove
 
-Công cụ xác nhận liên kết, bản sinh và dữ liệu bắt buộc. Nó không chứng minh nội dung log, ảnh, chữ ký reviewer, trạng thái workflow hoặc URL live là thật. Người review phải mở bằng chứng và đối chiếu với build.
+The tools prove document/source consistency, ID coverage, graph validity, specified invariants, required metadata and evidence references. Negative tests deliberately corrupt isolated copies to verify rejection. They do not prove that a log is truthful, a reviewer inspected an image, a live URL serves a build, a commercial game is complete or a device meets target FPS. Inspect the real artifacts and execute gameplay tests at the assigned implementation phase.
+
+See [validator scenarios](../../docs/testing/VALIDATOR_TESTS.md), [skill routing](../../docs/PROJECT_SKILLS.md) and [V2→V3 mapping](../../docs/V2_TO_V3_MAPPING.md).

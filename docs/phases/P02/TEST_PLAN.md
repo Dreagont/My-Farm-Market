@@ -1,53 +1,57 @@
-# P02 · Kiểm thử
+# P02 · Test plan
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Chạy ca tương ứng với diff, thử lại từ dữ liệu sạch và kiểm cổng gốc trước khi đóng. Mã §11 chỉ phép kiểm trong bảng gốc. Khi thiếu hệ thống ở phase sau, ghi rõ phần chưa chạy và phase phải chạy lại. P14 đối chiếu toàn ma trận.
+## Setup
 
-## Thiết lập
-
-Kiểm tra state headless và lifecycle. Pointer → screen/world → path endpoint → xác minh target → command qua app.
+Authoritative map registry → activeMapId → acquire bundle → mount one scene → camera/input → command. Inactive maps remain in the one simulation; presentation leases do not own gameplay.
 
 Camera và path tạm không tạo giao dịch. Mất context không reset save hoặc nhân lệnh pending.
 
-Dựng theo [F00_NEW](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3257). Với fixture giai đoạn sau chỉ dùng tiền điều kiện có thể tạo hợp lệ. Tra [fixture kỹ thuật và trạng thái](../../testing/FIXTURES.md).
+Dùng [F00_NEW](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2782) · [F50_STAGE1_READY](../../testing/V3_TEST_CASES.md#L15) · [F51_STAGE2_MIXED](../../testing/V3_TEST_CASES.md#L16) · [F52_STAGE2_ALL_ANIMALS](../../testing/V3_TEST_CASES.md#L17) · [F53_STAGE3_EMPIRE](../../testing/V3_TEST_CASES.md#L18) · [F54_MIGRATION_FAULTS](../../testing/V3_TEST_CASES.md#L19) · [F55_MAP_SWITCH_RACE](../../testing/V3_TEST_CASES.md#L20); nếu chưa có fixture thực thi thì dựng qua builder hợp lệ và ghi rõ. Fixture trong đặc tả chưa phải test đã chạy.
 
-## Ma trận nguồn
+## Required cases
 
-| ID | Thao tác | Kết quả yêu cầu | Cổng gốc |
-|---|---|---|---|
-| [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3437) | Mất và khôi phục WebGL context trong fixture | State giữ, có panel xử lý; không sinh farm mới | web |
-| [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3429) | Zoom 0.6/1/2/4, pan, resize rồi chọn cùng ô | Hit đúng ID ô; panel hiện đúng đối tượng | web |
-| [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3278) | Cùng seed/commands, render 30/60/120 FPS | Ví, hàng, đơn, record và RNG giống nhau | P01, mọi lần sửa scheduler |
-| [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3430) | Mở input số rồi giữ W/E/Space | Không đi/tương tác world; không gửi nhiều giao dịch do repeat | web |
-| [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3428) | Mobile tap ruộng, drag camera, pinch rồi tap | Không mua/thu nhầm từ gesture đã thành drag/pinch | web |
-| [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3282) | Hai command revision cũ cùng tiêu một số dư | Chỉ giao dịch hợp lệ đầu tiên thành công | P01 |
-| [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3431) | Tab tới nút, mở modal, đóng Esc | Focus không mất và quay đúng nút; không click xuyên | web |
-| [UI-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3433) | Cuộn kho dài khi world phía sau | Panel cuộn, camera không zoom/pan theo | web |
+| ID | Hợp đồng nguồn | Cổng nguồn |
+|---|---|---|
+| [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2970) |  Mất và khôi phục WebGL context trong fixture  /  State giữ, có panel xử lý; không sinh farm mới  | — |
+| [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962) |  Zoom 0.5/1/2/4, pan, resize rồi chọn cùng ô  /  Hit đúng ID ô; panel hiện đúng đối tượng  | — |
+| [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805) |  Cùng seed/commands, render 30/60/120 FPS  /  Ví, hàng, đơn, record và RNG giống nhau  /  P01, mọi lần sửa scheduler  | P01 |
+| [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963) |  Mở input số rồi giữ W/E/Space  /  Không đi/tương tác world; không gửi nhiều giao dịch do repeat  | — |
+| [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2961) |  Mobile tap ruộng, drag camera, pinch rồi tap  /  Không mua/thu nhầm từ gesture đã thành drag/pinch  | — |
+| [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2809) |  Hai command revision cũ cùng tiêu một số dư  /  Chỉ giao dịch hợp lệ đầu tiên thành công  /  P01  | P01 |
+| [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) |  Tab tới nút, mở modal, đóng Esc  /  Focus không mất và quay đúng nút; không click xuyên  | — |
+| [UI-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2966) |  Cuộn kho dài khi world phía sau  /  Panel cuộn, camera không zoom/pan theo  | — |
+| [SIM-MAP-03](../../testing/V3_TEST_CASES.md#L68) |  F53, cùng commands/mode  /  Chạy headless và renderer đầy đủ  /  EconomicProjection bằng nhau; NPC không đi tới quầy cũng không hủy transaction  /  P01 P17 P18  | P01 · P17 · P18 |
+| [SIM-MAP-08](../../testing/V3_TEST_CASES.md#L73) |  Market/ranch state hợp lệ nhưng chưa tải bundle  /  Advance/query/remote manage qua command đúng quyền  /  Vẫn sản xuất/bán/giao; query không đợi GPU; load sau dựng view từ state hiện tại, không replay sản lượng cũ  /  P17 P18  | P17 · P18 |
+| [SIM-MAP-09](../../testing/V3_TEST_CASES.md#L74) |  Máy/pen/shelf chạy, source event đến ở giây 10  /  Unload map giây 9, dựng lại giây 11; control không unload  /  Event giây 10 xử lý một lần; unload không xóa scheduler/receiver; view mới không start lại cycle  /  P17 P18 P19  | P17 · P18 · P19 |
+| [MAP-08](../../testing/V3_TEST_CASES.md#L35) |  Ba camera/zoom/selection khác nhau, desktop và viewport 360 px  /  Switch quay lại, resize, focus notification đến entity đã migration  /  Khôi phục từng map, clamp bounds/zoom; selection resolve bằng ID; hit test dùng cùng matrix với ảnh; focus không nằm sau panel  /  P02 P17 P18  | P02 · P17 · P18 |
+| [MAP-09](../../testing/V3_TEST_CASES.md#L36) |  Đếm global/scene handlers, panel subscriptions và dispatch calls  /  Mount/dispose cùng map 20 lần; mỗi lần mở/đóng panel 5 lần; click một nút  /  Một ý định/command; disposed scene không giữ listener/ticker/audio/path job; unsubscribe idempotent  /  P02 P17 P18 P19  | P02 · P17 · P18 · P19 |
+| [SIM-MAP-02](../../testing/V3_TEST_CASES.md#L67) |  Cùng timeline 600 giây và command timestamps  /  Render 30/60/120 FPS, thêm frame jitter  /  Qty/coin/RP/work/RNG/remainders bằng nhau; không dùng delta frame cho economic update  /  P01 P02 P18  | P01 · P02 · P18 |
 
-## Thử phản chứng
+## Counterfactuals
 
-| Task | Thay điều kiện và kiểm kết quả |
+| Task | Thay điều kiện và so kết quả |
 |---|---|
-| [P02.01](TASKS.md#task-p02-01) | Dịch một shop thử ra ngoài bounds → báo footprint lỗi. |
+| [P02.01](TASKS.md#task-p02-01) | Chuyển fixture sang Stage 1 khi market chưa mở → switch bị từ chối; đổi footprint ra ngoài bounds → validator bắt lỗi. |
 | [P02.02](TASKS.md#task-p02-02) | Đi từ sau ra trước tán → đổi thứ tự vẽ theo chân, HUD luôn trên. |
 | [P02.03](TASKS.md#task-p02-03) | Đổi ô sát cạnh thành chỉ chạm góc → mất viền mua được. |
 | [P02.04](TASKS.md#task-p02-04) | Đi và đứng yên cùng elapsed → kinh tế như nhau. |
 | [P02.05](TASKS.md#task-p02-05) | Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu. |
 | [P02.06](TASKS.md#task-p02-06) | Gõ W/E trong textbox → player đứng yên. |
 | [P02.07](TASKS.md#task-p02-07) | Hủy pointer sau pinch → không phát tap lúc thả ngón cuối. |
-| [P02.08](TASKS.md#task-p02-08) | Đổi DPR khi zoom rồi resize → trỏ đúng cùng plot. |
+| [P02.08](TASKS.md#task-p02-08) | Đổi map rồi resize → camera riêng được phục hồi và target world đúng; camera không phát giao dịch. |
 | [P02.09](TASKS.md#task-p02-09) | Xóa mục tiêu lúc đang đi → không thực hiện lệnh tới ID cũ. |
 | [P02.10](TASKS.md#task-p02-10) | Cuộn modal trên vị trí ruộng → không zoom hoặc tương tác world. |
 | [P02.11](TASKS.md#task-p02-11) | Mờ mái và hiện mái tại cùng điểm chạm → hitbox không đổi. |
 | [P02.12](TASKS.md#task-p02-12) | Mất context khi pan → khôi phục camera và state, không tạo farm mới. |
 
-## Walkthrough và hồi quy
+## Regression and recording
 
 Thử chạm khi pan, pinch, modal, textbox, resize. So Y-sort, hitbox và điểm đứng tại cầu, shop, bến.
 
 Profile culling khi zoom, DPR, bounds và khi đổi scene. Không giảm tốc di chuyển để giả khoảng cách.
 
-Theo [Visual QA](../../testing/VISUAL_QA.md) khi có hình ảnh. Chạy [hồi quy](../../testing/REGRESSION_TESTS.md), ghi build, setup, seed, lệnh, kết quả thực, ảnh đã đọc và giới hạn. Rà [nghiệm thu](ACCEPTANCE.md) trước khi đóng.
+Giữ build/schema/content/seed/timeline; so toàn bộ authoritative state, không chỉ số ví. Lưu lỗi, ảnh đã mở, kết quả đã chạy và phần chưa kiểm; xem [V3 matrix](../../testing/V3_TEST_MATRIX.md).

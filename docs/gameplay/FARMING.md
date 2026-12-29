@@ -1,6 +1,6 @@
 # Ruộng, hạt và vụ thu
 
-P03.01–P03.06, P03.10, P04.06–P04.07, P07.07–P07.09, P09.01 và P11.03. Dùng [17 giống](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1067-L1100), [Seed Shop và cứu trợ](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1102-L1121), [đồng hồ work](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L535-L562) và [máy trạng thái ruộng](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1269-L1294).
+P03.01–P03.06, P03.10, P04.06–P04.07, P07.07–P07.09, P09.01 và P11.03. Dùng [17 giống](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-5.3), [Seed Shop và cứu trợ](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-5.4), [đồng hồ work](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-3.3) và [máy trạng thái ruộng](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.1).
 
 ## Ranh giới của một vụ
 

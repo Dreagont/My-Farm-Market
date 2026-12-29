@@ -1,177 +1,517 @@
-# P02 · Công việc theo §10
+# P02 · Task contracts V3
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Mỗi thẻ kế thừa mục tiêu, luồng vào → ra, quy tắc save và UI trong [tổng quan](OVERVIEW.md). Đọc điều kiện đạt cùng [nghiệm thu](ACCEPTANCE.md), [chống làm tắt](../../rules/NO_SHORTCUTS.md) và [chuẩn bằng chứng](../../rules/DEFINITION_OF_DONE.md).
-
-Làm theo thứ tự dưới đây. “Đầu vào” ghi phụ thuộc bổ sung trong phase, luôn cần cổng phase trước. Xác định trường state thay đổi từ hành động và kết quả cần đạt. Với UI, tài liệu hoặc công cụ, chứng minh không tự thay state kinh tế. Lưu cả kết quả chuẩn lẫn phép thử CF. ID §11 là ca liên quan, áp dụng theo phạm vi đã có trong [kế hoạch test](TEST_PLAN.md).
+Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
 <a id="task-p02-01"></a>
 
 ### P02.01 · `src/content/world.ts`
 
-Cài map data theo tọa độ mục 8; phân terrain, plot, đường, sông, cầu, shop, dock, Mega
+**Dependencies:** —; cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Tất cả vị trí nằm trong bounds, không trùng footprint cấm
+**Source:** [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · **V2→V3:** updated — Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.
 
-**Đầu vào** cổng đầu phase · [§8.1](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2040-L2074) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2828)
+**Design intent:** Bảo đảm stage 1 chỉ có Family Farm; registry hỗ trợ 12/36/36+36 đúng stage, retail không chiếm production slot.
 
-**CF-P02.01** Dịch một shop thử ra ngoài bounds → báo footprint lỗi.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3363-L3379)
+**Required implementation:** Định nghĩa farm_home(family/mixed/crop), market, ranch theo WORLD_DESIGN; footprint/collision/routes/camera bounds cho từng map.
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
+- Không làm sai phép đối chứng: Chuyển fixture sang Stage 1 khi market chưa mở → switch bị từ chối; đổi footprint ra ngoài bounds → validator bắt lỗi.
+
+**Acceptance criteria:** Stage 1 chỉ có Family Farm; registry hỗ trợ 12/36/36+36 đúng stage, retail không chiếm production slot.
+
+**Counterfactual tests · CF-P02.01:** Chuyển fixture sang Stage 1 khi market chưa mở → switch bị từ chối; đổi footprint ra ngoài bounds → validator bắt lỗi.
+
+**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2896)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.01 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p02-02"></a>
 
 ### P02.02 · `src/view/world/WorldScene.ts`
 
-Dựng scene layers nền/nước/đường/đổ bóng/vật thể/tán/FX
+**Dependencies:** [P02.01](TASKS.md#task-p02-01); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Y-sort theo chân, cây cao không vẽ đè HUD
+**Source:** [RENDERING_ARCHITECTURE](../../design/RENDERING_ARCHITECTURE.md) · **V2→V3:** updated — Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.
 
-**Đầu vào** P02.01 · [§9.3](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2468-L2480) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2829)
+**Design intent:** Bảo đảm uI nằm ngoài post-processing; background-only scene không được coi là map có state.
 
-**CF-P02.02** Đi từ sau ra trước tán → đổi thứ tự vẽ theo chân, HUD luôn trên.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3437)
+**Required implementation:** Dựng scene graph pixel layers và material passes từ P15; một active scene, shared asset leases và Y-sort theo chân.
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
+- Không làm sai phép đối chứng: Đi từ sau ra trước tán → đổi thứ tự vẽ theo chân, HUD luôn trên.
+
+**Acceptance criteria:** UI nằm ngoài post-processing; background-only scene không được coi là map có state.
+
+**Counterfactual tests · CF-P02.02:** Đi từ sau ra trước tán → đổi thứ tự vẽ theo chân, HUD luôn trên.
+
+**Regression tests:** [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2970)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.02 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p02-03"></a>
 
 ### P02.03 · `PlotLayer.ts`
 
-Vẽ ô đã mua, ô khóa, viền liền cạnh mua được và footprint
+**Dependencies:** [P02.01](TASKS.md#task-p02-01) · [P02.02](TASKS.md#task-p02-02); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Nhìn phân biệt đất xây được và nền cảnh
+**Source:** [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P02.01, P02.02 · [§8.2](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2075-L2093) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2830)
+**Design intent:** Thực hiện Vẽ ô đã mua, ô khóa, viền liền cạnh mua được và footprint để bảo vệ trải nghiệm của P02.
 
-**CF-P02.03** Đổi ô sát cạnh thành chỉ chạm góc → mất viền mua được.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3429)
+**Required implementation:** Vẽ ô đã mua, ô khóa, viền liền cạnh mua được và footprint
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Đổi ô sát cạnh thành chỉ chạm góc → mất viền mua được.
+
+**Acceptance criteria:** Nhìn phân biệt đất xây được và nền cảnh
+
+**Counterfactual tests · CF-P02.03:** Đổi ô sát cạnh thành chỉ chạm góc → mất viền mua được.
+
+**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.03 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p02-04"></a>
 
 ### P02.04 · `src/view/player/`
 
-Tạo player presentation và input state; tách vị trí nhìn thấy khỏi giao dịch
+**Dependencies:** [P02.01](TASKS.md#task-p02-01); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Đi không cộng tiền hoặc tăng sản xuất
+**Source:** [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P02.01 · [§8.3](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2094-L2107) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2831)
+**Design intent:** Thực hiện Tạo player presentation và input state; tách vị trí nhìn thấy khỏi giao dịch để bảo vệ trải nghiệm của P02.
 
-**CF-P02.04** Đi và đứng yên cùng elapsed → kinh tế như nhau.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3278)
+**Required implementation:** Tạo player presentation và input state; tách vị trí nhìn thấy khỏi giao dịch
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Đi và đứng yên cùng elapsed → kinh tế như nhau.
+
+**Acceptance criteria:** Đi không cộng tiền hoặc tăng sản xuất
+
+**Counterfactual tests · CF-P02.04:** Đi và đứng yên cùng elapsed → kinh tế như nhau.
+
+**Regression tests:** [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.04 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p02-05"></a>
 
 ### P02.05 · `src/view/navigation/`
 
-Walkability grid, A*, path endpoint tương tác và hủy đường cũ
+**Dependencies:** [P02.01](TASKS.md#task-p02-01) · [P02.04](TASKS.md#task-p02-04); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Không xuyên sông; đi tới cạnh mục tiêu thay vì tâm nhà
+**Source:** [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P02.01, P02.04 · [§8.3](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2094-L2107) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2832)
+**Design intent:** Thực hiện Walkability grid, A*, path endpoint tương tác và hủy đường cũ để bảo vệ trải nghiệm của P02.
 
-**CF-P02.05** Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3429)
+**Required implementation:** Walkability grid, A*, path endpoint tương tác và hủy đường cũ
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu.
+
+**Acceptance criteria:** Không xuyên sông; đi tới cạnh mục tiêu thay vì tâm nhà
+
+**Counterfactual tests · CF-P02.05:** Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu.
+
+**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.05 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p02-06"></a>
 
 ### P02.06 · `src/platform/input/keyboard.ts`
 
-PC: WASD, click đi, E, Esc, cuộn zoom; xử lý focus trong textbox
+**Dependencies:** [P02.04](TASKS.md#task-p02-04); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Gõ tên farm không điều khiển nhân vật
+**Source:** [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P02.04 · [§8.4](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2108-L2127) · [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2833)
+**Design intent:** Thực hiện PC: WASD, click đi, E, Esc, cuộn zoom; xử lý focus trong textbox để bảo vệ trải nghiệm của P02.
 
-**CF-P02.06** Gõ W/E trong textbox → player đứng yên.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3430)
+**Required implementation:** PC: WASD, click đi, E, Esc, cuộn zoom; xử lý focus trong textbox
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Gõ W/E trong textbox → player đứng yên.
+
+**Acceptance criteria:** Gõ tên farm không điều khiển nhân vật
+
+**Counterfactual tests · CF-P02.06:** Gõ W/E trong textbox → player đứng yên.
+
+**Regression tests:** [UI-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2963)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.06 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p02-07"></a>
 
 ### P02.07 · `src/platform/input/pointer.ts`
 
-Mobile: tap/drag/pinch theo ngưỡng mục 8; pointer capture và cancel
+**Dependencies:** [P02.04](TASKS.md#task-p02-04); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Kéo map không mua đất hoặc thu nhầm
+**Source:** [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P02.04 · [§8.4](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2108-L2127) · [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2834)
+**Design intent:** Thực hiện Mobile: tap/drag/pinch theo ngưỡng mục 8; pointer capture và cancel để bảo vệ trải nghiệm của P02.
 
-**CF-P02.07** Hủy pointer sau pinch → không phát tap lúc thả ngón cuối.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3428)
+**Required implementation:** Mobile: tap/drag/pinch theo ngưỡng mục 8; pointer capture và cancel
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Hủy pointer sau pinch → không phát tap lúc thả ngón cuối.
+
+**Acceptance criteria:** Kéo map không mua đất hoặc thu nhầm
+
+**Counterfactual tests · CF-P02.07:** Hủy pointer sau pinch → không phát tap lúc thả ngón cuối.
+
+**Regression tests:** [UI-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2961)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.07 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p02-08"></a>
 
 ### P02.08 · `src/view/CameraController.ts`
 
-Camera follow/free-pan, clamp, focus farm và giữ vị trí dưới con trỏ khi zoom
+**Dependencies:** [P02.02](TASKS.md#task-p02-02); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Screen↔world đúng sau resize/zoom/DPR
+**Source:** [MULTI_MAP_ARCHITECTURE](../../architecture/MULTI_MAP_ARCHITECTURE.md) · **V2→V3:** updated — Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.
 
-**Đầu vào** P02.02 · [§8.5](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2128-L2141) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2835)
+**Design intent:** Bảo đảm quay lại map khôi phục camera/zoom/selection hợp lệ mà không reset simulation.
 
-**CF-P02.08** Đổi DPR khi zoom rồi resize → trỏ đúng cùng plot.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3429)
+**Required implementation:** Camera follow/free-pan/zoom quantization và camera snapshot theo map; screen↔world sau resize/DPR.
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
+- Không làm sai phép đối chứng: Đổi map rồi resize → camera riêng được phục hồi và target world đúng; camera không phát giao dịch.
+
+**Acceptance criteria:** Quay lại map khôi phục camera/zoom/selection hợp lệ mà không reset simulation.
+
+**Counterfactual tests · CF-P02.08:** Đổi map rồi resize → camera riêng được phục hồi và target world đúng; camera không phát giao dịch.
+
+**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.08 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p02-09"></a>
 
 ### P02.09 · `InteractionController.ts`
 
-Interaction target registry, highlight, prompt và kiểm tra lại khi tới nơi
+**Dependencies:** [P02.05](TASKS.md#task-p02-05) · [P02.08](TASKS.md#task-p02-08); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Mục tiêu đổi/đã hết hàng trong lúc đi không giao dịch với dữ liệu cũ
+**Source:** [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P02.05, P02.08 · [§8.3](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2094-L2107) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2836)
+**Design intent:** Thực hiện Interaction target registry, highlight, prompt và kiểm tra lại khi tới nơi để bảo vệ trải nghiệm của P02.
 
-**CF-P02.09** Xóa mục tiêu lúc đang đi → không thực hiện lệnh tới ID cũ.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3282)
+**Required implementation:** Interaction target registry, highlight, prompt và kiểm tra lại khi tới nơi
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Xóa mục tiêu lúc đang đi → không thực hiện lệnh tới ID cũ.
+
+**Acceptance criteria:** Mục tiêu đổi/đã hết hàng trong lúc đi không giao dịch với dữ liệu cũ
+
+**Counterfactual tests · CF-P02.09:** Xóa mục tiêu lúc đang đi → không thực hiện lệnh tới ID cũ.
+
+**Regression tests:** [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2809)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.09 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p02-10"></a>
 
 ### P02.10 · `src/ui/Hud.ts`, `PanelManager.ts`
 
-HUD shell: tiền, mục tiêu, kho, xây, thiết lập; panel stack HTML
+**Dependencies:** [P02.06](TASKS.md#task-p02-06) · [P02.07](TASKS.md#task-p02-07); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Canvas không nhận click phía sau panel
+**Source:** [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P02.06, P02.07 · [§8.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2142-L2167) · [UI_DESIGN_SYSTEM](../../design/UI_DESIGN_SYSTEM.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2837)
+**Design intent:** Thực hiện HUD shell: tiền, mục tiêu, kho, xây, thiết lập; panel stack HTML để bảo vệ trải nghiệm của P02.
 
-**CF-P02.10** Cuộn modal trên vị trí ruộng → không zoom hoặc tương tác world.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3431) · [UI-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3433)
+**Required implementation:** HUD shell: tiền, mục tiêu, kho, xây, thiết lập; panel stack HTML
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Cuộn modal trên vị trí ruộng → không zoom hoặc tương tác world.
+
+**Acceptance criteria:** Canvas không nhận click phía sau panel
+
+**Counterfactual tests · CF-P02.10:** Cuộn modal trên vị trí ruộng → không zoom hoặc tương tác world.
+
+**Regression tests:** [UI-04](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2964) · [UI-06](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2966)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.10 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p02-11"></a>
 
 ### P02.11 · `OcclusionSystem.ts`
 
-Chế độ che khuất: mờ mái/cây khi player phía sau, hitbox không thay đổi
+**Dependencies:** [P02.02](TASKS.md#task-p02-02) · [P02.04](TASKS.md#task-p02-04); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Nhân vật thấy được, không nhấp xuyên sai đối tượng
+**Source:** [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P02.02, P02.04 · [§9.3](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2468-L2480) · [WORLD_DESIGN](../../design/WORLD_DESIGN.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2838)
+**Design intent:** Thực hiện Chế độ che khuất: mờ mái/cây khi player phía sau, hitbox không thay đổi để bảo vệ trải nghiệm của P02.
 
-**CF-P02.11** Mờ mái và hiện mái tại cùng điểm chạm → hitbox không đổi.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3429)
+**Required implementation:** Chế độ che khuất: mờ mái/cây khi player phía sau, hitbox không thay đổi
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Mờ mái và hiện mái tại cùng điểm chạm → hitbox không đổi.
+
+**Acceptance criteria:** Nhân vật thấy được, không nhấp xuyên sai đối tượng
+
+**Counterfactual tests · CF-P02.11:** Mờ mái và hiện mái tại cùng điểm chạm → hitbox không đổi.
+
+**Regression tests:** [UI-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2962)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.11 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p02-12"></a>
 
 ### P02.12 · Renderer bootstrap
 
-Render budget/culling/pixel sampling; resize và mất WebGL context có UI
+**Dependencies:** [P02.02](TASKS.md#task-p02-02) · [P02.08](TASKS.md#task-p02-08); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P15](../P15/OVERVIEW.md).
 
-**Đạt khi** Scene phục hồi không NewGame
+**Source:** [MULTI_MAP_ARCHITECTURE](../../architecture/MULTI_MAP_ARCHITECTURE.md) · **V2→V3:** updated — Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.
 
-**Đầu vào** P02.02, P02.08 · [§9.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2509-L2524) · [VFX](../../design/VFX.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2839)
+**Design intent:** Bảo đảm unload map dừng animation/pathfinding/audio cosmetic; simulation vẫn tiếp tục, khôi phục không NewGame.
 
-**CF-P02.12** Mất context khi pan → khôi phục camera và state, không tạo farm mới.
+**Expected experience:** Người chơi nhận biết Family Farm, di chuyển và điều khiển map đang xem trên desktop/mobile.
 
-**Đối chiếu** [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3437)
+**Required implementation:** Render lifecycle active/inactive, ref-count bundles, context loss/recovery, culling và memory counters.
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
+- Không làm sai phép đối chứng: Mất context khi pan → khôi phục camera và state, không tạo farm mới.
+
+**Acceptance criteria:** Unload map dừng animation/pathfinding/audio cosmetic; simulation vẫn tiếp tục, khôi phục không NewGame.
+
+**Counterfactual tests · CF-P02.12:** Mất context khi pan → khôi phục camera và state, không tạo farm mới.
+
+**Regression tests:** [VIEW-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2970) · [SIM-MAP-03](../../testing/V3_TEST_CASES.md#L68) · [SIM-MAP-08](../../testing/V3_TEST_CASES.md#L73) · [SIM-MAP-09](../../testing/V3_TEST_CASES.md#L74)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P02.12 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.

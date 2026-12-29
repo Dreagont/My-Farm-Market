@@ -1,22 +1,36 @@
-# P03 · Nghiệm thu
+# P03 · Acceptance
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Đối chiếu từng điều kiện ở [thẻ task](TASKS.md) và toàn bộ đoạn sau từ [§10/P03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2851-L2889). Giữ số gốc, ghi sai lệch và nguyên nhân. Trường hợp đòi hệ thống về sau phải ghi rõ phase kiểm tiếp.
+## Phase outcomes
 
-**Walkthrough sạch, không dev menu**
+- Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
+- Kiểm tra quyền gieo, kho và target. Plant → cycle → Harvest → storage → StockShelf → sale → wallet → receipt → NPC.
+- Giữ cycleId, quyền gieo, kệ và remainder qua reload. Thử crash sau sale. Tách DB preview và release.
+- Nhìn rõ chín, kho, kệ vơi và 40 tiền sau món đầu. Đi và chạm thật từ F00 tới sale.
+- So 30/60/120 FPS, NPC 0/8/16 và không FX. Đo sale đầu bằng thời gian thực. Không hạ duration để bù UI.
+- All required task evidence is current and inspected; a successful documentation validator does not verify runtime gameplay.
 
-1. Farm mới, nhấn gieo; thấy tiến độ 15 s.
-2. Thu 4 cà rốt; wallet vẫn 0, kho có 4.
-3. Đưa 4 lên quầy; kho 0, kệ 4.
-4. Lần thanh toán đầu tăng 40; bán hết tăng tổng 160.
-5. Gieo lần 2 tiêu 10; thu/bán tiếp; tiền trước chi khác là 310.
-6. Thấy giá 250 cho ô thứ 3 và số dư sau mua 60 trong phase kế tiếp.
+## Task acceptance
 
-**Ngưỡng trải nghiệm:** lần bán đầu mục tiêu khoảng 30 s, không quá 60 s trong đường đi hướng dẫn thuận lợi. Phải đo có cả bước di chuyển và chạm, không chỉ cộng 15 s + 5 s trong lý thuyết.
+| Task | Kết quả cần quan sát |
+|---|---|
+| [P03.01](TASKS.md#task-p03-01) | 4 carrot/15s, giá cơ sở 40 và gieo lại 10 theo V3; mọi con số giữ version và kiểm được bằng ledger. |
+| [P03.02](TASKS.md#task-p03-02) | Không đổi giống giữa vụ để nhận lãi kép |
+| [P03.03](TASKS.md#task-p03-03) | Spam gieo không tiêu hai lần hoặc tạo hai vụ |
+| [P03.04](TASKS.md#task-p03-04) | 15 s theo simulation, không theo số frame |
+| [P03.05](TASKS.md#task-p03-05) | Thu chưa chín bị từ chối; thu lặp không sinh thêm |
+| [P03.06](TASKS.md#task-p03-06) | Kho giảm đúng bằng kệ tăng, không cộng tiền |
+| [P03.07](TASKS.md#task-p03-07) | 4 món bán hết trả 160; kệ 0 thì doanh thu 0 |
+| [P03.08](TASKS.md#task-p03-08) | Tắt NPC vẫn ra cùng doanh thu; NPC không gọi cộng tiền |
+| [P03.09](TASKS.md#task-p03-09) | Plot mới có giá theo V3; không giữ plot 3 như lần mua đất đầu. |
+| [P03.10](TASKS.md#task-p03-10) | Không farm quà bằng giấu hàng trên kệ hoặc hủy mẻ |
+| [P03.11](TASKS.md#task-p03-11) | Chín/trống/dang bán dễ đọc ở mobile |
+| [P03.12](TASKS.md#task-p03-12) | Không nhân hàng còn trên kệ, không nhận sow đầu lần nữa |
+| [P03.13](TASKS.md#task-p03-13) | The promotion artifact and rollback path are ready, preview is verified and no root cutover bypasses P16.12. |
 
-**Cửa đóng phase:** user có thể chơi, reload và tiếp tục; không còn thu trực tiếp thành tiền; game mới được đưa lên main URL chỉ khi vòng này đạt.
+## Required evidence
 
-**Chuyển từ preview sang release:** bản release không nhập số dư 1.250 của demo. Người thử đã có farm ở preview được export/import theo lựa chọn qua validator schema; không âm thầm ghi đè hồ sơ production hoặc báo mất save chỉ vì hai bản dùng database khác nhau.
+Tất cả task phải VERIFIED/DEPLOYED theo [DoD](../../rules/DEFINITION_OF_DONE.md), cùng build hoặc có phân tích tương thích rõ. Phase cần smoke 3–8 bước, automated/manual/save/balance/gaps/next và review thật. Không đánh dấu gameplay, hình ảnh, hiệu năng hay live đạt chỉ vì tài liệu hoặc validator pass.

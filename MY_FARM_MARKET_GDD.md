@@ -1,406 +1,268 @@
-# My Farm Market — Game Design Document v2.1
+# My Farm Market — Game Design Document V3.0
 
-**Roblox · 6 người/server · Mobile trước, PC và console sau · Không rebirth**
+**Web 2D · Single-player · Desktop và mobile · Không rebirth**
+**Ngày chốt thiết kế: 29/12/2026 · Balance: WEB_BALANCE_V3 · Trạng thái gameplay: PLANNED**
 
-Bản thiết kế cập nhật cho dự án Harvest. Các mốc thời gian, giá, tỷ lệ và giới hạn hiệu năng dưới đây là giả thuyết để playtest. Trước khi viết code, kiểm kê hệ thống đang có trong place Harvest và giữ lại phần tương thích.
+Người chơi bắt đầu với một ô cà rốt và sạp rau, phát triển thành doanh nghiệp gồm siêu thị, trang trại trồng trọt, trang trại chăn nuôi và xuất khẩu quốc tế. Mỗi lần mở rộng thay đổi không gian và cách quản lý, đồng thời giữ toàn bộ thành quả. Giới hạn diện tích tạo ra lựa chọn; nâng cấp theo chiều sâu tiếp tục sau khi đã mở hết đất.
+
+GDD này thay thế thiết kế Roblox V2.1 cho **bản web hiện tại**. Thiết kế sáu người/server, studs, Robux và server Roblox được lưu trong lịch sử Git, không phải yêu cầu của bản web. Những hệ thống không bị thay thế — Lucky Harvest, Mega Crop, mutation, collection, xuất khẩu, research, offline chính xác và progression vô hạn — vẫn được giữ. [Mapping V2 → V3](docs/V2_TO_V3_MAPPING.md) giải thích thay đổi ở cấp task; [Master Plan](MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md) giữ các hợp đồng thực thi chi tiết.
+
+## Nguồn thiết kế và bằng chứng
+
+- [WORLD_PROGRESSION.md](docs/gameplay/WORLD_PROGRESSION.md) sở hữu topology và đất; [BUSINESS_EXPANSION.md](docs/gameplay/BUSINESS_EXPANSION.md) sở hữu điều kiện/UX mở rộng; [MAP_MIGRATION.md](docs/architecture/MAP_MIGRATION.md) sở hữu giao dịch chuyển đổi.
+- [web-balance-v3.json](docs/economy/web-balance-v3.json) sở hữu số liệu V3; [WEB_BALANCE_V3.md](docs/economy/WEB_BALANCE_V3.md) được sinh từ cùng nguồn. Công thức giữ lại ở Master §3–7 và §9.14 vẫn có hiệu lực khi chưa bị V3 thay thế rõ ràng.
+- [ART_DIRECTION.md](docs/design/ART_DIRECTION.md), [WORLD_DESIGN.md](docs/design/WORLD_DESIGN.md) và các đặc tả rendering/UI sở hữu hình ảnh và layout.
+- Đây là **thiết kế để triển khai**, không phải tuyên bố game đã có đủ tính năng. Mốc thời gian là mục tiêu; số mô hình là tính toán tham chiếu; benchmark, visual approval và playtest cần bằng chứng riêng.
+
+<a id="gdd-1"></a>
 
 ## 1. Trải nghiệm cốt lõi
 
-Bắt đầu với một luống cà rốt và bàn gỗ ven đường. Tự tay bày bó cà rốt đầu tiên, nhìn khách lấy hàng và nhận tiền. Về sau, ngay trên mảnh đất ấy, người chơi vận hành siêu thị và giao thực phẩm cho cả thành phố. Farm đạt diện tích tối đa vẫn tăng năng suất, nhận đơn lớn hơn và mở công nghệ mới. Không có lần chơi lại bắt buộc nào lấy đi thành quả.
+**Bắt đầu nhỏ → trồng → thu hoạch → bán → mở rộng → tự động hóa → chế biến → xuất khẩu → tăng quy mô lâu dài.**
 
-| Người chơi đang làm gì? | Quyết định chính | Kết quả nhìn thấy |
+| Thang thời gian | Quyết định của người chơi | Phản hồi cần nhìn thấy |
 |---|---|---|
-| Trong vài giây | Thu hoạch, bày hàng, phục vụ khách | Kệ vơi dần, tiền nhảy theo combo |
-| Trong vài phút | Trồng gì, nâng ruộng hay quầy? | Mở đất, đổi công trình, thêm máy |
-| Trước khi rời game | Chọn hợp đồng, chia sản lượng | Thấy thời gian dự kiến đầy xe |
-| Khi quay lại | Đầu tư doanh thu và điểm nghiên cứu | Xe rời bến, công nghệ mới hoạt động |
-| Sau nhiều tuần | Chuyên canh, săn biến thể, phá kỷ lục | Danh hiệu, cổng farm, khu trưng bày |
+| Vài giây | Thu, bày hàng, tưới, tiếp một kệ đang trống | Cây thay trạng thái, hàng rời kho, khách thanh toán, kệ vơi |
+| Vài phút | Mở đất, trồng giống nào, nâng công cụ hay cửa hàng | Thêm ruộng, đổi mặt tiền, có máy mới và nhân viên làm việc thật |
+| Một phiên | Giữ nguyên liệu, chọn đơn, phân bổ retail/export | Dây chuyền hoạt động, ETA thay đổi, điểm nghẽn có cách sửa |
+| Một bước phát triển | Mua khu thương mại hoặc ranch | Map mới, công trình chuyển đi, đất cũ được giải phóng, tài sản giữ nguyên |
+| Nhiều ngày | Mastery, tuyến mới, chuyên môn hóa, collection | Landmark, skin, danh hiệu, phương tiện và năng suất tiếp tục tăng |
 
-**Luồng đầu game** — Trồng → thu hoạch → bày lên kệ → khách mua → nâng cấp.
+Tiền chỉ xuất hiện khi một giao dịch kinh tế hợp lệ thanh toán. Thu hoạch, animation đồng tiền, xe tải và NPC không tự tạo thu nhập. Người chơi phải hiểu hàng đang ở đâu, vì sao một nguồn dừng và việc đầu tư tiếp theo gỡ được điểm nghẽn nào.
 
-**Luồng cuối game** — Tự sản xuất → chia hàng cho bán lẻ và xuất khẩu → nhận tiền và điểm nghiên cứu → gỡ điểm nghẽn → nhận đơn lớn hơn.
+<a id="gdd-2"></a>
 
-## 2. Bản đồ và hướng mỹ thuật
+## 2. Thế giới phát triển qua ba Business Stage
 
-- Hai dãy đối diện nhau, mỗi bên 3 farm. Mỗi người có cùng quỹ đất tối đa 120 × 120 studs, lưới 6 × 6 ô, mỗi ô 20 × 20. Mở đầu với một ô ruộng và một ô quầy.
-- Mặt tiền hướng ra đường chính rộng 40 studs. Giữa hai farm cùng bên chừa khoảng 16 studs cho lối đi và cây xanh. Công trình cao nằm phía sau để tránh che lối vào.
-- Đầu đường có cửa hàng hạt giống, thiết bị và động vật. Cuối đường có quảng trường sự kiện, bảng xếp hạng và **bến xuất khẩu chung**. Người chơi quản lý đơn từ farm hoặc trực tiếp tại bến.
-- Hướng hình ảnh đề xuất gồm 70% blocky studded và 30% low-poly cartoon. Dùng texture stud phẳng, mái và biểu tượng sản phẩm lớn, màu nhận diện riêng cho mỗi cửa hàng. Giữ lối đi thoáng khi cả 6 farm đều max.
-- Hàng xóm có thể tham quan, tưới giúp, thích farm và xem kỷ lục. Chỉ chủ farm được sửa bố cục, chuyển hàng và tiêu tiền.
+| Stage | Map có thể dùng | Quyền sản xuất tối đa | Store Tier | Mục tiêu tiếp theo |
+|---|---|---|---|---|
+| Family Farm | `farm_home`, loại family | 12 ô dùng chung crop/pen; ban đầu sở hữu 1 | 1–3 | Mua khu thương mại |
+| Growing Business | `farm_home`, loại mixed; `market` | 36 ô dùng chung crop/pen | 4–6 | Mua Great Ranch |
+| Agricultural Empire | `farm_home`, loại crop; `market`; `ranch` | 36 ô crop + 36 ô animal = 72 | Giữ T6 sau mở ranch; T7–9 mua riêng | Chuyên môn hóa, tuyến 10 và Galaxy |
 
-### Mở rộng đất
+Cửa hàng, máy chế biến, kho và dịch vụ **không chiếm ô sản xuất**. Chúng có service bay và footprint riêng. Lựa chọn đất ở hai stage đầu là trồng trọt hay chăn nuôi; lựa chọn máy là ngân sách, nguyên liệu và số service bay. Không đánh đồng diện tích đủ điều kiện mua với diện tích đã sở hữu.
 
-Chỉ mua ô liền cạnh. Giá mẫu theo **thứ tự ô sắp mua** từ ô 3 đến 36 lần lượt là 3–4 giá 250, 5–8 giá 2.500, 9–12 giá 25.000, 13–18 giá 250.000, 19–24 giá 2,5 triệu, 25–30 giá 25 triệu, 31–36 giá 250 triệu.
+### Family Farm
 
-Đặt ruộng, vườn cây, chuồng, nhà kính, nhà máy, kho và đồ trang trí. Di chuyển công trình miễn phí, giữ level và hàng đang xử lý. Khi nâng cửa hàng, giữ nguyên diện tích chức năng của ô mặt tiền, dùng ngoại hình nhiều tầng để tránh ép người chơi phá farm.
+Map 64×56 tile; một ô ruộng r0c0, sạp T1, kho chung 400 món, 0 tiền, quyền gieo carrot đầu tiên miễn phí. Không có nhân viên và automation mua sẵn. Khu đất cho phép mua dần 12 ô ở r0..2/c0..3. Sạp, kho, seed shop, animal shop, equipment shop, máy ép, Mega Crop, đường NPC, sông và cầu cùng hiện diện trong một không gian dễ đọc. Kiosk tương lai không giả thành chức năng đã mở.
 
-## 3. Ba mươi phút đầu — Từ bó cà rốt đến chuyến hàng đầu tiên
+### Growing Business
 
-**Mục tiêu playtest** — Người chơi tự chọn việc tiếp theo vì nhìn thấy kết quả mình muốn đạt. Trong lúc chờ cây lớn, họ có thể chuẩn bị hàng cho xe khách hoặc nuôi Mega Crop. Sau lần bán đầu tiên, chỉ ghim một mục tiêu chính và một lựa chọn phụ trên màn hình mobile.
+Grand Opening giữ ID `farm_home`, mở bounds lên 96×80 tile và cho phép mua đến 36 ô. Cửa hàng, máy chế biến và kho dịch vụ được chuyển sang `market` 128×112 tile. Cây, chuồng và landmark ở farm cũ giữ vị trí tương thích; khu sạp cũ trở thành sân và bảng quản lý. Sông, cầu và đường chính giúp nhận ra khu đất quen thuộc.
 
-Mốc dưới đây tính từ lúc người chơi điều khiển được nhân vật. Dùng hành động để mở tính năng, không khóa bằng đồng hồ. Người chơi nhanh được đi trước, người chơi chậm có thể tiếp tục từ bước đã lưu. Không mất quà hướng dẫn khi thoát.
+Market là khu thương mại có retail floor, kệ, quầy thanh toán, nhân viên, bãi xe, kho, máy, Mystery Truck và bến xuất khẩu. Người chơi có thể quản lý hàng và công cụ từ xa; không phải tự chở từng món giữa hai map.
 
-| Mốc | Việc người chơi làm | Phản hồi và mục tiêu kế tiếp |
+### Agricultural Empire
+
+Great Ranch tạo `ranch` 96×80 tile và chuyển **mọi chuồng đang đặt** sang các ô ranch theo thứ tự xác định. `farm_home` trở thành Crop Farm. Toàn bộ đất đã mua tại home vẫn thuộc người chơi, kể cả các ô vừa được giải phóng bởi chuồng. Gói mở rộng cấp số ô ranch bằng `max(6, số chuồng đang đặt)`, tối đa 36; không bắt người chơi bán động vật nếu Mixed Farm gần như toàn chuồng. Chuồng đang cất trong depot không làm tăng số đất được cấp.
+
+Mỗi map có một bản sắc riêng: Family ấm áp, market sôi động, Crop Farm xanh và dày sản lượng, Animal Farm đồng cỏ thoáng với chuồng đỏ cam, ao và cối xay. Kích thước chi tiết, tọa độ, collider, đường đi và camera nằm ở [WORLD_DESIGN.md](docs/design/WORLD_DESIGN.md).
+
+<a id="gdd-3"></a>
+
+## 3. Mở rộng doanh nghiệp và bảo vệ thành quả
+
+| Điều kiện | Grand Opening | The Great Ranch |
 |---|---|---|
-| 0:00 | Nhận farm, gieo hạt bằng một chạm | Luống đầu miễn phí, thấy quầy trống bên cạnh |
-| 0:15 | Thu lứa đầu, đưa hàng lên quầy | Cà rốt xuất hiện trên bàn |
-| 0:30 | Thấy khách trả tiền | Hiện tiến độ mua đất |
-| 1:00 | Mua ô thứ ba | Hàng rào dịch ra, có chỗ trồng thêm |
-| 1:30 | Thu lứa hướng dẫn Lucky Harvest | Nhận Golden Carrot, thử khóa hoặc bán |
-| 2:00 | Nâng lên bàn gỗ | Thấy thêm khay bán hàng |
-| 3:00 | Gieo Mega Crop đầu tiên | Thấy bóng kích thước mục tiêu và cần cẩu ở xa |
-| 4:00 | Lắp sprinkler | Có thời gian chăm Mega Crop trong lúc ruộng tự tưới |
-| 5:00 | Ghé Mystery Truck | Nhận gói táo giống thử và xem dự báo xe khách |
-| 6:00 | Bổ sung kệ trong Shopping Rush | Thấy kệ vơi, combo và doanh thu thực |
-| 8:00 | Hoàn thành đơn nhà hàng nhỏ, nhận chuồng gà | Thu trứng, mở thêm mặt hàng |
-| 10:00 | Gọi cần cẩu nhổ Mega Crop | Ghi kỷ lục, chọn bán hoặc trưng bày |
-| 12:00 | Dùng táo làm nước ép | So sánh giá trái tươi và thành phẩm |
-| 15:00 | Trải nghiệm thời tiết đầu tiên | Thấy hiệu ứng trên ruộng và cây lớn |
-| 17:00 | Mở Harvester | Xem ruộng tự thu và kho tăng |
-| 20:00 | Nâng lên Fruit Shop, tier 4 | Biển hiệu đổi, bến xuất khẩu sáng lên |
-| 22:00 | Chọn phục vụ khách VIP | So sánh giá chào mua với giá quầy |
-| 25:00 | Nhận đơn xuất khẩu đầu tiên | Chọn tỷ lệ chia hàng, thấy ETA đầy xe |
-| 28:00 | Giao xe tải đầu tiên | Nhận tiền và đủ RP cho một nghiên cứu |
-| 30:00 | Chọn công nghệ đầu tiên | Xem thay đổi sản lượng và chọn đơn tiếp theo |
+| Business Stage | Family | Growing |
+| Store Tier | T3 | T6 |
+| Đất home đã mua | Ít nhất 10/12 | Ít nhất 30/36 |
+| Sản phẩm | Ít nhất 250 đơn vị retail đã thanh toán, 3 SKU retail khác nhau | 6 SKU retail khác nhau |
+| Doanh thu trọn đời hợp lệ | 40.000 | 5.000.000 |
+| Export | Không yêu cầu | Đã mở route 3 |
+| Tiền phải trả | 20.000 | 2.000.000 |
+| Phân bổ chi phí | 9.000 đất + 8.000 cửa hàng + 3.000 di chuyển | 1.400.000 đất + 400.000 hạ tầng + 200.000 di chuyển |
+| Quyền nhận | Market, T4, home 36 ô đủ điều kiện mua, map navigation | Ranch, home chuyên crop, đất ranch theo công thức trên |
+| Mốc mục tiêu | 45–90 phút chủ động | 8–16 giờ; chưa được mô hình dài hạn xác minh |
 
-**Điều kiện để nhịp này khả thi** — Cân giá ô thứ ba và gói nâng cấp đầu bằng doanh thu thường, không tính trúng thưởng hay Robux. Trước phút 6, cho nâng quầy mái che khi đủ tiền. Trước phút 12, cấp đủ 3 táo mẫu nếu chưa có vụ táo đầu. Cà rốt, trứng và nước ép đủ điều kiện bán 3 loại cho Export. Dùng chuyến hướng dẫn khoảng 3 phút theo công suất thực sau chia hàng. Mở Research ngay khi giao xong. Nếu thời tiết chung chưa xuất hiện, cho xem mưa hướng dẫn cục bộ một lần.
+Đây là gate theo thành quả và khả năng chi trả, không phải timer. Không yêu cầu đang lấp đầy đất, có loài vật cụ thể, mua nhân viên thừa hoặc dùng một layout cố định. Điều kiện có thể hoàn thành qua những chiến lược khác nhau. Doanh thu không giảm khi chi tiền; quà và chuyển kho không tính là doanh thu.
 
-### 3.1. Lucky Harvest — Bất ngờ lúc thu hoạch
+Expansion Preview hiển thị từng điều kiện, số còn thiếu, breakdown phí, lợi ích, bản đồ trước/sau, số tài sản phải chuyển và đất sở hữu sau chuyển. Confirm chỉ hoạt động khi quote và layout còn hợp lệ; phải kiểm lại ví tại commit. Hủy preview không đổi state. Grand Opening không thu thêm giá T4 lần nữa.
 
-Mỗi chu kỳ ruộng đã thu hợp lệ có một lượt thưởng. Bấm nhiều lần, chia nhỏ lô hoặc chuyển hàng không tạo thêm lượt. Lần hướng dẫn bảo đảm một Golden Carrot thay cho lần quay thường và chỉ cấp một lần mỗi hồ sơ.
+Migration là một giao dịch nguyên tử có backup, revision guard và receipt idempotent. Giữ ID entity/cycle, inventory/location ownership, pending, reserve, đồ khóa/hiếm, collection, nâng cấp, nhân viên, hợp đồng, research, automation, buff, quest và statistics. Không buộc thu hết cây, đợi máy xong, làm trống kho hoặc phá công trình. Đóng trình duyệt chỉ được phục hồi về trạng thái hợp lệ trước hoặc sau giao dịch; không có trạng thái nửa cũ nửa mới.
 
-| Kết quả loại trừ nhau | Tỷ lệ thử | Hiệu ứng |
-|---|---:|---|
-| Thu hoạch thường | 69,9% | Nhận sản lượng gốc |
-| Extra Harvest | 15% | Thêm 25% sản phẩm thường, tối thiểu 1 |
-| Double Money Crop | 8% | Một mẫu bán lẻ được giá gấp đôi một lần |
-| Lucky Seed | 4% | Một hạt trong nhóm giống đã mở |
-| Golden Crop | 2% | Một mẫu Golden |
-| Giant Crop | 1% | Một mẫu Giant |
-| Secret Seed | 0,1% | Một hạt sưu tập hiếm |
+Celebration phát **sau commit**, có Skip. Xe vận chuyển, confetti, camera reveal và khách đến là minh họa kết quả. Grand Opening cấp một entitlement Rush riêng đúng một lần; khi có hàng và không bận mới đề nghị người chơi gọi, không chồng sự kiện đang chạy. Bỏ animation không mất quyền hoặc tạo lại thưởng. [BUSINESS_EXPANSION.md](docs/gameplay/BUSINESS_EXPANSION.md) và [MAP_MIGRATION.md](docs/architecture/MAP_MIGRATION.md) quy định đầy đủ lỗi, recovery và test.
 
-Đây là lượt xét mẫu vật duy nhất ở mục 4. Khi ra Golden hoặc Giant, cố định thuộc tính tương ứng cho mẫu đó. Các kết quả khác vẫn dùng bảng size và thời tiết thông thường. Không sinh thêm mẫu thứ hai. Tỷ lệ 1% chỉ là nhánh Giant bảo đảm, không phải tổng xác suất thấy Giant. Hiện biểu tượng ngay trên luống, chỉ phát hiệu ứng lớn khi phá kỷ lục. Thu tự động và offline dùng cùng quy tắc, gộp kết quả vào báo cáo.
+<a id="gdd-4"></a>
 
-### 3.2. Shopping Rush — Chuẩn bị, bán nhanh, tái đầu tư
+## 4. Trồng trọt, chuồng trại và chế biến
 
-Tourist Bus là phương tiện kích hoạt Shopping Rush. Lần đầu miễn phí, kích hoạt khi người chơi đã bán lứa đầu và có hàng để bổ sung. Báo trước 30 giây, cho thấy số hàng trên kệ và nút lấy thêm từ kho. Nếu kệ và kho đều trống, giữ lượt hướng dẫn đến vụ kế tiếp.
+### Trồng trọt
 
-Trong 60 giây thử nghiệm, 15 lượt khách xuống xe theo nhóm. Nhu cầu và công suất thanh toán tạm tăng tối đa ×10. Chạm quầy để bổ sung cả lô khi chưa có Auto Stocker. Combo hiển thị từ 1 đến 50 dựa trên lượng bán, không nhân thêm tiền. Kết thúc hiện số món bán, doanh thu, thời gian trống kệ và một nâng cấp gợi ý. Không cộng dồn hai Rush trên cùng farm. NPC chỉ minh họa, dùng lại model trong ngân sách 12–16 khách toàn client.
+Giữ đủ 17 giống, thời gian, giá giống, sản lượng và giá cơ bản đã có; [catalog V3](docs/economy/WEB_BALANCE_V3.md) là bảng chính xác. Ruộng chốt thông số ở đầu vụ; nâng cấp giữa vụ áp dụng từ vụ kế. Cây lâu năm chỉ mua giống khi trồng mới. Tưới, sprinkler, thời tiết và work clock dùng cùng hợp đồng online/offline. Ruộng không có Auto Harvester dừng khi chín; kho đầy giữ pending tại nguồn.
 
-### 3.3. Mystery Truck — Lý do ghé đường chung
+Crop Farm về sau có 36 ô chuyên crop, tưới nâng cao, máy kéo, Mega Crop, mutation, collection, mastery và specialization. Mỗi ô sản xuất đại diện một nguồn với số lượng lớn; không tạo một sprite cho từng sản phẩm. [CROP_FARM_DESIGN.md](docs/gameplay/CROP_FARM_DESIGN.md) mô tả cách đọc các trạng thái và quyết định chuyên canh.
 
-Khoảng mỗi 5 phút xe ghé quảng trường trong 90 giây. Xe này mang hàng đến bán, khác xe khách mua hàng và xe xuất khẩu chở hàng đi. Mỗi chuyến có 3 món được công bố cùng giá tiền game trước khi mua. Ví dụ hạt hiếm, phân bón, công cụ, trứng hoặc giống vật nuôi. Màu xe báo nhóm hàng. Danh mục chung, hạn mức riêng từng người theo mã chuyến. Không bán lượt quay.
+### Chăn nuôi
 
-Lần đầu tặng hạt táo miễn phí. Nếu vào server lệch nhịp hoặc bỏ lỡ xe, nhận gói này ở quầy hạt giống. Không phải chờ xe để mở máy ép. Mỗi lần quay lại không tự cấp lại quà. Xe không che lối đi và không ngắt camera khi người chơi đang thu hoạch.
+Giữ chicken, cow, bee, sheep, duck, goat và Golden Hen; thêm pig cho `truffle` từ Stage 3, T7 và route 4. Goat không bị loại chỉ vì danh sách ví dụ mới không nhắc lại. Mỗi loài có feed, chu kỳ, output và vai trò chuỗi sản xuất riêng. Golden Hen là nâng cấp biến thể của chicken, không phải loài mới hoặc cách đổi miễn phí mọi gà đang có.
 
-### 3.4. Mega Crop — Một cây kỷ lục cho mỗi farm
+Chiều sâu 1.0 gồm chọn loài, cấp sản xuất, feed thường/premium, habitat 0–3, mastery từng loài, chính sách feed, Auto Feeder và collector component sẵn trong pen; không thêm một tool Auto Collector phải mua riêng. Premium trả gấp đôi feed để tăng yield 25%, làm tròn cuối; không bảo đảm có lợi ở batch nhỏ. Habitat thêm 5% yield mỗi cấp. Animal mastery tính ở lúc hoàn tất sản xuất, không cộng lại khi chuyển kho/bán. Comfort không suy giảm khi người chơi vắng; không có phạt chăm sóc buộc mở game. Breeding, di truyền và random traits để sau 1.0.
 
-Mỗi farm có một bệ riêng sát rìa đất, không chiếm ô trong 36 ô xây dựng. Chỉ một cây hoạt động mỗi farm. Đây là cây được chăm riêng, khác mẫu Giant ngẫu nhiên của ruộng thường. Vụ hướng dẫn gieo ở phút 3, đạt ngưỡng gọi cẩu sau khoảng 7 phút tăng trưởng cơ bản kể cả khi không được bạn bè giúp.
+Khác biệt quyết định thực tế: feed cạnh tranh ngân sách; sữa/dê/trứng/truffle có đầu ra khác nhau; bee cần flower feed; habitat và premium có mức hoàn vốn khác theo batch và retail bottleneck. Kiosk, silo, máng và người thu làm rõ vận hành, nhưng inventory vẫn dùng chung. [ANIMAL_FARM_DESIGN.md](docs/gameplay/ANIMAL_FARM_DESIGN.md) có công thức, preview và kiểm tra.
 
-- Tưới để tăng tốc ngắn hạn, bón phân để cải thiện biến thể, cho cây hấp thụ hàng dư để tăng trọng lượng. Xem trước số hàng mất và mức tăng trước khi xác nhận. Không lấy đồ khóa, hàng trên kệ hoặc hàng đã giữ cho đơn.
-- Mỗi bạn có thể tưới giúp một lần mỗi vụ. Thử giới hạn tổng thưởng bạn bè ở 15%. Cây vẫn lớn offline, không héo và không tự bán.
-- Mốc cân nặng thử nghiệm gồm 1 kg, 10 kg, 100 kg, 1.000 kg và 10.000 kg. Cây tăng từ cỡ thường đến cỡ ngôi nhà. Khi đạt kích thước an toàn, chỉ nâng số cân, huy hiệu và hiệu ứng. Không che camera hàng xóm.
-- Khi đủ ngưỡng, chọn nhổ ngay để có tiền hoặc nuôi tiếp để phá kỷ lục. Cần cẩu đưa cây lên xe. Cho bỏ qua hoạt cảnh và chọn bán một lần hoặc lưu mẫu trưng bày. Hiện cân nặng, kỷ lục cũ và mức chênh. Bệ sẵn sàng cho vụ mới.
-- Lưu mã vụ, thời điểm gieo, cân nặng, hiệu ứng, lượt hỗ trợ và trạng thái thu. Server chốt thu trước khi chạy hoạt cảnh. Nếu thoát giữa chừng, mở lại lựa chọn nhận hàng, không tạo bản sao.
+### Chế biến
 
-## 4. Nông nghiệp và sưu tập
+Giữ sáu máy/công thức: apple juice, bread, cheese, jam, ice cream và pizza. Trừ input khi bắt đầu mẻ; tạo output lúc mẻ hoàn tất; nếu đầy kho thì giữ pending và dừng mẻ kế. Hàng đã reserved có owner; không được dùng một quả táo cho hai máy hoặc đồng thời xuất khẩu. Service bay có giới hạn hữu hạn, Factory Level/batch tăng lâu dài. Gói migration di chuyển máy đang chạy mà không khởi động lại mẻ.
 
-Một ruộng trồng một giống trong mỗi chu kỳ. Người chơi chạm để gieo và thu cả ruộng. Tưới thủ công rút ngắn thời gian. Cây không chết khi offline. Giống thu một lần cần hạt cho lần kế tiếp, cây lâu năm tự ra quả. Auto Planter báo thiếu hạt và hỗ trợ tự mua với ngân sách do người chơi đặt.
+<a id="gdd-5"></a>
 
-| Nhóm | Giống mẫu | Chu kỳ cơ bản |
+## 5. Supermarket là hệ thống quản lý độc lập
+
+Store Tier mở footprint và công suất nền; Store Level tiếp tục tăng theo chiều sâu. Người chơi bố trí kệ theo vùng hợp lệ, gán category/SKU, chọn thứ tự tiếp hàng, bổ sung checkout, tuyển/đào tạo nhân viên và xem báo cáo. Có layout mặc định đủ chức năng; preset và thao tác hàng loạt giảm việc lặp.
+
+| Tier | Tên | Stage | Footprint ngoài (tile) | Tổng kệ, món | Checkout | Suất nền, món/giây | Slot nhân viên | Giá nâng |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| 1 | Vegetable Stand | Family | 4×3 | 10 | 1 | 1/5 | 0 | Khởi đầu |
+| 2 | Wooden Market Stall | Family | 8×5 | 30 | 1 | 1/4 | 0 | 200 |
+| 3 | Small Grocery Store | Family | 14×8 | 100 | 1 | 1/3 | 0 | 800 |
+| 4 | Town Supermarket | Growing | 18×16 | 600 | 2 | 1 | 6 | Trong gói Grand Opening 20.000 |
+| 5 | Fresh Food Center | Growing | 26×20 | 2.000 | 3 | 3 | 10 | 120.000 |
+| 6 | Regional Supermarket | Growing | 34×26 | 8.000 | 4 | 8 | 14 | 2.500.000 |
+| 7 | Agricultural Supercenter | Empire | 46×32 | 30.000 | 6 | 20 | 20 | 50.000.000 |
+| 8 | Hypermarket | Empire | 62×40 | 100.000 | 8 | 75 | 28 | 2.000.000.000 |
+| 9 | Mega Market | Empire | 78×48 | 300.000 | 12 | 250 | 36 | 1.000.000.000.000 |
+
+Tên chính thức và mọi numeric field được đối chiếu với JSON; bảng này là tổng quan. T7 cần Empire và route 4; T8 cần route 6; T9 cần route 8. Mua ranch không tặng T7. T1–T3 là mặt tiền mở trong service lot Family; T4+ có interior và các phòng dịch vụ riêng.
+
+Retail throughput bị chặn bởi demand, checkout, kệ có hàng và tốc độ tiếp hàng. Nhân viên chuyển hàng thật hoặc tăng công suất phục vụ theo role/config; không chỉ đi qua lại. Gói tier có crew cơ bản; tuyển thêm trả phí một lần, không payroll theo thời gian vắng. Cashier, restocker và technician có training cap, trong khi cấp hệ thống tiếp tục tăng. UI phải cho thấy marginal benefit trước mua.
+
+Khách có nhóm nhu cầu produce/pantry-animal, hành vi chọn hàng, giỏ và hàng đợi; kế toán thực chạy theo nhóm demand và biên lai, độc lập số NPC. 1.0 không có đồng hồ kiên nhẫn cá nhân phạt kinh tế. Reputation hiển thị chất lượng phục vụ theo cửa sổ quan sát, không giấu thêm multiplier. Kệ không đủ hàng thì không phát cảnh thanh toán giả. Inventory, đồng hồ, quota và các rule không đổi khi người chơi xem map khác.
+
+Từng tier phải đổi silhouette, mặt tiền, số vùng bán, xe, checkout, đèn và hoạt động. T9 có nhiều department, kho lớn, máy công nghiệp, nhiều lane, bãi xe và trung tâm xuất khẩu quốc tế. [SUPERMARKET_DESIGN.md](docs/gameplay/SUPERMARKET_DESIGN.md) chứa layout, role, công thức capacity, ưu tiên và diagnostic.
+
+<a id="gdd-6"></a>
+
+## 6. Các nhịp bất ngờ và mục tiêu sưu tập
+
+- **Lucky Harvest:** một phép xét cho mỗi vụ hợp lệ, seed/counter lưu trong state, không reroll bằng reload hoặc đổi map. Một Golden hướng dẫn là entitlement đã chốt; không cộng quà lại.
+- **Shopping Rush:** có chuẩn bị 30 giây rồi 60 giây thực, demand/checkout tăng theo hợp đồng hiện hành. Thu nhập phụ thuộc hàng đã bán thật; không cộng tiền khi xem báo cáo. Grand Opening thêm một quyền gọi riêng, không phá lịch cũ.
+- **Mega Crop:** landmark ở home, tăng trọng lượng, tưới/chăm, quyết định nhổ, bán hoặc trưng bày. Animation cần cẩu không cấp thưởng. Không buộc bán để mở map.
+- **Mystery Truck:** ưu đãi vật tư công khai, lịch riêng, cùng ID quà apple với Seed Shop để bỏ qua xe vẫn phục hồi được. Xe này khác Tourist Bus và xe xuất khẩu.
+- **Mutation và collection:** chín mutation, size và đồ hiếm giữ luật hiện có. Mẫu khóa/archive không bị bán, chế biến hoặc xuất ngầm. Camera reveal không chặn lệnh kinh tế.
+- **Mốc tiến bộ:** đất mới, tier mới, máy, nhân viên, route, mastery và hai expansion đều có thay đổi hình ảnh cùng lý do đầu tư rõ ràng.
+
+Ưu tiên một mục tiêu chính và tối đa một nhánh phụ có thể làm ngay. First 30 tập trung Family và cho xem tương lai; không ép xuất khẩu, research, cả bảy loài và mọi panel xuất hiện cùng lúc.
+
+<a id="gdd-7"></a>
+
+## 7. Progression từ một phút đến vô hạn
+
+| Mốc thiết kế | Trải nghiệm mong đợi | Bằng chứng cần thu khi có game |
 |---|---|---|
-| Common | Carrot, Potato, Tomato | 10–20 giây |
-| Uncommon | Corn, Strawberry, Wheat | 30–60 giây |
-| Rare | Watermelon, Pumpkin, Apple | 90–180 giây |
-| Epic | Pineapple, Grape, Mango | 4–6 phút |
-| Legendary | Dragon Fruit, Star Fruit | 10–15 phút |
-| Mythic | Moon Melon, Sunflower King | 20–30 phút |
-| Secret | Galaxy Fruit | 60 phút |
+| 1 phút | Trồng/thu/bày/bán lứa đầu, hiểu tiền đến từ khách | Thời điểm receipt đầu, không có tiền khi chỉ thu |
+| 5 phút | Vài ô, T2/T3, Golden hướng dẫn và một lựa chọn automation | Người mới tự hiểu nâng gì; không ép tốc độ controller |
+| 10 phút | Máy ép/gà cơ bản, chuỗi hàng và Rush đã được giới thiệu dần | Biết giữ input và đọc thiếu hàng |
+| 15 phút | Tăng đất, bán đa dạng, bắt đầu gặp nghẽn retail/kho | Dùng bottleneck panel để quyết định |
+| 30 phút | Family phát triển, khoảng 6–10 ô tùy chiến lược; thấy Grand Opening preview | Tiếp tục được nếu bỏ Rush/xe/đồ hiếm |
+| Giờ đầu | Có thể đạt Grand Opening; làm quen map navigation và market | Không mất tài sản, hiểu lợi ích và retail crew |
+| Midgame | Mixed Farm 36 ô đủ điều kiện, T4–6, ba tuyến đầu, research và automation | Đo active/idle, đất crop/animal, ROI và thời gian chờ |
+| Mở rộng thứ hai | T6, route 3, đủ điều kiện và 2 triệu tiền | Ranch được cấp đủ ô cho mọi chuồng hiện có |
+| Late game | 36 crop + 36 animal, T7–9, processing sâu, route 4–10 | Nhân viên, inventory và xuất khẩu vẫn bảo toàn |
+| Endgame | Đã mở hết đất/tier, mastery và collection thành mục tiêu | Nâng cấp còn tạo lợi ích dễ hiểu, không chỉ đổi số UI |
+| Infinite | Field/Factory/Animal/Store Level, Research lặp, Galaxy, specialization | Không hard cap tiền; dùng số nguyên lớn và mô phỏng gộp |
 
-Seed Shop đổi hàng mỗi 5 phút, danh sách chung, lượt mua riêng. Giống cơ bản luôn sẵn. Cây ngắn ngày phù hợp chơi chủ động, cây dài ngày phù hợp lúc rời game. Giữ nhu cầu cây cũ qua công thức và đơn hàng.
+[ECONOMY_MODEL_REPORT.md](docs/economy/ECONOMY_MODEL_REPORT.md) chứa mô hình độc lập 90 phút và đối soát. Controller không nâng Store Level đạt Grand Opening khoảng phút 47; bỏ Rush khoảng phút 55. Controller đầu tư flow/checkout sớm có thể đạt khoảng phút 14 với cùng giá và gate; không có minimum timer. Đây **không phải playtest** hoặc cam kết người mới đạt mốc. Model chưa xác minh đường tới ranch/T9/Galaxy; các mục tiêu dài hạn giữ nhãn giả thuyết.
 
-### Size, mutation và trưng bày
+Giữ Field/Factory/Animal Level và các anchor/công thức nguyên hiện có, Store Level ở sáu nhánh, mastery theo từng crop/animal, Farm Rank theo doanh thu hợp lệ. Mastery từ level 5.000 trở đi có điểm specialization mỗi 100 cấp. Sau tuyến 10 có Galaxy I, II…; không reset hay xóa đất để lấy multiplier.
 
-| Kích thước | Xác suất mẫu | Hệ số giá |
-|---|---:|---:|
-| Normal | 75% | ×1 |
-| Large | 18% | ×2 |
-| Huge | 5% | ×5 |
-| Giant | 1,8% | ×15 |
-| Titanic | 0,19% | ×50 |
-| Colossal | 0,01% | ×250 |
+<a id="gdd-8"></a>
 
-Mutation gồm Golden, Frozen, Crystal, Rainbow, Magma, Toxic, Angelic, Celestial và Galaxy. Biến thể cao thay đổi hình dáng bằng tinh thể, cánh hoặc vòng sao. Không để model vượt ranh giới ô hoặc che đường.
+## 8. Một nền kinh tế và hệ thống xuất khẩu chung
 
-Mỗi chu kỳ ruộng có một lần xét mẫu vật đặc biệt, độc lập với số lượng hàng sản xuất. Nếu trúng, tách 1 đơn vị khỏi lô để tạo mẫu vật. Lưu kỷ lục trọng lượng, nguồn gốc và biến thể vào Collection Index. Mẫu Giant trở lên hoặc mutation hiếm tự vào khu bảo vệ cho đến khi chủ quyết định bán, giao hay trưng bày. Không tự tiêu thụ đồ đã khóa. Khi tính offline dài, gộp kết quả thường và lưu kỷ lục cùng số lượng theo nhóm thay vì tạo hàng triệu vật phẩm.
+Tất cả map dùng chung wallet, RP, inventory, collection, research, achievements, rank, hợp đồng và đồng hồ. Lô hàng chỉ ở một location tại một thời điểm: kho free/reserved/locked, kệ, escrow, archive, display, nguồn pending hoặc reclaim. Xe tải chỉ thể hiện flow nội bộ; bản 1.0 không có thời gian vận tải nội bộ thật. Cooldown phương tiện xuất khẩu vẫn là luật riêng.
 
-## 5. Quầy hàng và siêu thị
+Thứ tự router: bảo vệ mẫu/khóa → reserved input/quest → chia export → kệ nếu có automation hợp lệ → kho → pending tại nguồn. Giữ phần dư chia hàng. Nếu đơn chỉ thiếu 10 trong lô 100 đã chia 25%, xe chỉ nhận 10. Hàng đang pending không bị chia lại hoặc đổi sang đơn mới.
 
-| Tier | Ngoại hình | Sức chứa cơ bản | Bán cơ bản |
-|---|---|---:|---:|
-| 1 | Thùng gỗ | 10 | 1 món/5 giây |
-| 2 | Bàn gỗ | 30 | 1 món/4 giây |
-| 3 | Quầy mái che | 100 | 1 món/3 giây |
-| 4 | Tiệm trái cây | 300 | 1 món/2 giây |
-| 5 | Grocery Store | 1.000 | 1 món/giây |
-| 6 | Mini Market | 3.000 | 3 món/giây |
-| 7 | Supermarket | 10.000 | 10 món/giây |
-| 8 | Hypermarket | 50.000 | 50 món/giây |
-| 9 | Mega Market | 250.000 | 250 món/giây |
+Export mở ở Stage 2, T4 và ba SKU retail; chuyến hướng dẫn chọn nguồn đang có, quota nhỏ theo công suất thực, không yêu cầu 1.000 món. Giữ ba thẻ đơn, Express/Standard/Bulk, một slot đầu, tăng slot qua research, phân bổ 0/25/50/75/100%, hủy trả hàng, snapshot quota/giá khi nhận và thưởng idempotent khi dispatch. Chỉ đơn sự kiện có hạn đã công bố.
 
-Tier quyết định ngoại hình và mở tính năng. Cấp kinh doanh tiếp tục tăng sau tier 9. Kệ hiển thị trạng thái trống, ít, vừa, đầy. Khách mua theo lô, số NPC trên màn hình không quyết định doanh thu.
-
-- **Khách thường** mua theo nhịp bán. Gia đình mua giỏ lớn, đầu bếp tìm nguyên liệu, khách giàu trả thêm, người nổi tiếng kéo khách.
-- **Khách đặc biệt** như đại gia, người khổng lồ và người ngoài hành tinh đưa ra đề nghị riêng. Xem giá và chọn chấp nhận, không lấy đồ trưng bày.
-- **Nhu cầu thị trường** đổi mỗi 5 phút. Một số mặt hàng hưởng ×1,5 đến ×5 trong thời gian ngắn. Chỉ áp dụng cho bán lẻ khi giao dịch thành công.
-- **Khoảnh khắc chủ đạo** là Tourist Bus. Xe đỗ, khách xuống, kệ vơi, tiền cộng thành một combo. Nếu thiếu hàng, người chơi có thể bổ sung ngay. Chỉ ghi nhận doanh thu từ số hàng thực bán.
-
-## 6. Chăn nuôi, chế biến và tự động hóa
-
-Mở chuồng gà sau đơn nhà hàng hướng dẫn, dự kiến phút 8. Gà cho trứng, bò cho sữa, ong cho mật. Bản sau bổ sung cừu, vịt, dê và giống hiếm. Nâng chuồng tăng sản lượng theo lô. Vật nuôi không chết khi offline.
-
-| Công trình | Đầu vào cho một mẻ mẫu | Đầu ra |
+| Route | Đối tác | Phương tiện biểu diễn |
 |---|---|---|
-| Máy ép | 3 táo | 1 nước táo |
-| Lò bánh | 2 lúa mì | 1 bánh mì |
-| Máy phô mai | 2 sữa | 1 phô mai |
-| Nồi mứt | 3 dâu | 1 mứt |
-| Máy kem | 1 sữa + 1 trái cây | 1 kem |
-| Lò pizza | 1 bánh mì + 1 phô mai + 1 cà chua | 1 pizza |
+| 1 | Nhà hàng | Bán tải |
+| 2 | Trường học | Xe tải |
+| 3 | Công ty | Container |
+| 4 | Thị trấn | Tàu hỏa |
+| 5 | Thành phố | Tàu hàng |
+| 6 | Quốc gia | Tàu container |
+| 7 | Châu lục | Máy bay |
+| 8 | Trạm vũ trụ | Tên lửa |
+| 9 | Hành tinh | Tàu vũ trụ |
+| 10 | Thiên hà | Hạm đội |
 
-Chọn công thức một lần. Máy lấy hàng từ kho nguyên liệu, trừ đầu vào khi bắt đầu mẻ, ghi đầu ra khi hoàn thành. Thiếu nguyên liệu hoặc hết chỗ thì hiển thị lý do. Không cần người chơi nối băng chuyền.
+Mỗi tuyến cần năm chuyến thành công và milestone cố định để mở tuyến kế. Không tăng quota đã nhận khi nâng máy. Auto Dispatch sau ba chuyến, hàng đợi tối đa ba và Repeat theo mẫu đã hoàn thành; mỗi lần có ID mới. Tiền đơn thường bằng 80% giá cơ bản đã chốt, RP theo tuyến/loại; không nhân Market Demand/Rush lên export. ETA phải tính chung nguyên liệu đầu vào và thời gian cooldown, không lấy mỗi máy đạt cực đại rồi cộng sai.
 
-**Thứ tự mở khóa** — Sprinkler → Auto Planter → Harvester → Auto Stocker → Auto Feeder → Drone → Farm Manager. Tất cả chức năng sản xuất cốt lõi có thể mở bằng gameplay. Máy kéo cho phép thu nhiều ô khi đang chơi.
+<a id="gdd-9"></a>
 
-## 7. Progression dài hạn không rebirth
+## 9. Research, tự động hóa và quản lý từ xa
 
-**36 ô là giới hạn không gian. Sản lượng, giá trị mỗi lô và quy mô hợp đồng tiếp tục tăng.** Không xóa đất, máy, mastery, công nghệ hay danh hiệu để đổi lấy hệ số.
+Research có ba nhánh Agriculture, Commerce, Technology. Chuyến đầu đủ 10 RP cho một lựa chọn đầu tiên. Giá cấp tiếp, công thức cộng dồn, unlock slot/preset/queue và các trần hữu hạn giữ Master §7.11. Offline efficiency 70% nền, nâng tối đa 90%; khi tới cap UI không tiếp tục bán cấp vô dụng.
 
-| Hệ thống | Cách tăng | Lợi ích lâu dài |
-|---|---|---|
-| Field Level | Tiêu tiền trên từng ruộng | Tăng sản lượng mỗi chu kỳ |
-| Store Level | Đầu tư tiền vào từng chỉ số | Tăng số hàng bán và giá trị giỏ |
-| Factory Level | Nâng máy và chuồng | Tăng số mẻ xử lý song song |
-| Crop Mastery | Thu hoạch từng giống | Mở biến thể, giá bán và chuyên môn |
-| Farm Rank | Tổng doanh thu hợp lệ tích lũy | Danh hiệu, công trình và ngoại hình |
-| Export Level | Hoàn thành chuyến hàng | Khách lớn hơn, phương tiện và điểm nghiên cứu |
-| Research | Đầu tư điểm nghiên cứu | Nâng hiệu suất lâu dài theo lựa chọn |
+Bảy công cụ tự động hóa và tractor giữ chi phí hiện có. Chúng làm việc qua simulation, kể cả map không active; tắt renderer không tắt thu hoạch/tưới/feeding đã mở. Tractor phải tác động một vùng ruộng thực qua command và cycle guard, không chỉ là xe chạy vòng. Automation không mua hạt/feed tùy ý ngoài policy người chơi xác nhận.
 
-### 7.1. Field Level và Factory Level
+Map switcher chỉ hiện map phù hợp stage, có một-click, phím tắt và mobile navigation. Camera/zoom lưu riêng từng map; notification về đúng entity dù đã di chuyển. Business Overview cho xem và sửa seed/feed/recipe/policy, gọi panel, tiếp hàng và quản lý đơn từ xa. Chuyển map cần thiết cho khám phá, bố cục và cảm nhận thế giới; không phải yêu cầu để thực hiện mọi việc lặp.
 
-Mốc minh họa cho ruộng cà rốt. Đây là sản lượng mỗi lần thu, đã bao gồm nâng cấp ruộng.
+<a id="gdd-10"></a>
 
-| Level | Sản lượng | Dấu mốc nhìn thấy |
-|---|---:|---|
-| 1 | 4 | Luống đất |
-| 10 | 25 | Hàng rào |
-| 25 | 100 | Hệ thống tưới |
-| 50 | 500 | Máy thu hoạch |
-| 100 | 5.000 | Golden Field |
-| 250 | 50.000 | Crystal Field |
-| 500 | 500.000 | Rainbow Field |
-| 1.000 | 10 triệu | Galaxy Field |
+## 10. Simulation, offline và save an toàn
 
-Nội suy theo tỷ lệ giữa hai mốc. Sau 1.000, thử tăng gấp đôi sản lượng mỗi 100 cấp, dùng huy hiệu số thay cho model mới. Tối đa 49 cây minh họa mỗi ruộng gần camera, giảm mạnh khi ở xa. Máy tăng số mẻ theo lô và vẫn cần đủ đầu vào cho từng mẻ. Không giảm thời gian chu kỳ về 0.
+TypeScript strict, Vite, PixiJS v8, HTML/CSS UI, IndexedDB local save, GitHub Pages. Không cần backend. Simulation thuần dữ liệu là nguồn quyết định kinh tế; command xác thực rồi tạo mutation/receipt. View chỉ đọc selector và gửi ý định. Tiền, lượng, XP và quota dùng `bigint`, serialization thành chuỗi thập phân; UI format riêng.
 
-### 7.2. Store Level và chẩn đoán điểm nghẽn
+Có một global simulation clock. Cùng state/command/timeline cho cùng kết quả bất kể map đang xem, 30/60/120 FPS, renderer tắt, quality preset hoặc asset chưa tải. Offline giảm work một lần cho toàn chuỗi, không giảm thêm ở mỗi map/công đoạn. Vắng bao lâu cũng được xử lý, không cắt thành tối đa N ngày. Catch-up chia tại sự kiện và bottleneck, dùng batch/delta không lặp từng giây cho hàng năm. RNG, deadline UTC, buff, quota, reserve, pending và trạng thái blocked giữ đúng semantics.
 
-Nâng riêng lưu lượng khách, kích thước giỏ, tốc độ thanh toán, sức chứa, giá trị sản phẩm và tiếp thị. Tốc độ bán bằng giá trị nhỏ nhất giữa nhu cầu khách, công suất thanh toán và hàng có sẵn trong khoảng tính. Xác suất VIP có trần, cấp tiếp theo nâng giá trị giỏ VIP.
+Một tab có quyền ghi. Save có revision và command journal, backup, recovery, kiểm checksum/format chức năng, import preview và migration theo schema. Không coi lời gọi `put()` là commit; chỉ UI thành công sau transaction hoàn tất. Lỗi/quota phải trả về state đã commit gần nhất và lời nhắc có hành động. Browser storage có giới hạn thực tế; UI hỗ trợ export backup. Chi tiết nằm trong [SAVE_SYSTEM.md](docs/architecture/SAVE_SYSTEM.md), [OFFLINE_SYSTEM.md](docs/architecture/OFFLINE_SYSTEM.md) và [MAP_MIGRATION.md](docs/architecture/MAP_MIGRATION.md).
 
-Bảng quản lý chỉ đưa ra một gợi ý chính kèm số liệu. Ví dụ khi làm ra 120 táo/phút, giao xuất khẩu 30 và bán được 60, kho tăng 30/phút. Hiện “Kho đầy sau 10 phút” nếu còn 300 chỗ, kèm nút nâng quầy hoặc đổi phân bổ.
+Báo cáo quay lại tách doanh thu, chi phí và tiền ròng, sản lượng, RP, chuyến đã giao, mẫu hiếm, thời gian nguồn dừng và một gợi ý đúng bottleneck. Nút nhận báo cáo chỉ xác nhận đã xem; không trả tiền lần hai.
 
-### 7.3. Crop Mastery
+<a id="gdd-11"></a>
 
-Mỗi giống có XP riêng. Tính XP từ chu kỳ đã thu và thưởng sản lượng theo logarit để một lô khổng lồ không mở hết cây kỹ năng. Chỉ tính lúc thu hoạch, không cộng lần nữa khi chế biến hay bán.
+## 11. Art direction và rendering
 
-Ví dụ Carrot mở thưởng sản lượng ở 10, giá bán ở 25, skin vàng ở 50, giống Super ở 100, hình thái Giant ở 250, Crystal ở 500, Galaxy ở 1.000, Cosmic ở 2.500 và Secret ở 5.000. Sau đó mỗi 100 cấp tăng điểm chuyên môn và huy hiệu. Mastery mở quyền tiếp cận biến thể, không bảo đảm mọi lần thu đều ra đồ hiếm.
+Hai PNG trong [references/approved](references/README.md) là chuẩn **art style** đã được người dùng chọn. Không lấy số ô, giá, chữ hoặc layout trong ảnh làm luật gameplay. Asset phải nguyên bản, tách sprite/tile/UI, không biến một concept lớn thành background với nút trong suốt.
 
-### 7.4. Farm Rank
+True pixel art: tile nền 16×16, pixel vuông rõ, density thống nhất, nearest scaling, silhouette nhỏ và dễ đọc, palette có ramp kiểm soát. Camera orthographic top-down với lưới ngang/dọc; thấy mái và mặt trước; không isometric diamond hay perspective. Nhân vật bé, mũ rõ, mặt tối giản, vật ôm lớn giúp nhận hành động. Emerald/lime, teal shadow, turquoise water, carrot orange, apple red, wheat gold và gỗ nâu ấm theo HEX tokens trong Art Direction.
 
-Doanh thu trọn đời tính tiền thực nhận từ bán lẻ và đơn hàng, không giảm khi chi tiêu. Không tính quà, chuyển kho hoặc hoàn tiền. Nhiệm vụ hướng dẫn mở chức năng đầu game độc lập với rank.
+Renderer WebGL PixiJS v8 là đường production mặc định. Local light, directional cast/contact shadow, water depth/ripple/refraction/reflection/caustic/foam/glint, wind/pollen/rain và bloom chọn lọc có mức phù hợp từng preset. UI HTML/CSS nằm ngoài post-processing. Phân rõ sprite/baked/shader/render texture; không dùng blur toàn màn hình làm mất pixel. WebGPU chỉ được bật sau kiểm API và parity riêng; không coi một GLSL filter tự chạy đúng trên mọi backend.
 
-| Level | Doanh thu tích lũy | Rank |
-|---|---:|---|
-| 1 | 0 | Beginner Farmer |
-| 2 | 10.000 | Farmer |
-| 3 | 100.000 | Skilled Farmer |
-| 4 | 1 triệu | Farm Owner |
-| 5 | 10 triệu | Entrepreneur |
-| 6 | 100 triệu | Millionaire |
-| 7 | 1 tỷ | Billionaire |
-| 8 | 10¹² | Farming Tycoon |
-| 9 | 10¹⁵ | Agriculture King |
-| 10 | 10¹⁸ | Farm Emperor |
-| 11 | 10²¹ | Farming Legend |
-| 12 | 10²⁴ | Divine Farmer I |
+Chỉ active map có sprite animation, cosmetic NPC pathfinding, VFX, light, water và ambient audio. Map khác vẫn được mô phỏng dữ liệu nhưng không giữ các loop hình ảnh. Shared assets có reference count, map bundles tải theo nhu cầu, RT pool/culling/atlas và cleanup khi rời map. Context loss không ảnh hưởng save. [GRAPHICS_PRESETS.md](docs/design/GRAPHICS_PRESETS.md) chốt Low/Medium/High/Ultra; [PERFORMANCE_BUDGET.md](docs/design/PERFORMANCE_BUDGET.md) chốt ngân sách cần đo, không tuyên bố đã đạt FPS.
 
-Sau đó mỗi lần doanh thu tích lũy tăng 1.000 lần, tăng bậc Divine.
+<a id="gdd-12"></a>
 
-## 8. Export System — Xuất khẩu
+## 12. UI, game feel và sự kiện
 
-### 8.1. Mở khóa và trải nghiệm
+UI navy/charcoal, chữ ivory, tiền gold, icon pixel nguyên bản, border sắc, button có hover/pressed/disabled/selected/focus. Layout gọn để quan sát farm, desktop panel và mobile drawer hợp lý, focus keyboard, kích thước touch, contrast và reduced motion rõ ràng. Không emoji chính thức hoặc nút browser mặc định. [SCREEN_SPECIFICATIONS.md](docs/design/SCREEN_SPECIFICATIONS.md) mô tả nguồn dữ liệu, command, trạng thái, responsive và acceptance cho từng màn.
 
-Sau khi đạt Fruit Shop (tier 4) và đã bán 3 loại sản phẩm, người chơi nhận chuyến xe tải hướng dẫn. Hợp đồng đầu chỉ yêu cầu một giống đang trồng, đủ để hoàn thành trong khoảng 3–5 phút. Đơn nhà hàng ở phần hướng dẫn đầu game là bản xem trước, không yêu cầu đã mở bến.
+Feedback cho harvest, collection, checkout, restock, máy, rare reveal, Mega Crop, animal output, upgrade, xây dựng, expansion, export, research, achievement và offline report đọc event đã commit. Có cap đồng thời, gộp số lượng, thời gian/easing và reduced motion; sound/motion không là điều kiện nhận thưởng. [GAME_FEEL.md](docs/design/GAME_FEEL.md) là bảng triển khai.
 
-Bảng Export có 3 thẻ lựa chọn với hàng cần giao, số lượng đang có, thời gian ước tính, tiền và Research Points (RP). Ban đầu chỉ chạy một đơn. Chọn đơn → phân bổ hàng → đầy xe → giao → nhận thưởng → chọn nghiên cứu. Không thu phí nhận đơn.
+Giữ thời tiết, lịch seed shop/truck/VIP, Shopping Rush, Black Friday, Night Market, Harvest Festival và nhiệm vụ ngày/tuần của bản web. Các hoạt động cộng đồng ở GDD Roblox cũ chuyển thành mục tiêu cá nhân; không thêm backend hoặc fake người chơi. Đổi ngày không xóa thành tựu dài hạn. SPEC-01 Legendary discount, SPEC-02 VIP hợp lệ và SPEC-03 timeline/offline vẫn có hiệu lực.
 
-| Loại đơn | Mục tiêu thời gian | Đặc điểm |
-|---|---|---|
-| Express | 5–15 phút | Một sản phẩm, phù hợp đang chơi |
-| Standard | 30–90 phút | 1–2 sản phẩm, cân bằng tiền và RP |
-| Bulk | 4–8 giờ | Khối lượng lớn, phù hợp trước khi offline |
+<a id="gdd-13"></a>
 
-Đây là thời lượng ước tính, không phải hạn chót. Đơn thường không hết hạn. Chỉ đơn sự kiện có thời hạn và luôn hiển thị bộ đếm trước khi nhận.
+## 13. Phạm vi thương mại và nội dung đầy đủ
 
-### 8.2. Tuyến đường và phương tiện
+Bản web 1.0 là game đầy đủ với ba stage, ba map cuối, 72 ô tối đa, chín tier, 17 crop, bảy loài + Golden Hen, sáu recipe, mười route, Galaxy, research, mastery, mutation, collection, save/offline và desktop/mobile. Không chia một prototype ít nội dung rồi gọi là hoàn thành toàn game.
 
-| Tuyến | Khách hàng | Quy mô lô mẫu | Phương tiện |
-|---|---|---:|---|
-| 1 | Nhà hàng | 1.000 | Xe bán tải |
-| 2 | Trường học | 10.000 | Xe tải |
-| 3 | Công ty | 100.000 | Xe container |
-| 4 | Thị trấn | 1 triệu | Tàu hỏa |
-| 5 | Thành phố | 10 triệu | Tàu hàng |
-| 6 | Quốc gia | 1 tỷ | Tàu container |
-| 7 | Châu lục | 10¹² | Máy bay |
-| 8 | Trạm vũ trụ | 10¹⁵ | Tên lửa |
-| 9 | Hành tinh | 10¹⁸ | Tàu vũ trụ |
-| 10 | Thiên hà | 10²¹ | Hạm đội |
+Bản 1.0 không có thanh toán thật, Robux, quảng cáo, backend, multiplayer, giao hàng tự lái, breeding hoặc đồng bộ cloud. Hướng mở rộng tương lai không được trở thành dependency cho progression chính. Không trả phí để dùng automation, export hay research. Các gói thương mại Roblox cũ là lịch sử ý tưởng, không phải SKU cần xây cho web.
 
-Dùng quy mô mẫu để kiểm tra đường cong dài hạn. Không buộc người chơi giao 1.000 món trong chuyến hướng dẫn. Mỗi tuyến cần 5 chuyến thành công và một đơn mốc cố định để mở tuyến kế tiếp. Tuyến cũ vẫn chọn được. Sau tuyến 10, tiếp tục Galaxy I, II, III… với mục tiêu tăng dần và huy hiệu mới. Tái sử dụng một bến, thay phương tiện và cảnh nền khi giao hàng.
+Phạm vi **đợt revision này** chỉ gồm tài liệu, kiến trúc, workflow, project skills, reference system và validator/reference economy model. `index.html` vẫn là demo trước V3 và không phải bằng chứng Visual Vertical Slice hoặc gameplay production.
 
-### 8.3. Sinh đơn và bảo toàn lợi ích nâng cấp
+<a id="gdd-14"></a>
 
-- Chỉ chọn sản phẩm đã mở khóa và có dây chuyền khả dụng. Luôn có ít nhất một đơn hàng cơ bản. Không bắt giao mẫu vật quý.
-- Dùng năng suất chuẩn theo tuyến và thời lượng mục tiêu để sinh số lượng. Đơn nhiều món chia thời lượng theo tỷ trọng và kiểm tra nguồn nguyên liệu chung. Tính ETA bằng năng suất thực còn lại sau khi chia hàng. Nếu chưa đủ nguồn cung, ghi rõ máy hoặc nguyên liệu còn thiếu.
-- Chốt số lượng, công thức tính thưởng và tuyến khi nhận. Nâng cấp giữa chừng làm xe đầy sớm hơn. Không tự tăng chỉ tiêu đang chạy theo sức mạnh người chơi.
-- Mỗi bậc Galaxy mới thử tăng 25% khối lượng so với bậc trước. Điều chỉnh dựa trên thời gian giao thực tế, cho phép tiếp tục chạy bậc cũ.
-- Tiền xuất khẩu mẫu bằng tổng giá bán lẻ cơ bản của lô × 0,8. Bù lại người chơi nhận RP và bỏ qua giới hạn tốc độ quầy. Thử RP cơ bản theo tuyến bằng 10 × số tuyến, nhân 1/4/16 tương ứng Express/Standard/Bulk. Với Galaxy sau tuyến 10, tăng RP mỗi bậc theo bảng cân bằng riêng. Không nhân thêm Market Demand hoặc Tourist Bus cho hàng xuất khẩu.
+## 14. Chất lượng cần chứng minh
 
-### 8.4. Chia hàng và xử lý hủy đơn
+Visual Vertical Slice P16 diễn ra sớm sau nền state/sim/save, asset/render P15 và core loop. Slice phải có Family nhỏ, nhân vật, một crop đủ stage, sạp, khách mua thật, một máy, đường/sông/cầu, cây/hoa, HUD/panel, feedback, light/shadow/water/bloom, camera và save/load trong architecture thật. Chỉ sản xuất asset hàng loạt sau review hình thực tế.
 
-Mặc định dành 25% hàng đúng loại cho hợp đồng đang chạy. Có nút chọn 0%, 25%, 50%, 75%, 100%. Hiện trước số món/phút cho mỗi kênh và cảnh báo khi bán lẻ hết hàng.
+Kiểm thử cốt lõi: bảo toàn hàng/tiền, đóng/mở tab đúng lúc giao hoặc expansion, double-click, quota error, kho đầy/pending/locked, mixed farm 36 chuồng, 100 map switches, listener/memory ổn định, tương đương timeline qua map/FPS/preset/offline, context recovery và nhiều ngày vắng. Mỗi test có fixture, expected result và evidence, không chỉ checklist tên.
 
-1. Tách mẫu vật khóa và lượng nguyên liệu dự trữ cho mẻ sản xuất đã cấu hình.
-2. Chia phần còn lại theo tỷ lệ xuất khẩu, giữ phần lẻ cho lần sau. Không vượt số lượng đơn còn thiếu.
-3. Chuyển hàng giao vào kho riêng của đơn. Hàng còn lại lên quầy nếu có Auto Stocker, phần dư về kho. Hết chỗ thì dừng nguồn tương ứng và báo cho người chơi.
-4. Khi đơn đủ, ngừng phân bổ ngay. Nếu bật tự giao, hoàn tất giao dịch rồi chuyển sang đơn kế tiếp đã chọn. Nếu không còn đơn, hàng trở lại kênh bán lẻ.
-5. Hủy trước khi giao sẽ hoàn toàn bộ hàng đã giữ. Nếu kho đầy, đưa phần dư vào mục chờ nhận. Không thưởng RP khi hủy. Đơn sự kiện hết hạn xử lý tương tự.
+Playtest mới ghi thời gian bán đầu, hiểu bottleneck, lựa chọn automation, nhu cầu mở map, đường bỏ Rush/xe/VIP, thao tác mobile và muốn quay lại sau phiên. Đo first 1/5/10/15/30/60, Grand Opening và Great Ranch riêng; không ép Research vào 30 phút để đạt checklist cũ. Benchmark ghi commit/build/device/preset/viewport, frame-time distribution, memory, chuyển map và catch-up. Các phép thử chưa chạy giữ nhãn chưa xác minh.
 
-**Ví dụ kiểm tra** — Thu 120 táo, dự trữ 20 cho máy ép, còn 100. Chọn xuất 25% nhưng đơn chỉ thiếu 10. Xe nhận 10, quầy và kho nhận 90. Tổng vẫn là 120. Nếu mỗi táo có giá cơ bản 5, xe 100 táo hoàn thành trả 400 tiền cùng RP của cả đơn, không trả thêm cho từng lần chuyển hàng.
+<a id="gdd-15"></a>
 
-### 8.5. Tự động giao và an toàn dữ liệu
+## 15. Lộ trình và cách bắt đầu thực hiện
 
-Trạng thái đơn gồm Offered → Active → Ready → Delivered. Active và Ready có thể chuyển sang Cancelled. Lưu mã đơn duy nhất, tiến độ theo từng món, phần thưởng chốt và trạng thái thanh toán. Hoàn tất đơn và cộng thưởng trong cùng lần cập nhật hồ sơ có kiểm tra mã đơn. Kết nối lại hay bấm giao hai lần không được nhận thêm.
+20 phase có 268 task; giữ ID của 208 task cũ, bổ sung 60 task ở P15–P19. Thứ tự theo dependency:
 
-Mở Auto Dispatch miễn phí sau 3 chuyến. Cho xếp trước tối đa 3 đơn hoặc lặp một mẫu đơn thường đã hoàn thành ở tuyến hiện tại. Mỗi lượt lặp có mã mới. Không tự đổi tuyến, nhận đơn sự kiện hay tiêu Robux. Khi quay lại sau nhiều lượt, chỉ phát một hoạt cảnh đại diện và bảng tổng kết.
+**P00 → P01 → P15 → P02 → P03 → P16 → P04 → P05 → P06 → P07 → P17 → P08 → P09 → P18 → P10 → P11 → P12 → P19 → P13 → P14.**
 
-## 9. Research Center
+P15 đặt nền art/assets/rendering; P16 xác minh Visual Vertical Slice; P17 tạo Grand Opening, market và management; P18 tạo Great Ranch; P19 hoàn chỉnh graphics trước polish/performance/release. Các phase gốc giữ nội dung kinh tế, save, offline, collection và phát hành, đã sửa những assumptions V2 bị thay thế.
 
-Chuyến đầu cấp đủ RP để mua một nâng cấp. Cho xem thay đổi dự kiến trước khi xác nhận.
-
-| Nhánh | Nâng cấp lặp lại | Mốc mở tính năng |
-|---|---|---|
-| Agriculture | Sản lượng, trọng lượng, giá trị biến thể | Lưu cấu hình gieo trồng |
-| Commerce | Giá trị giỏ, sức chứa, hiệu quả bán | Dự báo nhu cầu và tự bổ sung kệ |
-| Technology | Công suất máy, hiệu suất offline | Hàng đợi chế biến, cấu hình tự giao |
-
-Thử giá cấp tiếp theo bằng 10 × (1 + cấp hiện tại)² RP. Mỗi cấp sản lượng thêm 5% trên nền cùng nhánh, cộng dồn trong nhánh. Giới hạn hiệu suất offline ở 90%. Khi chạm trần, chuyển lựa chọn sang công suất lô. Không để xác suất lớn hơn 100% hay thời gian chu kỳ âm. Có cấu hình miễn phí đổi hướng nghiên cứu trong giai đoạn thử nghiệm.
-
-## 10. AFK và offline
-
-| Chế độ | Hiệu suất mục tiêu |
-|---|---|
-| Offline | 70% cơ bản, tối đa 90% qua nghiên cứu |
-| Online tự động | 100% |
-| Chủ động | Mục tiêu 200–300% nhờ hành động và chọn đơn |
-| Trong sự kiện | Có thể đạt 300–500% ngắn hạn |
-
-Tỷ lệ chủ động là mục tiêu đo, không cộng hệ số chỉ vì người chơi di chuyển. Offline chỉ chạy những máy và công cụ đã mở. Ruộng thiếu Auto Harvester dừng ở trạng thái chín. Không yêu cầu giữ thiết bị mở.
-
-**Quy tắc mô phỏng** — Dùng thời gian server. Tính thời gian hiệu dụng một lần cho toàn chuỗi. Ví dụ rời 8 giờ ở mức 70% tương đương 5 giờ 36 phút sản xuất và bán. Không nhân lại 70% ở mỗi công đoạn. Hạn sự kiện và buff vẫn chạy theo giờ thực. Không áp giá thị trường hiện tại hồi tố cho cả đêm.
-
-- Tính gộp theo lô và chia khoảng tại thời điểm đổi trạng thái như kho đầy, hết đầu vào, đủ hợp đồng, buff hết hạn. Giữ phần chu kỳ dở. Không lặp từng giây hoặc từng sản phẩm.
-- Khi kho đầy, cho kênh bán và xuất tiếp tục giải phóng chỗ. Không tính sản lượng giả trong khoảng bị nghẽn. Không tạo hàng từ nguyên liệu chưa có.
-- Tính mastery, mutation, tiền, RP và số đơn đã giao bằng cùng quy tắc online. Lưu mốc đã xử lý cùng kết quả để tránh cộng trùng. Không đặt giới hạn thời gian offline trong prototype, cần đo chi phí mô phỏng khi vắng nhiều ngày.
-- Bảng quay lại ghi thời gian, tiền ròng sau chi phí hạt, sản lượng, mẫu vật nổi bật, RP, số chuyến, thời gian ngừng và một gợi ý nâng cấp. Ví dụ “Máy ép dừng 48 phút vì thiếu táo. Chuyển một ruộng sang táo”.
-
-## 11. Hoạt động chủ động, xã hội và sự kiện
-
-- Đơn đặc biệt có thời hạn thưởng tiền, hạt hoặc trang trí. Người chơi chủ động tưới, thu hoạch bằng máy kéo, chọn mặt hàng đang thịnh hành và phục vụ VIP.
-- Mưa tăng tốc cây. Tuyết, sấm, cầu vồng, thiên thạch và cực quang mở biến thể tương ứng. Sự kiện lớn thử mỗi 10–15 phút. Mystery Truck chạy lịch riêng. Nếu Rush trùng xe hàng, giữ ưu đãi hướng dẫn tại quầy để người chơi không phải bỏ dở việc bán.
-- Tourist Bus tăng lượt mua, Black Friday tăng tốc thanh toán, Night Market thu gom đồ hiếm, Harvest Festival đưa ra mục tiêu đóng góp chung. Mọi đóng góp đều phải được chủ farm xác nhận.
-- Mục tiêu ngày gồm thu hoạch, bán và giao hàng. Tuần có thi cây lớn nhất và hợp đồng cộng đồng. Bảng xếp hạng tách doanh thu trọn đời, xuất khẩu tuần, kỷ lục cây và bộ sưu tập. Không xóa thành quả khi đổi tuần.
-
-## 12. Cân bằng kinh tế
-
-Tiền dùng cho đất, giống, công trình, máy, ruộng và cửa hàng. RP dùng cho nghiên cứu. Mastery, Rank và Export Level là tiến độ tích lũy, không tiêu được. Phiên bản đầu chưa cần thêm tiền tệ thứ ba.
-
-| Giai đoạn | Khoảng chờ nâng cấp nhỏ mục tiêu | Mục tiêu lớn |
-|---|---|---|
-| 0–20 phút | 10–60 giây | Quầy mái che, tưới, chuồng gà |
-| 20 phút–4 giờ | 2–5 phút | Máy ép, Fruit Shop, chuyến đầu |
-| 4–30 giờ | 10–30 phút | Supermarket, tự giao, chuyên môn hóa |
-| Sau 30 giờ | 30–120 phút | Tuyến mới 6–12 giờ, thành tựu hiếm 1–3 ngày |
-
-Dùng thu nhập ròng chuẩn ở từng mốc nhân thời gian tích lũy mục tiêu để lập bảng giá cố định, không định giá theo số dư cá nhân. Đo riêng thời gian hoàn vốn bằng chi phí chia cho phần thu nhập tăng thêm. Nếu nâng ruộng không tăng thu nhập do nghẽn quầy, cảnh báo trước khi mua. Có nút mua 1, 10, 100 hoặc tối đa kèm tổng giá.
-
-Tiền, sản lượng, tổng doanh thu và mục tiêu xuất khẩu dùng lớp Big Number có quy tắc làm tròn và lưu dạng chuỗi. Kiểm thử cộng trừ số nhỏ ở số dư lớn, so sánh, mua hàng loạt và lưu tải vượt 10²⁴. Giữ lượng hàng nguyên chính xác. Chỉ rút gọn K, M, B, T hoặc ký pháp khoa học ở UI.
-
-## 13. Monetization đề xuất
-
-| Sản phẩm | Giá thử Robux | Công dụng |
-|---|---:|---|
-| Starter Pack | 49 | Skin quầy, hạt cố định và tiện ích đầu game |
-| VIP | 299 | Bảng tên, màu cửa hàng, trang trí |
-| Extra Showcase | 79 | Thêm chỗ trưng bày |
-| Farm Theme | 149–299 | Bộ trang trí nông trại |
-| Tractor Skin | 99 | Đổi ngoại hình máy kéo |
-| Tourist Bus | 39 | Một đợt khách tới mua hàng có sẵn |
-
-Tourist Bus cũng xuất hiện miễn phí. Hiện lượng hàng bán được dự kiến và chặn gọi khi không có hàng. Lưu vé nếu ngắt kết nối trước khi sử dụng. Chỉ cộng tiền trên giao dịch thật. Để x2 Money, Auto Sell trả phí và Season Pass ở giai đoạn đánh giá sau khi đã đo cân bằng F2P. Không khóa tự động hóa, tuyến xuất khẩu hay nghiên cứu sau thanh toán.
-
-## 14. Kiến trúc và hiệu năng mobile
-
-- Server quyết định tồn kho, tăng trưởng, giá bán, giao hàng và phần thưởng. Client gửi ý định, dựng cây, khách, xe và hiệu ứng. Mô phỏng không phụ thuộc số NPC nhìn thấy.
-- Tách Farm, Inventory, Market, Factory, Export, Research và Offline Simulation theo trách nhiệm. Dùng chung logic giao dịch cho online và offline. Ưu tiên tái sử dụng module Harvest sau khi kiểm tra. Lưu phiên bản dữ liệu và migration cho hồ sơ cũ.
-- Tối đa 216 ô trên 6 farm. Mỗi ô là một bản ghi sản xuất, không chạy script từng cây. Scheduler chung, đồng bộ thay đổi theo lô, tái sử dụng model, giới hạn 12–16 khách hiển thị trên mỗi thiết bị. NPC trang trí chạy theo tuyến định sẵn.
-- Thử mức chi tiết đầy đủ trong 60 studs, giảm animation đến 120, mesh cụm đến 220 và mô hình đại diện ở xa. Ưu tiên farm đang tương tác. Dùng StreamingEnabled cho môi trường, tự quản lý model do client dựng.
-- Mục tiêu 30 FPS trên máy yếu, 45–60 trên máy trung bình. Đo trên thiết bị thật 15 phút với 6 farm kín đất, máy hoạt động, Tourist Bus và giao hàng đồng thời. Ghi frame time, bộ nhớ, mạng, thời gian vào game và thời gian tính offline. Đây chưa phải kết quả benchmark.
-
-## 15. Phạm vi triển khai
-
-| Phase | Công việc | Điều kiện hoàn thành |
-|---|---|---|
-| 1 | Audit Harvest, lưu dữ liệu, map 6 người | Tải farm cũ an toàn, không sửa được farm khác |
-| 2 | Ruộng, kho, quầy, NPC và Shopping Rush | Người mới bán lứa đầu trong khoảng 1 phút |
-| 3 | Mở đất, tier cửa hàng, Lucky Harvest, Mega Crop, Mystery Truck và trưng bày | Đồ khóa không bị bán hay chế biến |
-| 4 | Chuồng, máy, tự động hóa, chỉ báo điểm nghẽn | Một dây chuyền tự chạy và dừng đúng khi thiếu hàng |
-| 5 | Field, Store, Factory Level, Mastery, Rank | Mua nhiều cấp và tiếp tục nâng sau khi kín đất |
-| 6 | Export, RP, Research, tự giao | Chạy được đơn đầu, hủy, giao và lặp đơn |
-| 7 | Offline, UI quay lại, benchmark mobile | Đối chiếu kết quả online và offline, không nhận trùng |
-| 8 | Sự kiện, tutorial, analytics, cửa hàng | Playtest progression F2P trước khi mở bán |
-
-**Prototype ưu tiên** — Thử Mega Crop và Shopping Rush trước, sau đó ghép Lucky Harvest, Mystery Truck, chuồng gà, 3 giống cây, máy ép, quầy có nâng cấp, xe xuất khẩu và 1 nhánh nghiên cứu thành phiên chơi 30 phút. Delivery tự lái để sau MVP. Kiểm tra xem người chơi có tự hiểu lúc nào bán lẻ, lúc nào để dành hàng xuất khẩu và có muốn quay lại sau một đêm hay không.
-
-**MVP đề xuất** — Cả 4 cơ chế ở mục 3, 24 ô mở được trên lưới 36 ô, 15 giống, 6 mutation, 6 size, 6 tier cửa hàng, 3 động vật, 3 máy, 5 công cụ, 3 tuyến xuất khẩu, 3 nhánh nghiên cứu và nâng cấp lặp lại. Cho phép lặp tuyến cao nhất hiện có. Các tuyến tiếp theo, 36 ô, Mega Market và nội dung vũ trụ mở qua update, giữ nguyên dữ liệu.
-
-### Playtest 30 phút đầu
-
-Đo theo nhóm người mới ở phút 1, 5, 10, 20 và 30. Ghi cả thời gian thực lẫn mốc hành động, tỷ lệ hoàn thành trên tổng người vào lần đầu và số người thoát ngay sau mỗi bước. Không tính người đã thoát là hoàn thành chỉ vì farm tiếp tục chạy offline.
-
-- Phút 5–6, kiểm tra người chơi có chủ động tích hàng trước Rush hay chỉ đứng chờ. Nếu kệ trống phần lớn thời gian, thử giảm lượng khách hoặc tăng tốc lứa đầu.
-- Phút 10, theo dõi tỷ lệ tự gieo vụ Mega Crop thứ hai sau khi nhổ. Đây là dấu hiệu người chơi muốn lặp lại cơ chế sau khi hết hướng dẫn.
-- Phút 20–30, kiểm tra người chơi tự mở bảng Export, giao đơn và chọn nghiên cứu. Nếu kẹt, phân biệt thiếu tiền, thiếu mặt hàng và không hiểu UI.
-- Chạy thử cả người bỏ qua xe, bán hết táo, không có bạn cùng server và thoát giữa phiên. Không để nhiệm vụ chính bị khóa. Kiểm tra chuyển phiên không lặp quà, lượt Rush hay phần thưởng cần cẩu.
-
-### Kiểm thử trước phát hành
-
-- [ ] Đăng nhập lại khi xe vừa giao, spam nút nhận, hủy lúc đủ hàng. Không mất hàng, nhân tiền hay RP.
-- [ ] Kiểm tra chia 0%, 25%, 100%, lô chỉ có 1 món, đơn gần đầy và kho hết chỗ.
-- [ ] Cùng dữ liệu ban đầu, 8 giờ offline ở 70% khớp 5 giờ 36 phút mô phỏng chuẩn khi không có buff hay RNG. Kiểm tra riêng phân phối RNG và thời hạn sự kiện.
-- [ ] Thử vắng 1, 7 và 30 ngày với đơn lặp, hết hạt, hết nguyên liệu và hàng chờ nhận.
-- [ ] Chạy 6 farm endgame. Không tăng số model khi sản lượng tăng một triệu lần.
-- [ ] Theo dõi thời gian bán lần đầu, tỷ lệ mở tự động hóa, nhận và hoàn tất chuyến đầu, số lần quay lại sau Bulk, tỷ lệ kho đầy, thời gian chờ nâng cấp và giữ chân ngày 1/7.
-
-**Tiêu chí quan trọng nhất** — Sau khi đã mở hết đất, người chơi vẫn biết nên nâng gì tiếp theo, thấy lợi ích của lựa chọn đó và có thể giao cho farm một mục tiêu rõ ràng trước khi rời game.
+Đọc [AGENTS.md](AGENTS.md), dùng [MASTER_EXECUTION_PROMPT.md](MASTER_EXECUTION_PROMPT.md) cho toàn bộ quá trình hoặc [RESUME_PROMPT.md](RESUME_PROMPT.md) khi bị ngắt. Validator đọc nguồn [v3-model.json](tools/validation/v3-model.json), kiểm dependency, trace, tài liệu sinh và evidence. Các skill trong [.agents/skills](docs/PROJECT_SKILLS.md) bổ sung phương pháp chuyên môn; không thay thế đặc tả. [Báo cáo revision](docs/V3_REVISION_REPORT.md) ghi quyết định, kiểm tra đã chạy và giới hạn còn lại.

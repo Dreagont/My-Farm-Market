@@ -1,6 +1,6 @@
 # Mẫu vật, cân nặng và mutation
 
-P06.03–P06.08, P09.01, P11.04, P12.02–P12.03. Bảng gốc gồm [6 size và gram từng giống](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1329-L1360), [9 mutation và từng profile](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1362-L1396) và [lịch thời tiết](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2635-L2660).
+P06.03–P06.08, P09.01, P11.04, P12.02–P12.03. Bảng gốc gồm [6 size và gram từng giống](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.3), [9 mutation và từng profile](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-6.4) và [lịch thời tiết](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#spec-9.14).
 
 ## Kiểm tra ba thời điểm
 

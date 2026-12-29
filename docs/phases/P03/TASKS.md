@@ -1,191 +1,556 @@
-# P03 · Công việc theo §10
+# P03 · Task contracts V3
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-[Tổng quan](OVERVIEW.md) · [Task](TASKS.md) · [Nghiệm thu](ACCEPTANCE.md) · [Ca thử](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Tiến độ](../../PHASE_STATUS.md)
+[Overview](OVERVIEW.md) · [Tasks](TASKS.md) · [Acceptance](ACCEPTANCE.md) · [Tests](TEST_PLAN.md) · [Review](REVIEW_CHECKLIST.md) · [Progress](../../PHASE_STATUS.md)
 
-Mỗi thẻ kế thừa mục tiêu, luồng vào → ra, quy tắc save và UI trong [tổng quan](OVERVIEW.md). Đọc điều kiện đạt cùng [nghiệm thu](ACCEPTANCE.md), [chống làm tắt](../../rules/NO_SHORTCUTS.md) và [chuẩn bằng chứng](../../rules/DEFINITION_OF_DONE.md).
-
-Làm theo thứ tự dưới đây. “Đầu vào” ghi phụ thuộc bổ sung trong phase, luôn cần cổng phase trước. Xác định trường state thay đổi từ hành động và kết quả cần đạt. Với UI, tài liệu hoặc công cụ, chứng minh không tự thay state kinh tế. Lưu cả kết quả chuẩn lẫn phép thử CF. ID §11 là ca liên quan, áp dụng theo phạm vi đã có trong [kế hoạch test](TEST_PLAN.md).
+Mọi thẻ có chín trường chất lượng bắt buộc. Source of truth là [v3-model.json](../../../tools/validation/v3-model.json). Không sửa trang sinh bằng tay hoặc thay acceptance để hợp thức hóa implementation.
 
 <a id="task-p03-01"></a>
 
 ### P03.01 · `src/content/crops.ts`, `stores.ts`
 
-Tạo config carrot/seed/tier 1 và validator công thức
+**Dependencies:** —; cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** 4 carrot/15 s, 40 mỗi món, gieo lại 10 theo DEFAULT_V2
+**Source:** [WEB_BALANCE_V3](../../economy/WEB_BALANCE_V3.md) · **V2→V3:** updated — Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.
 
-**Đầu vào** cổng đầu phase · [§5.3](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1067-L1101) · [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2857)
+**Design intent:** Bảo đảm 4 carrot/15s, giá cơ sở 40 và gieo lại 10 theo V3; mọi con số giữ version và kiểm được bằng ledger.
 
-**CF-P03.01** Đặt duration bằng 0 trong fixture → validator bắt đúng carrot.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3363-L3379)
+**Required implementation:** Config carrot/seed/Tier1 và validator lấy WEB_BALANCE_V3, không giữ DEFAULT_V2 như nguồn thẩm quyền.
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
+- Không làm sai phép đối chứng: Đặt duration bằng 0 trong fixture → validator bắt đúng carrot.
+
+**Acceptance criteria:** 4 carrot/15s, giá cơ sở 40 và gieo lại 10 theo V3; mọi con số giữ version và kiểm được bằng ledger.
+
+**Counterfactual tests · CF-P03.01:** Đặt duration bằng 0 trong fixture → validator bắt đúng carrot.
+
+**Regression tests:** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2896)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.01 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-02"></a>
 
 ### P03.02 · `src/sim/farming/`
 
-Field state Empty/Growing/Ready/Blocked và cycleId
+**Dependencies:** [P03.01](TASKS.md#task-p03-01); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** Không đổi giống giữa vụ để nhận lãi kép
+**Source:** [FARMING](../../gameplay/FARMING.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P03.01 · [§6.1](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1269-L1295) · [FARMING](../../gameplay/FARMING.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2858)
+**Design intent:** Thực hiện Field state Empty/Growing/Ready/Blocked và cycleId để bảo vệ trải nghiệm của P03.
 
-**CF-P03.02** Yêu cầu đổi giống khi Growing rồi hủy xác nhận → giữ cycleId và snapshot. Xác nhận hủy vụ thì mất hạt, không yield/XP.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3292)
+**Required implementation:** Field state Empty/Growing/Ready/Blocked và cycleId
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Yêu cầu đổi giống khi Growing rồi hủy xác nhận → giữ cycleId và snapshot. Xác nhận hủy vụ thì mất hạt, không yield/XP.
+
+**Acceptance criteria:** Không đổi giống giữa vụ để nhận lãi kép
+
+**Counterfactual tests · CF-P03.02:** Yêu cầu đổi giống khi Growing rồi hủy xác nhận → giữ cycleId và snapshot. Xác nhận hủy vụ thì mất hạt, không yield/XP.
+
+**Regression tests:** [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2819)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.02 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-03"></a>
 
 ### P03.03 · `Plant` handler
 
-Plant kiểm tra hạt/quyền gieo, tiêu đúng một lần; first sow miễn phí một lần
+**Dependencies:** [P03.02](TASKS.md#task-p03-02); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** Spam gieo không tiêu hai lần hoặc tạo hai vụ
+**Source:** [FARMING](../../gameplay/FARMING.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P03.02 · [§6.1](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1269-L1295) · [FARMING](../../gameplay/FARMING.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2859)
+**Design intent:** Thực hiện Plant kiểm tra hạt/quyền gieo, tiêu đúng một lần; first sow miễn phí một lần để bảo vệ trải nghiệm của P03.
 
-**CF-P03.03** Gieo hai lần ở cùng ô → không có hai quyền gieo đầu.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3281)
+**Required implementation:** Plant kiểm tra hạt/quyền gieo, tiêu đúng một lần; first sow miễn phí một lần
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Gieo hai lần ở cùng ô → không có hai quyền gieo đầu.
+
+**Acceptance criteria:** Spam gieo không tiêu hai lần hoặc tạo hai vụ
+
+**Counterfactual tests · CF-P03.03:** Gieo hai lần ở cùng ô → không có hai quyền gieo đầu.
+
+**Regression tests:** [CMD-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2808)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.03 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-04"></a>
 
 ### P03.04 · Growth scheduler
 
-Advance growth, preview thời gian, Ready; đi/zoom không thay đồng hồ
+**Dependencies:** [P03.03](TASKS.md#task-p03-03); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** 15 s theo simulation, không theo số frame
+**Source:** [SIMULATION](../../architecture/SIMULATION.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P03.03 · [§3.3](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L535-L563) · [SIMULATION](../../architecture/SIMULATION.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2860)
+**Design intent:** Thực hiện Advance growth, preview thời gian, Ready; đi/zoom không thay đồng hồ để bảo vệ trải nghiệm của P03.
 
-**CF-P03.04** So 14.999 ms và 15.000 ms khi không buff ở ba FPS → đúng một biên chín.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3278)
+**Required implementation:** Advance growth, preview thời gian, Ready; đi/zoom không thay đồng hồ
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: So 14.999 ms và 15.000 ms khi không buff ở ba FPS → đúng một biên chín.
+
+**Acceptance criteria:** 15 s theo simulation, không theo số frame
+
+**Counterfactual tests · CF-P03.04:** So 14.999 ms và 15.000 ms khi không buff ở ba FPS → đúng một biên chín.
+
+**Regression tests:** [SIM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2805)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.04 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-05"></a>
 
 ### P03.05 · `Harvest` handler
 
-Harvest đưa lô vào luồng inventory, kiểm tra cycleId/capacity
+**Dependencies:** [P03.04](TASKS.md#task-p03-04); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** Thu chưa chín bị từ chối; thu lặp không sinh thêm
+**Source:** [INVENTORY](../../gameplay/INVENTORY.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P03.04 · [§3.5](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L583-L610) · [INVENTORY](../../gameplay/INVENTORY.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2861)
+**Design intent:** Thực hiện Harvest đưa lô vào luồng inventory, kiểm tra cycleId/capacity để bảo vệ trải nghiệm của P03.
 
-**CF-P03.05** Thu khi kho chật, tắt animation và thử lại → sản phẩm còn tại nguồn hoặc đúng một lô.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3292) · [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3286)
+**Required implementation:** Harvest đưa lô vào luồng inventory, kiểm tra cycleId/capacity
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Thu khi kho chật, tắt animation và thử lại → sản phẩm còn tại nguồn hoặc đúng một lô.
+
+**Acceptance criteria:** Thu chưa chín bị từ chối; thu lặp không sinh thêm
+
+**Counterfactual tests · CF-P03.05:** Thu khi kho chật, tắt animation và thử lại → sản phẩm còn tại nguồn hoặc đúng một lô.
+
+**Regression tests:** [FARM-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2819) · [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.05 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-06"></a>
 
 ### P03.06 · `InventoryPanel`, `StockShelf`
 
-Kho phổ thông, số lượng available, nút StockShelf toàn lô/nhập số
+**Dependencies:** [P03.05](TASKS.md#task-p03-05); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** Kho giảm đúng bằng kệ tăng, không cộng tiền
+**Source:** [INVENTORY](../../gameplay/INVENTORY.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P03.05 · [§3.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L611-L627) · [INVENTORY](../../gameplay/INVENTORY.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2862)
+**Design intent:** Thực hiện Kho phổ thông, số lượng available, nút StockShelf toàn lô/nhập số để bảo vệ trải nghiệm của P03.
 
-**CF-P03.06** Stock vượt available một món → không âm kho, không tăng tiền.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3286)
+**Required implementation:** Kho phổ thông, số lượng available, nút StockShelf toàn lô/nhập số
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Stock vượt available một món → không âm kho, không tăng tiền.
+
+**Acceptance criteria:** Kho giảm đúng bằng kệ tăng, không cộng tiền
+
+**Counterfactual tests · CF-P03.06:** Stock vượt available một món → không âm kho, không tăng tiền.
+
+**Regression tests:** [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.06 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-07"></a>
 
 ### P03.07 · `src/sim/retail/`
 
-Retail service rate 1/5 s, cap 10, remainder và giá giao dịch
+**Dependencies:** [P03.06](TASKS.md#task-p03-06); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** 4 món bán hết trả 160; kệ 0 thì doanh thu 0
+**Source:** [CUSTOMERS](../../gameplay/CUSTOMERS.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P03.06 · [§3.8](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L648-L661) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2863)
+**Design intent:** Thực hiện Retail service rate 1/5 s, cap 10, remainder và giá giao dịch để bảo vệ trải nghiệm của P03.
 
-**CF-P03.07** Để kệ rỗng qua nhiều lượt rồi nạp 4 → không tích lượt bán khống, tối đa 160 ở giá gốc.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [SHOP-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3298) · [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3286)
+**Required implementation:** Retail service rate 1/5 s, cap 10, remainder và giá giao dịch
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Để kệ rỗng qua nhiều lượt rồi nạp 4 → không tích lượt bán khống, tối đa 160 ở giá gốc.
+
+**Acceptance criteria:** 4 món bán hết trả 160; kệ 0 thì doanh thu 0
+
+**Counterfactual tests · CF-P03.07:** Để kệ rỗng qua nhiều lượt rồi nạp 4 → không tích lượt bán khống, tối đa 160 ở giá gốc.
+
+**Regression tests:** [SHOP-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2825) · [INV-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2813)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.07 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-08"></a>
 
 ### P03.08 · `src/view/customers/`
 
-NPC vào/chọn/chờ/rời, giỏ hiển thị theo sự kiện sale đã commit
+**Dependencies:** [P03.07](TASKS.md#task-p03-07); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** Tắt NPC vẫn ra cùng doanh thu; NPC không gọi cộng tiền
+**Source:** [RETAIL](../../gameplay/RETAIL.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P03.07 · [§6.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1419-L1445) · [RETAIL](../../gameplay/RETAIL.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2864)
+**Design intent:** Thực hiện NPC vào/chọn/chờ/rời, giỏ hiển thị theo sự kiện sale đã commit để bảo vệ trải nghiệm của P03.
 
-**CF-P03.08** Tắt NPC hoặc đổi pool 8→16 → tổng món bán, tồn và tiền như nhau, giỏ phải khớp khi bật.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3299)
+**Required implementation:** NPC vào/chọn/chờ/rời, giỏ hiển thị theo sự kiện sale đã commit
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Tắt NPC hoặc đổi pool 8→16 → tổng món bán, tồn và tiền như nhau, giỏ phải khớp khi bật.
+
+**Acceptance criteria:** Tắt NPC vẫn ra cùng doanh thu; NPC không gọi cộng tiền
+
+**Counterfactual tests · CF-P03.08:** Tắt NPC hoặc đổi pool 8→16 → tổng món bán, tồn và tiền như nhau, giỏ phải khớp khi bật.
+
+**Regression tests:** [SHOP-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2826)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.08 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-09"></a>
 
 ### P03.09 · `src/sim/tutorial/`, selectors
 
-Lần bán đầu, lifetime retail stats và mục tiêu mua đất
+**Dependencies:** [P03.07](TASKS.md#task-p03-07); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** Mốc theo action/event, không đợi timer nếu đã làm xong
+**Source:** [WORLD_PROGRESSION](../../gameplay/WORLD_PROGRESSION.md) · **V2→V3:** updated — Thay giả định V2 không phù hợp với một plot khởi đầu, ba business stages, shared economy hoặc 72 ô; giữ ID để truy vết.
 
-**Đầu vào** P03.07 · [§8.20](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2373-L2402) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2865)
+**Design intent:** Bảo đảm plot mới có giá theo V3; không giữ plot 3 như lần mua đất đầu.
 
-**CF-P03.09** Chờ lâu mà chưa bán → mục tiêu sale chưa hoàn thành.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3425)
+**Required implementation:** Lần bán đầu, lifetime stats và mục tiêu mua plot 2; mục tiêu kinh doanh dựa trên action/event.
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không giữ giả định một farm cố định hoặc cửa hàng một ô sau Grand Opening.
+- Không làm sai phép đối chứng: Chờ lâu mà chưa bán → mục tiêu sale chưa hoàn thành.
+
+**Acceptance criteria:** Plot mới có giá theo V3; không giữ plot 3 như lần mua đất đầu.
+
+**Counterfactual tests · CF-P03.09:** Chờ lâu mà chưa bán → mục tiêu sale chưa hoàn thành.
+
+**Regression tests:** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.09 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-10"></a>
 
 ### P03.10 · Recovery command
 
-Rescue sow theo điều kiện không còn đường kiếm tiền; không cấp hạt nếu còn hàng/cây
+**Dependencies:** [P03.05](TASKS.md#task-p03-05) · [P03.07](TASKS.md#task-p03-07); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** Không farm quà bằng giấu hàng trên kệ hoặc hủy mẻ
+**Source:** [ONBOARDING](../../gameplay/ONBOARDING.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P03.05, P03.07 · [§8.21](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2403-L2417) · [ONBOARDING](../../gameplay/ONBOARDING.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2866)
+**Design intent:** Thực hiện Rescue sow theo điều kiện không còn đường kiếm tiền; không cấp hạt nếu còn hàng/cây để bảo vệ trải nghiệm của P03.
 
-**CF-P03.10** Giữ món cuối trên kệ → không nhận rescue, sau đó thử tình huống thực sự cạn nguồn.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3425)
+**Required implementation:** Rescue sow theo điều kiện không còn đường kiếm tiền; không cấp hạt nếu còn hàng/cây
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Giữ món cuối trên kệ → không nhận rescue, sau đó thử tình huống thực sự cạn nguồn.
+
+**Acceptance criteria:** Không farm quà bằng giấu hàng trên kệ hoặc hủy mẻ
+
+**Counterfactual tests · CF-P03.10:** Giữ món cuối trên kệ → không nhận rescue, sau đó thử tình huống thực sự cạn nguồn.
+
+**Regression tests:** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.10 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-11"></a>
 
 ### P03.11 · Sprite state, UI
 
-Thêm animation tối thiểu gieo/lớn/chín/thu, kệ và sale feedback
+**Dependencies:** [P03.05](TASKS.md#task-p03-05) · [P03.07](TASKS.md#task-p03-07); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** Chín/trống/dang bán dễ đọc ở mobile
+**Source:** [ANIMATION](../../design/ANIMATION.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P03.05, P03.07 · [§9.4](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2481-L2497) · [ANIMATION](../../design/ANIMATION.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2867)
+**Design intent:** Thực hiện Thêm animation tối thiểu gieo/lớn/chín/thu, kệ và sale feedback để bảo vệ trải nghiệm của P03.
 
-**CF-P03.11** Bỏ frame thu cuối → kho vẫn nhận đúng một lô, kệ đọc được.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3434)
+**Required implementation:** Thêm animation tối thiểu gieo/lớn/chín/thu, kệ và sale feedback
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Bỏ frame thu cuối → kho vẫn nhận đúng một lô, kệ đọc được.
+
+**Acceptance criteria:** Chín/trống/dang bán dễ đọc ở mobile
+
+**Counterfactual tests · CF-P03.11:** Bỏ frame thu cuối → kho vẫn nhận đúng một lô, kệ đọc được.
+
+**Regression tests:** [UI-07](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2967)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.11 và ca hồi quy.
+- Screenshot thật đã mở và nhận xét tại desktop/mobile bị tác động; animation cần quan sát chuyển động, không chỉ ảnh tĩnh.
+
+**Visual gate:** Bắt buộc ảnh thật đã mở, observations và build đúng.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-12"></a>
 
 ### P03.12 · Save fixtures/E2E
 
-Reload ở từng bước và kiểm tra state tiền/kho/kệ/dấu quà
+**Dependencies:** [P03.07](TASKS.md#task-p03-07) · [P03.09](TASKS.md#task-p03-09) · [P03.10](TASKS.md#task-p03-10); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** Không nhân hàng còn trên kệ, không nhận sow đầu lần nữa
+**Source:** [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · **V2→V3:** retained — Giữ ID và cơ chế V2 còn phù hợp; hợp đồng chung được nâng lên V3.
 
-**Đầu vào** P03.07, P03.09, P03.10 · [§4.2](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L768-L782) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2868)
+**Design intent:** Thực hiện Reload ở từng bước và kiểm tra state tiền/kho/kệ/dấu quà để bảo vệ trải nghiệm của P03.
 
-**CF-P03.12** Reload từng bước khi còn 3 món trên kệ → không tái cấp lượt gieo hoặc trả lại món đã bán.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3425) · [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3354)
+**Required implementation:** Reload ở từng bước và kiểm tra state tiền/kho/kệ/dấu quà
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Reload từng bước khi còn 3 món trên kệ → không tái cấp lượt gieo hoặc trả lại món đã bán.
+
+**Acceptance criteria:** Không nhân hàng còn trên kệ, không nhận sow đầu lần nữa
+
+**Counterfactual tests · CF-P03.12:** Reload từng bước khi còn 3 món trên kệ → không tái cấp lượt gieo hoặc trả lại món đã bán.
+
+**Regression tests:** [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958) · [SAVE-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2885)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.12 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+
 
 <a id="task-p03-13"></a>
 
 ### P03.13 · HTML entries, deploy
 
-Đưa game mới ra root; chuyển demo vào đường tham khảo riêng
+**Dependencies:** [P03.08](TASKS.md#task-p03-08) · [P03.11](TASKS.md#task-p03-11) · [P03.12](TASKS.md#task-p03-12); cần các cổng phase [P01](../P01/OVERVIEW.md) · [P02](../P02/OVERVIEW.md).
 
-**Đạt khi** Root build mới hoạt động; có tag/artifact quay lại; DB release tách khỏi preview
+**Source:** [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · **V2→V3:** split — P03.13 now prepares and verifies the promotion artifact; the actual reviewed root cutover moves to P16.12 to avoid publishing before the visual-slice gate.
 
-**Đầu vào** P03.08, P03.11, P03.12 · [§4.1](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L753-L767) · [SAVE_SYSTEM](../../architecture/SAVE_SYSTEM.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2869)
+**Design intent:** Preserve a safe release path while requiring visual quality evidence before the new game replaces the root demo.
 
-**CF-P03.13** Đã có save preview → root tách hồ sơ, nhập theo xác nhận mới đổi dữ liệu.
+**Expected experience:** Tự gieo, thu, bày hàng và nhìn khách thanh toán từ sản phẩm có thật.
 
-**Đối chiếu** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3424) · [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3425)
+**Required implementation:** Prepare the root-promotion artifact, keep the demo reference path and separate preview/release databases. Verify the preview build; actual root cutover waits for the accepted P16 visual slice.
+
+**Hard constraints**
+
+- Mọi thay đổi kinh tế đi qua command/simulation; view, animation, NPC presentation và map đang xem không quyết định reward.
+- Một wallet và một inventory ledger toàn cục; giữ locked/reserved/pending/escrow và ID ổn định.
+- Dùng WEB_BALANCE_V3 có version; không sửa giá/xác suất/acceptance để đạt mốc thời gian hoặc FPS.
+
+**Forbidden shortcuts**
+
+- Không thay luồng thật bằng toast, dữ liệu hardcode, timer cấp thưởng hoặc test bỏ qua điều kiện từ chối.
+- Không bỏ ca đối chứng: Đã có save preview → root tách hồ sơ, nhập theo xác nhận mới đổi dữ liệu.
+
+**Acceptance criteria:** The promotion artifact and rollback path are ready, preview is verified and no root cutover bypasses P16.12.
+
+**Counterfactual tests · CF-P03.13:** Đã có save preview → root tách hồ sơ, nhập theo xác nhận mới đổi dữ liệu.
+
+**Regression tests:** [WEB-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2957) · [WEB-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2958)
+
+**Evidence requirements**
+
+- Build/schema/content/seed và input cụ thể; lệnh kiểm thực đã chạy, expected/actual và phần chưa kiểm.
+- Trace command/ledger hoặc artifact đúng loại; ghi kết quả CF-P03.13 và ca hồi quy.
+
+**Visual gate:** Ghi `na: lý do cụ thể` chỉ nếu diff thực sự không đổi thứ người chơi nhìn thấy; nếu có thay đổi hình ảnh phải kiểm ảnh.
+
+**Review gate:** Record self-review or actual independent review honestly.
+
+**Publication evidence scope:** preview; this is an implementation-phase gate, not authorization to deploy during this documentation revision.
