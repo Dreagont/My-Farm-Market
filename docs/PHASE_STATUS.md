@@ -2,7 +2,7 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-99/268 VERIFIED hoặc DEPLOYED. Tiếp theo P05 (review và đóng phase)
+99/268 VERIFIED hoặc DEPLOYED. Tiếp theo P06.01
 
 | Phase | State | Verified tasks | Gate | Live |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@
 | [P03](phases/P03/OVERVIEW.md) | DEPLOYED | 13/13 | [ACCEPTANCE](phases/P03/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P16](phases/P16/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P16/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P04](phases/P04/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P04/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
-| [P05](phases/P05/OVERVIEW.md) | IN_REVIEW | 12/12 | [ACCEPTANCE](phases/P05/ACCEPTANCE.md) | Not verified live |
+| [P05](phases/P05/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P05/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P06](phases/P06/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P06/ACCEPTANCE.md) | Not verified live |
 | [P07](phases/P07/OVERVIEW.md) | PLANNED | 0/16 | [ACCEPTANCE](phases/P07/ACCEPTANCE.md) | Not verified live |
 | [P17](phases/P17/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P17/ACCEPTANCE.md) | Not verified live |
@@ -173,3 +173,24 @@
 - liveBuild — 0.1.0-742f6105f373
 - publicationScope — root
 - workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52573755546
+
+## P05
+
+- build — 0.1.0-7debb02448f7
+- utc — 2026-12-29T20:25:16.306Z
+- review — self-review
+- save — Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.
+- scope — Family Shopping Rush, real checkout reports, Mega Crop, crane, protected harvest and event coordination.
+- result — All twelve P05 tasks verified. Full CI 52602352489 and Pages 52605460852 passed. Both profiles, checkout, transfer, real-time Rush, Mega choice and reload passed on the public build.
+- verdict — PASS
+- automated — 154 runtime tests, 47 Chromium cases, 79 validator tests, 8 QA tests, 6 rejection controls, types, lint, content, assets and production build passed.
+- manual — Lead AI inspected fourteen desktop captures plus the hardware report and restored choice, focus transitions and 4.6 s animation timing. Domain workers cross-reviewed Rush and Mega.
+- balance — WEB_BALANCE_V3. 30 s warning, 60 s active, 15 groups. Full tier 3 workload paid 200 receipts at 60. Basic growth reached 100 kg in 420 seconds without care.
+- gaps — One RTX 5070 Ti Laptop host. No human playtest or listening test. Stage changes and competing truck focus used fixtures. Live expansions and truck scheduling remain future gates.
+- next — P06.01 is next in the dependency graph. Read its task card and source contract before implementation.
+- smoke — Verify both entry points and their independent saves. · Book the bus after a paid checkout. Run out, restock and compare potential with actual receipts. · Sow free on a farm with a sale and two plots. Preview a feed and compare price and gain. · Lift, replay, reload and recover the pending choice before the deferred Rush report. · Export, display in release and sell the same imported choice in preview. Check each wallet after reload.
+- files — docs/evidence/p05/REVIEW.md · docs/evidence/p05/7debb02448f7/browser.txt · docs/evidence/p05/7debb02448f7/gates.txt · docs/evidence/p05/7debb02448f7/negative.json · docs/evidence/p05/7debb02448f7/events.json · docs/evidence/p05/7debb02448f7/full-rush-report.png · docs/evidence/p05/7debb02448f7/restored-choice.png · docs/evidence/p05/7debb02448f7/checkout.png · docs/evidence/p05/7debb02448f7/choice.png · docs/evidence/p05/7debb02448f7/priority.png · docs/evidence/p05/7debb02448f7/cloud-events.json · docs/evidence/p05/LIVE.md · docs/evidence/p05/7debb02448f7/live.json
+- url — https://dreagont.github.io/My-Farm-Market/
+- liveBuild — 0.1.0-7debb02448f7
+- publicationScope — root
+- workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52605460852

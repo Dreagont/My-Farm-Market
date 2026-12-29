@@ -4,9 +4,9 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**99/268 VERIFIED hoặc DEPLOYED. Tiếp theo P05 (review và đóng phase)**
+**99/268 VERIFIED hoặc DEPLOYED. Tiếp theo P06.01**
 
-Checkpoint P05 / [P05.12](phases/P05/TASKS.md#task-p05-12) · Local P05 review on main after 3289f4c. Three implementation workers, one integration and release owner.
+Checkpoint P05 / [P05.12](phases/P05/TASKS.md#task-p05-12) · P05 Family Farm root publication on main at 754633faa9a6158cf4513a8578d6f1b41b722ed9, verified by full CI 52602352489 and Pages 52605460852.
 
 - Build — 0.1.0-7debb02448f7
 - Content — 3.1.1 / WEB_BALANCE_V3
@@ -14,9 +14,9 @@ Checkpoint P05 / [P05.12](phases/P05/TASKS.md#task-p05-12) · Local P05 review o
 
 ## Next action
 
-Verify main, CI, Pages and public play before recording P05 deployment and checking the annotated phase tag.
+P06.01 is next in the dependency graph. Read its task card and source contract before implementation.
 
-Remaining — Full publication and public profile, checkout, transfer and event verification remain at P05.
+Remaining — Keep the schema 2 backup, protected specimen IDs and ordinary retail receipts intact. Later expansion and truck tests remain open. Hardware coverage is limited to one Windows laptop.
 
 ## Changed
 
@@ -25,6 +25,7 @@ Remaining — Full publication and public profile, checkout, transfer and event 
 - tools/qa/events-smoke.mjs
 - vite.config.ts
 - docs/
+- tools/qa/loop-smoke.mjs
 
 ## Decisions
 
@@ -34,15 +35,18 @@ Use the same work clock with UTC Rush boundaries, applying the active multiplier
 
 - 154 runtime tests, 47 Chromium cases, 79 validator tests, 8 QA tests, 6 rejection controls, types, lint, content, assets and production build passed.
 - Tier 3 paid 200 of 200, 12,000 coins, p95 browser frame interval 7 ms on the single RTX host. Pending choice survived reload and transfer.
+- Public root and preview passed profile, world, transfer, checkout and reload. The live Rush paid 12,000 coins from 200 receipts. Release kept the 131.388 kg specimen and preview sold its exported copy once for 2,627 coins.
+- Web artifact 18179278628 sha256:78a29887dca30e8f95305c0532d5d155339a56b4f1fa1ec4d604956edd63e908. Verified all 40 served files and matched live-1dfd020f86d1ade5407896d76e5c5d8545c01ffa2c6ece2d3841adf0e5308b42.
 
 ## Defects and limits
 
 - Initial alignment fixture had a 1 second service carry. Sowing two seconds later aligned the final checkout and lift threshold.
 - Fixed unrelated sale accounting, retained receipt validation, crane scale, leaf layering, active rate hint and choice priority.
+- Software rendering stalls exposed a clock and save race in online fixtures. Check committed receipts and wait for panel transitions. No production clock, lease, timeout or balance change.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [TASKS](phases/P05/TASKS.md) · [TEST_PLAN](phases/P05/TEST_PLAN.md) · [MEGA_CROP](gameplay/MEGA_CROP.md) · [RETAIL](gameplay/RETAIL.md) · [release](release.md) · [REVIEW](evidence/p05/REVIEW.md)
+[AGENTS](../AGENTS.md) · [TASKS](phases/P05/TASKS.md) · [TEST_PLAN](phases/P05/TEST_PLAN.md) · [MEGA_CROP](gameplay/MEGA_CROP.md) · [RETAIL](gameplay/RETAIL.md) · [release](release.md) · [REVIEW](evidence/p05/REVIEW.md) · [LIVE](evidence/p05/LIVE.md)
 
 ## Blocked
 

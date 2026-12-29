@@ -2,7 +2,7 @@
   "checkpoint": {
     "phase": "P05",
     "task": "P05.12",
-    "identity": "Local P05 review on main after 3289f4c. Three implementation workers, one integration and release owner.",
+    "identity": "P05 Family Farm root publication on main at 754633faa9a6158cf4513a8578d6f1b41b722ed9, verified by full CI 52602352489 and Pages 52605460852.",
     "build": "0.1.0-7debb02448f7",
     "content": "3.1.1 / WEB_BALANCE_V3",
     "schema": "Schema 2 reads schema 1. Separate databases, layout v2.",
@@ -11,7 +11,8 @@
       "tests/",
       "tools/qa/events-smoke.mjs",
       "vite.config.ts",
-      "docs/"
+      "docs/",
+      "tools/qa/loop-smoke.mjs"
     ],
     "decisions": [
       "Use the same work clock with UTC Rush boundaries, applying the active multiplier only to checkout service.",
@@ -19,14 +20,17 @@
     ],
     "results": [
       "154 runtime tests, 47 Chromium cases, 79 validator tests, 8 QA tests, 6 rejection controls, types, lint, content, assets and production build passed.",
-      "Tier 3 paid 200 of 200, 12,000 coins, p95 browser frame interval 7 ms on the single RTX host. Pending choice survived reload and transfer."
+      "Tier 3 paid 200 of 200, 12,000 coins, p95 browser frame interval 7 ms on the single RTX host. Pending choice survived reload and transfer.",
+      "Public root and preview passed profile, world, transfer, checkout and reload. The live Rush paid 12,000 coins from 200 receipts. Release kept the 131.388 kg specimen and preview sold its exported copy once for 2,627 coins.",
+      "Web artifact 18179278628 sha256:78a29887dca30e8f95305c0532d5d155339a56b4f1fa1ec4d604956edd63e908. Verified all 40 served files and matched live-1dfd020f86d1ade5407896d76e5c5d8545c01ffa2c6ece2d3841adf0e5308b42."
     ],
     "defects": [
       "Initial alignment fixture had a 1 second service carry. Sowing two seconds later aligned the final checkout and lift threshold.",
-      "Fixed unrelated sale accounting, retained receipt validation, crane scale, leaf layering, active rate hint and choice priority."
+      "Fixed unrelated sale accounting, retained receipt validation, crane scale, leaf layering, active rate hint and choice priority.",
+      "Software rendering stalls exposed a clock and save race in online fixtures. Check committed receipts and wait for panel transitions. No production clock, lease, timeout or balance change."
     ],
-    "remaining": "Full publication and public profile, checkout, transfer and event verification remain at P05.",
-    "next": "Verify main, CI, Pages and public play before recording P05 deployment and checking the annotated phase tag.",
+    "remaining": "Keep the schema 2 backup, protected specimen IDs and ordinary retail receipts intact. Later expansion and truck tests remain open. Hardware coverage is limited to one Windows laptop.",
+    "next": "P06.01 is next in the dependency graph. Read its task card and source contract before implementation.",
     "docs": [
       "AGENTS.md",
       "docs/phases/P05/TASKS.md",
@@ -34,7 +38,8 @@
       "docs/gameplay/MEGA_CROP.md",
       "docs/gameplay/RETAIL.md",
       "docs/release.md",
-      "docs/evidence/p05/REVIEW.md"
+      "docs/evidence/p05/REVIEW.md",
+      "docs/evidence/p05/LIVE.md"
     ]
   },
   "phases": {
@@ -245,20 +250,20 @@
       }
     },
     "P05": {
-      "status": "IN_REVIEW",
+      "status": "DEPLOYED",
       "evidence": {
         "build": "0.1.0-7debb02448f7",
-        "utc": "2026-12-29T18:10:47.203Z",
+        "utc": "2026-12-29T20:25:16.306Z",
         "review": "self-review",
         "save": "Schema 2 migrates schema 1 with backup. Separate profiles, lease recovery, durable timestamps, protected items and receipt replay checked.",
         "scope": "Family Shopping Rush, real checkout reports, Mega Crop, crane, protected harvest and event coordination.",
-        "result": "Twelve tasks verified on the same build. Pending public acceptance.",
-        "verdict": "PENDING_LIVE",
+        "result": "All twelve P05 tasks verified. Full CI 52602352489 and Pages 52605460852 passed. Both profiles, checkout, transfer, real-time Rush, Mega choice and reload passed on the public build.",
+        "verdict": "PASS",
         "automated": "154 runtime tests, 47 Chromium cases, 79 validator tests, 8 QA tests, 6 rejection controls, types, lint, content, assets and production build passed.",
         "manual": "Lead AI inspected fourteen desktop captures plus the hardware report and restored choice, focus transitions and 4.6 s animation timing. Domain workers cross-reviewed Rush and Mega.",
         "balance": "WEB_BALANCE_V3. 30 s warning, 60 s active, 15 groups. Full tier 3 workload paid 200 receipts at 60. Basic growth reached 100 kg in 420 seconds without care.",
         "gaps": "One RTX 5070 Ti Laptop host. No human playtest or listening test. Stage changes and competing truck focus used fixtures. Live expansions and truck scheduling remain future gates.",
-        "next": "Await full root CI, publication, both live profiles and a public Rush and Mega run.",
+        "next": "P06.01 is next in the dependency graph. Read its task card and source contract before implementation.",
         "smoke": [
           "Verify both entry points and their independent saves.",
           "Book the bus after a paid checkout. Run out, restock and compare potential with actual receipts.",
@@ -276,8 +281,15 @@
           "docs/evidence/p05/7debb02448f7/restored-choice.png",
           "docs/evidence/p05/7debb02448f7/checkout.png",
           "docs/evidence/p05/7debb02448f7/choice.png",
-          "docs/evidence/p05/7debb02448f7/priority.png"
-        ]
+          "docs/evidence/p05/7debb02448f7/priority.png",
+          "docs/evidence/p05/7debb02448f7/cloud-events.json",
+          "docs/evidence/p05/LIVE.md",
+          "docs/evidence/p05/7debb02448f7/live.json"
+        ],
+        "url": "https://dreagont.github.io/My-Farm-Market/",
+        "liveBuild": "0.1.0-7debb02448f7",
+        "publicationScope": "root",
+        "workflow": "https://github.com/Dreagont/My-Farm-Market/actions/runs/52605460852"
       }
     },
     "P06": {
