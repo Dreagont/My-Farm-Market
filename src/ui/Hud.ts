@@ -1,3 +1,4 @@
+import { inventoryPanel } from './InventoryPanel';
 import { control, units, number } from './components/controls';
 import { panelManager } from './PanelManager';
 import type { farm } from '../sim/queries';
@@ -17,6 +18,8 @@ export function hud(
   profile: () => Farm,
   act: (action: HudAction, value?: string) => void,
   enabled: () => boolean,
+  write: () => boolean,
+  stock: (qty: string) => void,
 ) {
   const header = document.createElement('header'),
     bar = document.createElement('nav');
@@ -94,21 +97,16 @@ export function hud(
       ),
     ]);
   });
+  let refreshInventory: (()=>void) | undefined;
   const inventory = control('Inventory', '', () => {
-    const p = profile();
-    dialog.open('Inventory', [
-      line('Carrot · Seed level ' + p.seedLevel + ' · Free to plant'),
-      line(
-        'Available ' +
-          number(p.available) +
-          ' · On shelf: ' +
-          number(p.shelf) +
-          ' · Protected: ' +
-          number(p.protected),
-      ),
-      line('Wallet · ' + p.coins + ' coins'),
-    ]);
+    const panel=inventoryPanel(profile,write,(qty)=>{
+      dialog.modal.close();
+      stock(qty);
+    });
+    refreshInventory=panel.update;
+    dialog.open('Inventory',panel.content);
   });
+  dialog.modal.addEventListener('close',()=>{refreshInventory=undefined;});
   const settings = control('Settings', '', () => {
     const toggle = control('Graphics · ' + (enabled() ? 'Medium' : 'Low'), '', () => {
       dialog.modal.close();
@@ -137,6 +135,7 @@ export function hud(
   shell.append(header, bar, prompt);
   function update(z: number) {
     const p = profile();
+    if(dialog.modal.open) refreshInventory?.();
     const goal = p.stock
       ? 'Stock the stall'
       : p.kind === 'empty'

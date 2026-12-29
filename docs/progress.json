@@ -1,9 +1,9 @@
 {
   "checkpoint": {
     "phase": "P03",
-    "task": "P03.05",
+    "task": "P03.06",
     "identity": "P03 on 0d8c2ab. One writer, preview only.",
-    "build": "0.1.0-a14918f76959",
+    "build": "0.1.0-57690a943f34",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Preview schema 1, layout v2. Legacy data binds on read and persists on write.",
     "changed": [
@@ -20,13 +20,13 @@
       "P02-A/B/C bind layout 2 on read, separate camera from ownership and isolate later-stage fixtures."
     ],
     "results": [
-      "One harvest, one stream and mastery delta. Collect after making space clears the source exactly once."
+      "Moved three from four, with one free and zero coins before service."
     ],
     "defects": [
       "Full occupancy SwiftShader timings exceed the desktop hardware target. Keep P16 device measurements open."
     ],
     "remaining": "Hardware and independent slice review remain open for P16. Later district transactions and complete art follow the existing phase graph.",
-    "next": "Review P03.06 and continue P03 only.",
+    "next": "Review P03.07 and continue P03 only.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
@@ -1105,8 +1105,8 @@
     "P03.01": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-a14918f76959",
-        "utc": "2026-12-29T12:33:26.808Z",
+        "build": "0.1.0-57690a943f34",
+        "utc": "2026-12-29T12:35:37.304Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1124,8 +1124,8 @@
     "P03.02": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-a14918f76959",
-        "utc": "2026-12-29T12:33:27.482Z",
+        "build": "0.1.0-57690a943f34",
+        "utc": "2026-12-29T12:35:37.305Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1143,8 +1143,8 @@
     "P03.03": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-a14918f76959",
-        "utc": "2026-12-29T12:33:28.277Z",
+        "build": "0.1.0-57690a943f34",
+        "utc": "2026-12-29T12:35:37.305Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1162,8 +1162,8 @@
     "P03.04": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-a14918f76959",
-        "utc": "2026-12-29T12:33:28.932Z",
+        "build": "0.1.0-57690a943f34",
+        "utc": "2026-12-29T12:35:37.305Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1181,8 +1181,8 @@
     "P03.05": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-a14918f76959",
-        "utc": "2026-12-29T12:33:29.437Z",
+        "build": "0.1.0-57690a943f34",
+        "utc": "2026-12-29T12:35:37.305Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1198,7 +1198,26 @@
       }
     },
     "P03.06": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-57690a943f34",
+        "utc": "2026-12-29T12:35:37.858Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P03_LOOP.md",
+          "docs/evidence/p03/inventory-wide.png",
+          "docs/evidence/p03/inventory.png"
+        ],
+        "intent": "Expose usable stock and transfer a chosen quantity.",
+        "result": "Moved three from four, with one free and zero coins before service.",
+        "checks": "CF-P03.06 Moved three from four, with one free and zero coins before service.",
+        "counterfactual": "Eleven disabled in browser. Available plus one rejected with reserved and locked goods intact.",
+        "regression": "Runtime suite including P01 fixtures, 3.0.0 migration, P02 geometry and command replay. See P03_LOOP for scope.",
+        "save": "Schema 1, layout v2, isolated preview profile. Old paid work and permanent starter retained.",
+        "visual": "inspected",
+        "observations": "At 1366 and 1024 the cyan ring frames quantity 3. Both stock controls, capacity and the wallet fit."
+      }
     },
     "P03.07": {
       "status": "PLANNED"

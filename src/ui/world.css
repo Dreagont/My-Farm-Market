@@ -182,3 +182,8 @@
     font-size: 12px;
   }
 }
+.panel-body label { display:flex; gap:12px; align-items:center; }
+.panel-body input { width:92px; }
+#stock-reason { color:var(--gold-light); }
+#stock-reason:empty { display:none; }
+.farm-dialog > button + button { margin-top:12px; }

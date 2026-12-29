@@ -33,6 +33,8 @@ export function mapSession(
         () => profile().farm,
         act,
         () => medium,
+        () => profile().write,
+        (quantity) => profile().send('quantity',quantity),
       );
       const events = new AbortController(),
         options = { signal: events.signal };

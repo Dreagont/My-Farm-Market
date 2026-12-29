@@ -111,7 +111,7 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
   async function command(action: string, input?: string) {
     if (!host.state || !active || !host.writer || host.blocked) return;
     const p = farm(host.state);
-    if (input && action !== 'buy') {
+    if (input && action !== 'buy' && action !== 'quantity' && action !== 'cancel') {
       const intent = JSON.parse(input) as Intent;
       if (
         intent.action !== action ||
@@ -136,12 +136,16 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
           payload: { cycleId: p.cycleId },
         };
         break;
+      case 'cancel':
+        c = {...common,type:'CancelCrop',payload:{cycleId:input ?? '',confirmed:true}};
+        break;
+      case 'quantity':
       case 'stock':
         c = {
           ...common,
           type: 'StockShelf',
           targetId: p.storeId,
-          payload: { sku: starter.id, qty: String(p.stock) },
+          payload: { sku: starter.id, qty: action === 'quantity' ? input ?? '' : String(p.stock) },
         };
         break;
       case 'buy':

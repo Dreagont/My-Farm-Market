@@ -85,3 +85,18 @@ it('CF-P03.05 FARM-01 one harvest and one stream even on full storage and concur
   expect(count(done.inventory)).toBe(done.stats.harvested);
   expect(apply(done,move)).toEqual(done);
 });
+it('CF-P03.06 INV-01 available plus one, invalid quantities, full shelf, reservations and locked stock',()=>{
+  const s=F00_NEW();
+  add(s,14n);
+  for(const place of ['warehouse.locked','warehouse.reserved','order.escrow'] as const){
+    receive(s.inventory,{place,sku:'carrot',owner:place==='warehouse.locked'?'player':'order:1',sample:null,qty:1n});
+    s.stats.harvested++;
+  }
+  s.orders=[{id:'order:1',sku:'carrot',quota:1n}];
+  const transfer=(qty:string):Command=>({...stock,type:'StockShelf',expectedRevision:'0',payload:{sku:'carrot',qty}});
+  for(const qty of ['15','11','0','1e1','01','-1'])expect(prepare(s,transfer(qty),0,true).ok).toBe(false);
+  expect(farm(s)).toMatchObject({used:16n,available:14n,shelf:0n});
+  const after=reload(apply(s,transfer('10')));
+  expect(farm(after)).toMatchObject({used:6n,available:4n,shelf:10n,reserved:1n,locked:1n,escrow:1n});
+  expect(after.wallet).toEqual(s.wallet);
+});

@@ -136,6 +136,27 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
         );
       if (p.kind === 'growing') node('p', 'Carrots ready in ' + units(p.seconds, 'second') + '.');
       if (p.kind === 'ripe') button('Harvest', 'harvest', write, true);
+      if (p.kind === 'growing' || p.kind === 'ripe') {
+        button('Cancel crop', 'cancel', write, false, () => {
+          const confirm=document.createElement('dialog');
+          confirm.className='farm-dialog';
+          confirm.setAttribute('aria-label','Cancel crop');
+          const warning=document.createElement('p');
+          warning.textContent='Discard this crop and all progress? No harvest or XP. Carrot stays unlocked.';
+          const keep=control('Keep growing','',()=>confirm.close());
+          confirm.append(warning,keep,control('Discard crop','',()=>{
+            confirm.close();
+            send('cancel',p.cycleId);
+          }));
+          confirm.onclose=()=>{
+            confirm.remove();
+            panel.querySelector<HTMLButtonElement>('[data-action=cancel]')?.focus();
+          };
+          root.append(confirm);
+          confirm.showModal();
+          keep.focus();
+        });
+      }
       if (p.kind === 'output_blocked') button('Collect pending goods', 'pending', write);
       if (p.stock) button('Stock shelf · ' + number(p.stock), 'stock', write, true);
       if (p.shelf) node('p', 'The stall is serving customers.');

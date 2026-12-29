@@ -1,5 +1,5 @@
 import { growthStage } from './farming';
-import { count } from './inventory';
+import { count, warehouseUsed } from './inventory';
 import { seedLevel } from './seeds';
 import { balance } from '../content/catalog';
 import { ceilDiv } from '../core/numeric';
@@ -23,7 +23,7 @@ export function farm(s: GameState) {
   const f = s.fields[0]!,
     crop = f.crop,
     l = s.inventory;
-  const available = count(l, 'warehouse.free'),
+  const available = count(l, 'warehouse.free', s.seedBook.starter),
     shelf = count(l, 'store.shelf');
   const fit = l.shelfCapacity - shelf;
   const price = BigInt(balance.seedChests.productionCost);
@@ -50,6 +50,13 @@ export function farm(s: GameState) {
     canPlant: s.seedBook.starter === 'carrot' && crop.kind === 'empty',
     seconds: crop.kind === 'growing' ? ceilDiv(crop.requiredQ - crop.progressQ, 10000000n) : 0n,
     available,
+    locked: count(l,'warehouse.locked'),
+    reserved: count(l,'warehouse.reserved'),
+    escrow: count(l,'order.escrow'),
+    pending: count(l,'field.pendingOutput'),
+    used: warehouseUsed(l),
+    capacity: l.capacity,
+    shelfCapacity: l.shelfCapacity,
     shelf,
     protected: count(l, 'collection.protected'),
     stock: available < fit ? available : fit,
