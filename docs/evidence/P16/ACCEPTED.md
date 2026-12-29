@@ -1,0 +1,9 @@
+# P16.11 • accepted Family Farm visual grammar
+
+Independent Dot reviewer, coordinating thread 6b27c380-a5c8-83ec-b495-de496fa9813b, 29 December 2026. **PASS** for the playable Family Farm vertical slice in commit `5978067dc5d6d9760effc52ce0f71cb70d4955c4`, build `0.1.0-e41d0595c09c`. This records the coordinating reviewer's reported findings. The reviewer is an independent AI, not the owner or a human playtester.
+
+The reviewer compared both approved originals, the earlier candidate and the [second submission](REVISION.md). They inspected the actual starter, checkout, Orchard wide Fit, Willow compact Fit, playable night and both fault captures, reviewed the changed files and checked the adapter and renderer evidence. The accepted direction keeps spacious walkable green clusters, quieter paths, alternating wood, stone and planted props, visibly stocked carrots, smaller gold markers, warm night windows and readable crops. Preserve the 16 px world, nearest sampling, foot anchors, compact collapsible stone and brass journal, labeled icon controls and clear gold primary action.
+
+For CF-P16.11 they identified the gap left by the missing gold Plant carrots · Free action in A and confirmed its return in B. The visibility change never touched a save. They acknowledged the real RTX 5070 Ti D3D11 evidence, 60.5 s gameplay p95 7.9 ms and 60 s High and Ultra p95 7.2 and 7.1 ms. The 73.2 ms hitch and overlapping workloads remain relevant. See the [indexed evidence](0.1.0-e41d0595c09c/manifest.json) for all original frames and traces.
+
+Limits remain visible in repeating meadow patches, straight river alignment, two customer costumes, occasional long frames and scrolling in tall machine states. Final endgame density, future art, broader release performance and the subsequent root publication are outside this review.

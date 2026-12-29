@@ -4,9 +4,9 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**73/268 VERIFIED hoặc DEPLOYED. Tiếp theo P16.11**
+**74/268 VERIFIED hoặc DEPLOYED. Tiếp theo P16.12**
 
-Checkpoint P16 / [P16.11](phases/P16/TASKS.md#task-p16-11) · Local PC second submission. Independent reviewer returned REVISE on 02e205e. Decision pending on this build.
+Checkpoint P16 / [P16.12](phases/P16/TASKS.md#task-p16-12) · Independent Dot accepted the Family Farm visual slice on 5978067dc5d6d9760effc52ce0f71cb70d4955c4. Root release preparation.
 
 - Build — 0.1.0-e41d0595c09c
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
@@ -14,9 +14,9 @@ Checkpoint P16 / [P16.11](phases/P16/TASKS.md#task-p16-11) · Local PC second su
 
 ## Next action
 
-P16.11 independent visual review. Correct any findings here. P16.12 requires acceptance and a full root CI, Pages and live save-isolation check.
+P16.12 only. Validate the root candidate and its live identity.
 
-Remaining — Reviewer identified the missing planting action and its restoration in the first submission. Review both references and revised full captures, motion and hardware evidence. No independent approval or root change.
+Remaining — Root entry, save isolation, full CI and publication evidence.
 
 ## Changed
 
@@ -39,6 +39,7 @@ P16-A Keep the 16 px world and existing simulation. Native detail follows commit
 - Fresh save harvested four at zero and sold four for 160. A 150-coin plot left 10.
 - 90 runtime, 37 browser and 79 documentation tests passed. Production build, lint, content, atlas repack and negative checks passed.
 - RTX 5070 Ti Laptop gameplay p95 7.9 ms over 60.5 seconds. High and Ultra scene p95 7.2 and 7.1 ms over 60 seconds each.
+- P16.11 independent review accepted the revised slice and confirmed CF-P16.11.
 
 ## Defects and limits
 
@@ -46,7 +47,7 @@ P16-A Keep the 16 px world and existing simulation. Native detail follows commit
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) · [OVERVIEW](phases/P16/OVERVIEW.md) · [TEST_PLAN](phases/P16/TEST_PLAN.md) · [REVIEW](evidence/P16/REVIEW.md) · [release](release.md) · [REVISION](evidence/P16/REVISION.md)
+[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) · [OVERVIEW](phases/P16/OVERVIEW.md) · [TEST_PLAN](phases/P16/TEST_PLAN.md) · [REVIEW](evidence/P16/REVIEW.md) · [release](release.md) · [REVISION](evidence/P16/REVISION.md) · [ACCEPTED](evidence/P16/ACCEPTED.md)
 
 ## Blocked
 
@@ -127,3 +128,4 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P16.08](phases/P16/TASKS.md#task-p16-08) — The same ripe cycle through four sales yielded 160 coins with and without feedback. · [REVISION](evidence/P16/REVISION.md) · [checkout.png](evidence/P16/0.1.0-e41d0595c09c/checkout.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
 - [P16.09](phases/P16/TASKS.md#task-p16-09) — WebGL used physical NVIDIA hardware. High and Ultra density scenes measured p95 7.2 and 7.1 ms. Medium gameplay measured 7.9 ms p95. · [REVISION](evidence/P16/REVISION.md) · [layer-final.png](evidence/P16/0.1.0-e41d0595c09c/device/layer-final.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
 - [P16.10](phases/P16/TASKS.md#task-p16-10) — Production IDB retained growth, sales, imports, backup identity and pending output. · [REVISION](evidence/P16/REVISION.md) · [blocked.png](evidence/P16/0.1.0-e41d0595c09c/blocked.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
+- [P16.11](phases/P16/TASKS.md#task-p16-11) — Dot accepted the revised Family Farm vertical slice after identifying the first submission deficiencies. · [ACCEPTED](evidence/P16/ACCEPTED.md) · [REVISION](evidence/P16/REVISION.md) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [review-a.png](evidence/P16/0.1.0-e41d0595c09c/review-a.png) · [review-b.png](evidence/P16/0.1.0-e41d0595c09c/review-b.png) · [starter.png](evidence/P16/0.1.0-e41d0595c09c/starter.png) · [checkout.png](evidence/P16/0.1.0-e41d0595c09c/checkout.png) · [orchard-wide-fit.png](evidence/P16/0.1.0-e41d0595c09c/orchard-wide-fit.png) · [willow-compact-fit.png](evidence/P16/0.1.0-e41d0595c09c/willow-compact-fit.png) · [night-play.png](evidence/P16/0.1.0-e41d0595c09c/night-play.png) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [device.json](evidence/P16/0.1.0-e41d0595c09c/device/device.json)

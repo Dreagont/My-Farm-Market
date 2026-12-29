@@ -1,6 +1,6 @@
 # Family Farm • second submission • 0.1.0-e41d0595c09c
 
-**P16.11 remains in review.** The independent reviewer returned REVISE on [the first submission](REVIEW.md), commit 02e205e27e31c99ad204902bc4649660860ab86b. They inspected both originals and identified the absent gold planting action in A and its return in B. They requested a smaller HUD, more natural terrain, varied service lots and clearer stock, coin and press cues. This is the single writer's response on 29 December 2026. A new independent verdict is required before P16.12. Root remains the historical demo.
+**Review outcome added after submission.** The [independent reviewer accepted this slice](ACCEPTED.md). The independent reviewer returned REVISE on [the first submission](REVIEW.md), commit 02e205e27e31c99ad204902bc4649660860ab86b. They inspected both originals and identified the absent gold planting action in A and its return in B. They requested a smaller HUD, more natural terrain, varied service lots and clearer stock, coin and press cues. This is the single writer's response on 29 December 2026. The following record describes the preview before cutover.
 
 ## Full frames for review
 

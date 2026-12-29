@@ -1,8 +1,8 @@
 {
   "checkpoint": {
     "phase": "P16",
-    "task": "P16.11",
-    "identity": "Local PC second submission. Independent reviewer returned REVISE on 02e205e. Decision pending on this build.",
+    "task": "P16.12",
+    "identity": "Independent Dot accepted the Family Farm visual slice on 5978067dc5d6d9760effc52ce0f71cb70d4955c4. Root release preparation.",
     "build": "0.1.0-e41d0595c09c",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Preview schema 1 and layout v2. Optional press and watered state. Root unchanged.",
@@ -26,13 +26,14 @@
     "results": [
       "Fresh save harvested four at zero and sold four for 160. A 150-coin plot left 10.",
       "90 runtime, 37 browser and 79 documentation tests passed. Production build, lint, content, atlas repack and negative checks passed.",
-      "RTX 5070 Ti Laptop gameplay p95 7.9 ms over 60.5 seconds. High and Ultra scene p95 7.2 and 7.1 ms over 60 seconds each."
+      "RTX 5070 Ti Laptop gameplay p95 7.9 ms over 60.5 seconds. High and Ultra scene p95 7.2 and 7.1 ms over 60 seconds each.",
+      "P16.11 independent review accepted the revised slice and confirmed CF-P16.11."
     ],
     "defects": [
       "Seven gameplay intervals over 16.7 ms, maximum 73.2 ms. Repeating meadow and service patterns, straight channel and two customer costumes remain visible."
     ],
-    "remaining": "Reviewer identified the missing planting action and its restoration in the first submission. Review both references and revised full captures, motion and hardware evidence. No independent approval or root change.",
-    "next": "P16.11 independent visual review. Correct any findings here. P16.12 requires acceptance and a full root CI, Pages and live save-isolation check.",
+    "remaining": "Root entry, save isolation, full CI and publication evidence.",
+    "next": "P16.12 only. Validate the root candidate and its live identity.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
@@ -41,7 +42,8 @@
       "docs/phases/P16/TEST_PLAN.md",
       "docs/evidence/P16/REVIEW.md",
       "docs/release.md",
-      "docs/evidence/P16/REVISION.md"
+      "docs/evidence/P16/REVISION.md",
+      "docs/evidence/P16/ACCEPTED.md"
     ]
   },
   "phases": {
@@ -2398,10 +2400,42 @@
       }
     },
     "P16.11": {
-      "status": "IN_REVIEW"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-e41d0595c09c",
+        "utc": "2026-12-29T15:01:43.791Z",
+        "review": "independent",
+        "reviewedBuild": "0.1.0-e41d0595c09c",
+        "reviewedCommit": "5978067dc5d6d9760effc52ce0f71cb70d4955c4",
+        "reviewer": "Coordinating Dot, independent AI reviewer",
+        "reviewScope": "Playable Family Farm visual slice and supporting performance evidence at 1024, 1366 and 1920. No human playtest or approval of future content.",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P16/ACCEPTED.md",
+          "docs/evidence/P16/REVISION.md",
+          "docs/evidence/P16/0.1.0-e41d0595c09c/manifest.json",
+          "docs/evidence/P16/0.1.0-e41d0595c09c/review-a.png",
+          "docs/evidence/P16/0.1.0-e41d0595c09c/review-b.png",
+          "docs/evidence/P16/0.1.0-e41d0595c09c/starter.png",
+          "docs/evidence/P16/0.1.0-e41d0595c09c/checkout.png",
+          "docs/evidence/P16/0.1.0-e41d0595c09c/orchard-wide-fit.png",
+          "docs/evidence/P16/0.1.0-e41d0595c09c/willow-compact-fit.png",
+          "docs/evidence/P16/0.1.0-e41d0595c09c/night-play.png",
+          "docs/evidence/P16/0.1.0-e41d0595c09c/play.json",
+          "docs/evidence/P16/0.1.0-e41d0595c09c/device/device.json"
+        ],
+        "intent": "Compare actual gameplay with both original references and assess interaction, lighting, motion and timing.",
+        "result": "Dot accepted the revised Family Farm vertical slice after identifying the first submission deficiencies.",
+        "checks": "CF-P16.11 Missing primary action identified, restoration confirmed.",
+        "counterfactual": "A left a gap where Plant carrots · Free belonged. B restored the gold action with no save change.",
+        "regression": "37 browser, 90 runtime, 79 documentation tests. Physical RTX gameplay 7.9 ms p95 and 73.2 ms maximum.",
+        "save": "Preview schema 1. Wallet, stock and receipt persisted. No writes from the visual challenge.",
+        "visual": "inspected",
+        "observations": "Ground clusters preserve open areas. Distinct service props, stocked carrots, smaller coin and compact brass HUD read at Fit. Windows and crops remain distinct at night."
+      }
     },
     "P16.12": {
-      "status": "PLANNED"
+      "status": "IN_PROGRESS"
     },
     "P17.01": {
       "status": "PLANNED"
