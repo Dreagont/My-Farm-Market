@@ -29,8 +29,80 @@ function rejectsLayout(name, mutate, pattern) {
 
 test('planned metadata is structurally valid without pretending assets are produced', () => {
   assert.deepEqual(validateManifest(manifest, root), []);
-  assert.equal(manifest.assets.filter(asset => asset.approvalStatus === 'approved').length, 51);
-  assert.equal(manifest.assets.filter(asset => asset.approvalStatus === 'planned').length, 203);
+  // Pin the P06 set as well as the P07 additions. A swapped approval must
+  // be caught even when it leaves the total unchanged.
+  const prior = [
+    'building.family_animal',
+    'building.family_crane',
+    'building.family_equipment',
+    'building.family_mega',
+    'building.family_seed',
+    'building.family_warehouse',
+    'building.store_t1.front',
+    'building.store_t2.front',
+    'building.store_t3.front',
+    'character.avatar',
+    'character.customer_hat',
+    'character.customer_jacket',
+    'crop.apple.growth',
+    'crop.carrot.growth',
+    'crop.corn.growth',
+    'crop.potato.growth',
+    'crop.tomato.growth',
+    'environment.bush',
+    'environment.fence_straight',
+    'environment.flowers_pink',
+    'environment.flowers_white',
+    'environment.lantern',
+    'environment.tree_oak',
+    'fixture.warehouse_module',
+    'fx.contact_shadow',
+    'fx.glint',
+    'fx.light_radial',
+    'fx.ripple',
+    'machine.juicer.body',
+    'product.apple.icon',
+    'product.apple_juice.icon',
+    'product.carrot.icon',
+    'product.corn.icon',
+    'product.potato.icon',
+    'product.tomato.icon',
+    'terrain.bridge_deck',
+    'terrain.bridge_rail',
+    'terrain.dirt_edge',
+    'terrain.dirt_path',
+    'terrain.grass_base',
+    'terrain.pasture_grass',
+    'terrain.retail_floor',
+    'terrain.riverbank_e',
+    'terrain.riverbank_w',
+    'terrain.soil_dry',
+    'terrain.soil_wet',
+    'terrain.stone_path',
+    'terrain.water_deep',
+    'terrain.water_shallow',
+    'ui.coin',
+    'ui.lock',
+  ];
+  const production = [
+    'animal.chicken.body',
+    'crop.strawberry.growth',
+    'crop.wheat.growth',
+    'pen.chicken.building',
+    'product.bread.icon',
+    'product.cheese.icon',
+    'product.egg.icon',
+    'product.honey.icon',
+    'product.milk.icon',
+    'product.strawberry.icon',
+    'product.wheat.icon',
+  ];
+  assert.equal(prior.length, 51);
+  assert.equal(production.length, 11);
+  const approved = manifest.assets.filter(asset => asset.approvalStatus === 'approved');
+  assert.deepEqual(approved.map(asset => asset.assetId).sort(), [...prior,...production].sort());
+  assert.deepEqual(approved.filter(asset => asset.sourcePath === 'art/source/p07.mjs').map(asset => asset.assetId).sort(), production);
+  assert.equal(manifest.assets.filter(asset => asset.approvalStatus === 'planned').length, 203 - production.length);
 });
 test('release mode rejects required assets still planned', () => {
   const errors = validateManifest(manifest, root, { release: true });
