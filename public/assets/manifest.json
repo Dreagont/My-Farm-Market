@@ -1,11 +1,11 @@
 {
   "bundles": {
     "shared.core": "atlases/shared.core.d2afbb6507865f2a.json",
-    "map.home": "atlases/map.home.f003416dc8df41d3.json",
+    "map.home": "atlases/map.home.e5a721a06f558e27.json",
     "map.market": "atlases/map.market.03078dcf455d713f.json",
     "map.ranch": "atlases/map.ranch.ad96c687da2cc2da.json",
     "fx.river": "atlases/fx.river.a01c019615e2e9be.json",
-    "content.crops": "atlases/content.crops.9fb3c2c8c990d631.json"
+    "content.crops": "atlases/content.crops.0896bfdc20452d93.json"
   },
   "aliases": {
     "character.avatar": {
@@ -1510,6 +1510,96 @@
         }
       ]
     },
+    "animal.chicken.body": {
+      "group": "map.home",
+      "keys": [
+        "animal.chicken.body#0",
+        "animal.chicken.body#1",
+        "animal.chicken.body#2",
+        "animal.chicken.body#3",
+        "animal.chicken.body#4",
+        "animal.chicken.body#5",
+        "animal.chicken.body#6",
+        "animal.chicken.body#7",
+        "animal.chicken.body#8",
+        "animal.chicken.body#9",
+        "animal.chicken.body#10",
+        "animal.chicken.body#11",
+        "animal.chicken.body#12",
+        "animal.chicken.body#13",
+        "animal.chicken.body#14",
+        "animal.chicken.body#15",
+        "animal.chicken.body#16",
+        "animal.chicken.body#17",
+        "animal.chicken.body#18",
+        "animal.chicken.body#19"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "feed",
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "rest",
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "output_ready",
+          "frames": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
     "building.family_animal": {
       "group": "map.home",
       "keys": [
@@ -1871,6 +1961,66 @@
           ],
           "loop": false,
           "fps": 1
+        }
+      ]
+    },
+    "pen.chicken.building": {
+      "group": "map.home",
+      "keys": [
+        "pen.chicken.building#0",
+        "pen.chicken.building#1",
+        "pen.chicken.building#2",
+        "pen.chicken.building#3",
+        "pen.chicken.building#4"
+      ],
+      "pivot": [
+        48,
+        95
+      ],
+      "anchor": [
+        48,
+        95
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "running",
+          "frames": [
+            1
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "starved",
+          "frames": [
+            2
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "blocked",
+          "frames": [
+            3
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "ready",
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "loop": false
         }
       ]
     },
@@ -2519,6 +2669,66 @@
         }
       ]
     },
+    "crop.strawberry.growth": {
+      "group": "content.crops",
+      "keys": [
+        "crop.strawberry.growth#0",
+        "crop.strawberry.growth#1",
+        "crop.strawberry.growth#2",
+        "crop.strawberry.growth#3",
+        "crop.strawberry.growth#4"
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "anchor": [
+        8,
+        23
+      ],
+      "states": [
+        {
+          "name": "seed",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "sprout",
+          "frames": [
+            1
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "growing",
+          "frames": [
+            2
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "mature",
+          "frames": [
+            3
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "ready",
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
     "crop.tomato.growth": {
       "group": "content.crops",
       "keys": [
@@ -2527,6 +2737,66 @@
         "crop.tomato.growth#2",
         "crop.tomato.growth#3",
         "crop.tomato.growth#4"
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "anchor": [
+        8,
+        23
+      ],
+      "states": [
+        {
+          "name": "seed",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "sprout",
+          "frames": [
+            1
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "growing",
+          "frames": [
+            2
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "mature",
+          "frames": [
+            3
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "ready",
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "crop.wheat.growth": {
+      "group": "content.crops",
+      "keys": [
+        "crop.wheat.growth#0",
+        "crop.wheat.growth#1",
+        "crop.wheat.growth#2",
+        "crop.wheat.growth#3",
+        "crop.wheat.growth#4"
       ],
       "pivot": [
         8,
@@ -2627,10 +2897,58 @@
         }
       ]
     },
+    "product.bread.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.bread.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
     "product.carrot.icon": {
       "group": "content.crops",
       "keys": [
         "product.carrot.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
+    "product.cheese.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.cheese.icon#0"
       ],
       "pivot": [
         12,
@@ -2675,6 +2993,78 @@
         }
       ]
     },
+    "product.egg.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.egg.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
+    "product.honey.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.honey.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
+    "product.milk.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.milk.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
     "product.potato.icon": {
       "group": "content.crops",
       "keys": [
@@ -2699,10 +3089,58 @@
         }
       ]
     },
+    "product.strawberry.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.strawberry.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
     "product.tomato.icon": {
       "group": "content.crops",
       "keys": [
         "product.tomato.icon#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        }
+      ]
+    },
+    "product.wheat.icon": {
+      "group": "content.crops",
+      "keys": [
+        "product.wheat.icon#0"
       ],
       "pivot": [
         12,

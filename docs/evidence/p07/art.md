@@ -1,0 +1,5 @@
+# Family Farm production sheets
+
+The [native contact sheet](native.png) comes from editable original stamps in `art/source/p07.mjs`. Use `node --import tsx tools/assets/export-production.mjs` to regenerate. The build checks the source, exported bytes and review fingerprint before packing. The approved concepts informed palette and scale only.
+
+Self-review on 2026-12-29 at native size and nearest 2×. The new wheat grows from green blades into separate golden ears. Strawberries stay on a low leafy crown with white bloom before red fruit. The loose sheaf and berry cluster have distinct outlines. Egg basket, milk bottle, loaf, wedge and honey jar have separate silhouettes. The white hen folds down for rest and dips toward the ground to feed. The red roof, window, steps, feed bowl and egg basket read separately against the transparent yard. Starved and blocked share a warning mark with different bowl contents. These sheets are cleared for runtime packing only. Final art acceptance, later species and the prior carrot and outfit concerns remain open.

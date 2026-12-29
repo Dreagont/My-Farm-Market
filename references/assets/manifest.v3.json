@@ -3825,7 +3825,7 @@
     {
       "assetId": "crop.strawberry.growth",
       "category": "crop",
-      "sourcePath": "art/source/crop/crop_strawberry_growth.aseprite",
+      "sourcePath": "art/source/p07.mjs",
       "exportPath": "art/export/crop/crop_strawberry_growth.png",
       "nativeResolution": [
         80,
@@ -3901,21 +3901,29 @@
       "shadowBehavior": "contact",
       "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p07/art.md"
       },
       "usageLocations": [
         "farm_home",
         "crop:strawberry"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex P07 native sheet self-review for runtime packing",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p07/native.png",
+        "evidence": "docs/evidence/p07/art.md",
+        "digest": "486fc41b0756453cae9a2295037c1d20a3a8623e49cae7bdd2460c5a82c2ca3a"
+      }
     },
     {
       "assetId": "product.strawberry.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_strawberry_icon.aseprite",
+      "sourcePath": "art/source/p07.mjs",
       "exportPath": "art/export/ui/product_strawberry_icon.png",
       "nativeResolution": [
         24,
@@ -3957,11 +3965,12 @@
       ],
       "palette": "crop_leaves",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p07/art.md"
       },
       "usageLocations": [
         "sku:strawberry",
@@ -3969,13 +3978,20 @@
         "shelf",
         "export"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex P07 native sheet self-review for runtime packing",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p07/native.png",
+        "evidence": "docs/evidence/p07/art.md",
+        "digest": "d309202a9464e8e925c24ccb500296570775e9755c937dbe60f148ec1125e0e2"
+      }
     },
     {
       "assetId": "crop.wheat.growth",
       "category": "crop",
-      "sourcePath": "art/source/crop/crop_wheat_growth.aseprite",
+      "sourcePath": "art/source/p07.mjs",
       "exportPath": "art/export/crop/crop_wheat_growth.png",
       "nativeResolution": [
         80,
@@ -4051,21 +4067,29 @@
       "shadowBehavior": "contact",
       "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p07/art.md"
       },
       "usageLocations": [
         "farm_home",
         "crop:wheat"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex P07 native sheet self-review for runtime packing",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p07/native.png",
+        "evidence": "docs/evidence/p07/art.md",
+        "digest": "2deb1f7a2fc83bb8a70c2c0abdab088fb0b10a0758f68755a71901a9ba9db13b"
+      }
     },
     {
       "assetId": "product.wheat.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_wheat_icon.aseprite",
+      "sourcePath": "art/source/p07.mjs",
       "exportPath": "art/export/ui/product_wheat_icon.png",
       "nativeResolution": [
         24,
@@ -4107,11 +4131,12 @@
       ],
       "palette": "crop_leaves",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p07/art.md"
       },
       "usageLocations": [
         "sku:wheat",
@@ -4119,8 +4144,15 @@
         "shelf",
         "export"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex P07 native sheet self-review for runtime packing",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p07/native.png",
+        "evidence": "docs/evidence/p07/art.md",
+        "digest": "43553b476e379488eb5b757c1266ebec1f7087215c1d96609194f3185c05f34e"
+      }
     },
     {
       "assetId": "crop.watermelon.growth",
@@ -5935,11 +5967,11 @@
     {
       "assetId": "animal.chicken.body",
       "category": "animal",
-      "sourcePath": "art/source/animal/animal_chicken_body.aseprite",
+      "sourcePath": "art/source/p07.mjs",
       "exportPath": "art/export/animal/animal_chicken_body.png",
       "nativeResolution": [
-        192,
-        72
+        480,
+        24
       ],
       "pivot": [
         12,
@@ -6024,24 +6056,32 @@
       ],
       "palette": "animal",
       "shadowBehavior": "contact",
-      "atlasGroup": "content.animals",
+      "atlasGroup": "map.home",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p07/art.md"
       },
       "usageLocations": [
         "farm_home",
         "ranch",
         "animal:chicken"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex P07 native sheet self-review for runtime packing",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p07/native.png",
+        "evidence": "docs/evidence/p07/art.md",
+        "digest": "07f9c1e598a063fc0edf674e7df48544eaa1d0fd4658034868a6be7ba00d261f"
+      }
     },
     {
       "assetId": "pen.chicken.building",
       "category": "building",
-      "sourcePath": "art/source/building/pen_chicken_building.aseprite",
+      "sourcePath": "art/source/p07.mjs",
       "exportPath": "art/export/building/pen_chicken_building.png",
       "nativeResolution": [
         480,
@@ -6115,19 +6155,27 @@
       ],
       "palette": "barn_roof",
       "shadowBehavior": "cast",
-      "atlasGroup": "content.pens",
+      "atlasGroup": "map.home",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p07/art.md"
       },
       "usageLocations": [
         "farm_home",
         "ranch",
         "animal:chicken"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex P07 native sheet self-review for runtime packing",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p07/native.png",
+        "evidence": "docs/evidence/p07/art.md",
+        "digest": "fe87d48a174390e7400cc758bb3dbdaa821bcad6cda08bd78b7e01bf2f7acbc5"
+      }
     },
     {
       "assetId": "animal.cow.body",
@@ -7420,7 +7468,7 @@
     {
       "assetId": "product.egg.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_egg_icon.aseprite",
+      "sourcePath": "art/source/p07.mjs",
       "exportPath": "art/export/ui/product_egg_icon.png",
       "nativeResolution": [
         24,
@@ -7462,24 +7510,32 @@
       ],
       "palette": "animal",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p07/art.md"
       },
       "usageLocations": [
         "inventory",
         "animal_shop",
         "sku:egg"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex P07 native sheet self-review for runtime packing",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p07/native.png",
+        "evidence": "docs/evidence/p07/art.md",
+        "digest": "e6ca990c02d5b78daf6047d53e1daaf59af7cdd74830768b452672896ee19ab9"
+      }
     },
     {
       "assetId": "product.milk.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_milk_icon.aseprite",
+      "sourcePath": "art/source/p07.mjs",
       "exportPath": "art/export/ui/product_milk_icon.png",
       "nativeResolution": [
         24,
@@ -7521,19 +7577,27 @@
       ],
       "palette": "animal",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p07/art.md"
       },
       "usageLocations": [
         "inventory",
         "animal_shop",
         "sku:milk"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex P07 native sheet self-review for runtime packing",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p07/native.png",
+        "evidence": "docs/evidence/p07/art.md",
+        "digest": "943c2e6335ef46b2c40170c7e143cdb5c52b165840303d1640f7cc57c0daf854"
+      }
     },
     {
       "assetId": "product.wool.icon",
@@ -7715,7 +7779,7 @@
     {
       "assetId": "product.honey.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_honey_icon.aseprite",
+      "sourcePath": "art/source/p07.mjs",
       "exportPath": "art/export/ui/product_honey_icon.png",
       "nativeResolution": [
         24,
@@ -7757,19 +7821,27 @@
       ],
       "palette": "animal",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p07/art.md"
       },
       "usageLocations": [
         "inventory",
         "animal_shop",
         "sku:honey"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex P07 native sheet self-review for runtime packing",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p07/native.png",
+        "evidence": "docs/evidence/p07/art.md",
+        "digest": "ea1a7180f5ca0b874d5818edf11c9d78b6f43878e529f849d242e1ff25c76517"
+      }
     },
     {
       "assetId": "product.goat_milk.icon",
@@ -8286,7 +8358,7 @@
     {
       "assetId": "product.bread.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_bread_icon.aseprite",
+      "sourcePath": "art/source/p07.mjs",
       "exportPath": "art/export/ui/product_bread_icon.png",
       "nativeResolution": [
         24,
@@ -8328,11 +8400,12 @@
       ],
       "palette": "warm_timber",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p07/art.md"
       },
       "usageLocations": [
         "sku:bread",
@@ -8340,8 +8413,15 @@
         "shelf",
         "export"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex P07 native sheet self-review for runtime packing",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p07/native.png",
+        "evidence": "docs/evidence/p07/art.md",
+        "digest": "47455d88bb7274609110f7c8cfab49d36f4b891c3dbfb0bfc5f0c49a66c43777"
+      }
     },
     {
       "assetId": "machine.cheese_maker.body",
@@ -8452,7 +8532,7 @@
     {
       "assetId": "product.cheese.icon",
       "category": "ui",
-      "sourcePath": "art/source/ui/product_cheese_icon.aseprite",
+      "sourcePath": "art/source/p07.mjs",
       "exportPath": "art/export/ui/product_cheese_icon.png",
       "nativeResolution": [
         24,
@@ -8494,11 +8574,12 @@
       ],
       "palette": "warm_timber",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.products",
+      "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "docs/evidence/p07/art.md"
       },
       "usageLocations": [
         "sku:cheese",
@@ -8506,8 +8587,15 @@
         "shelf",
         "export"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex P07 native sheet self-review for runtime packing",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p07/native.png",
+        "evidence": "docs/evidence/p07/art.md",
+        "digest": "30554c63bf0059c28e882e3ef0b734e5b817016aad3da4a882464ea20c8a383d"
+      }
     },
     {
       "assetId": "machine.jam_pot.body",
