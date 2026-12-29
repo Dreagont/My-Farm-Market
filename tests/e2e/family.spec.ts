@@ -329,19 +329,42 @@ test('CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduc
     await expect(action).toBeFocused();
     await action.press('Enter');
   };
-  const open = async () => {
+  const acknowledge = async (sequence: number) => {
+    // Escape schedules a native close event before the acknowledgement starts.
+    await p.keyboard.press('Escape');
+    await expect(p.getByRole('dialog')).toHaveCount(0);
+    await expect.poll(async () => (await disk(p)).family.chest.unread).toBeUndefined();
+    const chest = (await disk(p)).family.chest;
+    expect(chest.archive[sequence - 1].acknowledgement.events[0].type).toBe('AcknowledgeChest');
+    return chest.archive;
+  };
+  const results = async (sequence: number) => {
+    // The review dialog stays open until the order commits. Its rows are
+    // created only when the next rendered frame projects that saved order.
+    await p.getByRole('dialog', { name: 'Seed chest results' }).waitFor();
+    await expect(p.locator('.rewards li')).toHaveCount(10);
+    const saved = await disk(p);
+    const chest = saved.family.chest;
+    expect(chest.archive).toHaveLength(sequence);
+    const order = chest.archive[sequence - 1];
+    expect(order.receipt.events[0].type).toBe('OpenSeedChest');
+    expect(order.receipt.commandId).toBe(chest.unread);
+    expect(order.price).toBe('1080');
+    expect(order.rows).toHaveLength(10);
+    return saved;
+  };
+  const open = async (sequence: number) => {
     await key('Seed chests');
     await key('Open 10 · 1,080 coins');
     await expect(p.getByRole('dialog', { name: 'Review your order' })).toBeVisible();
     await key('Confirm 10 · 1,080 coins');
-    await expect(p.locator('.rewards li')).toHaveCount(10);
+    return results(sequence);
   };
   await observeReveal(p);
   await key('Settings');
   await key('Sound · Off');
   const initial = await disk(p);
-  await open();
-  const paid = await disk(p);
+  const paid = await open(1);
   const rows = paid.family.chest.archive[0].rows;
   expect(rows[9].rarity).toBe('Rare');
   expect(paid.wallet.coins).toBe(String(BigInt(initial.wallet.coins) - 1080n));
@@ -368,25 +391,22 @@ test('CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduc
   await p.reload();
   await expect(button(p, 'New Farm')).toBeEnabled({ timeout: 30000 });
   await click('Continue');
-  await expect(p.locator('.rewards li')).toHaveCount(10);
-  expect((await disk(p)).family.chest).toEqual(paid.family.chest);
+  expect((await results(1)).family.chest).toEqual(paid.family.chest);
   await expect(button(p, 'Skip')).toHaveCount(0);
-  await p.keyboard.press('Escape');
-  await expect.poll(async () => (await disk(p)).family.chest.unread).toBeUndefined();
+  expect((await acknowledge(1))[0].key).toBe(paid.family.chest.archive[0].key);
   await key('Settings');
   await key('Sound · On');
-  await open();
+  await open(2);
   await p.keyboard.press('Escape');
   await expect(p.locator('.rewards li')).toHaveCount(10);
+  await expect(button(p, 'Close')).toBeFocused();
   const skipped = await disk(p);
-  await p.keyboard.press('Escape');
-  await expect.poll(async () => (await disk(p)).family.chest.unread).toBeUndefined();
-  const acknowledged = (await disk(p)).family.chest.archive;
+  const acknowledged = await acknowledge(2);
   expect(acknowledged[1].rows).toEqual(skipped.family.chest.archive[1].rows);
   expect(acknowledged[1].key).toBe(skipped.family.chest.archive[1].key);
   expect(acknowledged[1].acknowledgement).toBeTruthy();
   await p.emulateMedia({ reducedMotion: 'reduce' });
-  await open();
+  await open(3);
   await expect(button(p, 'Skip')).toHaveCount(0);
   expect((await disk(p)).family.chest.archive).toHaveLength(3);
   await shot(p, 'reduced');
