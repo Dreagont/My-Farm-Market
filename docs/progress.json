@@ -2,7 +2,7 @@
   "checkpoint": {
     "phase": "P03",
     "task": "P03.13",
-    "identity": "P03 on 0d8c2ab. Self-review, one writer. Root demo retained.",
+    "identity": "P03 published preview on main. One writer, self-review.",
     "build": "0.1.0-199fe0742c63",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Preview schema 1, layout v2. Legacy data binds on read and persists on write.",
@@ -21,13 +21,14 @@
     ],
     "results": [
       "39.725 s New Farm to one 40-coin receipt including Inventory and resize. Three stocked, two remain.",
-      "CF-P03.13 empty release, cancel, import, backup, demo and rollback passed."
+      "CF-P03.13 empty release, cancel, import, backup, demo and rollback passed.",
+      "CI 52526281508 and Pages 52527441238 passed for 0.1.0-199fe0742c63."
     ],
     "defects": [
       "SwiftShader frame times above target. Independent visual and device review due at P16."
     ],
-    "remaining": "CI and exact live preview smoke required for P03.13. No root cutover.",
-    "next": "Verify the main artifact on Pages and record P03 closure only.",
+    "remaining": "Hardware and independent visual acceptance at P16. Root remains the legacy demo.",
+    "next": "P16 per graph. Stop after P03. No cutover before P16.12.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
@@ -161,7 +162,43 @@
       }
     },
     "P03": {
-      "status": "IN_REVIEW"
+      "status": "DEPLOYED",
+      "evidence": {
+        "build": "0.1.0-199fe0742c63",
+        "liveBuild": "0.1.0-199fe0742c63",
+        "utc": "2026-12-29T13:11:46.217Z",
+        "url": "https://dreagont.github.io/My-Farm-Market/preview/",
+        "workflow": "https://github.com/Dreagont/My-Farm-Market/actions/runs/52527441238",
+        "publicationScope": "preview",
+        "review": "self-review",
+        "verdict": "PASS",
+        "save": "Preview schema 1, Family layout v2. Separate databases, channels and preferences. Prior paid cycles retained. Confirmed transfer backs up the old release farm.",
+        "files": [
+          "docs/evidence/P03_LOOP.md",
+          "docs/evidence/p03/ledger.json",
+          "docs/evidence/p03/motion.json",
+          "docs/evidence/p03/customers.json",
+          "docs/evidence/p03/production.json",
+          "docs/evidence/p03/live.json",
+          "docs/evidence/p03/checkout.png",
+          "docs/evidence/p03/confirm.png"
+        ],
+        "scope": "First playable Carrot loop through committed checkout and the second plot goal. Preview only.",
+        "result": "13/13 with a real F00 sale, retained profile and isolated staged promotion.",
+        "automated": "85 runtime tests, 35 Chromium tests, typecheck, lint, catalog, assets, negative gates, docs and tags. CI 52526281508 and Pages 52527441238.",
+        "manual": "Self-review of real desktop screenshots, input trace and motion samples. Ordinary first payment observed at 26.431 seconds on Pages and 39.725 seconds with local capture overhead.",
+        "balance": "WEB_BALANCE_V3 3.1.1 orchard-1. Free replant. Four normal carrots, 15 seconds, one per five seconds at 40, 160 realized.",
+        "gaps": "Virtualized SwiftShader above hardware budget. Independent art review, actual hardware and later-phase district and automation integrations remain open.",
+        "next": "P16 per graph. Retain the legacy root pending P16.12.",
+        "smoke": [
+          "Open the original demo and preview under the repository base.",
+          "Create a new local farm and verify the permanent Carrot.",
+          "Plant by keyboard, decline cancellation and wait until ripe.",
+          "Harvest, focus the stall, resize Inventory and stock three.",
+          "Observe receipt, 40 coins, one free and two shelf.",
+          "Reload and compare wallet, farm ID and entitlement."
+        ]
+      }
     },
     "P04": {
       "status": "PLANNED"
@@ -1356,7 +1393,30 @@
       }
     },
     "P03.13": {
-      "status": "IN_REVIEW"
+      "status": "DEPLOYED",
+      "evidence": {
+        "build": "0.1.0-199fe0742c63",
+        "liveBuild": "0.1.0-199fe0742c63",
+        "utc": "2026-12-29T13:11:46.217Z",
+        "url": "https://dreagont.github.io/My-Farm-Market/preview/",
+        "workflow": "https://github.com/Dreagont/My-Farm-Market/actions/runs/52527441238",
+        "publicationScope": "preview",
+        "review": "self-review",
+        "verdict": "PASS",
+        "save": "Preview schema 1, Family layout v2. Separate databases, channels and preferences. Prior paid cycles retained. Confirmed transfer backs up the old release farm.",
+        "files": [
+          "docs/evidence/P03_LOOP.md",
+          "docs/evidence/p03/candidate.png",
+          "docs/evidence/p03/confirm.png"
+        ],
+        "intent": "Rehearse promotion and rollback while publishing only the preview.",
+        "result": "Exact artifact, legacy root, Unicode profile, map, first payment and reload verified in the Pages job.",
+        "checks": "CF-P03.13 local rehearsal plus CI 52526281508 and Pages 52527441238.",
+        "counterfactual": "Existing preview did not enable Continue at staged root. Back preserved release bytes. Confirmation alone replaced and backed up Candidate. Demo and rollback showed 1,250.",
+        "regression": "WEB-01 and WEB-02 on production and published preview. See P03_LOOP.",
+        "visual": "inspected",
+        "observations": "1366×768. English V3 title and demo link visible. Import preview clearly names both profiles and the confirmation."
+      }
     },
     "P04.01": {
       "status": "PLANNED"

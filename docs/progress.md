@@ -4,9 +4,9 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**62/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.13**
+**63/268 VERIFIED hoặc DEPLOYED. Tiếp theo P16.01**
 
-Checkpoint P03 / [P03.13](phases/P03/TASKS.md#task-p03-13) · P03 on 0d8c2ab. Self-review, one writer. Root demo retained.
+Checkpoint P03 / [P03.13](phases/P03/TASKS.md#task-p03-13) · P03 published preview on main. One writer, self-review.
 
 - Build — 0.1.0-199fe0742c63
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
@@ -14,9 +14,9 @@ Checkpoint P03 / [P03.13](phases/P03/TASKS.md#task-p03-13) · P03 on 0d8c2ab. Se
 
 ## Next action
 
-Verify the main artifact on Pages and record P03 closure only.
+P16 per graph. Stop after P03. No cutover before P16.12.
 
-Remaining — CI and exact live preview smoke required for P03.13. No root cutover.
+Remaining — Hardware and independent visual acceptance at P16. Root remains the legacy demo.
 
 ## Changed
 
@@ -36,6 +36,7 @@ D311-A permanent rights, free replant. Preserve paid work and stable v2 layouts.
 
 - 39.725 s New Farm to one 40-coin receipt including Inventory and resize. Three stocked, two remain.
 - CF-P03.13 empty release, cancel, import, backup, demo and rollback passed.
+- CI 52526281508 and Pages 52527441238 passed for 0.1.0-199fe0742c63.
 
 ## Defects and limits
 
@@ -101,6 +102,7 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P03.10](phases/P03/TASKS.md#task-p03-10) — Confirmed discard and replant at zero, including a second free sow after harvest. Pending collection has a storage hint. · [P03_LOOP](evidence/P03_LOOP.md) · [starter.png](evidence/p03/starter.png) · [harvest.png](evidence/p03/harvest.png) · [inventory.png](evidence/p03/inventory.png)
 - [P03.11](phases/P03/TASKS.md#task-p03-11) — Elapsed growth frames, ripe crop, till and receipt inspected. Goal and slots survive resize. · [P03_LOOP](evidence/P03_LOOP.md) · [sown.png](evidence/p03/sown.png) · [growing.png](evidence/p03/growing.png) · [ready.png](evidence/p03/ready.png) · [inventory.png](evidence/p03/inventory.png) · [checkout.png](evidence/p03/checkout.png)
 - [P03.12](phases/P03/TASKS.md#task-p03-12) — Same farm and starter, three stocked before catch-up, work and each receipt reconcile with the shelf and wallet after resume. · [P03_LOOP](evidence/P03_LOOP.md) · [resumed.png](evidence/p03/resumed.png)
+- [P03.13](phases/P03/TASKS.md#task-p03-13) — Exact artifact, legacy root, Unicode profile, map, first payment and reload verified in the Pages job. · [P03_LOOP](evidence/P03_LOOP.md) · [candidate.png](evidence/p03/candidate.png) · [confirm.png](evidence/p03/confirm.png)
 - [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
 - [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
 - [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)

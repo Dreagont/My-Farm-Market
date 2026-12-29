@@ -1,0 +1,396 @@
+{
+  "buildId": "0.1.0-199fe0742c63",
+  "p95": 17,
+  "browser": "161.0.8219.4",
+  "base": "https://dreagont.github.io/My-Farm-Market/",
+  "seed": [
+    2509939742,
+    781334973,
+    2603189484,
+    1447592460
+  ],
+  "variant": "willow",
+  "timeline": [
+    {
+      "label": "starter",
+      "wallMs": 1158,
+      "utc": 1798549838105,
+      "revision": "1",
+      "persistedField": "empty",
+      "stageIndex": -1,
+      "serviceQ": "7000",
+      "coins": "0",
+      "sold": "0",
+      "stacks": [],
+      "camera": [
+        -4,
+        -138,
+        2
+      ],
+      "retail": {
+        "phase": "idle",
+        "basket": "",
+        "paid": "",
+        "visible": 0,
+        "limit": 16
+      }
+    },
+    {
+      "label": "sown",
+      "wallMs": 1798,
+      "utc": 1798549838388,
+      "revision": "2",
+      "persistedField": "growing",
+      "stageIndex": 0,
+      "serviceQ": "2837000",
+      "coins": "0",
+      "sold": "0",
+      "stacks": [],
+      "camera": [
+        -4,
+        -138,
+        2
+      ],
+      "retail": {
+        "phase": "idle",
+        "basket": "",
+        "paid": "",
+        "visible": 0,
+        "limit": 16
+      }
+    },
+    {
+      "label": "growing",
+      "wallMs": 6547,
+      "utc": 1798549838388,
+      "revision": "2",
+      "persistedField": "growing",
+      "stageIndex": 1,
+      "serviceQ": "2837000",
+      "coins": "0",
+      "sold": "0",
+      "stacks": [],
+      "camera": [
+        -4,
+        -138,
+        2
+      ],
+      "retail": {
+        "phase": "idle",
+        "basket": "",
+        "paid": "",
+        "visible": 0,
+        "limit": 16
+      }
+    },
+    {
+      "label": "ready",
+      "wallMs": 16436,
+      "utc": 1798549848421,
+      "revision": "3",
+      "persistedField": "growing",
+      "stageIndex": 4,
+      "serviceQ": "3167000",
+      "coins": "0",
+      "sold": "0",
+      "stacks": [],
+      "camera": [
+        -4,
+        -138,
+        2
+      ],
+      "retail": {
+        "phase": "idle",
+        "basket": "",
+        "paid": "",
+        "visible": 0,
+        "limit": 16
+      }
+    },
+    {
+      "label": "harvest",
+      "wallMs": 16507,
+      "utc": 1798549853689,
+      "revision": "4",
+      "persistedField": "empty",
+      "stageIndex": -1,
+      "serviceQ": "5847000",
+      "coins": "0",
+      "sold": "0",
+      "stacks": [
+        [
+          "warehouse.free",
+          "4"
+        ]
+      ],
+      "camera": [
+        -4,
+        -138,
+        2
+      ],
+      "retail": {
+        "phase": "idle",
+        "basket": "",
+        "paid": "",
+        "visible": 0,
+        "limit": 16
+      }
+    },
+    {
+      "label": "inventory-wide",
+      "wallMs": 16714,
+      "utc": 1798549853689,
+      "revision": "4",
+      "persistedField": "empty",
+      "stageIndex": -1,
+      "serviceQ": "5847000",
+      "coins": "0",
+      "sold": "0",
+      "stacks": [
+        [
+          "warehouse.free",
+          "4"
+        ]
+      ],
+      "camera": [
+        0,
+        0,
+        2
+      ],
+      "retail": {
+        "phase": "idle",
+        "basket": "",
+        "paid": "",
+        "visible": 0,
+        "limit": 16
+      }
+    },
+    {
+      "label": "inventory",
+      "wallMs": 17158,
+      "utc": 1798549853689,
+      "revision": "4",
+      "persistedField": "empty",
+      "stageIndex": -1,
+      "serviceQ": "5847000",
+      "coins": "0",
+      "sold": "0",
+      "stacks": [
+        [
+          "warehouse.free",
+          "4"
+        ]
+      ],
+      "camera": [
+        -130,
+        0,
+        2
+      ],
+      "retail": {
+        "phase": "idle",
+        "basket": "",
+        "paid": "",
+        "visible": 0,
+        "limit": 16
+      }
+    },
+    {
+      "label": "stock",
+      "wallMs": 21044,
+      "utc": 1798549858209,
+      "revision": "5",
+      "persistedField": "empty",
+      "stageIndex": -1,
+      "serviceQ": "1047000",
+      "coins": "0",
+      "sold": "0",
+      "stacks": [
+        [
+          "warehouse.free",
+          "1"
+        ],
+        [
+          "store.shelf",
+          "3"
+        ]
+      ],
+      "camera": [
+        -130,
+        0,
+        2
+      ],
+      "retail": {
+        "phase": "enter",
+        "basket": "",
+        "paid": "",
+        "visible": 3,
+        "limit": 16
+      }
+    },
+    {
+      "label": "checkout",
+      "wallMs": 26431,
+      "utc": 1798549863171,
+      "revision": "6",
+      "persistedField": "empty",
+      "stageIndex": -1,
+      "serviceQ": "667000",
+      "coins": "40",
+      "sold": "1",
+      "stacks": [
+        [
+          "warehouse.free",
+          "1"
+        ],
+        [
+          "store.shelf",
+          "2"
+        ]
+      ],
+      "camera": [
+        -130,
+        0,
+        2
+      ],
+      "retail": {
+        "phase": "checkout",
+        "basket": "carrot",
+        "paid": "retail:1",
+        "visible": 3,
+        "limit": 16
+      }
+    },
+    {
+      "label": "leaving",
+      "wallMs": 27248,
+      "utc": 1798549863171,
+      "revision": "6",
+      "persistedField": "empty",
+      "stageIndex": -1,
+      "serviceQ": "667000",
+      "coins": "40",
+      "sold": "1",
+      "stacks": [
+        [
+          "warehouse.free",
+          "1"
+        ],
+        [
+          "store.shelf",
+          "2"
+        ]
+      ],
+      "camera": [
+        -130,
+        0,
+        2
+      ],
+      "retail": {
+        "phase": "leave",
+        "basket": "carrot",
+        "paid": "retail:1",
+        "visible": 3,
+        "limit": 16
+      }
+    },
+    {
+      "label": "resumed",
+      "wallMs": 29326,
+      "utc": 1798549863171,
+      "revision": "6",
+      "persistedField": "empty",
+      "stageIndex": -1,
+      "serviceQ": "667000",
+      "coins": "40",
+      "sold": "1",
+      "stacks": [
+        [
+          "warehouse.free",
+          "1"
+        ],
+        [
+          "store.shelf",
+          "2"
+        ]
+      ],
+      "camera": [
+        -130,
+        0,
+        2
+      ],
+      "retail": {
+        "phase": "enter",
+        "basket": "",
+        "paid": "",
+        "visible": 2,
+        "limit": 16
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "commandId": "8535f7ac-6026-449d-99dd-81d4a1defe63",
+      "receiptId": "receipt:8535f7ac-6026-449d-99dd-81d4a1defe63",
+      "revision": "2",
+      "appliedAtUtc": 1798549838388,
+      "events": [
+        {
+          "eventId": "command:8535f7ac-6026-449d-99dd-81d4a1defe63",
+          "sourceOperationId": "8535f7ac-6026-449d-99dd-81d4a1defe63",
+          "occurredAtUtc": 1798549838388,
+          "type": "Plant",
+          "targetId": "entity:1",
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "commandId": "b89d88bb-f3bd-43e5-b43a-373476d3e9f7",
+      "receiptId": "receipt:b89d88bb-f3bd-43e5-b43a-373476d3e9f7",
+      "revision": "4",
+      "appliedAtUtc": 1798549853689,
+      "events": [
+        {
+          "eventId": "command:b89d88bb-f3bd-43e5-b43a-373476d3e9f7",
+          "sourceOperationId": "b89d88bb-f3bd-43e5-b43a-373476d3e9f7",
+          "occurredAtUtc": 1798549853689,
+          "type": "Harvest",
+          "targetId": "entity:1",
+          "qty": "4"
+        }
+      ]
+    },
+    {
+      "commandId": "6632fd1e-8967-4f2c-ab0e-4948c5def135",
+      "receiptId": "receipt:6632fd1e-8967-4f2c-ab0e-4948c5def135",
+      "revision": "5",
+      "appliedAtUtc": 1798549858209,
+      "events": [
+        {
+          "eventId": "command:6632fd1e-8967-4f2c-ab0e-4948c5def135",
+          "sourceOperationId": "6632fd1e-8967-4f2c-ab0e-4948c5def135",
+          "occurredAtUtc": 1798549858209,
+          "type": "StockShelf",
+          "targetId": "entity:2",
+          "qty": "3"
+        }
+      ]
+    }
+  ],
+  "sales": [
+    {
+      "type": "RetailSaleRecorded",
+      "eventId": "retail:1",
+      "sourceOperationId": "retail:1",
+      "occurredAtUtc": 1798549863105,
+      "targetId": "entity:2",
+      "sku": "carrot",
+      "qty": "1",
+      "unitPrice": "40",
+      "multiplier": 1,
+      "total": "40",
+      "period": "base"
+    }
+  ],
+  "errors": []
+}

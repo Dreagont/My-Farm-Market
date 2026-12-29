@@ -2,7 +2,7 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-62/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.13
+63/268 VERIFIED hoặc DEPLOYED. Tiếp theo P16.01
 
 | Phase | State | Verified tasks | Gate | Live |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@
 | [P01](phases/P01/OVERVIEW.md) | DEPLOYED | 14/14 | [ACCEPTANCE](phases/P01/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P15](phases/P15/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P15/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P02](phases/P02/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P02/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
-| [P03](phases/P03/OVERVIEW.md) | IN_REVIEW | 12/13 | [ACCEPTANCE](phases/P03/ACCEPTANCE.md) | Not verified live |
+| [P03](phases/P03/OVERVIEW.md) | DEPLOYED | 13/13 | [ACCEPTANCE](phases/P03/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P16](phases/P16/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P16/ACCEPTANCE.md) | Not verified live |
 | [P04](phases/P04/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P04/ACCEPTANCE.md) | Not verified live |
 | [P05](phases/P05/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P05/ACCEPTANCE.md) | Not verified live |
@@ -106,3 +106,24 @@
 - url — https://dreagont.github.io/My-Farm-Market/preview/
 - workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52518661315
 - liveBuild — 0.1.0-cb3e94105857
+
+## P03
+
+- build — 0.1.0-199fe0742c63
+- liveBuild — 0.1.0-199fe0742c63
+- utc — 2026-12-29T13:11:46.217Z
+- url — https://dreagont.github.io/My-Farm-Market/preview/
+- workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52527441238
+- publicationScope — preview
+- review — self-review
+- verdict — PASS
+- save — Preview schema 1, Family layout v2. Separate databases, channels and preferences. Prior paid cycles retained. Confirmed transfer backs up the old release farm.
+- files — docs/evidence/P03_LOOP.md · docs/evidence/p03/ledger.json · docs/evidence/p03/motion.json · docs/evidence/p03/customers.json · docs/evidence/p03/production.json · docs/evidence/p03/live.json · docs/evidence/p03/checkout.png · docs/evidence/p03/confirm.png
+- scope — First playable Carrot loop through committed checkout and the second plot goal. Preview only.
+- result — 13/13 with a real F00 sale, retained profile and isolated staged promotion.
+- automated — 85 runtime tests, 35 Chromium tests, typecheck, lint, catalog, assets, negative gates, docs and tags. CI 52526281508 and Pages 52527441238.
+- manual — Self-review of real desktop screenshots, input trace and motion samples. Ordinary first payment observed at 26.431 seconds on Pages and 39.725 seconds with local capture overhead.
+- balance — WEB_BALANCE_V3 3.1.1 orchard-1. Free replant. Four normal carrots, 15 seconds, one per five seconds at 40, 160 realized.
+- gaps — Virtualized SwiftShader above hardware budget. Independent art review, actual hardware and later-phase district and automation integrations remain open.
+- next — P16 per graph. Retain the legacy root pending P16.12.
+- smoke — Open the original demo and preview under the repository base. · Create a new local farm and verify the permanent Carrot. · Plant by keyboard, decline cancellation and wait until ripe. · Harvest, focus the stall, resize Inventory and stock three. · Observe receipt, 40 coins, one free and two shelf. · Reload and compare wallet, farm ID and entitlement.
