@@ -17,13 +17,25 @@ export function mapSession(
   medium: boolean,
 ): Session {
   const p = profile().farm;
+  const presentation = { limit: (medium ? 16 : 8) as 0 | 8 | 16, effects: true };
   const map = district(p.stage, id, p.variant, p.tier);
   const key = 'mfm.preview.mapViews.' + p.saveId + '.' + id;
   return {
     map,
     snapshot() {
       const latest = profile().farm;
-      return { owned: latest.owned, crops: { [latest.fieldPlot]: latest.kind } };
+      return {
+        retail: {
+          ...presentation,
+          shelf: Number(latest.shelf),
+          serviceMs: latest.serviceMs,
+          sale: latest.sale,
+        },
+        action: latest.lastAction,
+        stageIndex: latest.stageIndex,
+        owned: latest.owned,
+        crops: { [latest.fieldPlot]: latest.kind },
+      };
     },
     attach(scene, canvas) {
       const { camera, player } = scene;
@@ -34,7 +46,8 @@ export function mapSession(
         act,
         () => medium,
         () => profile().write,
-        (quantity) => profile().send('quantity',quantity),
+        (quantity) => profile().send('quantity', quantity),
+        presentation,
       );
       const events = new AbortController(),
         options = { signal: events.signal };
@@ -150,11 +163,11 @@ export function mapSession(
         if (action === 'map') {
           camera.restoreDetail(player.foot, true);
         }
-        if (action === 'focus') {
+        if (action === 'focus' || action === 'watch') {
           const site = map.sites.find((s) => s.id === value);
           if (site) {
             player.cancel();
-            select(site);
+            select(action === 'watch' ? undefined : site);
             camera.restoreDetail(anchor(site));
           }
         }

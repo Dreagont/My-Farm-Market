@@ -87,7 +87,7 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
     now = anchor(clock);
     if (now() < s.header.simulatedThroughUtc) warning = 'Your clock moved back. The saved time is unchanged.';
     await host.tick(now(), 'offline', true);
-    const resumed=host.state!;
+    const resumed = host.state!;
     if (resumed.stats.sold > sold)
       message =
         'While away, you sold ' +
@@ -138,7 +138,7 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
         };
         break;
       case 'cancel':
-        c = {...common,type:'CancelCrop',payload:{cycleId:input ?? '',confirmed:true}};
+        c = { ...common, type: 'CancelCrop', payload: { cycleId: input ?? '', confirmed: true } };
         break;
       case 'quantity':
       case 'stock':
@@ -146,7 +146,7 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
           ...common,
           type: 'StockShelf',
           targetId: p.storeId,
-          payload: { sku: starter.id, qty: action === 'quantity' ? input ?? '' : String(p.stock) },
+          payload: { sku: starter.id, qty: action === 'quantity' ? (input ?? '') : String(p.stock) },
         };
         break;
       case 'buy':

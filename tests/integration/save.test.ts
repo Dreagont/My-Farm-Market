@@ -191,3 +191,18 @@ it('F41 SAVE-03 and SHOP-02 abort at checkout, reopen, retry and lose the lease 
   expect(await snapshot(db)).toEqual(paid);
   expect(b.state!.store.sales).toHaveLength(1);
 });
+
+it('CF-P03.12 fresh IDB readers see 3 → 2 on sale one with the same anonymous starter', async()=>{
+  const s=F00_NEW();
+  s.stats.harvested=3n;
+  s.inventory.stacks=[{sku:'carrot',qty:3n,place:'store.shelf',owner:s.store.id,sample:null}];
+  await a.replace(s,a.durable);
+  await a.refresh();
+  expect(a.state!.inventory.stacks[0]!.qty).toBe(3n);
+  await a.tick(now=5000,'online');
+  await b.refresh();
+  expect(b.state!.inventory.stacks[0]!.qty).toBe(2n);
+  expect(b.state!.wallet.coins).toBe(40n);
+  expect(b.state!.store.sales).toHaveLength(1);
+  expect(b.state!.seedBook).toEqual(s.seedBook);
+});

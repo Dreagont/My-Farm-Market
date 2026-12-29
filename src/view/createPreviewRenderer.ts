@@ -111,6 +111,15 @@ export async function createPreviewRenderer(
         scene.player.facing,
         scene.player.walking,
         cosmetic,
+        projection.stageIndex,
+        projection.action?.eventId,
+        projection.retail?.limit,
+        projection.retail?.effects,
+        projection.retail?.shelf,
+        projection.retail?.sale?.eventId,
+        projection.retail && !reduce.matches && (projection.retail.shelf || scene.animating(time / 1000))
+          ? Math.floor(time / 100)
+          : 0,
         ...Object.values(projection.crops),
       ].join('/');
       if (lastView === signature) {

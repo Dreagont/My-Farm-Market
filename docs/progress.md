@@ -4,17 +4,17 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**57/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.08**
+**62/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.13**
 
-Checkpoint P03 / [P03.07](phases/P03/TASKS.md#task-p03-07) · P03 on 0d8c2ab. One writer, preview only.
+Checkpoint P03 / [P03.12](phases/P03/TASKS.md#task-p03-12) · P03 on 0d8c2ab. One writer, preview only.
 
-- Build — 0.1.0-3b341dd7f968
+- Build — 0.1.0-7ba1aa50393c
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
 - Schema — Preview schema 1, layout v2. Legacy data binds on read and persists on write.
 
 ## Next action
 
-Review P03.08 and continue P03 only.
+Review P03.13 and continue P03 only.
 
 Remaining — Hardware and independent slice review remain open for P16. Later district transactions and complete art follow the existing phase graph.
 
@@ -33,7 +33,7 @@ D311-A permanent crop rights, discovery and earned-coin chests. · D311-B author
 
 ## Observed results
 
-- After five empty minutes four base carrots pay at 305, 310, 315 and 320 seconds. Total 160.
+- Same farm and starter, three stocked before catch-up, work and each receipt reconcile with the shelf and wallet after resume.
 
 ## Defects and limits
 
@@ -94,6 +94,11 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P03.05](phases/P03/TASKS.md#task-p03-05) — One harvest, one stream and mastery delta. Collect after making space clears the source exactly once. · [P03_LOOP](evidence/P03_LOOP.md)
 - [P03.06](phases/P03/TASKS.md#task-p03-06) — Moved three from four, with one free and zero coins before service. · [P03_LOOP](evidence/P03_LOOP.md) · [inventory-wide.png](evidence/p03/inventory-wide.png) · [inventory.png](evidence/p03/inventory.png)
 - [P03.07](phases/P03/TASKS.md#task-p03-07) — After five empty minutes four base carrots pay at 305, 310, 315 and 320 seconds. Total 160. · [P03_LOOP](evidence/P03_LOOP.md)
+- [P03.08](phases/P03/TASKS.md#task-p03-08) — Same complete state at 0, 8 and 16 customers with effects on or off. Basket and receipt matched Carrot. · [P03_LOOP](evidence/P03_LOOP.md) · [stock.png](evidence/p03/stock.png) · [checkout.png](evidence/p03/checkout.png) · [leaving.png](evidence/p03/leaving.png)
+- [P03.09](phases/P03/TASKS.md#task-p03-09) — A real retail count changes the prompt to Plot 2 at 150 coins. The historical objective key is stable. · [P03_LOOP](evidence/P03_LOOP.md) · [starter.png](evidence/p03/starter.png) · [harvest.png](evidence/p03/harvest.png) · [stock.png](evidence/p03/stock.png) · [checkout.png](evidence/p03/checkout.png)
+- [P03.10](phases/P03/TASKS.md#task-p03-10) — Confirmed discard and replant at zero, including a second free sow after harvest. Pending collection has a storage hint. · [P03_LOOP](evidence/P03_LOOP.md) · [starter.png](evidence/p03/starter.png) · [harvest.png](evidence/p03/harvest.png) · [inventory.png](evidence/p03/inventory.png)
+- [P03.11](phases/P03/TASKS.md#task-p03-11) — Elapsed growth frames, ripe crop, till and receipt inspected. Goal and slots survive resize. · [P03_LOOP](evidence/P03_LOOP.md) · [sown.png](evidence/p03/sown.png) · [growing.png](evidence/p03/growing.png) · [ready.png](evidence/p03/ready.png) · [inventory.png](evidence/p03/inventory.png) · [checkout.png](evidence/p03/checkout.png)
+- [P03.12](phases/P03/TASKS.md#task-p03-12) — Same farm and starter, three stocked before catch-up, work and each receipt reconcile with the shelf and wallet after resume. · [P03_LOOP](evidence/P03_LOOP.md) · [resumed.png](evidence/p03/resumed.png)
 - [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
 - [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
 - [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)

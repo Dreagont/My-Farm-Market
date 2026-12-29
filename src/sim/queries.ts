@@ -1,3 +1,5 @@
+import { tutorial } from './tutorial';
+import { serviceUnit } from './retail';
 import { growthStage } from './farming';
 import { count, warehouseUsed } from './inventory';
 import { seedLevel } from './seeds';
@@ -32,6 +34,11 @@ export function farm(s: GameState) {
   const land = BigInt(balance.land.homePriceByOrdinal[plots] ?? 0);
   return Object.freeze({
     ...summary(s),
+    tutorial: tutorial(s),
+    sale: s.store.sales?.length ? Object.freeze({ ...s.store.sales.at(-1)! }) : undefined,
+    revenue: s.wallet.lifetimeRetailRevenue,
+    serviceMs: Number((serviceUnit - s.store.serviceQ + 9999n) / 10000n),
+    lastAction: s.receipts.length ? Object.freeze({ ...s.receipts.at(-1)!.events[0]! }) : undefined,
     saveId: s.header.saveId,
     stage: s.world.businessStage,
     variant: home.variant!,
@@ -50,10 +57,10 @@ export function farm(s: GameState) {
     canPlant: s.seedBook.starter === 'carrot' && crop.kind === 'empty',
     seconds: crop.kind === 'growing' ? ceilDiv(crop.requiredQ - crop.progressQ, 10000000n) : 0n,
     available,
-    locked: count(l,'warehouse.locked'),
-    reserved: count(l,'warehouse.reserved'),
-    escrow: count(l,'order.escrow'),
-    pending: count(l,'field.pendingOutput'),
+    locked: count(l, 'warehouse.locked'),
+    reserved: count(l, 'warehouse.reserved'),
+    escrow: count(l, 'order.escrow'),
+    pending: count(l, 'field.pendingOutput'),
     used: warehouseUsed(l),
     capacity: l.capacity,
     shelfCapacity: l.shelfCapacity,

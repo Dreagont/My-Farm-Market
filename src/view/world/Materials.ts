@@ -5,6 +5,8 @@ export class Materials {
   private cache = new Map<string, Texture>();
   get(
     name:
+      | 'carrot'
+      | 'register'
       | 'awning'
       | 'counter'
       | 'roof'
@@ -32,7 +34,26 @@ export class Materials {
     const dark = '482b32',
       oak = '945133',
       sun = 'ffe68a';
-    if (name === 'window') {
+    if (name === 'carrot') {
+      paint('304927', 4, 0, 3, 5);
+      paint('314522', 7, 1, 3, 3);
+      paint('a3db42', 5, 0, 1, 3);
+      paint('75ad2c', 7, 1, 2, 2);
+      for (let i = 0; i < 7; i++) {
+        const dx = 4 - Math.floor(i / 2);
+        paint('75302b', dx - 1, 4 + i, Math.max(2, 7 - i), 1);
+        if (i < 6) paint('ff7628', dx, 4 + i, Math.max(1, 5 - i), 1);
+      }
+      paint('ffdb69', 5, 4, 3, 1);
+      paint('ffbd42', 3, 7, 2, 1);
+    } else if (name === 'register') {
+      paint(dark, 1, 5, 14, 10);
+      paint('7996ac', 2, 6, 12, 7);
+      paint(dark, 2, 0, 11, 8);
+      paint('98ffbf', 4, 2, 7, 4);
+      for (let i = 3; i < 13; i += 3) paint('fff4c9', i, 9, 2, 2);
+      paint(dark, 5, 13, 6, 1);
+    } else if (name === 'window') {
       paint(dark, 0, 0, 16, 16);
       paint('f6ae47', 2, 2, 12, 12);
       paint('ffea87', 3, 3, 10, 7);

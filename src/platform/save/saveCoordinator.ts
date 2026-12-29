@@ -128,14 +128,14 @@ export class SaveCoordinator {
     if (!s || !this.writer || this.blocked) return;
     const sold = s.stats.sold;
     if (now > s.header.simulatedThroughUtc) {
-      const draft=structuredClone(s);
-      advanceTo(draft,now,mode);
-      if (draft.stats.sold!==sold) {
+      const draft = structuredClone(s);
+      advanceTo(draft, now, mode);
+      if (draft.stats.sold !== sold) {
         draft.header.revision++;
         await this.persist(draft);
         return;
       }
-      this.state=draft;
+      this.state = draft;
       this.dirty = true;
     }
     if (this.dirty && (flush || this.wall() - this.lastFlush >= 10000)) {

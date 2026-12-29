@@ -4,8 +4,13 @@ import { carrotWork, seedLevel } from '../seeds';
 import type { Field, GameState } from '../state';
 
 export function plant(s: GameState, field: Field, cropId: string) {
-  if (field.crop.kind !== 'empty' || cropId !== starter.id || s.seedBook.starter !== cropId ||
-      starter.unlock !== 'initial') throw Error('INVALID_CROP');
+  if (
+    field.crop.kind !== 'empty' ||
+    cropId !== starter.id ||
+    s.seedBook.starter !== cropId ||
+    starter.unlock !== 'initial'
+  )
+    throw Error('INVALID_CROP');
   const copies = s.seedBook.carrotDuplicates;
   field.crop = {
     kind: 'growing',
@@ -27,6 +32,6 @@ export function cancelCrop(field: Field, confirmed: boolean) {
 }
 
 export function growthStage(crop: Field['crop']) {
-  if (crop.kind === 'growing') return Number(crop.progressQ * 4n / crop.requiredQ);
+  if (crop.kind === 'growing') return Number((crop.progressQ * 4n) / crop.requiredQ);
   return crop.kind === 'ripe' ? 4 : -1;
 }

@@ -1,3 +1,4 @@
+import { stallView } from '../customers/Stall';
 import { Container, Sprite, Graphics, type Application, type Texture } from 'pixi.js';
 import { contains, overlap, type District, type Site, type Rect } from '../../content/world';
 import { walkGrid } from '../../content/walks';
@@ -205,7 +206,7 @@ export function buildScene(
         for (let i = 0; i < 3; i++) make(ground, texture('terrain.stone_path'), x + i * 16, y + 32);
         actor(materials.get('plank', 48), x, y + 12, y + 27, id);
         actor(texture('ui.lock'), x + 12, y - 4, y + 28, id);
-      } else actor(materials.get('counter', w), x, y + h - 16, y + h, id);
+      } else actor(materials.get(initial.retail ? 'plank' : 'counter', w), x, y + h - 16, y + h, id);
       continue;
     }
     const stall = id === 'store';
@@ -229,9 +230,16 @@ export function buildScene(
     if (id === 'animal') roof.tint = 0x92c8ff;
     occluder(roof);
     shadows.contact(x + w / 2, bottom + 2, w);
-    lamp(x + 8, y + h);
+    lamp(stall ? x - 6 : x + 8, y + h);
   }
   if (store && map.id === 'farm_home') lamp(15 * 16, 12 * 16);
+  const stall =
+    store && initial.retail
+      ? stallView(bodies, bundle, materials, store.box.x * 16, store.box.y * 16, initial.retail)
+      : null;
+  let lastAction = initial.action?.eventId,
+    started = -Infinity;
+  const burst = Array.from({ length: 6 }, () => make(bodies, materials.get('carrot'), 0, 0));
   const avatar = actor(texture('character.avatar'), 0, 0, 0, 'avatar', 1);
   const feet = shadows.contact(0, 0),
     cast = shadows.cast(avatar.texture, 0, 0);
@@ -279,6 +287,30 @@ export function buildScene(
       if (g.node.visible) live += g.size;
       else culled += g.size;
     }
+    const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (projection.retail) stall?.draw(projection.retail, t, motion);
+    if (lastAction !== projection.action?.eventId) {
+      lastAction = projection.action?.eventId;
+      started = t;
+    }
+    const age = t - started;
+    const fx = motion && projection.retail?.effects;
+    const action = projection.action?.type;
+    const harvest = fx && action === 'Harvest' && age < 0.3;
+    const sow = fx && action === 'Plant' && age < 0.4;
+    const origin = beds.find((b) => b.site.id in projection.crops);
+    burst.forEach((s, i) => {
+      s.visible = !!harvest && !!origin;
+      if (!s.visible || !origin) return;
+      const a = anchor(origin.site),
+        u = age / 0.3;
+      s.position.set(
+        Math.round(a.x - 6 + (i - 2.5) * 11 * (1 + u)),
+        Math.round(a.y - (i % 2) * 18 - 27 * 4 * u * (1 - u)),
+      );
+      s.zIndex = (a.y + 60) * 10000 + i;
+      s.alpha = 1 - u * u;
+    });
     const side = camera.scale < 1 ? (medium ? 2 : 1) : medium ? 4 : 3;
     for (const { site } of beds) {
       const crop = projection.crops[site.id];
@@ -286,7 +318,10 @@ export function buildScene(
       if (!list) continue;
       const a = anchor(site);
       const show =
-        crop && crop !== 'empty' && (!cull || overlap(visible, { x: a.x - 48, y: a.y - 48, w: 96, h: 96 }));
+        crop &&
+        crop !== 'empty' &&
+        crop !== 'output_blocked' &&
+        (!cull || overlap(visible, { x: a.x - 48, y: a.y - 48, w: 96, h: 96 }));
       list.forEach((s, k) => {
         s.visible = !!show && k < side * side;
         if (!s.visible) {
@@ -299,7 +334,8 @@ export function buildScene(
           a.y - 63 + ((Math.floor(k / side) + 0.5) * 96) / side,
         );
         s.zIndex = (s.y + 23) * 10000 + order.indexOf(site.id);
-        s.texture = texture('crop.carrot.growth', crop === 'growing' ? 2 : 4);
+        if (sow) s.y -= Math.round((1 - age / 0.4) * 9);
+        s.texture = texture('crop.carrot.growth', crop === 'growing' ? (projection.stageIndex ?? 2) : 4);
       });
     }
     const foot = player.foot,
@@ -314,6 +350,12 @@ export function buildScene(
       (player.walking ? 'walk_' : 'idle_') + player.facing,
       player.walking ? Math.floor(t / 0.12) : Number(t % 4 > 3.75),
     );
+    if (!player.walking && (sow || (fx && action === 'Harvest' && age < 0.6)))
+      avatar.texture = cast.texture = animation(
+        'character.avatar',
+        (sow ? 'plant_' : 'harvest_') + player.facing,
+        Math.floor(age * 10),
+      );
     for (const mask of masks)
       mask.sprite.alpha = opacity(mask.bounds, foot, selected ? anchor(selected) : undefined);
     if (water && stream && waterView) {
@@ -353,6 +395,9 @@ export function buildScene(
     update(value: Projection) {
       projection = value;
     },
+    animating(t: number) {
+      return t - started < 0.7 || !!stall?.stats.paid;
+    },
     get selection() {
       return selected;
     },
@@ -369,6 +414,8 @@ export function buildScene(
         foot: player.foot,
         order: avatar.zIndex,
         walking: player.walking,
+        retail: stall?.stats,
+        stageIndex: projection.stageIndex,
       };
     },
   };

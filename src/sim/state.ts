@@ -40,7 +40,14 @@ export interface Field {
         requiredQ: bigint;
       } & ({ kind: 'growing'; progressQ: bigint } | { kind: 'ripe'; lootTableSnapshotId: 'clear' }));
 }
-export const commandTypes = ['Plant', 'Harvest', 'StockShelf', 'PurchasePlot', 'CollectPending', 'CancelCrop'] as const;
+export const commandTypes = [
+  'Plant',
+  'Harvest',
+  'StockShelf',
+  'PurchasePlot',
+  'CollectPending',
+  'CancelCrop',
+] as const;
 export interface Event {
   eventId: string;
   sourceOperationId: string;
@@ -82,7 +89,14 @@ export interface GameState {
   wallet: Wallet;
   inventory: Ledger;
   fields: Field[];
-  store: { sales?: Sale[] | undefined; id: string; tier: number; serviceQ: bigint; lot: number[]; footprint: number[] };
+  store: {
+    sales?: Sale[] | undefined;
+    id: string;
+    tier: number;
+    serviceQ: bigint;
+    lot: number[];
+    footprint: number[];
+  };
   employees: string[];
   automation: { autoBuyFeed: boolean };
   grants: { golden: boolean };

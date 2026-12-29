@@ -1,3 +1,5 @@
+import { cropName } from '../content/crops';
+import { stand, starter } from '../content/foundation';
 import { frontier, familyMap } from '../content/world';
 import { control, number, units } from './components/controls';
 import { describe, type Profile } from './SavePanel';
@@ -33,7 +35,7 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
   let source = 'new';
   function draw(m: TitleModel) {
     const signature = JSON.stringify(
-      m.screen === 'play' ? { ...m, profile: { ...m.profile, utc: 0 } } : m,
+      m.screen === 'play' ? { ...m, profile: { ...m.profile, utc: 0, serviceMs: 0 } } : m,
       (_, v: unknown) => (typeof v === 'bigint' ? String(v) : v),
     );
     if (signature === last) return;
@@ -125,7 +127,41 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
         'p',
         'Available ' + number(p.available) + ' · On shelf: ' + number(p.shelf) + ' · Sold: ' + number(p.sold),
       );
-      node('p', 'Free starter chest · Carrot unlocked · Seed level ' + number(p.seedLevel));
+      if (p.sale) {
+        const sale = p.sale;
+        node(
+          'p',
+          'Receipt #' +
+            number(p.sold) +
+            ' · ' +
+            number(sale.qty) +
+            ' × ' +
+            cropName(sale.sku) +
+            ' · +' +
+            units(sale.total, 'coin'),
+          'paid',
+        ).setAttribute('role', 'status');
+      }
+      node(
+        'p',
+        'Free starter chest · ' + cropName(starter.id) + ' unlocked · Seed level ' + number(p.seedLevel),
+        'book',
+      );
+      if (p.tutorial.repair) node('p', p.tutorial.repair, 'warning');
+      if (p.used * 5n >= p.capacity * 4n)
+        node(
+          'p',
+          'Storage ' + number(p.used) + ' / ' + number(p.capacity) + ' · Stock the shelf to make room.',
+          'warning',
+        );
+      const feedback = p.lastAction;
+      if (feedback?.type === 'Harvest')
+        node(
+          'p',
+          'Harvested ' + units(feedback.qty, 'carrot') + ' · ' + number(p.pending) + ' pending',
+          'feedback',
+        );
+      if (feedback?.type === 'CancelCrop') node('p', 'Crop cleared. Replant for free.', 'feedback');
       if (p.protected) node('p', 'Protected samples: ' + number(p.protected));
       if (p.kind === 'empty')
         button(
@@ -134,21 +170,38 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
           write && p.canPlant,
           !p.stock,
         );
-      if (p.kind === 'growing') node('p', 'Carrots ready in ' + units(p.seconds, 'second') + '.');
+      if (p.kind === 'growing') {
+        node(
+          'p',
+          'Carrots ready in ' + units(p.seconds, 'second') + ' · Seed level ' + p.cycleLevel,
+          'growing',
+        );
+        const meter = document.createElement('progress');
+        meter.setAttribute('aria-label', 'Carrot growth stage');
+        meter.max = 5;
+        meter.value = p.stageIndex + 1;
+        panel.append(meter);
+      }
+      if (p.kind === 'ripe') node('p', 'Ready to harvest', 'feedback').setAttribute('role', 'status');
       if (p.kind === 'ripe') button('Harvest', 'harvest', write, true);
       if (p.kind === 'growing' || p.kind === 'ripe') {
         button('Cancel crop', 'cancel', write, false, () => {
-          const confirm=document.createElement('dialog');
-          confirm.className='farm-dialog';
-          confirm.setAttribute('aria-label','Cancel crop');
-          const warning=document.createElement('p');
-          warning.textContent='Discard this crop and all progress? No harvest or XP. Carrot stays unlocked.';
-          const keep=control('Keep growing','',()=>confirm.close());
-          confirm.append(warning,keep,control('Discard crop','',()=>{
-            confirm.close();
-            send('cancel',p.cycleId);
-          }));
-          confirm.onclose=()=>{
+          const confirm = document.createElement('dialog');
+          confirm.className = 'farm-dialog';
+          confirm.setAttribute('aria-label', 'Cancel crop');
+          const warning = document.createElement('p');
+          warning.textContent =
+            'Discard this crop and all progress? No harvest or XP. Carrot stays unlocked.';
+          const keep = control('Keep growing', '', () => confirm.close());
+          confirm.append(
+            warning,
+            keep,
+            control('Discard crop', '', () => {
+              confirm.close();
+              send('cancel', p.cycleId);
+            }),
+          );
+          confirm.onclose = () => {
             confirm.remove();
             panel.querySelector<HTMLButtonElement>('[data-action=cancel]')?.focus();
           };
@@ -159,7 +212,28 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
       }
       if (p.kind === 'output_blocked') button('Collect pending goods', 'pending', write);
       if (p.stock) button('Stock shelf · ' + number(p.stock), 'stock', write, true);
-      if (p.shelf) node('p', 'The stall is serving customers.');
+      const shelfState = !p.shelf
+        ? 'Empty'
+        : p.shelf * 4n <= p.shelfCapacity
+          ? 'Low'
+          : p.shelf * 4n <= p.shelfCapacity * 3n
+            ? 'Stocked'
+            : 'Nearly full';
+      const shelf = node('div', '', 'shelf');
+      const title = document.createElement('strong');
+      title.textContent = stand.name + ' · ' + (p.shelf === p.shelfCapacity ? 'Full' : shelfState);
+      const slots = document.createElement('div');
+      slots.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < stand.shelfCapacity; i++) {
+        const slot = document.createElement('i');
+        if (i < p.shelf) slot.className = 'filled';
+        slots.append(slot);
+      }
+      const hint = document.createElement('span');
+      hint.textContent = p.shelf
+        ? 'Serving · 1 every ' + stand.rateDen + ' s · ' + number(p.revenue) + ' coins earned'
+        : p.tutorial.action;
+      shelf.append(title, slots, hint);
       const next = frontier(familyMap, p.owned).keys().next().value;
       if (next) {
         const target = () => panel.dataset.plot || next;

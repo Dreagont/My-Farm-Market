@@ -1,9 +1,9 @@
 {
   "checkpoint": {
     "phase": "P03",
-    "task": "P03.07",
+    "task": "P03.12",
     "identity": "P03 on 0d8c2ab. One writer, preview only.",
-    "build": "0.1.0-3b341dd7f968",
+    "build": "0.1.0-7ba1aa50393c",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Preview schema 1, layout v2. Legacy data binds on read and persists on write.",
     "changed": [
@@ -20,13 +20,13 @@
       "P02-A/B/C bind layout 2 on read, separate camera from ownership and isolate later-stage fixtures."
     ],
     "results": [
-      "After five empty minutes four base carrots pay at 305, 310, 315 and 320 seconds. Total 160."
+      "Same farm and starter, three stocked before catch-up, work and each receipt reconcile with the shelf and wallet after resume."
     ],
     "defects": [
       "Full occupancy SwiftShader timings exceed the desktop hardware target. Keep P16 device measurements open."
     ],
     "remaining": "Hardware and independent slice review remain open for P16. Later district transactions and complete art follow the existing phase graph.",
-    "next": "Review P03.08 and continue P03 only.",
+    "next": "Review P03.13 and continue P03 only.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
@@ -1105,8 +1105,8 @@
     "P03.01": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-3b341dd7f968",
-        "utc": "2026-12-29T12:37:11.839Z",
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:01.665Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1124,8 +1124,8 @@
     "P03.02": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-3b341dd7f968",
-        "utc": "2026-12-29T12:37:11.839Z",
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:01.666Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1143,8 +1143,8 @@
     "P03.03": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-3b341dd7f968",
-        "utc": "2026-12-29T12:37:11.839Z",
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:01.666Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1162,8 +1162,8 @@
     "P03.04": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-3b341dd7f968",
-        "utc": "2026-12-29T12:37:11.839Z",
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:01.666Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1181,8 +1181,8 @@
     "P03.05": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-3b341dd7f968",
-        "utc": "2026-12-29T12:37:11.840Z",
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:01.666Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1200,8 +1200,8 @@
     "P03.06": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-3b341dd7f968",
-        "utc": "2026-12-29T12:37:11.840Z",
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:01.666Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1222,8 +1222,8 @@
     "P03.07": {
       "status": "VERIFIED",
       "evidence": {
-        "build": "0.1.0-3b341dd7f968",
-        "utc": "2026-12-29T12:37:12.847Z",
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:01.666Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -1239,19 +1239,120 @@
       }
     },
     "P03.08": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:02.948Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P03_LOOP.md",
+          "docs/evidence/p03/stock.png",
+          "docs/evidence/p03/checkout.png",
+          "docs/evidence/p03/leaving.png"
+        ],
+        "intent": "Observe demand and project committed purchases.",
+        "result": "Same complete state at 0, 8 and 16 customers with effects on or off. Basket and receipt matched Carrot.",
+        "checks": "CF-P03.08 Same complete state at 0, 8 and 16 customers with effects on or off. Basket and receipt matched Carrot.",
+        "counterfactual": "Disabling shoppers leaves 160 earned and zero on shelf. Reopening does not replay the buyer.",
+        "regression": "Runtime suite including P01 fixtures, 3.0.0 migration, P02 geometry and command replay. See P03_LOOP for scope.",
+        "save": "Schema 1, layout v2, isolated preview profile. Old paid work and permanent starter retained.",
+        "visual": "inspected",
+        "observations": "At 1024 the waiting line approaches the striped stall. A carrot and receipt appear together and the buyer walks away."
+      }
     },
     "P03.09": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:03.839Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P03_LOOP.md",
+          "docs/evidence/p03/starter.png",
+          "docs/evidence/p03/harvest.png",
+          "docs/evidence/p03/stock.png",
+          "docs/evidence/p03/checkout.png"
+        ],
+        "intent": "Guide the first sale and the next paid plot.",
+        "result": "A real retail count changes the prompt to Plot 2 at 150 coins. The historical objective key is stable.",
+        "checks": "CF-P03.09 A real retail count changes the prompt to Plot 2 at 150 coins. The historical objective key is stable.",
+        "counterfactual": "Waiting five minutes without goods leaves first sale incomplete.",
+        "regression": "Runtime suite including P01 fixtures, 3.0.0 migration, P02 geometry and command replay. See P03_LOOP for scope.",
+        "save": "Schema 1, layout v2, isolated preview profile. Old paid work and permanent starter retained.",
+        "visual": "inspected",
+        "observations": "Free starter, stock and checkout hints give way to the next plot goal only after payment."
+      }
     },
     "P03.10": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:05.076Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P03_LOOP.md",
+          "docs/evidence/p03/starter.png",
+          "docs/evidence/p03/harvest.png",
+          "docs/evidence/p03/inventory.png"
+        ],
+        "intent": "Recover from zero without repeated grants.",
+        "result": "Confirmed discard and replant at zero, including a second free sow after harvest. Pending collection has a storage hint.",
+        "checks": "CF-P03.10 Confirmed discard and replant at zero, including a second free sow after harvest. Pending collection has a storage hint.",
+        "counterfactual": "Skipping hints and reloading never duplicates the starter or frees a pending cycle.",
+        "regression": "Runtime suite including P01 fixtures, 3.0.0 migration, P02 geometry and command replay. See P03_LOOP for scope.",
+        "save": "Schema 1, layout v2, isolated preview profile. Old paid work and permanent starter retained.",
+        "visual": "inspected",
+        "observations": "The free Plant control remains visible after harvest. Inventory separates pending, protected and available counts."
+      }
     },
     "P03.11": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:05.608Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P03_LOOP.md",
+          "docs/evidence/p03/sown.png",
+          "docs/evidence/p03/growing.png",
+          "docs/evidence/p03/ready.png",
+          "docs/evidence/p03/inventory.png",
+          "docs/evidence/p03/checkout.png"
+        ],
+        "intent": "Read field, sale and shelf state across desktop sizes.",
+        "result": "Elapsed growth frames, ripe crop, till and receipt inspected. Goal and slots survive resize.",
+        "checks": "CF-P03.11 Elapsed growth frames, ripe crop, till and receipt inspected. Goal and slots survive resize.",
+        "counterfactual": "Omitting the harvest animation and all sale effects leaves a single harvest and identical inventory.",
+        "regression": "Runtime suite including P01 fixtures, 3.0.0 migration, P02 geometry and command replay. See P03_LOOP for scope.",
+        "save": "Schema 1, layout v2, isolated preview profile. Old paid work and permanent starter retained.",
+        "visual": "inspected",
+        "observations": "Orange roots distinguish ready from green sprouts. Focus surrounds the quantity field. Ten slots and the payment fit at 1024."
+      }
     },
     "P03.12": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-7ba1aa50393c",
+        "utc": "2026-12-29T12:49:06.226Z",
+        "review": "self-review",
+        "verdict": "PASS",
+        "files": [
+          "docs/evidence/P03_LOOP.md",
+          "docs/evidence/p03/resumed.png"
+        ],
+        "intent": "Resume every durable step and reconcile offline checkout.",
+        "result": "Same farm and starter, three stocked before catch-up, work and each receipt reconcile with the shelf and wallet after resume.",
+        "checks": "CF-P03.12 Same farm and starter, three stocked before catch-up, work and each receipt reconcile with the shelf and wallet after resume.",
+        "counterfactual": "Repeated reload and skip never mint goods. A torn write leaves the prior shelf and wallet.",
+        "regression": "Runtime suite including P01 fixtures, 3.0.0 migration, P02 geometry and command replay. See P03_LOOP for scope.",
+        "save": "Schema 1, layout v2, isolated preview profile. Old paid work and permanent starter retained.",
+        "visual": "inspected",
+        "observations": "The same receipt, Plot 2 objective and two slots remain in the read-only view while the previous writer lease expires."
+      }
     },
     "P03.13": {
       "status": "PLANNED"

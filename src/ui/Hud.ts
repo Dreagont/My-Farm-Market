@@ -6,7 +6,7 @@ import type { District, Site } from '../content/world';
 import { frontier } from '../content/world';
 
 export type Farm = ReturnType<typeof farm>;
-export type HudAction = 'fit' | 'detail' | 'follow' | 'interact' | 'quality' | 'focus' | 'map';
+export type HudAction = 'fit' | 'detail' | 'follow' | 'interact' | 'quality' | 'watch' | 'focus' | 'map';
 const line = (text: string) => {
   const p = document.createElement('p');
   p.textContent = text;
@@ -20,6 +20,7 @@ export function hud(
   enabled: () => boolean,
   write: () => boolean,
   stock: (qty: string) => void,
+  options: { limit: 0 | 8 | 16; effects: boolean },
 ) {
   const header = document.createElement('header'),
     bar = document.createElement('nav');
@@ -97,16 +98,24 @@ export function hud(
       ),
     ]);
   });
-  let refreshInventory: (()=>void) | undefined;
+  let refreshInventory: (() => void) | undefined;
   const inventory = control('Inventory', '', () => {
-    const panel=inventoryPanel(profile,write,(qty)=>{
+    const panel = inventoryPanel(profile, write, (qty) => {
       dialog.modal.close();
       stock(qty);
     });
-    refreshInventory=panel.update;
-    dialog.open('Inventory',panel.content);
+    refreshInventory = panel.update;
+    dialog.open('Inventory', panel.content);
   });
-  dialog.modal.addEventListener('close',()=>{refreshInventory=undefined;});
+  dialog.modal.addEventListener('close', () => {
+    refreshInventory = undefined;
+  });
+  let hideHints = false;
+  try {
+    hideHints = localStorage.getItem('mfm.hints') === 'off';
+  } catch {
+    /* optional */
+  }
   const settings = control('Settings', '', () => {
     const toggle = control('Graphics · ' + (enabled() ? 'Medium' : 'Low'), '', () => {
       dialog.modal.close();
@@ -114,6 +123,23 @@ export function hud(
     });
     dialog.open('Settings', [
       toggle,
+      control('Customers · ' + (options.limit || 'Off'), '', () => {
+        options.limit = options.limit === 16 ? 8 : options.limit === 8 ? 0 : 16;
+        dialog.modal.close();
+      }),
+      control('Effects · ' + (options.effects ? 'On' : 'Off'), '', () => {
+        options.effects = !options.effects;
+        dialog.modal.close();
+      }),
+      control(hideHints ? 'Show tutorial' : 'Skip tutorial', '', () => {
+        hideHints = !hideHints;
+        try {
+          localStorage.setItem('mfm.hints', hideHints ? 'off' : 'on');
+        } catch {
+          /* session only */
+        }
+        dialog.modal.close();
+      }),
       line(
         'Click the map or press Tab to focus it. Walk with WASD or click a destination. E walks to the selected place and interacts. Esc cancels the route.',
       ),
@@ -128,6 +154,7 @@ export function hud(
     button('Detail', 'detail', 'Return to your last detail scale'),
     button('Follow', 'follow', 'Center the camera on the player'),
     interact,
+    control('Watch stall', '', () => act('watch', 'store')),
     inventory,
     build,
     settings,
@@ -135,16 +162,8 @@ export function hud(
   shell.append(header, bar, prompt);
   function update(z: number) {
     const p = profile();
-    if(dialog.modal.open) refreshInventory?.();
-    const goal = p.stock
-      ? 'Stock the stall'
-      : p.kind === 'empty'
-        ? 'Plant carrots'
-        : p.kind === 'growing'
-          ? 'Tend the garden'
-          : p.kind === 'ripe'
-            ? 'Harvest carrots'
-            : 'Collect pending goods';
+    if (dialog.modal.open) refreshInventory?.();
+    const goal = hideHints ? 'Wallet' : p.tutorial.goal;
     const text = goal + '  ·  ' + (p.coins.length < 15 ? p.coins + ' coins' : 'See inventory for balance');
     if (objective.textContent !== text) objective.textContent = text;
     const zoom = Math.round(z * 100) + '%';

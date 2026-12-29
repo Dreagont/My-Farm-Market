@@ -3,7 +3,7 @@ import { efficiencyBps, elapsedWorkQ, utcMs } from '../core/time';
 import { count } from './inventory';
 import type { GameState, Event, Sale } from './state';
 
-import { serviceSpeed, serviceUnit, settle } from './retail';
+import { serviceRate, serviceUnit, settle } from './retail';
 export { serviceUnit };
 export type Mode = 'online' | 'offline';
 // Operates only on a caller-owned draft. Integrate [start,end), then resolve
@@ -12,6 +12,7 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
   const events: (Event | Sale)[] = [];
   const h = s.header;
   const rate = efficiencyBps(mode, 0);
+  const service = serviceRate(s.store.tier, rate);
   const fields = [...s.fields].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   while (h.simulatedThroughUtc < utcMs(target)) {
     let end = target;
@@ -24,11 +25,8 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
       if (crop.kind === 'growing') deadline(crop.requiredQ - crop.progressQ, BigInt(rate));
     const onShelf = count(s.inventory, 'store.shelf');
     if (onShelf)
-      deadline(
-        serviceUnit * (s.stats.sold === 0n ? 1n : onShelf) - s.store.serviceQ,
-        serviceSpeed(rate),
-      );
-    const start=h.simulatedThroughUtc;
+      deadline(service.unit * (s.stats.sold === 0n ? 1n : onShelf) - s.store.serviceQ, service.speed);
+    const start = h.simulatedThroughUtc;
     const work = elapsedWorkQ(h.simulatedThroughUtc, end, rate);
     h.workQ += work;
     h.simulatedThroughUtc = end;
@@ -47,7 +45,7 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
         qty: snapshot.yieldSnapshot,
       });
     }
-    settle(s, start, end, serviceSpeed(rate), events);
+    settle(s, start, end, service, events);
   }
   return events;
 }
