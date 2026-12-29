@@ -62,10 +62,12 @@ export class SaveCoordinator {
   private async persist(draft: GameState, replacing = false) {
     const token = this.token;
     if (!token) throw Error('READ_ONLY_TAB');
-    const text = exportSave(draft, this.wall());
+
+    let text: string;
     const expected = this.base;
     const revision = this.committed?.header.revision;
     try {
+      text = exportSave(draft, this.wall());
       this.token = await transact(
         this.db,
         ['profiles', 'backups', 'ownership', 'diagnostics'],
@@ -155,6 +157,18 @@ export class SaveCoordinator {
       durability: 'committed' as const,
       replayed: r.replayed,
     };
+  }
+  async retry(now: number, mode: Mode, compact: boolean) {
+    if (!this.blocked || !this.writer) return;
+    if (this.committed) {
+      const draft = structuredClone(this.committed);
+      advanceTo(draft, now, mode);
+      draft.header.revision++;
+      await this.persist(draft);
+    } else {
+      await this.settings(compact);
+      this.blocked = false;
+    }
   }
   async settings(compact: boolean) {
     const token = this.token;

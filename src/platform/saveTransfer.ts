@@ -210,6 +210,8 @@ function validate(s: GameState) {
     if (sample) {
       invariant(
         item.qty === 1n &&
+          /^cycle:[1-9][0-9]*$/.test(sample.id) &&
+          BigInt(sample.id.slice(6)) <= h.sequence &&
           !samples.has(sample.id) &&
           (sample.size !== 'normal' || sample.double || sample.golden),
       );
@@ -223,7 +225,7 @@ function validate(s: GameState) {
         invariant(owner === 'player');
         break;
       case 'warehouse.reserved':
-        invariant(owner === 'quest:tut.juice_1' && item.sku === 'apple');
+        invariant(s.orders.some((o) => o.id === owner && o.sku === item.sku));
         break;
       case 'collection.protected':
         invariant(!!sample && owner === sample.id);

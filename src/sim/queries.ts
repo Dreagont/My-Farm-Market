@@ -1,0 +1,49 @@
+import { count } from './inventory';
+import { starter } from '../content/foundation';
+import { balance } from '../content/catalog';
+import { ceilDiv } from '../core/numeric';
+import type { GameState } from './state';
+
+function rank(revenue: bigint) {
+  const digits = revenue.toString().length;
+  return digits < 5 ? 1 : digits < 10 ? digits - 3 : 7 + Math.floor((digits - 10) / 3);
+}
+export function summary(s: GameState) {
+  const { header: h, wallet: w } = s;
+  return Object.freeze({
+    name: h.farmName,
+    revision: String(h.revision),
+    utc: h.simulatedThroughUtc,
+    coins: w.coins.toLocaleString('vi-VN'),
+    rank: rank(w.lifetimeRetailRevenue + w.lifetimeExportRevenue),
+  });
+}
+export function farm(s: GameState) {
+  const f = s.fields[0]!,
+    crop = f.crop,
+    l = s.inventory;
+  const available = count(l, 'warehouse.free'),
+    shelf = count(l, 'store.shelf');
+  const fit = l.shelfCapacity - shelf;
+  const price = s.grants['grant.initial_carrot_seed'] || s.stats.carrotSeeds ? 0n : BigInt(starter.seedPrice);
+  const plots = s.world.maps.farm_home!.ownedPlotIds.length;
+  const land = BigInt(balance.land.homePriceByOrdinal[1]!);
+  return Object.freeze({
+    ...summary(s),
+    fieldId: f.id,
+    storeId: s.store.id,
+    kind: crop.kind,
+    cycleId: crop.kind === 'empty' ? '' : crop.cycleId,
+    price,
+    canPlant: s.wallet.coins >= price,
+    seconds: crop.kind === 'growing' ? ceilDiv(crop.requiredQ - crop.progressQ, 10000000n) : 0n,
+    available,
+    shelf,
+    protected: count(l, 'collection.protected'),
+    stock: available < fit ? available : fit,
+    sold: s.stats.sold,
+    plots,
+    land,
+    canBuy: s.wallet.coins >= land,
+  });
+}

@@ -87,3 +87,27 @@ h1 span { color: #e9b843; }
 }
 @media (max-width: 767px) and (max-height: 750px) { .boot-art { display: none; } }
 @media (prefers-reduced-motion: reduce) { .boot-progress span { animation: none; width: 100%; opacity: 0.6; } }
+.boot-shell[data-phase=ready] .boot-card {max-width:520px;padding:22px;}
+.boot-shell[data-phase=ready] :is(.boot-status-line,.boot-detail,.boot-scope), .compact .boot-description {display:none;}
+.boot-shell.compact h1 {margin-bottom:24px;}
+.boot-intro {min-width:0;}
+.farm-panel {display:flex;flex-wrap:wrap;gap:12px;align-items:center;line-height:1.5;overflow-wrap:anywhere;}
+.farm-panel :is(p,h2,label) {width:100%;margin:0;}
+.farm-panel p {color:#d6cebb;font-size:15px;}
+.farm-panel h2 {font-size:20px;}
+.farm-panel .warning {color:#ffad96;}
+.farm-panel .notice {color:#a5dc99;}
+.farm-panel .amount {color:#ffe58d;font-weight:650;font-variant-numeric:tabular-nums;}
+.farm-panel :is(button,input) {color:#fff5db;background:#29374b;border:1px solid #536079;border-radius:5px;padding:10px 14px;min-height:46px;max-width:100%;font:inherit;}
+.farm-panel button {cursor:pointer;font-size:15px;font-weight:650;box-shadow:0 3px #101722;}
+.farm-panel button.primary {color:#102921;background:#a6df83;border-color:#c3f49a;box-shadow:0 3px #4a855a;}
+.farm-panel button:hover:enabled {border-color:#77dfeb;filter:brightness(1.1);}
+.farm-panel button:disabled {color:#a6afbe;background:#1a2535;border-color:#536079;cursor:default;}
+.farm-panel input {display:block;width:100%;margin-top:8px;}
+@media(max-width:767px){
+ .boot-shell[data-phase=ready] .boot-main{padding:24px 0;gap:16px;}
+ .boot-shell[data-phase=ready] .boot-card{padding:16px;}
+ .boot-shell[data-phase=ready] .boot-description {display:none;}
+ .boot-shell[data-phase=ready] h1{margin-bottom:20px;}
+}
+.farm-panel button.primary:disabled{box-shadow:0 3px #101722;}
