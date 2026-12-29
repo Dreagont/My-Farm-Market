@@ -2,27 +2,29 @@
   "checkpoint": {
     "phase": "P01",
     "task": "P01.01",
-    "identity": "Recovered c41b346 on codex/p01-core-foundation",
+    "identity": "Development branch codex/p01-core-foundation",
     "build": "c41b346",
     "content": "3.0.0 / WEB_BALANCE_V3",
-    "schema": "1 planned, no earlier public profile",
+    "schema": "1, first profile",
     "changed": [
-      "src/core/",
-      "tests/unit/",
-      "docs/evidence/P01_01_WIP.md"
+      "src/",
+      "tests/",
+      "docs/",
+      "vitest.config.ts"
     ],
     "decisions": [
       "P01.01–06,13: Preserve exact assets across clock chunks and presentation changes via one deterministic ledger. Repeated or stale commands must have no second effect.",
       "P01.07–12,14: Restore and transfer only on confirmation, publish receipts only after lease and revision guarded IDB complete. Abort, stale epoch and lost quota must leave the earlier farm exportable."
     ],
     "results": [
-      "Recovered branch passed 41 Vitest cases. CI 52485583234 had stale generated document index."
+      "Recovered branch passed 41 Vitest cases. CI 52485583234 had stale generated document index.",
+      "47 headless cases passed, including deadline and FPS replay on the starting map."
     ],
     "defects": [
       "No end-to-end verification yet."
     ],
-    "remaining": "P01 integration, save and title gates.",
-    "next": "Connect core types to NewGame and verify full save round trip.",
+    "remaining": "Finish P01 runtime, review and evidence.",
+    "next": "Verify full codec and IDB transaction boundaries before accepting any task.",
     "docs": [
       "AGENTS.md",
       "docs/phases/P01/TASKS.md",
@@ -381,7 +383,7 @@
       }
     },
     "P01.01": {
-      "status": "IN_PROGRESS"
+      "status": "IN_REVIEW"
     },
     "P01.02": {
       "status": "PLANNED"

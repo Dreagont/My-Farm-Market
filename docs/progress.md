@@ -6,23 +6,24 @@
 
 **12/268 VERIFIED hoặc DEPLOYED. Tiếp theo P01.01**
 
-Checkpoint P01 / [P01.01](phases/P01/TASKS.md#task-p01-01) · Recovered c41b346 on codex/p01-core-foundation
+Checkpoint P01 / [P01.01](phases/P01/TASKS.md#task-p01-01) · Development branch codex/p01-core-foundation
 
 - Build — c41b346
 - Content — 3.0.0 / WEB_BALANCE_V3
-- Schema — 1 planned, no earlier public profile
+- Schema — 1, first profile
 
 ## Next action
 
-Connect core types to NewGame and verify full save round trip.
+Verify full codec and IDB transaction boundaries before accepting any task.
 
-Remaining — P01 integration, save and title gates.
+Remaining — Finish P01 runtime, review and evidence.
 
 ## Changed
 
-- src/core/
-- tests/unit/
-- docs/evidence/P01_01_WIP.md
+- src/
+- tests/
+- docs/
+- vitest.config.ts
 
 ## Decisions
 
@@ -31,6 +32,7 @@ P01.01–06,13: Preserve exact assets across clock chunks and presentation chang
 ## Observed results
 
 - Recovered branch passed 41 Vitest cases. CI 52485583234 had stale generated document index.
+- 47 headless cases passed, including deadline and FPS replay on the starting map.
 
 ## Defects and limits
 

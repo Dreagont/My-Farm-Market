@@ -1,0 +1,89 @@
+import type { MapId, BusinessStage } from '../core/identity';
+import type { Wallet } from '../core/numeric';
+import type { Stream, Words } from '../core/rng';
+import type { Ledger } from './inventory';
+
+export interface MapState {
+  kind: 'family' | 'mixed' | 'crop' | 'animal' | 'supermarket';
+  bounds: number[];
+  layoutVersion: number;
+  layoutRevision: bigint;
+  ownedPlotIds: string[];
+  placements: Record<string, string>;
+  serviceBayAssignments: Record<string, string>;
+}
+export interface ExpansionReceipt {
+  expansionId: 'grand_opening' | 'great_ranch';
+  operationId: string;
+  committedRevision: bigint;
+  tConfirm: number;
+  fee: bigint;
+  reportId: string;
+  grantedPlots: string[];
+  placements: Record<string, { mapId: MapId; location: string }>;
+}
+export interface Field {
+  id: string;
+  level: bigint;
+  rng: Stream;
+  crop:
+    | { kind: 'empty' }
+    | { kind: 'output_blocked'; cycleId: string }
+    | ({
+        cycleId: string;
+        cropId: string;
+        seedSource: 'grant' | 'seed' | 'coins';
+        yieldSnapshot: bigint;
+        requiredQ: bigint;
+      } & ({ kind: 'growing'; progressQ: bigint } | { kind: 'ripe'; lootTableSnapshotId: 'clear' }));
+}
+export const commandTypes = ['Plant', 'Harvest', 'StockShelf', 'PurchasePlot', 'CollectPending'] as const;
+export interface Event {
+  eventId: string;
+  sourceOperationId: string;
+  occurredAtUtc: number;
+  type: (typeof commandTypes)[number] | 'RetailSaleRecorded' | 'Ripe';
+  targetId: string;
+  qty: bigint;
+}
+export interface Receipt {
+  commandId: string;
+  receiptId: string;
+  revision: bigint;
+  appliedAtUtc: number;
+  events: Event[];
+}
+export interface GameState {
+  header: {
+    saveId: string;
+    farmName: string;
+    revision: bigint;
+    sequence: bigint;
+    simulatedThroughUtc: number;
+    workQ: bigint;
+  };
+  world: {
+    businessStage: BusinessStage;
+    layoutRevision: bigint;
+    maps: Partial<Record<MapId, MapState>>;
+    completedExpansions: Partial<Record<ExpansionReceipt['expansionId'], ExpansionReceipt>>;
+  };
+  wallet: Wallet;
+  inventory: Ledger;
+  fields: Field[];
+  store: { id: string; tier: number; serviceQ: bigint; lot: number[]; footprint: number[] };
+  employees: string[];
+  automation: { autoBuySeeds: boolean; autoBuyFeed: boolean };
+  grants: { 'grant.initial_carrot_seed': boolean; golden: boolean };
+  stats: {
+    harvested: bigint;
+    sold: bigint;
+    carrotSeeds: bigint;
+    galaxySeeds: bigint;
+    maxGrams: number;
+    masteryXp: bigint;
+  };
+  orders: { id: string; sku: string; quota: bigint }[];
+  rng: { seed: Words; allocator: Stream };
+  receipts: Receipt[];
+}

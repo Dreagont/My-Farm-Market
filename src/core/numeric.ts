@@ -18,7 +18,7 @@ export function encodeInteger(value: bigint): DecimalInteger {
   return nonnegative(value).toString(10);
 }
 export function decodeInteger(value: unknown): bigint {
-  if (typeof value !== 'string' || !/^(?:0|[1-9][0-9]*)(?![\s\S])/.test(value)) throw new TypeError('Invalid canonical decimal integer');
+  if (typeof value !== 'string' || value.length > 4096 || !/^(?:0|[1-9][0-9]*)(?![\s\S])/.test(value)) throw new TypeError('Invalid canonical decimal integer');
   return BigInt(value);
 }
 export function boundedBps(value: number): Bps {
