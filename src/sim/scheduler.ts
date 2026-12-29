@@ -1,3 +1,6 @@
+import { sample } from './queries/throughput';
+import { advise } from './queries/bottleneck';
+import { automate, complete, canStock } from './automation';
 import { visit } from './shops/truck';
 import { discover } from './chests';
 import { workPress, routeJuice } from './factory';
@@ -34,9 +37,40 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
     for (const { crop } of fields)
       if (crop.kind === 'growing') deadline(crop.requiredQ - crop.progressQ, BigInt(rate));
     if (s.press?.batch) deadline(s.press.batch.requiredQ - s.press.batch.progressQ, BigInt(rate));
+    for (const u of s.operations?.units ?? [])
+      if (u.batch) deadline(u.batch.requiredQ - u.batch.progressQ, BigInt(rate));
+    if (
+      s.automation.autoBuyFeed &&
+      s.operations?.units.some((u) => u.repeat && !u.batch && !u.pending && u.enabled)
+    )
+      end = Math.min(end, (Math.floor(h.simulatedThroughUtc / 3600000) + 1) * 3600000);
     const onShelf = count(s.inventory, 'store.shelf');
     if (onShelf)
-      deadline(service.unit * (s.stats.sold === 0n ? 1n : onShelf) - s.store.serviceQ, service.speed);
+      deadline(
+        service.unit * (s.stats.sold === 0n || canStock(s) ? 1n : onShelf) - s.store.serviceQ,
+        service.speed,
+      );
+    if (s.operations) {
+      const o = s.operations;
+      const active =
+        fields.some((f) => f.crop.kind === 'growing') ||
+        onShelf ||
+        o.units.some((u) => u.batch) ||
+        !o.previous ||
+        o.startUsed !==
+          s.inventory.stacks.reduce((n, i) => n + (i.place.startsWith('warehouse.') ? i.qty : 0n), 0n) ||
+        o.startCost !== s.wallet.lifetimeSpending ||
+        o.startSold !== s.stats.sold ||
+        o.startHarvest !== s.stats.harvested ||
+        o.previous.production ||
+        o.previous.input ||
+        o.previous.sold ||
+        o.previous.cost ||
+        o.previous.used !== o.previous.initial;
+      if (active) end = Math.min(end, o.since + 60000);
+      else if (end >= o.since + 60000) o.since += Math.floor((end - o.since - 1) / 60000) * 60000;
+      if (o.hint && h.simulatedThroughUtc < o.hintAt + 60000) end = Math.min(end, o.hintAt + 60000);
+    }
     const start = h.simulatedThroughUtc;
     const work = elapsedWorkQ(h.simulatedThroughUtc, end, rate);
     h.workQ += work;
@@ -59,7 +93,16 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
     workMega(s, work);
     workPress(s, work);
     routeJuice(s);
-    settleRush(s, start, end, service, events);
+    if (s.operations) {
+      // Output cannot pay a customer whose checkout was due before completion.
+      if (end > start + 1) settleRush(s, start, end - 1, service, events);
+      complete(s, work);
+      automate(s, true);
+      settleRush(s, end - 1, end, service, events);
+      automate(s);
+      sample(s);
+      advise(s);
+    } else settleRush(s, start, end, service, events);
   }
   if (legacy && mode === 'offline') discover(s);
   if (s.truck) s.truck = visit(s);

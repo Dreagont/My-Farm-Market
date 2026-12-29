@@ -1,3 +1,8 @@
+import { jobs, cargo, offered, restaurant, siteOf, unlocked } from '../sim/automation/orders';
+import { animal, animalYield, mastery } from '../sim/animals';
+import { recipeFor } from '../content/recipes';
+import { capacity, levelStats, tickHour } from '../sim/production';
+import { workForDuration } from '../core/time';
 import type { Find } from '../sim/specimens/collection';
 import { mutations, profiles } from '../content/specimens';
 import { keyFor, trait } from '../sim/specimens/collection';
@@ -36,7 +41,7 @@ import { eventKey, isEventCommand } from '../sim/events/coordinator';
 import { commandTypes, type GameState, type Receipt } from '../sim/state';
 
 export const maxBytes = 16 * 1024 * 1024;
-export const schemaVersion = 3;
+export const schemaVersion = 4;
 const format = 'my-farm-market-save';
 export class SaveInputError extends Error {}
 export class FutureSaveError extends SaveInputError {}
@@ -65,7 +70,7 @@ const id = z
   .regex(/^[a-zA-Z0-9:_-]+$/);
 const utc = uint.max(8640000000000000);
 const sku = z.enum(familyCrops);
-const product = z.enum([...familyCrops, 'apple_juice']);
+const product = z.enum([...familyCrops, 'apple_juice', 'bread', 'cheese', 'egg', 'milk', 'honey']);
 const demand = uint.refine((n) => [10000, 15000, 20000, 30000, 50000].includes(n));
 const profile = z.enum(Object.keys(profiles) as (keyof typeof profiles)[]);
 const base = {
@@ -100,7 +105,7 @@ const event = record({
   sourceOperationId: id,
   occurredAtUtc: utc,
   type: z.enum(commandTypes),
-  targetId: id,
+  targetId: z.union([id, z.literal(restaurant), z.enum(familyBays)]),
   qty: positive,
 });
 const receipt = record({
@@ -257,6 +262,83 @@ const megaData = record({
   last: megaSnapshot.optional(),
   choice: z.enum(['sell', 'showcase']).optional(),
 });
+const amounts = z.record(
+  z.string().refine((v) => products.includes(v) || ['feed_basic', 'feed_flower'].includes(v)),
+  big,
+);
+const producer = record({
+  id,
+  kind: id,
+  level: uint.positive(),
+  habitat: uint.max(3),
+  premium: z.boolean(),
+  priority: uint.min(1).max(999),
+  partial: z.boolean(),
+  repeat: z.boolean(),
+  enabled: z.boolean(),
+  limit: big,
+  reserve: uint.refine((v) => [0, 1, 2, 5].includes(v)),
+  starts: big,
+  completed: big,
+  used: big,
+  made: big,
+  pending: id.optional(),
+  batch: record({
+    id,
+    recipe: product,
+    input: id,
+    consumed: positive,
+    quantity: positive,
+    output: positive,
+    requiredQ: positive,
+    progressQ: big,
+    premium: z.boolean(),
+    habitat: uint.max(3),
+    mastery: big,
+  }).optional(),
+});
+const operations = record({
+  delivered: z.boolean(),
+  kit: z.boolean(),
+  saveCarrots: z.boolean(),
+  units: z.array(producer).max(72),
+  xp: z.record(
+    z.string().refine((v) => !!animal(v)),
+    big,
+  ),
+  tools: z.array(id).max(6),
+  fields: z.record(
+    id,
+    record({ water: z.boolean(), plant: z.union([sku, z.literal('')]), harvest: z.boolean() }),
+  ),
+  stock: z.boolean(),
+  priority: z.array(product).max(products.length),
+  minimum: amounts,
+  budget: record({ hour: uint, spent: big, cap: big, hold: big }),
+  changes: big,
+  investment: big,
+  bulk: z.array(record({ id, result: z.enum(['Harvested', 'Not ready', 'Changed']), qty: big })).max(12),
+  startMade: big,
+  startInput: big,
+  previous: record({
+    ms: uint,
+    production: big,
+    input: big,
+    sold: big,
+    income: big,
+    cost: big,
+    used: big,
+    initial: big,
+  }).optional(),
+  since: utc,
+  startUsed: big,
+  startSold: big,
+  startHarvest: big,
+  startIncome: big,
+  startCost: big,
+  hint: z.string().max(128),
+  hintAt: utc,
+});
 const schema = record({
   format: z.literal(format),
   schemaVersion: z.literal(schemaVersion),
@@ -265,6 +347,7 @@ const schema = record({
   rngVersion: z.literal(RNG_VERSION),
   exportedAtUtc: utc,
   save: record({
+    operations: operations.optional(),
     family: familyData.optional(),
     collection: collection.optional(),
     truck: record({ id, offers: z.array(id).max(3), bought: z.array(id).max(3), totals: stock }).optional(),
@@ -366,10 +449,11 @@ const schema = record({
       footprint: z.array(uint).length(2),
     }),
     employees: z.array(z.never()).max(0),
-    automation: record({ autoBuyFeed: z.literal(false) }),
+    automation: record({ autoBuyFeed: z.boolean() }),
     seedBook: record({ starter: z.literal('carrot'), carrotDuplicates: big, galaxyCopies: big }),
     grants: record({ golden: z.boolean() }),
     stats: record({
+      cycles: big.optional(),
       harvested: big,
       sold: big,
       maxGrams: uint.max(2500000),
@@ -387,9 +471,15 @@ const schema = record({
 const prior = schema.shape.save.shape;
 // P05 has no collection journal or truck purchases. Existing exact samples
 // remain intact, without inventing their harvest timestamps or new rolls.
-const schemaTwo = schema.extend({
+const schemaThree = schema.extend({
+  schemaVersion: z.literal(3),
+  save: schema.shape.save
+    .omit({ operations: true })
+    .extend({ automation: record({ autoBuyFeed: z.literal(false) }) }),
+});
+const schemaTwo = schemaThree.extend({
   schemaVersion: z.literal(2),
-  save: schema.shape.save.omit({ collection: true, truck: true }),
+  save: schemaThree.shape.save.omit({ collection: true, truck: true }),
 });
 const schemaOne = schemaTwo.extend({
   schemaVersion: z.literal(1),
@@ -413,7 +503,16 @@ function invariant(valid: boolean) {
 function purchasedQuantity(s: GameState, key: string) {
   const used = megaTotals(s);
   const spent = key === 'mega_seed' ? used.seeds : key === 'fertilizer_basic' ? used.fertilizer : 0n;
-  return (s.family?.supplies[key] ?? 0n) + spent;
+  const consumed = (s.operations?.units ?? []).reduce(
+    (n, u) => n + (animal(u.kind)?.feed === key ? u.used : 0n),
+    0n,
+  );
+  return (
+    (s.family?.supplies[key] ?? 0n) +
+    spent +
+    consumed -
+    (key === 'feed_basic' && s.operations?.delivered ? 20n : 0n)
+  );
 }
 function validateFamily(s: GameState) {
   const { fed } = megaTotals(s);
@@ -439,6 +538,12 @@ function validateFamily(s: GameState) {
       sources = (p?.batches ?? 0n) * juice.output;
       sinks += p?.batch?.output ?? 0n;
     }
+    for (const u of s.operations?.units ?? []) {
+      const recipe = recipeFor(u.kind);
+      if (recipe?.input === id) sinks += u.used;
+      if ((recipe?.id ?? animal(u.kind)?.product) === id) sources += u.made;
+    }
+    if (id === 'carrot' && s.operations?.delivered) sinks += 8n;
     invariant(sources === sinks);
   }
   if (!s.family) {
@@ -684,6 +789,32 @@ function validTarget(s: GameState, r: Receipt, ids: Set<string>) {
         (e.type === 'Harvest' ? !e.sku : !!e.sku)
       )
         return false;
+      if (jobs.some((j) => j === e.type)) {
+        const o = s.operations;
+        if (!o) return false;
+        switch (e.type) {
+          case 'Restaurant':
+            return e.targetId === restaurant && offered(s);
+          case 'BuyTool':
+            return o.tools.includes(e.targetId);
+          case 'BuyFeed':
+            return ['feed_basic', 'feed_flower'].includes(e.targetId) && data.qty === String(e.qty);
+          case 'KeepStock':
+            return o.minimum[e.targetId] !== undefined;
+          case 'FieldPolicy':
+            return ids.has(e.targetId);
+          case 'BuildProducer':
+            return (
+              s.world.maps.farm_home!.ownedPlotIds.includes(e.targetId) || familyBays.includes(e.targetId)
+            );
+          case 'FeedBudget':
+          case 'StockPolicy':
+          case 'BulkHarvest':
+            return e.targetId === storeId;
+          default:
+            return o.units.some((u) => u.id === e.targetId);
+        }
+      }
       if (e.type === 'Harvest') {
         const field = s.fields.find((f) => f.id === e.targetId);
         return (
@@ -717,6 +848,7 @@ function validTarget(s: GameState, r: Receipt, ids: Set<string>) {
       return false;
     }
   }
+  if (jobs.some((j) => j === e.type)) return false;
   if (
     [
       'MarkSeen',
@@ -784,7 +916,9 @@ function validate(s: GameState) {
   const ids = new Set(s.fields.map((f) => f.id));
   invariant(
     new Set(placements).size === placements.length &&
-      placements.every((v) => ids.has(v)) &&
+      placements.every(
+        (v) => ids.has(v) || !!s.operations?.units.some((u) => animal(u.kind) && u.id === v),
+      ) &&
       Object.keys(map.placements).every((k) => owned.includes(k)),
   );
   invariant(s.rng.allocator.draws === 12n + 4n * (BigInt(s.fields.length) + (s.mega?.sequence ?? 0n)));
@@ -895,7 +1029,10 @@ function validate(s: GameState) {
   const journal = s.collection;
   const validCycle = (id: string) => /^cycle:[1-9][0-9]*$/.test(id) && BigInt(id.slice(6)) <= h.sequence;
   const checkFind = (item: Find) => {
-    const [min, max] = gramRange(item.sku, sizes.find((r) => r[0] === item.size)!);
+    const [min, max] = gramRange(
+      item.sku,
+      sizes.find((r) => r[0] === item.size)!,
+    );
     invariant(
       validCycle(item.id) &&
         !!item.source &&
@@ -958,12 +1095,130 @@ function validate(s: GameState) {
   }
   const p = s.press,
     bays = map.serviceBayAssignments;
-  invariant(bays.storeServiceLot === storeId && Object.keys(bays).length === (p ? 2 : 1));
+  const o = s.operations;
+  const units = o?.units ?? [];
+  const machines = units.filter((u) => recipeFor(u.kind) && siteOf(s, u));
+  invariant(bays.storeServiceLot === storeId && Object.keys(bays).length === (p ? 2 : 1) + machines.length);
+  invariant(!s.automation.autoBuyFeed || !!o?.tools.includes('auto_feeder'));
+  if (o) {
+    invariant(
+      !!s.family &&
+        o.since <= h.simulatedThroughUtc &&
+        o.budget.hour <= tickHour(s) &&
+        o.budget.spent <= s.wallet.lifetimeSpending,
+    );
+    invariant(
+      o.startIncome <= s.wallet.lifetimeRetailRevenue &&
+        o.startCost <= s.wallet.lifetimeSpending &&
+        o.startHarvest <= s.stats.harvested &&
+        o.startSold <= s.stats.sold &&
+        o.startUsed <= l.capacity,
+    );
+    invariant(!o.delivered || (offered(s) && !o.saveCarrots && !cargo(s)));
+    invariant(o.kit === (o.delivered && !units.some((u) => u.kind === 'chicken')));
+    invariant(new Set(o.tools).size === o.tools.length && new Set(o.priority).size === o.priority.length);
+    invariant(!o.stock || o.tools.includes('auto_stocker'));
+    let investment = 0n;
+    for (const tool of o.tools) {
+      invariant(
+        unlocked(s, tool) ||
+          (tool === 'auto_feeder' && o.tools.includes('auto_stocker') && units.some((u) => animal(u.kind))),
+      );
+      investment += BigInt(balance.automation.find((t) => t.id === tool)!.price);
+    }
+    for (const [key, policy] of Object.entries(o.fields)) {
+      const field = s.fields.find((f) => f.id === key);
+      invariant(
+        !!field &&
+          placements.includes(key) &&
+          (!policy.harvest || o.tools.includes('harvester')) &&
+          (!policy.water || o.tools.includes('sprinkler')) &&
+          (!policy.plant ||
+            (o.tools.includes('auto_planter') &&
+              gate(s, policy.plant) &&
+              getCrop(policy.plant).perennial === (field.building === 'orchard'))),
+      );
+    }
+    for (const [index, u] of units.entries()) {
+      const a = animal(u.kind),
+        r = recipeFor(u.kind),
+        site = siteOf(s, u),
+        b = u.batch;
+      invariant(u.id === 'producer:' + (index + 1) && unlocked(s, u.kind) && !!(a || r));
+      invariant(site ? (a ? owned : familyBays).includes(site) : !u.enabled && !u.repeat && !b && !u.pending);
+      invariant(
+        u.starts === u.completed + BigInt(!!b) &&
+          (!u.pending ||
+            (!b &&
+              u.completed > 0n &&
+              u.pending === u.id + ':' + u.starts &&
+              l.stacks.some((i) => i.owner === u.pending && i.place.endsWith('pendingOutput')))),
+      );
+      invariant(
+        u.level <= 1 + Number(h.revision) && u.level <= 1400000 && u.limit <= levelStats(u.level).capacity,
+      );
+      const base = (a ?? r)!.buildPrice;
+      investment += BigInt(base);
+      for (let i = 1; i < u.level; i++) {
+        investment += (levelStats(i).cost * BigInt(base) + 1499n) / 1500n;
+        invariant(investment <= s.wallet.lifetimeSpending + 1500n);
+      }
+      for (let i = 1; i <= u.habitat; i++) investment += BigInt(Math.ceil((base * i * i) / 4));
+      if (a)
+        invariant(
+          (!u.repeat || o.tools.includes('auto_feeder')) &&
+            u.used >= u.starts * BigInt(a.feedQuantity) &&
+            u.made >= u.completed * BigInt(a.baseYield),
+        );
+      if (r)
+        invariant(
+          !u.habitat &&
+            !u.premium &&
+            u.used === (u.made + (b?.output ?? 0n)) * r.amount &&
+            u.made >= u.completed,
+        );
+      if (b) {
+        invariant(
+          !u.pending &&
+            b.id === u.id + ':' + u.starts &&
+            b.progressQ < b.requiredQ &&
+            b.quantity <= levelStats(u.level).capacity,
+        );
+        if (r)
+          invariant(
+            b.recipe === r.id &&
+              b.input === r.input &&
+              b.requiredQ === r.requiredQ &&
+              b.consumed === b.quantity * r.amount &&
+              b.output === b.quantity &&
+              !b.premium &&
+              !b.habitat &&
+              !b.mastery,
+          );
+        if (a)
+          invariant(
+            b.recipe === a.product &&
+              b.input === a.feed &&
+              b.requiredQ === workForDuration(a.cycleSeconds * 1000) &&
+              b.habitat <= u.habitat &&
+              b.mastery <= mastery(o.xp[u.kind] ?? 0n) &&
+              b.consumed === b.quantity * BigInt(a.feedQuantity) * (b.premium ? 2n : 1n) &&
+              b.output === animalYield(a.baseYield, b.quantity, b.premium, b.habitat, b.mastery),
+          );
+      }
+    }
+    if (o.delivered && !o.kit) investment -= BigInt(animal('chicken')!.buildPrice);
+    invariant(investment === o.investment);
+  }
+
   if (p) {
     invariant(familyBays.some((k) => bays[k] === p.id));
     invariant(p.supplied <= 3n);
-    invariant(count(l, 'machine.pendingOutput') === BigInt(!!p.pending));
-    const held = count(l, 'warehouse.reserved', 'apple');
+    invariant(
+      l.stacks.filter((i) => i.place === 'machine.pendingOutput' && i.owner === p.pending).length ===
+        Number(!!p.pending),
+    );
+    const held = l.stacks.find((i) => i.place === 'warehouse.reserved' && i.owner === p.id)?.qty ?? 0n;
     invariant(held === 0n || (held === juice.apples && !p.batch && !p.pending));
     const b = p.batch;
     if (b)
@@ -979,7 +1234,42 @@ function validate(s: GameState) {
   const samples = new Set<string>();
   for (const item of l.stacks) {
     const { sample, place, owner } = item;
-    if (item.sku === 'apple_juice') invariant(!!p && !sample);
+    if (!familyCrops.some((c) => c === item.sku)) invariant(!sample);
+    if (owner === restaurant && ['order.escrow', 'reclaim.pending'].includes(place)) {
+      invariant(
+        !!o &&
+          offered(s) &&
+          !sample &&
+          item.sku === 'carrot' &&
+          item.qty < 8n &&
+          (!o?.delivered || place === 'reclaim.pending'),
+      );
+      continue;
+    }
+    const producer = units.find((u) => u.pending === owner);
+    if (producer && place.endsWith('pendingOutput')) {
+      const pen = animal(producer.kind);
+      invariant(
+        !sample &&
+          item.sku === (pen?.product ?? recipeFor(producer.kind)?.id) &&
+          place === (pen ? 'animal.pendingOutput' : 'machine.pendingOutput') &&
+          item.qty <= producer.made,
+      );
+      continue;
+    }
+    const machine = machines.find((u) => u.id === owner);
+    if (place === 'warehouse.reserved' && machine) {
+      const r = recipeFor(machine.kind)!;
+      invariant(
+        machine.enabled &&
+          !sample &&
+          item.sku === r.input &&
+          item.qty % r.amount === 0n &&
+          item.qty <= r.amount * capacity(machine) * BigInt(machine.reserve),
+      );
+      continue;
+    }
+
     if (place === 'machine.pendingOutput') {
       invariant(!!p?.pending && item.sku === 'apple_juice' && owner === p?.pending);
       continue;
@@ -1007,7 +1297,10 @@ function validate(s: GameState) {
       }
       if (sample.pile) {
         const a = sample.pile;
-        const [low, high] = gramRange(item.sku, sizes.find((r) => r[0] === sample.size)!);
+        const [low, high] = gramRange(
+          item.sku,
+          sizes.find((r) => r[0] === sample.size)!,
+        );
         invariant(
           !sample.source &&
             !sample.pinned &&
@@ -1066,7 +1359,7 @@ function validate(s: GameState) {
     );
   const w = s.wallet;
   // Prior versions may also have spent coins on consumable seeds.
-  let minimum = s.family?.chest.spent ?? 0n;
+  let minimum = (s.family?.chest.spent ?? 0n) + (o?.investment ?? 0n);
   for (let i = 1; i < owned.length; i++) minimum += BigInt(balance.land.homePriceByOrdinal[i]!);
   for (let i = 1; i < s.store.tier; i++) minimum += BigInt(balance.storeTiers[i]!.price);
   for (const item of supplies) {
@@ -1152,6 +1445,12 @@ export function importSave(text: string): GameState {
     throw new FutureSaveError('This save requires a newer version. Keep the original file.');
   const result = schema.safeParse(parsed);
   if (result.success) return validate(result.data.save);
+  const v3 = schemaThree.safeParse(parsed);
+  if (v3.success) {
+    const s = v3.data.save;
+    if ((s.family?.sold.apple ?? 0n) >= 5n && s.family) s.family.eligible.strawberry ??= s.stats.sold;
+    return validate(s);
+  }
   const v2 = schemaTwo.safeParse(parsed);
   if (v2.success) return validate(v2.data.save);
   const v1 = schemaOne.safeParse(parsed);

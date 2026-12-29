@@ -1,3 +1,5 @@
+import { jobs } from './automation/orders';
+import type { Operations } from './production';
 import type { Collection } from './specimens/collection';
 import type { Visit } from './shops/truck';
 import type { Profile } from '../content/specimens';
@@ -63,6 +65,7 @@ export const eventCommands = [
 ] as const;
 export const commandTypes = [
   ...eventCommands,
+  ...jobs,
   'MarkSeen',
   'LockSpecimen',
   'ShowcaseSpecimen',
@@ -162,6 +165,7 @@ export interface Family {
   fraction: bigint;
 }
 export interface GameState {
+  operations?: Operations | undefined;
   truck?: Visit | undefined;
   collection?: Collection | undefined;
   mega?: MegaState | undefined;
@@ -198,6 +202,8 @@ export interface GameState {
   grants: { golden: boolean };
   seedBook: { starter: 'carrot'; carrotDuplicates: bigint; galaxyCopies: bigint };
   stats: {
+    cycles?: bigint | undefined;
+    exports?: bigint | undefined;
     harvested: bigint;
     sold: bigint;
 

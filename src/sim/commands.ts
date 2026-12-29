@@ -1,3 +1,6 @@
+import { jobs, runJob, type Job } from './automation/orders';
+import { advise } from './queries/bottleneck';
+import { automate } from './automation';
 import { specimens, type SpecimenIntent } from './specimens/collection';
 import { megaCommand, type MegaIntent } from './mega';
 import { rushCommand, type RushIntent } from './events/rush';
@@ -7,13 +10,14 @@ import { quotePlot, placement, type BuildingIntent } from './building/land';
 import { discover, quoteChest, rollBatch, type Order } from './chests';
 import { trade, type MarketIntent } from './market';
 import { decodeInteger, type Wallet } from '../core/numeric';
-import { cancelCrop, plant } from './farming';
+import { cancelCrop, plant, water } from './farming';
 import { harvest, clearHarvest } from './harvest';
 import { moveItems, warehouseUsed } from './inventory';
 import { advanceTo } from './scheduler';
 import type { GameState, Receipt } from './state';
 
 type Intent =
+  | Job
   | RushIntent
   | MegaIntent
   | BuildingIntent
@@ -62,6 +66,20 @@ function reduce(s: GameState, c: Command) {
     return 1n;
   }
   switch (c.type) {
+    case 'Restaurant':
+    case 'BuyFeed':
+    case 'BuildProducer':
+    case 'MoveProducer':
+    case 'ConfigureProducer':
+    case 'StartBatch':
+    case 'UpgradeProducer':
+    case 'BuyTool':
+    case 'FieldPolicy':
+    case 'StockPolicy':
+    case 'FeedBudget':
+    case 'KeepStock':
+    case 'BulkHarvest':
+      return runJob(s, c);
     case 'LockSpecimen':
     case 'MarkSeen':
     case 'SellSpecimen':
@@ -84,6 +102,7 @@ function reduce(s: GameState, c: Command) {
     case 'PackBuilding':
     case 'PlaceStoredBuilding':
       discover(s);
+      if (c.type === 'PackBuilding' && s.operations) delete s.operations.fields[c.targetId];
       return placement(s, c);
     case 'UpgradeStore':
     case 'UpgradeWarehouse':
@@ -124,15 +143,7 @@ function reduce(s: GameState, c: Command) {
   if (c.type === 'Plant') return plant(s, field, c.payload.cropId);
   if (field.crop.kind === 'empty' || field.crop.cycleId !== c.payload.cycleId) throw Error('STALE_STATE');
   if (c.type === 'WaterField') {
-    const crop = field.crop;
-    if (crop.kind !== 'growing' || crop.watered) throw Error('STALE_STATE');
-    crop.watered = true;
-    crop.progressQ += crop.requiredQ / 10n;
-    if (crop.progressQ >= crop.requiredQ) {
-      const { progressQ: _progress, ...snapshot } = crop;
-      field.crop = { ...snapshot, kind: 'ripe', lootTableSnapshotId: 'clear' };
-    }
-    return 1n;
+    return water(field);
   }
   if (c.type === 'CancelCrop') return cancelCrop(field, c.payload.confirmed);
   if (c.type === 'Harvest') return harvest(s, field, c.payload.cycleId);
@@ -220,6 +231,8 @@ export function prepare(
           : undefined;
     const qty = reduce(state, c);
     routeJuice(state);
+    automate(state);
+    advise(state);
     const receipt: Receipt = {
       commandId: id,
       ...(intentKey ? { intentKey } : {}),
@@ -272,6 +285,11 @@ const payloadKeys: Record<string, string> = {
   ReleaseApples: 'confirmed',
 };
 export function commandKey(type: Command['type'], payload: object) {
+  if (jobs.some((j) => j === type)) {
+    const key = JSON.stringify(Object.entries(payload).sort(([a], [b]) => (a < b ? -1 : 1)));
+    if (key.length > 16384) throw Error('INVALID_COMMAND');
+    return key;
+  }
   if (isEventCommand(type)) return eventKey(type, payload);
   if (!Object.hasOwn(payloadKeys, type)) return;
   const entries = Object.entries(payload).sort(([a], [b]) => (a < b ? -1 : 1));

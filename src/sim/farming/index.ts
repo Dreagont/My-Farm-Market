@@ -33,3 +33,15 @@ export function growthStage(crop: Field['crop']) {
   if (crop.kind === 'growing') return Number((crop.progressQ * 4n) / crop.requiredQ);
   return crop.kind === 'ripe' ? 4 : -1;
 }
+
+export function water(field: Field) {
+  const crop = field.crop;
+  if (crop.kind !== 'growing' || crop.watered) throw Error('STALE_STATE');
+  crop.watered = true;
+  crop.progressQ += crop.requiredQ / 10n;
+  if (crop.progressQ >= crop.requiredQ) {
+    const { progressQ: _progress, ...snapshot } = crop;
+    field.crop = { ...snapshot, kind: 'ripe', lootTableSnapshotId: 'clear' };
+  }
+  return 1n;
+}

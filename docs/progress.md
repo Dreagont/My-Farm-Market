@@ -6,47 +6,39 @@
 
 **111/268 VERIFIED hoặc DEPLOYED. Tiếp theo P07.01**
 
-Checkpoint P06 / [P06.12](phases/P06/TASKS.md#task-p06-12) · Family Farm P06 release on main at d1074c752097f86b61acb3e935a9b30515d4c725, CI 52626845996 and Pages 52628935730.
+Checkpoint P07 / [P07.01](phases/P07/TASKS.md#task-p07-01) · P07 production draft from 5cff21a
 
-- Build — 0.1.0-f77878d7e92c
+- Build — P07 local work in progress
 - Content — 3.1.1 / WEB_BALANCE_V3
-- Schema — Schema 3 reads 1 and 2. Layout v2, independent release and preview databases.
+- Schema — Schema 4, prior 1 to 3 supported
 
 ## Next action
 
-P07.01 is the next dependency. Start it separately after handoff.
+Inspect real Family Farm management and production states.
 
-Remaining — Cloud software rendering only. No human listening, hardware or independent playtest. Live Harvester, weather, exports and map switching retain their own gates. Farmer and planted carrot art remain open.
+Remaining — Desktop UI integration, counterfactuals, visual and publication gates pending.
 
 ## Changed
 
 - src/
 - tests/
-- tools/qa/finds-smoke.mjs
-- tools/qa/loop-smoke.mjs
-- vite.config.ts
 - docs/
 
 ## Decisions
 
-Keep one field stream and one ownership ledger. Archive exact records separately from spendable items. · Offer two feed for 9 coins to honor exactly 10% off. Share the first Apple grant and reserve its juice inputs. · [Decision log](decisions.md)
+Apply V3 gates and reserve the first Apple grant once. · [Decision log](decisions.md)
 
 ## Observed results
 
-- 162 runtime tests, 79 validator tests, 8 QA tests, six negative controls, typecheck, boundaries, content, economy, atlas and production build passed. Both P06 Chromium flows passed twice.
-- The 95 g Golden, cursor 17, one showcase item and three reserved apples survived the real-clock desktop smoke.
-- All twelve P06 tasks verified on d1074c752097f86b61acb3e935a9b30515d4c725. Full CI 52626845996 passed 49 Chromium cases and tag history. Pages 52628935730 passed the public profiles, gameplay walkthrough and live file seal.
-- Web artifact 18189892126 sha256:fd8a2a90b7bcac9ea285486c8b9a58ca6224c18e551a42aac682733b64e81cdc. Verified 41 files and live-9acd7b7a1cd7ff9384bca4fd36467d84bf954effd42d68426267a151fc9c3939.
+- Eight focused production groups passed alongside 23 targeted regression cases.
 
 ## Defects and limits
 
-- Corrected compressed vehicle art and separated the visit timestamp from native browser frames.
-- The commerce walkthrough now releases its apples explicitly before placing them on the shelf.
-- CI 52626621018 exposed links to tests absent from the isolated documentation fixture. Kept their paths readable and repeated the full gates.
+- Dotted service and restaurant IDs now parse as typed receipt targets.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [TASKS](phases/P06/TASKS.md) · [TEST_PLAN](phases/P06/TEST_PLAN.md) · [ACCEPTANCE](phases/P06/ACCEPTANCE.md) · [decisions](decisions.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md) · [REVIEW](evidence/p06/REVIEW.md) · [LIVE](evidence/p06/LIVE.md)
+[AGENTS](../AGENTS.md) · [TASKS](phases/P07/TASKS.md) · [TEST_PLAN](phases/P07/TEST_PLAN.md) · [ACCEPTANCE](phases/P07/ACCEPTANCE.md) · [decisions](decisions.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md)
 
 ## Blocked
 

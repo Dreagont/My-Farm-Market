@@ -1,3 +1,4 @@
+import { harvestCycles } from './production';
 import { grant, pick as seedPick, poolFor } from './chests';
 import { plant } from './farming';
 import { candidate } from './specimens/quality';
@@ -17,6 +18,7 @@ export function harvest(s: GameState, f: Field, cycleId: string) {
   if (crop.kind !== 'ripe' || crop.cycleId !== cycleId || !s.fields.includes(f)) throw Error('NOT_READY');
   if (f.harvestedCycle && BigInt(cycleId.slice(6)) <= BigInt(f.harvestedCycle.slice(6)))
     throw Error('STALE_STATE');
+  s.stats.cycles = harvestCycles(s) + 1n;
   f.harvestedCycle = cycleId;
   const tutorial = s.grants.golden && crop.cropId === 'carrot';
   const pool = poolFor(s);

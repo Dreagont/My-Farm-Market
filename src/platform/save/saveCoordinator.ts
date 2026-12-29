@@ -141,7 +141,7 @@ export class SaveCoordinator {
       const draft = structuredClone(s);
       advanceTo(draft, now, mode);
       if (
-        draft.stats.sold !== sold ||
+        draft.stats.sold !== sold || draft.operations?.changes!==s.operations?.changes ||
         draft.rush?.phase !== s.rush?.phase ||
         (s.press?.batch && !draft.press?.batch) ||
         (s.press?.pending && !draft.press?.pending)

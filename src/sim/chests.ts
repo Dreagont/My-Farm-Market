@@ -44,6 +44,10 @@ export function gate(s: GameState, id: string) {
       return !!s.family?.appleGift || s.store.tier >= 2;
     case 'tomato':
       return s.store.tier >= 2;
+    case 'wheat':
+      return !!s.operations?.delivered;
+    case 'strawberry':
+      return (s.family?.sold.apple ?? 0n) >= 5n;
     case 'corn':
       return s.store.tier >= 3;
     default:

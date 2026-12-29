@@ -61,7 +61,8 @@ export function demandSources(s: GameState, includePacked = false) {
         gate(s, c.id) && fragments(s, c.id) !== undefined && types.has(c.perennial ? 'orchard' : 'field'),
     )
     .map((c) => c.id);
-  if (s.press && pool.includes('apple')) pool.push('apple_juice');
+  if ((s.press || s.operations?.units.some((u) => u.kind === 'juicer')) && pool.includes('apple'))
+    pool.push('apple_juice');
   return pool;
 }
 
@@ -77,7 +78,9 @@ export function demandFor(seed: GameState['rng']['seed'], period: number, pool: 
 
 export function priceOf(id: string) {
   return BigInt(
-    id === 'apple_juice' ? balance.recipes.find((r) => r.id === id)!.salePrice : getCrop(id).salePrice,
+    balance.recipes.find((r) => r.id === id)?.salePrice ??
+      balance.animals.find((a) => a.product === id)?.salePrice ??
+      getCrop(id).salePrice,
   );
 }
 export function retailPrice(id: string, quality: number, demand: number) {
@@ -94,7 +97,7 @@ export function nextTier(s: GameState) {
   return { target, need, ready: s.stats.sold >= need && s.wallet.coins >= BigInt(target.price) };
 }
 export const policies = ['rotation', 'price', 'demand', 'pinned'];
-export const products = [...crops.map((c) => c.id), 'apple_juice'];
+export const products = [...crops.map((c) => c.id), 'apple_juice', 'bread', 'cheese', 'egg', 'milk', 'honey'];
 
 export type MarketIntent =
   | TruckIntent
