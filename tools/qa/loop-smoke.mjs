@@ -189,3 +189,10 @@ try {
 } finally {
   await browser.close();
 }
+
+// An explicit deployment target also needs the real-time Rush and Mega transfer
+// walkthrough. Run in a fresh browser before Pages can seal the publication.
+if (process.argv[2]) {
+  await import('tsx/esm');
+  await import('./events-smoke.mjs');
+}

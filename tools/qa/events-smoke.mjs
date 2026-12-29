@@ -18,7 +18,10 @@ const browser = await chromium.launch(
         channel: 'chrome',
         args: ['--use-gl=angle', '--use-angle=d3d11', '--enable-gpu', '--force_high_performance_gpu'],
       }
-    : { args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] },
+    : {
+        executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
+        args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+      },
 );
 const errors = [];
 try {
@@ -139,16 +142,37 @@ try {
     return state;
   };
   await page.waitForFunction(() => window.rushTrace.groups.length > 0, null, { timeout: 18000 });
+  const restock = async () => {
+    await click(/^Shopping Rush/);
+    await click(/^Restock [0-9]/);
+    await expect(page.locator('.panel-body')).not.toHaveAttribute('aria-busy', 'true');
+    await click('Watch checkout');
+  };
   let refills = 0,
     stage = 'Active';
   while (stage === 'Active') {
     const state = await collect();
     stage = state.rush.phase;
     if (state.rush.units >= BigInt((refills + 1) * 70) && refills < 2) {
-      await click(/^Shopping Rush/);
-      await click(/^Restock [0-9]/);
-      await expect(page.locator('.panel-body')).not.toHaveAttribute('aria-busy', 'true');
-      await click('Watch checkout');
+      // Software rendering can keep a click pending longer than the 16-sale
+      // receipt history. Keep reading committed snapshots during those clicks.
+      // Leave the hardware measurement's sampling and input sequence unchanged.
+      if (device) await restock();
+      else {
+        let busy = true;
+        const observe = async () => {
+          while (busy) {
+            await page.waitForTimeout(500);
+            await collect();
+          }
+        };
+        await Promise.all([
+          restock().finally(() => {
+            busy = false;
+          }),
+          observe(),
+        ]);
+      }
       refills++;
     }
     if (stage === 'Active') await page.waitForTimeout(1000);
@@ -189,22 +213,33 @@ try {
   await expect(b('New Farm')).toBeEnabled({ timeout: 30000 });
   await click('Continue');
   await expect(b('Display')).toBeEnabled();
-  expect((await read()).mega.cycle.pending).toEqual(pending);
+  const resumed = await read();
+  expect(resumed.mega.cycle.pending).toEqual(pending);
+  reconcile(resumed, lifted, 0n);
   await shot('restored-choice');
   const downloading = page.waitForEvent('download');
   await click('Close');
   await click('Export save');
   const file = await readFile(await (await downloading).path());
-  expect(importSave(file.toString()).mega.cycle.pending).toEqual(pending);
+  // The two farms diverge at the exported snapshot. Check every segment
+  // before its ordinary checkouts roll out of the retained receipt window.
+  const exported = importSave(file.toString());
+  expect(exported.mega.cycle.pending).toEqual(pending);
+  reconcile(exported, resumed, 0n);
   await click(/^Mega Crop/);
   await click('Display');
   await expect.poll(async () => (await read()).inventory.megaShowcase).toEqual([pending]);
   await visit('preview/');
   await expect(b('Continue')).toHaveCount(0);
   await restore(file);
-  await click(/^Sell ·/);
   const preview = 'my-farm-market-preview';
+  const imported = await read(preview);
+  expect(imported.mega.cycle.pending).toEqual(pending);
+  reconcile(imported, exported, 0n);
+  await click(/^Sell ·/);
   await expect.poll(async () => (await read(preview)).mega.revenue).toBe(pending.price);
+  const paid = await read(preview);
+  reconcile(paid, imported, pending.price);
   await page.reload();
   await expect(b('New Farm')).toBeEnabled({ timeout: 30000 });
   await click('Continue');
@@ -212,8 +247,8 @@ try {
   const sold = await read(preview),
     kept = await read();
   expect(kept.inventory.megaShowcase).toEqual([pending]);
-  reconcile(kept, lifted, 0n);
-  reconcile(sold, lifted, pending.price);
+  reconcile(kept, exported, 0n);
+  reconcile(sold, paid, 0n);
   expect(sold.mega.choice).toBe('sell');
   expect(sold.mega.cycle).toBeUndefined();
   expect(sold.rush).toEqual(kept.rush);
