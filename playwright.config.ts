@@ -6,7 +6,8 @@ export default defineConfig({
   testMatch: ['**/e2e/**/*.spec.ts','**/render/**/*.spec.ts'],
   timeout: 30_000,
   fullyParallel: false,
-  workers: process.env.CI ? 2 : 1,
+  // Isolate software WebGL contexts on the CI runner, including context-loss tests.
+  workers: 1,
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],

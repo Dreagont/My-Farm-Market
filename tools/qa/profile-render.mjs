@@ -3,6 +3,8 @@ import { chromium } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 import { cpus, release } from 'node:os';
 import assert from 'node:assert/strict';
+// Repeat the same 60 s Medium route without the switch stress test or replacing the original trace.
+const repeat = process.argv.includes('--repeat-1366');
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
   args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -80,6 +82,7 @@ try {
     ['Medium', 1920, 1080],
     ['Medium', 1024, 768],
   ]) {
+    if (repeat && (width !== 1366 || quality !== 'Medium')) continue;
     await page.setViewportSize({ width, height });
     await page.selectOption('#quality', quality);
     await page.waitForSelector('canvas[data-preset=' + quality + ']');
@@ -120,31 +123,36 @@ try {
     results.passes[quality + width] = { width, height, quality, summary, trace };
     console.log(quality, width, summary);
   }
-  await page.setViewportSize({ width: 1366, height: 768 });
-  await page.selectOption('#quality', 'Medium');
-  await page.waitForSelector('canvas[data-preset=Medium]');
-  for (let j = 0; j < 110; j++) {
-    const group = ['map.market', 'map.ranch', 'map.home'][j % 3];
-    const dt = await page.evaluate(async (group) => {
-      const s = document.querySelector('#surface');
-      s.value = group;
-      const t = performance.now();
-      s.dispatchEvent(new Event('change', { bubbles: true }));
-      while (!document.querySelector('canvas').dataset.resources.includes(group)) {
-        if (performance.now() - t > 5000) throw Error('Bundle timed out ' + group);
-        await new Promise(requestAnimationFrame);
-      }
-      return Math.round((performance.now() - t) * 10) / 10;
-    }, group);
-    results.swaps.push(dt);
-    await page.waitForTimeout(Math.max(0, 400 - dt));
-    if ([9, 59, 109].includes(j)) await counters(j + 1);
+  if (!repeat) {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.selectOption('#quality', 'Medium');
+    await page.waitForSelector('canvas[data-preset=Medium]');
+    for (let j = 0; j < 110; j++) {
+      const group = ['map.market', 'map.ranch', 'map.home'][j % 3];
+      const dt = await page.evaluate(async (group) => {
+        const s = document.querySelector('#surface');
+        s.value = group;
+        const t = performance.now();
+        s.dispatchEvent(new Event('change', { bubbles: true }));
+        while (!document.querySelector('canvas').dataset.resources.includes(group)) {
+          if (performance.now() - t > 5000) throw Error('Bundle timed out ' + group);
+          await new Promise(requestAnimationFrame);
+        }
+        return Math.round((performance.now() - t) * 10) / 10;
+      }, group);
+      results.swaps.push(dt);
+      await page.waitForTimeout(Math.max(0, 400 - dt));
+      if ([9, 59, 109].includes(j)) await counters(j + 1);
+    }
+    results.warmMs = stats(results.swaps.slice(10));
   }
-  results.warmMs = stats(results.swaps.slice(10));
   results.errors = errors;
   assert.deepEqual(errors, []);
   console.log(results.warmMs, results.snapshots);
-  writeFileSync('docs/evidence/p15/profile.json', JSON.stringify(results) + '\n');
+  writeFileSync(
+    repeat ? 'docs/evidence/p15/repeat-1366.json' : 'docs/evidence/p15/profile.json',
+    JSON.stringify(results) + '\n',
+  );
 } finally {
   await browser.close();
 }
