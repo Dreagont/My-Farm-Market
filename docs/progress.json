@@ -2,7 +2,7 @@
   "checkpoint": {
     "phase": "P02",
     "task": "P02.12",
-    "identity": "P02 verified on runtime 79ceeeb. Waiting for main publisher.",
+    "identity": "P02 DEPLOYED at v3-p02 dea32189d6ea2c7f4f2973fce9fc240ebaec5de7. Live evidence recorded in a subsequent documentation commit.",
     "build": "0.1.0-cb3e94105857",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Preview schema 1, layout v2. Legacy data binds on read and persists on write.",
@@ -21,13 +21,14 @@
     ],
     "results": [
       "Strict types, lint, boundary, 73 runtime, content and art checks, 79 tooling tests, phase tag regression, isolated negative gates, build and 34 Chromium cases. Twelve 60 s traces with elapsed-time parity.",
-      "Reviewed all twelve P02 contracts against the playable preview and the full-occupancy district harness."
+      "Reviewed all twelve P02 contracts against the playable preview and the full-occupancy district harness.",
+      "Published v3-p02 at dea32189d6ea2c7f4f2973fce9fc240ebaec5de7. Main CI 52517517912 and Pages 52518661315 confirmed the exact build, Unicode profile, world selection, one Plant receipt and reload."
     ],
     "defects": [
       "Full occupancy SwiftShader timings exceed the desktop hardware target. Keep P16 device measurements open."
     ],
-    "remaining": "Main CI, automatic tag, verified Pages publication and exact-build smoke.",
-    "next": "Record the live artifact and end this session at P02.",
+    "remaining": "Hardware and independent slice review remain open for P16. Later district transactions and complete art follow the existing phase graph.",
+    "next": "Stop at P02. P03.01 is next eligible in a fresh session.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
@@ -110,10 +111,10 @@
       }
     },
     "P02": {
-      "status": "VERIFIED",
+      "status": "DEPLOYED",
       "evidence": {
         "build": "0.1.0-cb3e94105857",
-        "utc": "2026-12-29T12:09:27.992Z",
+        "utc": "2026-12-29T12:18:15.067Z",
         "review": "self-review",
         "verdict": "PASS",
         "files": [
@@ -138,7 +139,7 @@
           "docs/evidence/p02/frames.json",
           "docs/evidence/p02/mounts.json"
         ],
-        "result": "Reviewed all twelve P02 contracts against the playable preview and the full-occupancy district harness.",
+        "result": "Published v3-p02 at dea32189d6ea2c7f4f2973fce9fc240ebaec5de7. Main CI 52517517912 and Pages 52518661315 confirmed the exact build, Unicode profile, world selection, one Plant receipt and reload.",
         "scope": "Authoritative parcel registry, one mounted world, desktop controls, A* travel, interaction rechecks, camera, HUD and graphics lifetime.",
         "automated": "Strict types, lint, boundary, 73 runtime, content and art checks, 79 tooling tests, phase tag regression, isolated negative gates, build and 34 Chromium cases. Twelve 60 s traces with elapsed-time parity.",
         "manual": "Inspected the Family overview, compact UI, in-motion field approach, canopy sequence, stall, bridge, huge balance, both expanded plans at Fit and detail, market and ranch.",
@@ -154,7 +155,10 @@
           "Inspect a land choice, scroll, return focus and check the exact balance after purchase.",
           "Cross the bridge, interrupt a route and restore graphics during a pan.",
           "Export, reload, continue and compare ownership, cycle, selection and receipts."
-        ]
+        ],
+        "url": "https://dreagont.github.io/My-Farm-Market/preview/",
+        "workflow": "https://github.com/Dreagont/My-Farm-Market/actions/runs/52518661315",
+        "liveBuild": "0.1.0-cb3e94105857"
       }
     },
     "P03": {

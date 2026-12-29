@@ -6,7 +6,7 @@
 
 **50/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.01**
 
-Checkpoint P02 / [P02.12](phases/P02/TASKS.md#task-p02-12) · P02 verified on runtime 79ceeeb. Waiting for main publisher.
+Checkpoint P02 / [P02.12](phases/P02/TASKS.md#task-p02-12) · P02 DEPLOYED at v3-p02 dea32189d6ea2c7f4f2973fce9fc240ebaec5de7. Live evidence recorded in a subsequent documentation commit.
 
 - Build — 0.1.0-cb3e94105857
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
@@ -14,9 +14,9 @@ Checkpoint P02 / [P02.12](phases/P02/TASKS.md#task-p02-12) · P02 verified on ru
 
 ## Next action
 
-Record the live artifact and end this session at P02.
+Stop at P02. P03.01 is next eligible in a fresh session.
 
-Remaining — Main CI, automatic tag, verified Pages publication and exact-build smoke.
+Remaining — Hardware and independent slice review remain open for P16. Later district transactions and complete art follow the existing phase graph.
 
 ## Changed
 
@@ -35,6 +35,7 @@ D311-A permanent crop rights, discovery and earned-coin chests. · D311-B author
 
 - Strict types, lint, boundary, 73 runtime, content and art checks, 79 tooling tests, phase tag regression, isolated negative gates, build and 34 Chromium cases. Twelve 60 s traces with elapsed-time parity.
 - Reviewed all twelve P02 contracts against the playable preview and the full-occupancy district harness.
+- Published v3-p02 at dea32189d6ea2c7f4f2973fce9fc240ebaec5de7. Main CI 52517517912 and Pages 52518661315 confirmed the exact build, Unicode profile, world selection, one Plant receipt and reload.
 
 ## Defects and limits
 

@@ -9,7 +9,7 @@
 | [P00](phases/P00/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P00/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P01](phases/P01/OVERVIEW.md) | DEPLOYED | 14/14 | [ACCEPTANCE](phases/P01/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P15](phases/P15/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P15/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
-| [P02](phases/P02/OVERVIEW.md) | VERIFIED | 12/12 | [ACCEPTANCE](phases/P02/ACCEPTANCE.md) | Not verified live |
+| [P02](phases/P02/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P02/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P03](phases/P03/OVERVIEW.md) | PLANNED | 0/13 | [ACCEPTANCE](phases/P03/ACCEPTANCE.md) | Not verified live |
 | [P16](phases/P16/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P16/ACCEPTANCE.md) | Not verified live |
 | [P04](phases/P04/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P04/ACCEPTANCE.md) | Not verified live |
@@ -90,11 +90,11 @@
 ## P02
 
 - build — 0.1.0-cb3e94105857
-- utc — 2026-12-29T12:09:27.992Z
+- utc — 2026-12-29T12:18:15.067Z
 - review — self-review
 - verdict — PASS
 - files — docs/evidence/P02_WORLD.md · docs/evidence/p02/start.png · docs/evidence/p02/family.png · docs/evidence/p02/compact.png · docs/evidence/p02/walk.png · docs/evidence/p02/modal.png · docs/evidence/p02/bridge.png · docs/evidence/p02/legacy.png · docs/evidence/p02/stall.png · docs/evidence/p02/awning.png · docs/evidence/p02/oak-back.png · docs/evidence/p02/oak-front.png · docs/evidence/p02/willow-fit.png · docs/evidence/p02/willow-detail.png · docs/evidence/p02/orchard-fit.png · docs/evidence/p02/orchard-detail.png · docs/evidence/p02/market.png · docs/evidence/p02/ranch.png · docs/evidence/p02/frames.json · docs/evidence/p02/mounts.json
-- result — Reviewed all twelve P02 contracts against the playable preview and the full-occupancy district harness.
+- result — Published v3-p02 at dea32189d6ea2c7f4f2973fce9fc240ebaec5de7. Main CI 52517517912 and Pages 52518661315 confirmed the exact build, Unicode profile, world selection, one Plant receipt and reload.
 - scope — Authoritative parcel registry, one mounted world, desktop controls, A* travel, interaction rechecks, camera, HUD and graphics lifetime.
 - automated — Strict types, lint, boundary, 73 runtime, content and art checks, 79 tooling tests, phase tag regression, isolated negative gates, build and 34 Chromium cases. Twelve 60 s traces with elapsed-time parity.
 - manual — Inspected the Family overview, compact UI, in-motion field approach, canopy sequence, stall, bridge, huge balance, both expanded plans at Fit and detail, market and ranch.
@@ -103,3 +103,6 @@
 - gaps — Shared-CPU SwiftShader p95 exceeded 16.7 ms. Hardware and independent vertical slice approval remain open at P16. Expanded maps tested as geometry and render projections. Expansion transactions and multi-map operation still belong to P17–P19.
 - next — Stop at P02. P03.01 is eligible in a separate session.
 - smoke — Refresh the preserved demo and compare preview build and locale. · Create a Unicode farm and verify the single Family tab and two linked lots. · Fit, zoom around the field, drag, resize and reselect the same address. · Walk to the field, interact once, harvest, stock and replant. · Inspect a land choice, scroll, return focus and check the exact balance after purchase. · Cross the bridge, interrupt a route and restore graphics during a pan. · Export, reload, continue and compare ownership, cycle, selection and receipts.
+- url — https://dreagont.github.io/My-Farm-Market/preview/
+- workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52518661315
+- liveBuild — 0.1.0-cb3e94105857
