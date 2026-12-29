@@ -58,3 +58,29 @@ jobs:
       - name: Publish the verified artifact
         id: deployment
         uses: actions/deploy-pages@v4
+  profile-smoke:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-${{ github.event.workflow_run.head_sha }}
+          path: dist
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify live build, demo and local preview save in a fresh browser
+        run: node tools/qa/smoke-profile.mjs https://dreagont.github.io/My-Farm-Market/
