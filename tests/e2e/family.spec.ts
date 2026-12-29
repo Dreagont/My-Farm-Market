@@ -37,6 +37,37 @@ async function shot(p: Page, name: string) {
   writeFileSync(path + '.json', JSON.stringify(meta, null, 2) + '\n');
   await p.screenshot({ path: path + '.png' });
 }
+async function observeReveal(p: Page) {
+  await p.evaluate(() => {
+    for (const event of ['animationstart', 'animationend'])
+      document.addEventListener(event, (e) => {
+        const a = e as AnimationEvent;
+        const node = a.target as HTMLElement;
+        if (node.closest('.chest-reveal')) {
+          const log = JSON.parse(document.body.dataset.timings ?? '[]');
+          log.push([a.animationName, event, Math.round(performance.now()), a.elapsedTime]);
+          document.body.dataset.timings = JSON.stringify(log);
+        }
+      });
+  });
+}
+// Slow software rendering can delay the first painted frame. Observe the CSS
+// event itself, then independently assert that the game settled the reveal.
+async function settledReveal(p: Page, name: 'arrive' | 'crest', seconds: number) {
+  await p.waitForFunction((animation) =>
+    (JSON.parse(document.body.dataset.timings ?? '[]') as [string, string, number, number][]).some(
+      ([effect, event]) => effect === animation && event === 'animationend',
+    ), name);
+  const events: [string, string, number, number][] = JSON.parse(
+    (await p.locator('body').getAttribute('data-timings')) ?? '[]',
+  );
+  const ends = events.filter(([effect, event]) => effect === name && event === 'animationend');
+  expect(ends).toHaveLength(1);
+  expect(ends[0]?.[3]).toBeCloseTo(seconds, 3);
+  await expect(p.locator('.animated')).toHaveCount(0);
+  await expect(button(p, 'Skip')).toHaveCount(0);
+  await expect(button(p, 'Close')).toBeFocused();
+}
 async function disk(p: Page) {
   return p.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((resolve) => {
@@ -181,13 +212,14 @@ test('Family Farm · guaranteed first duplicate, seven paid units and the same c
   await expect(button(p, 'Open 10 · 1,080 coins')).toBeDisabled();
   await click('Open 1 · 120 coins');
   await shot(p, 'fresh-quote');
+  await observeReveal(p);
   await click('Confirm 1 · 120 coins');
   await expect(p.locator('.rewards')).toContainText('1 / 2 fragments');
   const first = await disk(p);
   expect(first.wallet.coins).toBe('0');
   expect(first.seedBook.carrotDuplicates).toBe('1');
   expect(first.family.chest.unread).toBeTruthy();
-  await expect(p.locator('.animated')).toHaveCount(0);
+  await settledReveal(p, 'arrive', 0.18);
   await shot(p, 'duplicate');
   await click('Close');
   await expect.poll(async () => (await disk(p)).family.chest.unread).toBeUndefined();
@@ -300,18 +332,7 @@ test('CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduc
     await key('Confirm 10 · 1,080 coins');
     await expect(p.locator('.rewards li')).toHaveCount(10);
   };
-  await p.evaluate(() => {
-    for (const event of ['animationstart', 'animationend'])
-      document.addEventListener(event, (e) => {
-        const a = e as AnimationEvent;
-        const node = a.target as HTMLElement;
-        if (node.closest('.chest-reveal')) {
-          const log = JSON.parse(document.body.dataset.timings ?? '[]');
-          log.push([a.animationName, event, Math.round(performance.now()), a.elapsedTime]);
-          document.body.dataset.timings = JSON.stringify(log);
-        }
-      });
-  });
+  await observeReveal(p);
   await key('Settings');
   await key('Sound · Off');
   const initial = await disk(p);
@@ -330,7 +351,7 @@ test('CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduc
     );
     await shot(p, 'stagger');
   }
-  await expect(p.locator('.animated')).toHaveCount(0);
+  await settledReveal(p, 'crest', 0.36);
   await shot(p, 'rare');
   if (process.env.FAMILY_EVIDENCE) {
     await p.setViewportSize({ width: 1024, height: 768 });
