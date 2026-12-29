@@ -26,5 +26,11 @@ Khi có lỗi runtime mới, ghi severity, task/build, setup, steps, expected/ac
 ## P05 coverage limits
 
 - The [event review](evidence/p05/REVIEW.md) covers one Windows laptop, a 60-second hardware Rush and desktop Chromium. Broader hardware, subjective animation pacing and listening still need people and devices.
-- Stage changes exercise the real 12/36-slot geometry with projected home kinds. No live business expansion is claimed. Repeat MAP-05 and pedestal conservation with actual P17/P18 transactions. P05 injects competing camera requests. Repeat with scheduled Mystery Truck visits when that system ships.
+- Stage changes exercise the real 12/36-slot geometry with projected home kinds. No live business expansion is claimed. Repeat MAP-05 and pedestal conservation with actual P17/P18 transactions. P05 injects competing camera requests. The P06 review below covers the scheduled Mystery Truck.
 - Schema 2 profiles require a compatible build. The first migration keeps the original save in the existing backup store.
+
+## P06 coverage limits
+
+- The owner flagged changing farmer outfit and silhouette across directions, and whole carrot roots visible above soil. Revisit the directional sheets together and distinguish a rooted crop from the harvested icon in a future crop and character art pass. P06 uses existing crop icons in the journal. Planted sprites and farmer sheets remain open for review.
+- The truck appears beside the road without changing walkability or requesting camera focus. Recheck the full vehicle lineup with live export orders. Recheck the shared harvest path with scheduled automation and the frozen profile with live weather and map switching in their own phases.
+- The P06 review covers desktop Chromium on Cloud software rendering. Hardware performance, human listening and independent playtesting remain open.

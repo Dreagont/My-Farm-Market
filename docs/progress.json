@@ -1,45 +1,41 @@
 {
   "checkpoint": {
-    "phase": "P05",
-    "task": "P05.12",
-    "identity": "P05 Family Farm root publication on main at 754633faa9a6158cf4513a8578d6f1b41b722ed9, verified by full CI 52602352489 and Pages 52605460852.",
-    "build": "0.1.0-7debb02448f7",
+    "phase": "P06",
+    "task": "P06.12",
+    "identity": "Root Family Farm P06 implementation edd8311 and test checkpoint 7fa6fb5 on pinned main ffbe040.",
+    "build": "0.1.0-f77878d7e92c",
     "content": "3.1.1 / WEB_BALANCE_V3",
-    "schema": "Schema 2 reads schema 1. Separate databases, layout v2.",
+    "schema": "Schema 3 reads 1 and 2. Layout v2, independent release and preview databases.",
     "changed": [
       "src/",
       "tests/",
-      "tools/qa/events-smoke.mjs",
+      "tools/qa/finds-smoke.mjs",
+      "tools/qa/loop-smoke.mjs",
       "vite.config.ts",
-      "docs/",
-      "tools/qa/loop-smoke.mjs"
+      "docs/"
     ],
     "decisions": [
-      "Use the same work clock with UTC Rush boundaries, applying the active multiplier only to checkout service.",
-      "Protect one pending harvest before presenting the deferred report. Derive unused entitlements from durable sale, plot and cycle history."
+      "Keep one field stream and one ownership ledger. Archive exact records separately from spendable items.",
+      "Offer two feed for 9 coins to honor exactly 10% off. Share the first Apple grant and reserve its juice inputs."
     ],
     "results": [
-      "154 runtime tests, 47 Chromium cases, 79 validator tests, 8 QA tests, 6 rejection controls, types, lint, content, assets and production build passed.",
-      "Tier 3 paid 200 of 200, 12,000 coins, p95 browser frame interval 7 ms on the single RTX host. Pending choice survived reload and transfer.",
-      "Public root and preview passed profile, world, transfer, checkout and reload. The live Rush paid 12,000 coins from 200 receipts. Release kept the 131.388 kg specimen and preview sold its exported copy once for 2,627 coins.",
-      "Web artifact 18179278628 sha256:78a29887dca30e8f95305c0532d5d155339a56b4f1fa1ec4d604956edd63e908. Verified all 40 served files and matched live-1dfd020f86d1ade5407896d76e5c5d8545c01ffa2c6ece2d3841adf0e5308b42."
+      "162 runtime tests, 79 validator tests, 8 QA tests, six negative controls, typecheck, boundaries, content, economy, atlas and production build passed. Both P06 Chromium flows passed twice.",
+      "The 95 g Golden, cursor 17, one showcase item and three reserved apples survived the real-clock desktop smoke."
     ],
     "defects": [
-      "Initial alignment fixture had a 1 second service carry. Sowing two seconds later aligned the final checkout and lift threshold.",
-      "Fixed unrelated sale accounting, retained receipt validation, crane scale, leaf layering, active rate hint and choice priority.",
-      "Software rendering stalls exposed a clock and save race in online fixtures. Check committed receipts and wait for panel transitions. No production clock, lease, timeout or balance change."
+      "Corrected compressed vehicle art and separated the visit timestamp from native browser frames.",
+      "The commerce walkthrough now releases its apples explicitly before placing them on the shelf."
     ],
-    "remaining": "Keep the schema 2 backup, protected specimen IDs and ordinary retail receipts intact. Later expansion and truck tests remain open. Hardware coverage is limited to one Windows laptop.",
-    "next": "P06.01 is next in the dependency graph. Read its task card and source contract before implementation.",
+    "remaining": "Cloud software rendering only. No human listening, hardware or independent playtest. Live Harvester, weather, exports and map switching retain their own gates. Farmer and planted carrot art remain open.",
+    "next": "Verify this exact build through full main CI and Pages before closing P06.",
     "docs": [
       "AGENTS.md",
-      "docs/phases/P05/TASKS.md",
-      "docs/phases/P05/TEST_PLAN.md",
-      "docs/gameplay/MEGA_CROP.md",
-      "docs/gameplay/RETAIL.md",
-      "docs/release.md",
-      "docs/evidence/p05/REVIEW.md",
-      "docs/evidence/p05/LIVE.md"
+      "docs/phases/P06/TASKS.md",
+      "docs/phases/P06/TEST_PLAN.md",
+      "docs/phases/P06/ACCEPTANCE.md",
+      "docs/decisions.md",
+      "docs/KNOWN_ISSUES.md",
+      "docs/evidence/p06/REVIEW.md"
     ]
   },
   "phases": {
@@ -293,7 +289,53 @@
       }
     },
     "P06": {
-      "status": "IN_PROGRESS"
+      "status": "IN_REVIEW",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "verdict": "PENDING_LIVE",
+        "scope": "Lucky, crop specimens, collection, Mystery Truck, shared Apple grant and feedback.",
+        "result": "Twelve P06 comparisons passed in the production build. Awaiting live publication.",
+        "automated": "162 runtime tests, 79 validator tests, 8 QA tests, six negative controls, typecheck, boundaries, content, economy, atlas and production build passed. Both P06 Chromium flows passed twice.",
+        "manual": "One AI reviewer inspected wide and compact gameplay, animation events and transforms, focus, reload and the three vehicle silhouettes.",
+        "balance": "WEB_BALANCE_V3 unchanged. All 10,000 Lucky inputs checked. Exact 10% discounts use two feed for 9 coins and five fertilizer for 450.",
+        "gaps": "Cloud software rendering only. No human listening, hardware or independent playtest. Live Harvester, weather, exports and map switching retain their own gates. Farmer and planted carrot art remain open.",
+        "next": "Verify this exact build through full main CI and Pages before closing P06.",
+        "smoke": [
+          "Import a ripe two-plot save and harvest by keyboard. Check the Golden, source and weight.",
+          "Display it, remove it and explicitly confirm the protected sale. Check its historical record.",
+          "Compare vehicles and buy feed during the 90-second window. Reload and check stock.",
+          "Try both Apple grant orders and verify three reserved apples.",
+          "Turn off effects and reload the Journal. Compare field cursor, inventory and record."
+        ],
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/apple.json",
+          "docs/evidence/p06/f77878d7e92c/apple.png",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/inspect.json",
+          "docs/evidence/p06/f77878d7e92c/inspect.png",
+          "docs/evidence/p06/f77878d7e92c/journal.json",
+          "docs/evidence/p06/f77878d7e92c/journal.png",
+          "docs/evidence/p06/f77878d7e92c/loopback.json",
+          "docs/evidence/p06/f77878d7e92c/negative.json",
+          "docs/evidence/p06/f77878d7e92c/parked.json",
+          "docs/evidence/p06/f77878d7e92c/parked.png",
+          "docs/evidence/p06/f77878d7e92c/reveal.json",
+          "docs/evidence/p06/f77878d7e92c/reveal.png",
+          "docs/evidence/p06/f77878d7e92c/sale.json",
+          "docs/evidence/p06/f77878d7e92c/sale.png",
+          "docs/evidence/p06/f77878d7e92c/showcase.json",
+          "docs/evidence/p06/f77878d7e92c/showcase.png",
+          "docs/evidence/p06/f77878d7e92c/truck.json",
+          "docs/evidence/p06/f77878d7e92c/truck.png",
+          "docs/evidence/p06/f77878d7e92c/wide-truck.json",
+          "docs/evidence/p06/f77878d7e92c/wide-truck.png"
+        ]
+      }
     },
     "P07": {
       "status": "PLANNED"
@@ -2106,40 +2148,292 @@
       }
     },
     "P06.01": {
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Sample one of seven Lucky outcomes.",
+        "result": "All 10,000 inputs mapped exactly to the published weights.",
+        "counterfactual": "Checked both sides of every half-open interval and rejected invalid rolls.",
+        "regression": "LUCK-01, contiguous gram ranges across all 17 crops.",
+        "checks": "CF-P06.01 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "First find identifies a Golden Carrot and distinguishes its normal size.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/reveal.png",
+          "docs/evidence/p06/f77878d7e92c/reveal.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.02": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Resolve each field cycle once.",
+        "result": "The shared harvest operation and command produced identical inventory, stats and journal.",
+        "counterfactual": "Reloaded directly around the tutorial replacement and retried its cycle. Only one grant was consumed.",
+        "regression": "FARM-01, FARM-03, CMD-01 with 30 replayed receipts.",
+        "checks": "CF-P06.02 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "The restored Journal shows a single cycle with date, field and profile.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/journal.png",
+          "docs/evidence/p06/f77878d7e92c/journal.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.03": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Combine size and mutation on one candidate.",
+        "result": "Rain snapshot with a Giant roll gave one Crystal specimen at 1,344 g.",
+        "counterfactual": "Delayed harvest past two visit boundaries and kept the ripe profile.",
+        "regression": "MAP-06 snapshot and source link, future live map and weather gates remain.",
+        "checks": "CF-P06.03 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "Inspect find shows weight, mutation, size, field, cycle and timestamp.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/inspect.png",
+          "docs/evidence/p06/f77878d7e92c/inspect.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.04": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Conserve the authorized harvest total.",
+        "result": "A tutorial lot of four yielded one protected item and three ordinary units.",
+        "counterfactual": "A one-unit Giant Crystal left zero ordinary units.",
+        "regression": "INV-01 and FARM-02 shelf transfer and reload.",
+        "checks": "CF-P06.04 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "The reveal reports Harvest × 4 and archive protection.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/reveal.png",
+          "docs/evidence/p06/f77878d7e92c/reveal.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.05": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Keep bonuses exclusive to one roll.",
+        "result": "Minimum Extra gave two from one. Double paid 80 once. Lucky and Secret persisted one copy each.",
+        "counterfactual": "Moved bulk and Double through 100 round trips or final checkout. Export multiplier stayed at one.",
+        "regression": "FARM-02 and CHEST-03 cover gated Galaxy, eligible discovery and zero automatic spending.",
+        "checks": "CF-P06.05 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "The 95 g Golden record quotes 120 coins at base demand.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/inspect.png",
+          "docs/evidence/p06/f77878d7e92c/inspect.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.06": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Prevent implicit spending of protected and reserved goods.",
+        "result": "Only an explicit release permits a quoted protected sale.",
+        "counterfactual": "The sole protected item resisted shelf, reservation, escrow and transfer attempts and survived two days offline.",
+        "regression": "INV-02, stale sale quote, full warehouse, protected showcase and reserved apples.",
+        "checks": "CF-P06.06 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "Compact confirmation names quantity, price and the one-sale protection override.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/sale.png",
+          "docs/evidence/p06/f77878d7e92c/sale.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.07": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Keep ownership and historical weights distinct.",
+        "result": "Switching the displayed specimen conserved quantity and retained records.",
+        "counterfactual": "Returned the first item locked, showed a different specimen and reloaded. A sale still left a historical record.",
+        "regression": "MEGA-02 retained a single resolution. The protected browser flow checked a sale and history.",
+        "checks": "CF-P06.07 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "The filtered Showcase has one locked entry and exposes search and sorting.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/showcase.png",
+          "docs/evidence/p06/f77878d7e92c/showcase.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.08": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Compact like specimens without losing protected quantity.",
+        "result": "72 Golden items occupy three sample stacks including a separate pin and exact representative.",
+        "counterfactual": "Sold 40 of the 70 grouped units. The old quote was rejected. Total and record survived display changes.",
+        "regression": "OFF-10 and INV-01 compare historical metadata and balances after reimport.",
+        "checks": "CF-P06.08 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "An individually displayed record retains exact weight and identity. Aggregate quantities were checked in the ledger.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/showcase.png",
+          "docs/evidence/p06/f77878d7e92c/showcase.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.09": {
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Reproduce three visible supply offers and enforce stock and time.",
+        "result": "Purchases retained stock and counters across reload. Next period refreshed once.",
+        "counterfactual": "Accepted 89,999 ms and rejected 90,000 ms and an old visit at 300,000 ms.",
+        "regression": "CMD-02, online and offline next visit match. No seed offers.",
+        "checks": "CF-P06.09 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "At 1024×768 all three prices, quantities, purchases and wallet fit beside the visit timer.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/truck.png",
+          "docs/evidence/p06/f77878d7e92c/truck.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.10": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Share a single Apple grant across both sources.",
+        "result": "One guaranteed copy, three reserved apples and one durable grant identity survived reload.",
+        "counterfactual": "Tried both claim orders, then consumed exactly three through juice or released explicitly.",
+        "regression": "CHEST-03 and CMD-01 include a missed visit and independent chest stream.",
+        "checks": "CF-P06.10 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "The open chest names Apple, its level, the source and the reservation.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/apple.png",
+          "docs/evidence/p06/f77878d7e92c/apple.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.11": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Make vehicle roles legible and leave the road usable.",
+        "result": "Only the visiting supply van is drawn beside the road. Purchases leave world data unchanged.",
+        "counterfactual": "Compared the parked sprite with the road, bus and outward shipment guide. The scene adds no collision shape.",
+        "regression": "UI-02 uses the same world and camera hit logic during resize.",
+        "checks": "CF-P06.11 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "At 200% the red awning is clear of the path. The teal coach and blue outbound arrow have different silhouettes.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/parked.png",
+          "docs/evidence/p06/f77878d7e92c/parked.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P06.12": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-f77878d7e92c",
+        "utc": "2026-12-29T22:22:07.597Z",
+        "review": "self-review",
+        "save": "Schema 3 preserves prior claims and stacks. Checked atomic backup, aborted write, 30 replays, transfer and browser reload.",
+        "intent": "Publish feedback only for a durable result.",
+        "result": "FX on and off returned the same 95 g Golden and cursor 17. Journal survived reload.",
+        "counterfactual": "Aborted the profile transaction after put. Previous bytes and entitlement survived. One retry produced one record.",
+        "regression": "LUCK-02 and CMD-01, native animation events, static reveal and restored authoritative state.",
+        "checks": "CF-P06.12 passed with the listed comparison and regression.",
+        "visual": "inspected",
+        "observations": "The compact Journal retains the source and a Find field action with effects disabled.",
+        "files": [
+          "docs/evidence/p06/REVIEW.md",
+          "docs/evidence/p06/f77878d7e92c/journal.png",
+          "docs/evidence/p06/f77878d7e92c/journal.json",
+          "docs/evidence/p06/f77878d7e92c/gates.txt",
+          "docs/evidence/p06/f77878d7e92c/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P07.01": {
       "status": "PLANNED"

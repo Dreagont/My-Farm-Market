@@ -4,49 +4,46 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**99/268 VERIFIED hoặc DEPLOYED. Tiếp theo P06.01**
+**111/268 VERIFIED hoặc DEPLOYED. Tiếp theo P06 (review và đóng phase)**
 
-Checkpoint P05 / [P05.12](phases/P05/TASKS.md#task-p05-12) · P05 Family Farm root publication on main at 754633faa9a6158cf4513a8578d6f1b41b722ed9, verified by full CI 52602352489 and Pages 52605460852.
+Checkpoint P06 / [P06.12](phases/P06/TASKS.md#task-p06-12) · Root Family Farm P06 implementation edd8311 and test checkpoint 7fa6fb5 on pinned main ffbe040.
 
-- Build — 0.1.0-7debb02448f7
+- Build — 0.1.0-f77878d7e92c
 - Content — 3.1.1 / WEB_BALANCE_V3
-- Schema — Schema 2 reads schema 1. Separate databases, layout v2.
+- Schema — Schema 3 reads 1 and 2. Layout v2, independent release and preview databases.
 
 ## Next action
 
-P06.01 is next in the dependency graph. Read its task card and source contract before implementation.
+Verify this exact build through full main CI and Pages before closing P06.
 
-Remaining — Keep the schema 2 backup, protected specimen IDs and ordinary retail receipts intact. Later expansion and truck tests remain open. Hardware coverage is limited to one Windows laptop.
+Remaining — Cloud software rendering only. No human listening, hardware or independent playtest. Live Harvester, weather, exports and map switching retain their own gates. Farmer and planted carrot art remain open.
 
 ## Changed
 
 - src/
 - tests/
-- tools/qa/events-smoke.mjs
+- tools/qa/finds-smoke.mjs
+- tools/qa/loop-smoke.mjs
 - vite.config.ts
 - docs/
-- tools/qa/loop-smoke.mjs
 
 ## Decisions
 
-Use the same work clock with UTC Rush boundaries, applying the active multiplier only to checkout service. · Protect one pending harvest before presenting the deferred report. Derive unused entitlements from durable sale, plot and cycle history. · [Decision log](decisions.md)
+Keep one field stream and one ownership ledger. Archive exact records separately from spendable items. · Offer two feed for 9 coins to honor exactly 10% off. Share the first Apple grant and reserve its juice inputs. · [Decision log](decisions.md)
 
 ## Observed results
 
-- 154 runtime tests, 47 Chromium cases, 79 validator tests, 8 QA tests, 6 rejection controls, types, lint, content, assets and production build passed.
-- Tier 3 paid 200 of 200, 12,000 coins, p95 browser frame interval 7 ms on the single RTX host. Pending choice survived reload and transfer.
-- Public root and preview passed profile, world, transfer, checkout and reload. The live Rush paid 12,000 coins from 200 receipts. Release kept the 131.388 kg specimen and preview sold its exported copy once for 2,627 coins.
-- Web artifact 18179278628 sha256:78a29887dca30e8f95305c0532d5d155339a56b4f1fa1ec4d604956edd63e908. Verified all 40 served files and matched live-1dfd020f86d1ade5407896d76e5c5d8545c01ffa2c6ece2d3841adf0e5308b42.
+- 162 runtime tests, 79 validator tests, 8 QA tests, six negative controls, typecheck, boundaries, content, economy, atlas and production build passed. Both P06 Chromium flows passed twice.
+- The 95 g Golden, cursor 17, one showcase item and three reserved apples survived the real-clock desktop smoke.
 
 ## Defects and limits
 
-- Initial alignment fixture had a 1 second service carry. Sowing two seconds later aligned the final checkout and lift threshold.
-- Fixed unrelated sale accounting, retained receipt validation, crane scale, leaf layering, active rate hint and choice priority.
-- Software rendering stalls exposed a clock and save race in online fixtures. Check committed receipts and wait for panel transitions. No production clock, lease, timeout or balance change.
+- Corrected compressed vehicle art and separated the visit timestamp from native browser frames.
+- The commerce walkthrough now releases its apples explicitly before placing them on the shelf.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [TASKS](phases/P05/TASKS.md) · [TEST_PLAN](phases/P05/TEST_PLAN.md) · [MEGA_CROP](gameplay/MEGA_CROP.md) · [RETAIL](gameplay/RETAIL.md) · [release](release.md) · [REVIEW](evidence/p05/REVIEW.md) · [LIVE](evidence/p05/LIVE.md)
+[AGENTS](../AGENTS.md) · [TASKS](phases/P06/TASKS.md) · [TEST_PLAN](phases/P06/TEST_PLAN.md) · [ACCEPTANCE](phases/P06/ACCEPTANCE.md) · [decisions](decisions.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md) · [REVIEW](evidence/p06/REVIEW.md)
 
 ## Blocked
 
@@ -129,6 +126,18 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P05.10](phases/P05/TASKS.md#task-p05-10) — IndexedDB preserved the decision and roll. Retrying an identical command returned its receipt. The standard 100 kg sale paid 2,000 once. · [REVIEW](evidence/p05/REVIEW.md) · [restored-choice.png](evidence/p05/7debb02448f7/restored-choice.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
 - [P05.11](phases/P05/TASKS.md#task-p05-11) — The 4.6 s animation completed, cleaned up debris and restored focus. Display preserved one specimen and the pedestal became reusable. · [REVIEW](evidence/p05/REVIEW.md) · [choice.png](evidence/p05/7debb02448f7/choice.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
 - [P05.12](phases/P05/TASKS.md#task-p05-12) — A simultaneous checkout, lift threshold and Rush expiry settled once before manual input. The deferred report appeared after resolution. · [REVIEW](evidence/p05/REVIEW.md) · [priority.png](evidence/p05/7debb02448f7/priority.png) · [gates.txt](evidence/p05/7debb02448f7/gates.txt) · [browser.txt](evidence/p05/7debb02448f7/browser.txt) · [events.json](evidence/p05/7debb02448f7/events.json)
+- [P06.01](phases/P06/TASKS.md#task-p06-01) — All 10,000 inputs mapped exactly to the published weights. · [REVIEW](evidence/p06/REVIEW.md) · [reveal.png](evidence/p06/f77878d7e92c/reveal.png) · [reveal.json](evidence/p06/f77878d7e92c/reveal.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P06.02](phases/P06/TASKS.md#task-p06-02) — The shared harvest operation and command produced identical inventory, stats and journal. · [REVIEW](evidence/p06/REVIEW.md) · [journal.png](evidence/p06/f77878d7e92c/journal.png) · [journal.json](evidence/p06/f77878d7e92c/journal.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P06.03](phases/P06/TASKS.md#task-p06-03) — Rain snapshot with a Giant roll gave one Crystal specimen at 1,344 g. · [REVIEW](evidence/p06/REVIEW.md) · [inspect.png](evidence/p06/f77878d7e92c/inspect.png) · [inspect.json](evidence/p06/f77878d7e92c/inspect.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P06.04](phases/P06/TASKS.md#task-p06-04) — A tutorial lot of four yielded one protected item and three ordinary units. · [REVIEW](evidence/p06/REVIEW.md) · [reveal.png](evidence/p06/f77878d7e92c/reveal.png) · [reveal.json](evidence/p06/f77878d7e92c/reveal.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P06.05](phases/P06/TASKS.md#task-p06-05) — Minimum Extra gave two from one. Double paid 80 once. Lucky and Secret persisted one copy each. · [REVIEW](evidence/p06/REVIEW.md) · [inspect.png](evidence/p06/f77878d7e92c/inspect.png) · [inspect.json](evidence/p06/f77878d7e92c/inspect.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P06.06](phases/P06/TASKS.md#task-p06-06) — Only an explicit release permits a quoted protected sale. · [REVIEW](evidence/p06/REVIEW.md) · [sale.png](evidence/p06/f77878d7e92c/sale.png) · [sale.json](evidence/p06/f77878d7e92c/sale.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P06.07](phases/P06/TASKS.md#task-p06-07) — Switching the displayed specimen conserved quantity and retained records. · [REVIEW](evidence/p06/REVIEW.md) · [showcase.png](evidence/p06/f77878d7e92c/showcase.png) · [showcase.json](evidence/p06/f77878d7e92c/showcase.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P06.08](phases/P06/TASKS.md#task-p06-08) — 72 Golden items occupy three sample stacks including a separate pin and exact representative. · [REVIEW](evidence/p06/REVIEW.md) · [showcase.png](evidence/p06/f77878d7e92c/showcase.png) · [showcase.json](evidence/p06/f77878d7e92c/showcase.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P06.09](phases/P06/TASKS.md#task-p06-09) — Purchases retained stock and counters across reload. Next period refreshed once. · [REVIEW](evidence/p06/REVIEW.md) · [truck.png](evidence/p06/f77878d7e92c/truck.png) · [truck.json](evidence/p06/f77878d7e92c/truck.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P06.10](phases/P06/TASKS.md#task-p06-10) — One guaranteed copy, three reserved apples and one durable grant identity survived reload. · [REVIEW](evidence/p06/REVIEW.md) · [apple.png](evidence/p06/f77878d7e92c/apple.png) · [apple.json](evidence/p06/f77878d7e92c/apple.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P06.11](phases/P06/TASKS.md#task-p06-11) — Only the visiting supply van is drawn beside the road. Purchases leave world data unchanged. · [REVIEW](evidence/p06/REVIEW.md) · [parked.png](evidence/p06/f77878d7e92c/parked.png) · [parked.json](evidence/p06/f77878d7e92c/parked.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
+- [P06.12](phases/P06/TASKS.md#task-p06-12) — FX on and off returned the same 95 g Golden and cursor 17. Journal survived reload. · [REVIEW](evidence/p06/REVIEW.md) · [journal.png](evidence/p06/f77878d7e92c/journal.png) · [journal.json](evidence/p06/f77878d7e92c/journal.json) · [gates.txt](evidence/p06/f77878d7e92c/gates.txt) · [desktop.txt](evidence/p06/f77878d7e92c/desktop.txt)
 - [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
 - [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
 - [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)

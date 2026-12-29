@@ -114,6 +114,7 @@
 | [docs/evidence/p04/visual/art.md](evidence/p04/visual/art.md) | Hand-authored contract, evidence or operating guide |
 | [docs/evidence/p05/LIVE.md](evidence/p05/LIVE.md) | Hand-authored contract, evidence or operating guide |
 | [docs/evidence/p05/REVIEW.md](evidence/p05/REVIEW.md) | Hand-authored contract, evidence or operating guide |
+| [docs/evidence/p06/REVIEW.md](evidence/p06/REVIEW.md) | Hand-authored contract, evidence or operating guide |
 | [docs/evidence/p15/art.md](evidence/p15/art.md) | Hand-authored contract, evidence or operating guide |
 | [docs/gameplay/ANIMALS.md](gameplay/ANIMALS.md) | Hand-authored contract, evidence or operating guide |
 | [docs/gameplay/ANIMAL_FARM_DESIGN.md](gameplay/ANIMAL_FARM_DESIGN.md) | Hand-authored contract, evidence or operating guide |

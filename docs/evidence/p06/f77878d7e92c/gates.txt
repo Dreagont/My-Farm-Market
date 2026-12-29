@@ -1,0 +1,252 @@
++ npm run lint
+
+> my-farm-market@0.1.0 lint
+> eslint src tests tools/validate-content.ts vite.config.ts vitest.config.ts playwright.config.ts && node tools/check-boundaries.mjs
+
+Module boundaries: PASS
++ npm test
+
+> my-farm-market@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/My-Farm-Market
+
+
+ Test Files  18 passed (18)
+      Tests  162 passed (162)
+   Start at  22:17:20
+   Duration  6.24s (tests 67%, import 23%, transform 9%, worker 1%)
+
+    Isolate  18 workers spawned · ~233ms startup each (spawn + environment, per file)
+             at least ~1.17s faster with isolate: false — reuses workers across files instead of one per file
+
++ npm run test:content
+
+> my-farm-market@0.1.0 test:content
+> node --import tsx tools/validate-content.ts && node tools/economy/run.mjs check && node tools/assets/validate-manifest.mjs && node tools/assets/validate-layout.mjs && npm run art:check
+
+Runtime content valid: 3.1.1/WEB_BALANCE_V3; 17 crops, 7 species, 6 recipes, 51 asset bindings. Asset bytes/approval are a separate release gate.
+Economy check PASS:17crops,7species+variant,6recipes,9tiers,2expansions;9 deterministic90-minute scenarios reconcile, including legal early Store-Level paths.
+Asset metadata valid: 254 entries; 51 approved. Runtime visual quality is not verified.
+V3 layout valid: stage capacities, bounds, service bays, retail fixture/queue separation and template reachability. Runtime navigation not yet verified.
+
+> my-farm-market@0.1.0 art:check
+> npm run art:pack -- --check && npm run art:pack -- --test-repack
+
+
+> my-farm-market@0.1.0 art:pack
+> node --import tsx tools/assets/pack-atlases.ts --check
+
+Reviewed frames checked: 51 assets in 6 bundles
+
+> my-farm-market@0.1.0 art:pack
+> node --import tsx tools/assets/pack-atlases.ts --test-repack
+
+Reviewed frames checked: 51 assets in 6 bundles
++ npm run docs:check
+
+> my-farm-market@0.1.0 docs:check
+> node tools/validation/run.mjs check
+
+OK 20 phases, 268 tasks, 166 Test IDs, 37 Fixture IDs, 31 V3 requirements.
+Checked 257 Markdown files, 9596 internal links, 3466 current source lines and 107 generated pages.
+99/268 VERIFIED hoặc DEPLOYED. Tiếp theo P06.01 Documentation/tool verification only; not runtime gameplay, visual QA or performance.
+Economy check PASS:17crops,7species+variant,6recipes,9tiers,2expansions;9 deterministic90-minute scenarios reconcile, including legal early Store-Level paths.
+Asset metadata valid: 254 entries; 51 approved. Runtime visual quality is not verified.
+V3 layout valid: stage capacities, bounds, service bays, retail fixture/queue separation and template reachability. Runtime navigation not yet verified.
++ npm run test:docs
+
+> my-farm-market@0.1.0 test:docs
+> node --test tools/validation/workflow.test.mjs tools/economy/economy.test.mjs tools/assets/asset-validation.test.mjs
+
+✔ planned metadata is structurally valid without pretending assets are produced (198.341722ms)
+✔ release mode rejects required assets still planned (173.128857ms)
+✔ duplicate asset ID (134.751243ms)
+✔ missing asset ID (82.131723ms)
+✔ missing required asset entry (52.553812ms)
+✔ required asset cannot bypass release by disabling its flag (83.13991ms)
+✔ missing mandatory crop state (117.189794ms)
+✔ null asset entry (59.720229ms)
+✔ unknown palette (82.889118ms)
+✔ incomplete palette registry (42.355301ms)
+✔ source path traversal (53.921254ms)
+✔ Windows absolute source path (48.212243ms)
+✔ invalid frame index (100.487871ms)
+✔ nondivisible sheet size (56.246519ms)
+✔ pivot outside frame (51.823617ms)
+✔ visual bounds outside frame (98.294213ms)
+✔ missing produced source and export (103.404165ms)
+✔ approval without real review evidence (107.71559ms)
+✔ real PNG fixture validates dimensions and fails corrupted dimensions/format (27.367156ms)
+✔ canonical layout passes all stage and nine-tier fixture checks (73.162008ms)
+✔ wrong final production capacity (64.284339ms)
+✔ wrong first-stage eligibility origin (37.263498ms)
+✔ wrong expanded map dimensions (62.59556ms)
+✔ service bay outside parent facility (68.495656ms)
+✔ overlapping processor bays (50.15638ms)
+✔ duplicate service bay identity (63.733821ms)
+✔ missing auxiliary warehouse bay (28.385269ms)
+✔ wrong retail stock capacity (50.901929ms)
+✔ family shelf outside tiny stall (33.259359ms)
+✔ family counter blocks access (43.577358ms)
+✔ invalid family forecourt queue (43.784114ms)
+✔ shelf blocks reserved queue (37.054437ms)
+✔ fixture overlap (48.400884ms)
+✔ narrow choke point cannot pass as two-tile aisle (40.984555ms)
+✔ canonical floor growth cannot exceed reserved lot (74.478864ms)
+✔ CF-P15.02 doubled avatar density (39.680278ms)
+✔ CF-P15.04 reject concept backdrop (46.710031ms)
+✔ frame change invalidates native review (34.453764ms)
+✔ CF-P15.01 reference provenance remains independent of layout and missing inputs stop review (10.470634ms)
+✔ missing stable ID (20.893669ms)
+✔ beds collide (43.333515ms)
+✔ river invasion (18.927259ms)
+✔ service lot invasion (20.332385ms)
+✔ broken crossing (18.570698ms)
+✔ disconnected ownership (39.034113ms)
+✔ variant moves owned bed (28.205871ms)
+✔ blocked spawn (24.494038ms)
+✔ stable Family footprints, load/expand identity, distinct choices and fit-to-detail hit oracle (40.440997ms)
+✔ ordinary supply funds expansion without windfall and exact ledger balances (140.724266ms)
+✔ before crops mature no sale or cash exists (1.73021ms)
+✔ a congested warehouse preserves source output instead of deleting it (73.756301ms)
+✔ catalog rejects impossible topology, circular recipes and duplicate charges (4.726572ms)
+✔ premium feeding has an honest whole-product tradeoff (0.212926ms)
+✔ reference Store Levels use exact anchor interpolation and paid paired branches (2.827811ms)
+✔ adversarial catalog faults cannot create resources or impossible progression (4.541146ms)
+✔ legal early Store Levels expose an expansion path below the novice pacing target (53.180173ms)
+✔ catalog restockers sustain base retail using fixed tier productivity (1.690892ms)
+✔ every interval pays exactly one real seed at its published weight (1.437616ms)
+✔ one publication, ten ordered rewards, first vs duplicates, persisted cursor and replay (6.463442ms)
+✔ a thousand duplicate rolls cross several levels without blocking six paid types (406.101639ms)
+✔ zero-start retail witness funds 1000 duplicates, then earns both SKU predicates (144.589679ms)
+✔ clean start, complete legacy mapping and dependency-inserted milestones (1649.99998ms)
+✔ resume a real task ID mid-phase and expose independent work when blocked (2459.036013ms)
+✔ resume before and after expansion and after map switching keeps explicit context (7986.118971ms)
+✔ reject obsolete single-map and obsolete balance assumptions (310.754792ms)
+✔ reject conflicting capacities, missing stages and invalid map dependencies (123.164891ms)
+✔ reject every omitted migration field and invalid ranch ownership grant (280.658672ms)
+✔ reject missing visual requirements and missing early visual dependencies (55.819183ms)
+✔ reject duplicate, missing and dangling task definitions (550.436688ms)
+✔ reject dependency cycles and invalid phase ordering without weakening gates (18.782022ms)
+✔ reject missing acceptance, counterfactuals, constraints and evidence fields (385.346649ms)
+✔ reject unsupported VERIFIED and missing, negative or fake-image evidence (1191.200333ms)
+✔ reject premature phase closure, checkpoint and hiding independent work (525.606603ms)
+✔ reject broken links, anchors and current-source ranges (1171.422365ms)
+✔ reject stale generated files and same-line source edits; generation is idempotent (2195.883039ms)
+✔ critical skill forward checks follow migration and visual-review methods on adverse fixtures (486.386889ms)
+✔ counterfactual review rejects a money timer despite a correct first sale (0.274388ms)
+✔ WEB 3.1 keeps desktop and English scope in remaining tasks and test sources (313.676903ms)
+✔ amendment rejects lost gates, retired direct purchases and coordinate shortcuts (36.099148ms)
+ℹ tests 79
+ℹ suites 0
+ℹ pass 79
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21727.347632
++ node --test tools/qa/closure.test.mjs tools/qa/promotion.test.mjs tools/qa/tag-completed-phases.test.mjs
+✔ only a single direct main push can reuse the full parent (27.383721ms)
+✔ complete tree defeats truncated changes, path tricks, and runtime-affecting docs (0.500454ms)
+✔ publish only from explicit, mutually exclusive full and closure results (7.373595ms)
+✔ parent successful full run, unique immutable artifact and exact smoke seal are all necessary (40.201633ms)
+✔ pending phase has no premature tag, closure freezes staged CF and review, prior tags cannot drift (3.534932ms)
+✔ recording another real publication of the same build grants no credit (1.00301ms)
+✔ CF-P16.12: incomplete or unreviewed evidence cannot promote the root (181.578481ms)
+✔ phase tags publish once, keep old history and reject incomplete or stale input (341.745411ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 427.121445
++ npm run test:negative
++ echo PASSED
+PASSED
+
+> my-farm-market@0.1.0 prebuild
+> node tools/qa/promotion.mjs && node --import tsx tools/validate-content.ts && npm run art:check
+
+Accepted P16 slice: 0.1.0-e41d0595c09c
+Runtime content valid: 3.1.1/WEB_BALANCE_V3; 17 crops, 7 species, 6 recipes, 51 asset bindings. Asset bytes/approval are a separate release gate.
+
+> my-farm-market@0.1.0 art:check
+> npm run art:pack -- --check && npm run art:pack -- --test-repack
+
+
+> my-farm-market@0.1.0 art:pack
+> node --import tsx tools/assets/pack-atlases.ts --check
+
+Reviewed frames checked: 51 assets in 6 bundles
+
+> my-farm-market@0.1.0 art:pack
+> node --import tsx tools/assets/pack-atlases.ts --test-repack
+
+Reviewed frames checked: 51 assets in 6 bundles
+
+> my-farm-market@0.1.0 build
+> npm run typecheck && vite build
+
+
+> my-farm-market@0.1.0 typecheck
+> tsc --noEmit
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 948 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/.nojekyll                                   0.00 kB
+dist/build-meta.json                             0.10 kB │ gzip:   0.11 kB
+dist/preview/index.html                          0.95 kB │ gzip:   0.54 kB
+dist/index.html                                  0.97 kB │ gzip:   0.54 kB
+dist/demo.html                                  19.53 kB │ gzip:   8.37 kB
+dist/assets/main-BuhGQIPT.css                   32.41 kB │ gzip:   8.78 kB
+dist/assets/WebGLRenderer-q-WXtowl.js            0.06 kB │ gzip:   0.08 kB
+dist/assets/webworkerAll-DxTYMl2p.js             0.07 kB │ gzip:   0.08 kB
+dist/assets/canvasUtils-DxVq5Szf.js              5.86 kB │ gzip:   1.95 kB
+dist/assets/init-Da6VLlV6.js                    15.23 kB │ gzip:   4.76 kB
+dist/assets/CanvasRenderer-BFo2IAF_.js          17.23 kB │ gzip:   5.68 kB
+dist/assets/browserAll-Du6v9dvU.js              43.63 kB │ gzip:  11.27 kB
+dist/assets/WebGPURenderer-BphSAqXT.js          61.12 kB │ gzip:  17.45 kB
+dist/assets/main-nIfmIi3B.js                   323.28 kB │ gzip: 102.29 kB
+dist/assets/createPreviewRenderer-BH4Z6o-l.js  427.14 kB │ gzip: 129.47 kB
+
+✓ built in 257ms
+
+> my-farm-market@0.1.0 typecheck
+> tsc --noEmit
+
+
+> my-farm-market@0.1.0 lint
+> eslint src tests tools/validate-content.ts vite.config.ts vitest.config.ts playwright.config.ts && node tools/check-boundaries.mjs
+
+Module boundaries: PASS
+
+> my-farm-market@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/My-Farm-Market
+
+
+ Test Files  18 passed (18)
+      Tests  162 passed (162)
+   Start at  22:21:22
+   Duration  3.94s (tests 68%, import 22%, transform 9%, worker 1%)
+
+    Isolate  18 workers spawned · ~120ms startup each (spawn + environment, per file)
+             at least ~601ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+ RUN  v5.1.2 /workspace/My-Farm-Market
+
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  22:19:48
+   Duration  1.13s (import 38%, tests 36%, transform 26%, worker 1%)
