@@ -1,4 +1,7 @@
-import type { Study, Crop } from '../view/renderer/WorldPipeline';
+import { mapSession, type Play } from './world';
+import { mapsAt } from '../content/world';
+import { isMapId, type MapId } from '../core/identity';
+import type { Study } from '../view/renderer/WorldPipeline';
 import { mountProfile } from './profile';
 import { createBootScreen } from '../ui/BootScreen';
 import type { PreviewRenderer } from '../view/createPreviewRenderer';
@@ -56,8 +59,65 @@ export async function bootstrap(
   } catch {
     /* Storage unavailable. */
   }
-  let projected: Crop = 'study',
-    request = 0;
+  let request = 0,
+    play: Play | undefined,
+    activeMap: MapId = 'farm_home';
+  const shell = root.querySelector<HTMLElement>('.boot-shell')!;
+  function change(id: MapId, toggle = false) {
+    if (!play || !mapsAt(play.farm.stage).some((m) => m.id === id)) return;
+    if (toggle) {
+      select('quality').value = select('quality').value === 'Medium' ? 'Low' : 'Medium';
+      try {
+        localStorage.setItem('mfm.preview.quality', select('quality').value);
+      } catch {
+        /* Temporary preference. */
+      }
+    }
+    activeMap = id;
+    void present();
+  }
+  async function present() {
+    if (!renderer) return;
+    const token = ++request;
+    const current = play,
+      id = activeMap;
+    const options = settings();
+    if (current)
+      options.surface = ({ farm_home: 'map.home', market: 'map.market', ranch: 'map.ranch' } as const)[id];
+    const session = current
+      ? mapSession(shell, () => play ?? current, id, change, options.medium)
+      : undefined;
+    status('Loading scene…', false);
+    try {
+      await renderer.configure(options, session);
+      if (!current && token === request) camera();
+    } catch {
+      if (token === request) status('Could not load the district. Check your connection and retry.', true);
+    }
+  }
+  function project(next: Play | undefined) {
+    const previous = play;
+    play = next;
+    if (
+      previous?.farm.saveId === next?.farm.saveId &&
+      previous?.farm.plots === next?.farm.plots &&
+      previous?.farm.stage === next?.farm.stage
+    )
+      return;
+    shell.classList.toggle('playing', !!play);
+    const art = shell.querySelector('.boot-art')!;
+    art.setAttribute('aria-label', play ? 'Active district' : 'River scene study');
+    if (play) {
+      let saved: unknown;
+      try {
+        saved = localStorage.getItem('mfm.preview.last.' + play.farm.saveId);
+      } catch {
+        /* Use home. */
+      }
+      activeMap = isMapId(saved) && mapsAt(play.farm.stage).some((m) => m.id === saved) ? saved : 'farm_home';
+    }
+    void present();
+  }
   function status(message: string, show: boolean, paused = false) {
     note.textContent = message;
     retry.hidden = !show;
@@ -85,8 +145,8 @@ export async function bootstrap(
     }
     old?.dispose();
     renderer = next;
-    next.update(projected);
-    camera();
+    if (play) await present();
+    else camera();
   }
   async function recover() {
     try {
@@ -149,10 +209,7 @@ export async function bootstrap(
       screen.setReady();
       const card = root.querySelector<HTMLElement>('.boot-card')!;
       try {
-        const close = await mountProfile(card, (kind) => {
-          projected = kind;
-          renderer?.update(kind);
-        });
+        const close = await mountProfile(card, project);
         if (disposed || current !== generation) close();
         else disposeProfile = close;
       } catch {

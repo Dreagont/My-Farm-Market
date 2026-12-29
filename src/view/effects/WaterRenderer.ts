@@ -51,10 +51,10 @@ export class WaterRenderer {
   readonly layer = new Container();
   private frames: ((time: number) => void)[] = [];
   private filter?: Filter;
-  constructor(texture: Lookup, medium: boolean, rain: boolean) {
+  constructor(texture: Lookup, medium: boolean, rain: boolean, rows = 12) {
     const channel = this.layer.addChild(new Container());
     const banks = this.layer.addChild(new Container());
-    for (let j = 0; j < 12; j++)
+    for (let j = 0; j < rows; j++)
       for (let x = 0; x < 4; x++) {
         const edge = x === 0 || x === 3;
         const tile = (parent: Container, name: string) => {
@@ -78,26 +78,29 @@ export class WaterRenderer {
         this.filter!.resources.water.uniforms.uTime = Math.floor(t * 30) / 30;
       });
     }
-    for (const [x, y] of [
-      [15, 8],
-      [39, 38],
-      [25, 81],
-      [41, 155],
-      [16, 172],
-    ] as const) {
-      const s = this.layer.addChild(new Sprite(texture('fx.glint')));
-      s.position.set(x, y);
-      this.frames.push((t) => {
-        s.alpha = 0.55 + 0.44 * Math.sin(t * 4 + x);
-      });
-      if (rain && y > 10) {
-        const ring = this.layer.addChild(new Sprite(texture('fx.ripple')));
-        ring.position.set(x - 3, y - 8);
+    for (let offset = 0; offset < rows * 16; offset += 192)
+      for (const [x, localY] of [
+        [15, 8],
+        [39, 38],
+        [25, 81],
+        [41, 155],
+        [16, 172],
+      ] as const) {
+        const y = localY + offset;
+        if (y + 16 > rows * 16) continue;
+        const s = this.layer.addChild(new Sprite(texture('fx.glint')));
+        s.position.set(x, y);
         this.frames.push((t) => {
-          ring.texture = texture('fx.ripple', Math.floor(t * 4 + x) % 2);
+          s.alpha = 0.55 + 0.44 * Math.sin(t * 4 + x);
         });
+        if (rain && y > 10) {
+          const ring = this.layer.addChild(new Sprite(texture('fx.ripple')));
+          ring.position.set(x - 3, y - 8);
+          this.frames.push((t) => {
+            ring.texture = texture('fx.ripple', Math.floor(t * 4 + x) % 2);
+          });
+        }
       }
-    }
     this.layer.x = 208;
   }
   tick(t: number) {

@@ -2,8 +2,8 @@
   "checkpoint": {
     "phase": "P02",
     "task": "P02.02",
-    "identity": "P02 world registry on main baseline 2ca9d9e.",
-    "build": "0.1.0-f639fc40392e",
+    "identity": "P02 integration on registry 76cc670. Solo review under way.",
+    "build": "0.1.0-ea8891581575",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Preview schema 1, layout v2. Legacy data binds on read and persists on write.",
     "changed": [
@@ -16,13 +16,14 @@
       "D311-B authored parcels with independent links. D311-C preserve accepted history."
     ],
     "results": [
-      "Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72."
+      "Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72.",
+      "69 Vitest tests, type check, lint and build. Production Family DPR 1 anchored selection passed. Expanded F57 captures are fixture-only."
     ],
     "defects": [
-      "Hardware frame budget remains open."
+      "Full occupancy SwiftShader timings exceed the desktop hardware target. Keep P16 device measurements open."
     ],
-    "remaining": "Runtime integration and visual review pending.",
-    "next": "Project authoritative parcels and player into the active scene.",
+    "remaining": "Run the browser matrix, inspect final images and finish scene lifecycle review.",
+    "next": "Complete scene, navigation, input and camera counterfactuals, then publish only after the phase gate.",
     "docs": [
       "AGENTS.md",
       "docs/decisions.md",
@@ -787,13 +788,13 @@
       }
     },
     "P02.02": {
-      "status": "PLANNED"
+      "status": "IN_REVIEW"
     },
     "P02.03": {
       "status": "PLANNED"
     },
     "P02.04": {
-      "status": "PLANNED"
+      "status": "IN_REVIEW"
     },
     "P02.05": {
       "status": "PLANNED"

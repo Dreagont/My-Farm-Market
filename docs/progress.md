@@ -6,17 +6,17 @@
 
 **39/268 VERIFIED hoặc DEPLOYED. Tiếp theo P02.02**
 
-Checkpoint P02 / [P02.02](phases/P02/TASKS.md#task-p02-02) · P02 world registry on main baseline 2ca9d9e.
+Checkpoint P02 / [P02.02](phases/P02/TASKS.md#task-p02-02) · P02 integration on registry 76cc670. Solo review under way.
 
-- Build — 0.1.0-f639fc40392e
+- Build — 0.1.0-ea8891581575
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
 - Schema — Preview schema 1, layout v2. Legacy data binds on read and persists on write.
 
 ## Next action
 
-Project authoritative parcels and player into the active scene.
+Complete scene, navigation, input and camera counterfactuals, then publish only after the phase gate.
 
-Remaining — Runtime integration and visual review pending.
+Remaining — Run the browser matrix, inspect final images and finish scene lifecycle review.
 
 ## Changed
 
@@ -31,10 +31,11 @@ D311-A permanent crop rights, discovery and earned-coin chests. · D311-B author
 ## Observed results
 
 - Both variants retain the Family twelve. Full grids reached service and plot entries at capacities 12, 36 and 72.
+- 69 Vitest tests, type check, lint and build. Production Family DPR 1 anchored selection passed. Expanded F57 captures are fixture-only.
 
 ## Defects and limits
 
-- Hardware frame budget remains open.
+- Full occupancy SwiftShader timings exceed the desktop hardware target. Keep P16 device measurements open.
 
 ## Context
 

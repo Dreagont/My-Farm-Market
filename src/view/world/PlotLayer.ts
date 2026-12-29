@@ -1,0 +1,27 @@
+import { frontier, type District, type Site } from '../../content/world';
+import { route, type Grid } from '../navigation/route';
+import type { Crop } from '../renderer/WorldPipeline';
+
+export interface Projection {
+  owned: readonly string[];
+  crops: Readonly<Record<string, Crop>>;
+}
+export function plots(d: District, grid: Grid, owned: readonly string[]) {
+  const links = frontier(d, owned);
+  return d.sites
+    .filter((s) => s.type === 'plot')
+    .map((site) => {
+      const predecessor = d.sites.find((p) => p.id === links.get(site.id));
+      const trail = predecessor ? route(grid, predecessor.entry, site.entry) : null;
+      return {
+        site,
+        predecessor,
+        trail,
+        status: owned.includes(site.id) ? 'owned' : trail ? 'available' : 'locked',
+      };
+    });
+}
+export function anchor(site: Site) {
+  const b = site.box;
+  return { x: (b.x + b.w / 2) * 16, y: (b.y + b.h / 2) * 16 };
+}

@@ -34,6 +34,7 @@ async function load(url: string) {
     throw error;
   }
   return {
+    bytes: source.width * source.height * 4,
     textures,
     animations: data.animations,
     dispose() {
@@ -118,6 +119,6 @@ export class BundleManager {
       }
       throw Error('Missing pose ' + state);
     }
-    return { texture, animation, release };
+    return { texture, animation, release, bytes: acquired.reduce((sum, a) => sum + a.resource.bytes, 0) };
   }
 }

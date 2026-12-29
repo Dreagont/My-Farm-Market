@@ -1,7 +1,8 @@
 import { units } from '../ui/components/controls';
 import { anchor } from '../core/clock';
 import type { Words } from '../core/rng';
-import { plotId } from '../core/ids';
+import type { Play } from './world';
+import type { Intent } from '../view/world/InteractionController';
 import { starter } from '../content/foundation';
 import { heartbeatMs } from '../platform/ownership';
 import { openDatabase, previewDatabase } from '../platform/save/database';
@@ -15,10 +16,7 @@ import { titleScreen, type TitleModel } from '../ui/TitleScreen';
 import { loadGame } from './loadGame';
 
 const clock = { nowUtcMs: () => Date.now(), nowMonotonicMs: () => performance.now() };
-export async function mountProfile(
-  root: HTMLElement,
-  project: (kind: ReturnType<typeof farm>['kind'] | 'study') => void,
-) {
+export async function mountProfile(root: HTMLElement, project: (play: Play | undefined) => void) {
   const db = await openDatabase(previewDatabase);
   const owner = crypto.randomUUID();
   const host = new SaveCoordinator(db, owner, clock.nowUtcMs);
@@ -39,7 +37,7 @@ export async function mountProfile(
   function render() {
     const p = host.state ? farm(host.state) : undefined;
     root.closest('.boot-shell')?.classList.toggle('compact', disk.compact);
-    project(screen === 'play' && p ? p.kind : 'study');
+
     ui.draw({
       profile: p,
       writer: host.writer,
@@ -54,6 +52,7 @@ export async function mountProfile(
       message: host.dirty ? 'Saving…' : message,
       warning: warning || loaded.current.error || '',
     });
+    project(screen === 'play' && p ? { farm: p, write: host.writer && !host.blocked, send } : undefined);
   }
   function enqueue(job: () => Promise<void>) {
     return host.run(async () => {
@@ -109,9 +108,20 @@ export async function mountProfile(
       if (resume && host.writer) await start();
     } else if (!host.writer && screen === 'home') await reload();
   }
-  async function command(action: string) {
+  async function command(action: string, input?: string) {
     if (!host.state || !active || !host.writer || host.blocked) return;
     const p = farm(host.state);
+    if (input && action !== 'buy') {
+      const intent = JSON.parse(input) as Intent;
+      if (
+        intent.action !== action ||
+        intent.entity !== (action === 'stock' ? p.storeId : p.fieldId) ||
+        (action === 'stock' ? intent.quantity !== String(p.stock) : intent.cycle !== p.cycleId)
+      ) {
+        warning = 'This place changed. Check the current action.';
+        return;
+      }
+    }
     const common = { commandId: crypto.randomUUID(), expectedRevision: p.revision, targetId: p.fieldId };
     let c: Command;
     switch (action) {
@@ -138,7 +148,7 @@ export async function mountProfile(
         c = {
           ...common,
           type: 'PurchasePlot',
-          targetId: plotId('farm_home', 0, 1),
+          targetId: input ?? '',
           payload: { price: String(p.land) },
         };
         break;
@@ -259,7 +269,7 @@ export async function mountProfile(
         message += ' You sold ' + units(host.state.stats.sold - sold, 'item') + ' while away.';
       return;
     }
-    await command(action);
+    await command(action, typeof input === 'string' ? input : undefined);
   }
   function send(action: string, input?: File | string) {
     if (busy) return;

@@ -219,6 +219,29 @@ export function district(
     const root = { x, y, w: 1, h: 1 };
     if (!d.glades.some((r) => overlap(root, r))) site('oak:' + x, 'Oak', root, { x, y: y + 1 }, 'tree');
   }
+  if (id === 'farm_home') {
+    for (const [x, y] of [
+      [3, 10],
+      [24, 8],
+      [26, 6],
+      [56, 9],
+      [56, 19],
+      [56, 34],
+      [56, 40],
+      [56, 51],
+      [43, 48],
+      [47, 50],
+      [52, 47],
+      [3, 15],
+      [3, 38],
+      [17, 52],
+      [29, 53],
+      [41, 53],
+    ] as const) {
+      if (!family && y > 41 && x < 54) continue;
+      site('oak:' + x + ':' + y, 'Oak', { x, y, w: 1, h: 1 }, { x: x + 1, y }, 'tree');
+    }
+  }
   return d;
 }
 export const familyMap = district('family', 'farm_home', 'willow');

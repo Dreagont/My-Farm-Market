@@ -1,3 +1,4 @@
+import { frontier, familyMap } from '../content/world';
 import { control, number, units } from './components/controls';
 import { describe, type Profile } from './SavePanel';
 import type { farm } from '../sim/queries';
@@ -38,10 +39,16 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
     if (signature === last) return;
     last = signature;
     const focus =
-      document.activeElement instanceof HTMLElement ? document.activeElement.dataset.action : undefined;
+      document.activeElement instanceof HTMLElement && panel.contains(document.activeElement)
+        ? document.activeElement.dataset.action
+        : undefined;
     if (focus === 'new' || focus === 'file' || focus?.startsWith('restore-')) source = focus;
     const typed = panel.querySelector<HTMLInputElement>('input[type=text]')?.value;
     panel.replaceChildren();
+    if (m.screen !== 'play') {
+      delete panel.dataset.plot;
+      delete panel.dataset.selected;
+    }
     const modal = (m.screen === 'new' || m.screen === 'preview') && m.writer && !m.blocked && !m.incompatible;
     panel.setAttribute('role', modal ? 'dialog' : 'region');
     if (modal) panel.setAttribute('aria-modal', 'true');
@@ -132,7 +139,24 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
       if (p.kind === 'output_blocked') button('Collect pending goods', 'pending', write);
       if (p.stock) button('Stock shelf · ' + number(p.stock), 'stock', write, true);
       if (p.shelf) node('p', 'The stall is serving customers.');
-      if (p.sold && p.plots === 1) button('Buy plot · ' + units(p.land, 'coin'), 'buy', write && p.canBuy);
+      const next = frontier(familyMap, p.owned).keys().next().value;
+      if (next) {
+        const target = () => panel.dataset.plot || next;
+        const label = node(
+          'p',
+          'Purchase ' + familyMap.sites.find((s) => s.id === target())?.name,
+          'parcel-target',
+        );
+        label.hidden = !!panel.dataset.selected && !panel.dataset.plot;
+        button('Buy plot · ' + units(p.land, 'coin'), 'buy', write && p.canBuy, false, () =>
+          send('buy', target()),
+        );
+        const buy = panel.querySelector<HTMLButtonElement>('[data-action=buy]')!;
+        buy.hidden = label.hidden;
+        const reason = panel.querySelector<HTMLElement>('#why-buy');
+        if (reason) reason.hidden = label.hidden;
+        buy.title = 'Purchase ' + familyMap.sites.find((s) => s.id === target())?.name;
+      }
       button('Back to title', 'back');
     } else {
       if (m.recovery) node('h2', 'Recover farm');
@@ -186,7 +210,7 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
       }
     }
     if (e.repeat && ['Enter', ' '].includes(e.key)) e.preventDefault();
-    if (e.key === 'Escape') send('back');
+    if (e.key === 'Escape' && panel.getAttribute('role') === 'dialog') send('back');
     e.stopPropagation();
   };
   return { draw, dispose: () => panel.remove() };

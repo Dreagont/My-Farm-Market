@@ -1,3 +1,11 @@
+import type { District } from '../content/world';
+import type { Projection } from './world/PlotLayer';
+import { buildScene, type WorldScene } from './world/WorldScene';
+export interface Session {
+  map: District;
+  snapshot(): Projection;
+  attach(scene: WorldScene, canvas: HTMLCanvasElement): { step(ms: number): void; dispose(): void };
+}
 import { BundleManager } from './assets/BundleManager';
 import { RenderTexturePool } from './assets/RenderTexturePool';
 import { bootWebGL } from './renderer/bootstrap';
@@ -6,7 +14,7 @@ import { buildWorld, type Crop, type Study } from './renderer/WorldPipeline';
 export interface PreviewRenderer {
   readonly canvas: HTMLCanvasElement;
   update(crop: Crop): void;
-  configure(options: Study): Promise<void>;
+  configure(options: Study, session?: Session): Promise<void>;
   camera(zoom: number, x: number): void;
   dispose(): void;
 }
@@ -20,6 +28,34 @@ export async function createPreviewRenderer(
   const { app, canvas, medium } = await bootWebGL();
   const pool = new RenderTexturePool();
   let active: ReturnType<typeof buildWorld> | undefined;
+  let playing:
+    | { scene: WorldScene; input: ReturnType<Session['attach']>; session: Session; resolution: number }
+    | undefined;
+  let lastFrame = 0,
+    lastView = '';
+
+  function leave() {
+    playing?.input.dispose();
+    playing?.scene.dispose();
+    playing = undefined;
+    lastFrame = 0;
+    lastView = '';
+    delete canvas.dataset.world;
+    canvas.removeAttribute('tabindex');
+    canvas.removeAttribute('aria-label');
+    canvas.setAttribute('aria-hidden', 'true');
+  }
+  function resize(scene: WorldScene, cap: number) {
+    const w = host.clientWidth,
+      h = host.clientHeight,
+      r = Math.min(cap, window.devicePixelRatio);
+    if (w < 1 || h < 1) return;
+    const c = scene.camera;
+    if (c.width !== w || c.height !== h || c.resolution !== r) {
+      app.renderer.resize(w, h, r);
+      c.resize(w, h, r);
+    }
+  }
   let generation = 0,
     disposed = false,
     lost = false,
@@ -40,7 +76,62 @@ export async function createPreviewRenderer(
   function animate(time: number) {
     if (disposed || lost) return;
     const tick = Math.floor((time * cadence) / 1000);
-    if (!reduce.matches && tick !== lastTick) {
+    if (playing) {
+      const { scene, input, session, resolution } = playing;
+      resize(scene, resolution);
+      const projection = session.snapshot();
+      scene.update(projection);
+      input.step(lastFrame ? Math.max(0, time - lastFrame) : 0);
+      lastFrame = time;
+      const c = scene.camera;
+      // A static, off-river view has no cosmetic changes between blinks.
+      // Input and simulation keep their own cadence, even in reduced motion.
+      const river = scene.map.river;
+      const flow =
+        river &&
+        c.x + (river.x + river.w) * 16 * c.scale >= -64 * c.scale &&
+        c.x + river.x * 16 * c.scale <= c.width + 64 * c.scale;
+      const cosmetic = reduce.matches
+        ? 0
+        : flow
+          ? Math.floor((time * (resolution === 1 ? 8 : 30)) / 1000)
+          : Number(time % 4000 > 3750);
+      const signature = [
+        c.width,
+        c.height,
+        c.resolution,
+        c.x,
+        c.y,
+        c.scale,
+        c.overview,
+        c.follow,
+        scene.selection?.id,
+        scene.player.position.x,
+        scene.player.position.y,
+        scene.player.facing,
+        scene.player.walking,
+        cosmetic,
+        ...Object.values(projection.crops),
+      ].join('/');
+      if (lastView === signature) {
+        frame = requestAnimationFrame(animate);
+        return;
+      }
+      lastView = signature;
+      scene.draw(reduce.matches ? 0 : time / 1000);
+      app.render();
+      canvas.dataset.world = JSON.stringify({
+        id: scene.map.id,
+        x: c.x,
+        y: c.y,
+        z: c.scale,
+        detail: c.detail,
+        fit: c.overview,
+        follow: c.follow,
+        selection: scene.selection?.id ?? '',
+        ...scene.stats,
+      });
+    } else if (!reduce.matches && tick !== lastTick) {
       render(time);
       lastTick = tick;
     }
@@ -56,7 +147,7 @@ export async function createPreviewRenderer(
     render(performance.now());
     canvas.dataset.crops = String(active.visibleCrops);
   }
-  async function configure(options: Study) {
+  async function configure(options: Study, session?: Session) {
     const token = ++generation;
     const fallback = options.medium && !medium;
     const lease = await manager.open(options.surface).catch((e: unknown) => {
@@ -67,6 +158,45 @@ export async function createPreviewRenderer(
     if (disposed || lost || token !== generation) {
       lease.release();
       return;
+    }
+    if (session) {
+      const useMedium = options.medium && medium;
+      let scene: WorldScene;
+      try {
+        scene = buildScene(
+          app,
+          lease,
+          pool,
+          { ...options, medium: useMedium },
+          session.map,
+          session.snapshot(),
+        );
+      } catch (error) {
+        lease.release();
+        throw error;
+      }
+      active?.dispose();
+      active = undefined;
+      leave();
+      const resolution = useMedium ? 1.25 : 1;
+      resize(scene, resolution);
+      app.stage.addChild(scene.root);
+      canvas.removeAttribute('aria-hidden');
+      canvas.setAttribute('aria-label', session.map.name + ' · Walk with WASD, interact with E');
+      canvas.tabIndex = 0;
+      playing = { scene, session, input: session.attach(scene, canvas), resolution };
+      canvas.dataset.preset = useMedium ? 'Medium' : 'Low';
+      canvas.dataset.resources = JSON.stringify({
+        leases: manager.counters,
+        targets: pool.count,
+        views: app.stage.children.length,
+      });
+      status(fallback ? 'Low graphics active. Water uses animated tiles.' : '', false);
+      return;
+    }
+    if (playing) {
+      leave();
+      app.renderer.resize(320, 192, 1);
     }
     let next: ReturnType<typeof buildWorld>;
     try {
@@ -103,6 +233,7 @@ export async function createPreviewRenderer(
   function loss(event: Event) {
     event.preventDefault();
     lost = true;
+    playing?.input.dispose();
     ++generation;
     cancelAnimationFrame(frame);
     status('Graphics paused. Restoring the scene… You can still export your save.', true, true);
@@ -117,6 +248,7 @@ export async function createPreviewRenderer(
     cancelAnimationFrame(frame);
     canvas.removeEventListener('webglcontextlost', loss);
     canvas.removeEventListener('webglcontextrestored', restored);
+    leave();
     active?.dispose();
     pool.destroy();
     app.destroy({ removeView: true }, { children: true });

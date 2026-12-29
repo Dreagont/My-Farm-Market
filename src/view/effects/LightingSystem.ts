@@ -12,12 +12,23 @@ export const light = {
 export type Sky = keyof typeof light;
 
 // Rebuild only on a light/preset change. The quarter-size maps never sample world RGB.
-export function illuminate(parent: Container, texture: Lookup, sky: Sky, medium: boolean, post: boolean) {
+export function illuminate(
+  parent: Container,
+  texture: Lookup,
+  sky: Sky,
+  medium: boolean,
+  post: boolean,
+  region?: { width: number; height: number; lamps: [number, number][] },
+) {
   const night = sky === 'Night' || sky === 'Dusk';
-  const lamps = [
-    [42, 122],
-    [190, 122],
-  ] as const;
+  const width = region?.width ?? 80,
+    height = region?.height ?? 48;
+  const lamps =
+    region?.lamps ??
+    ([
+      [42, 122],
+      [190, 122],
+    ] as const);
   const sources: Texture[] = [];
   function composite(canvas: HTMLCanvasElement, mode: 'add' | 'multiply') {
     const t = Texture.from(canvas, true);
@@ -28,11 +39,11 @@ export function illuminate(parent: Container, texture: Lookup, sky: Sky, medium:
   }
   if (medium) {
     const canvas = document.createElement('canvas');
-    canvas.width = 80;
-    canvas.height = 48;
+    canvas.width = width;
+    canvas.height = height;
     const ctx = canvas.getContext('2d')!;
     ctx.fillStyle = '#' + light[sky][0].toString(16);
-    ctx.fillRect(0, 0, 80, 48);
+    ctx.fillRect(0, 0, width, height);
     for (const [x, y] of lamps) {
       const gradient = ctx.createRadialGradient(x / 4, y / 4, 0, x / 4, y / 4, 10);
       gradient.addColorStop(0, '#ffdda5');
@@ -43,11 +54,11 @@ export function illuminate(parent: Container, texture: Lookup, sky: Sky, medium:
     composite(canvas, 'multiply');
     if (sky === 'Day') {
       const shafts = document.createElement('canvas');
-      shafts.width = 80;
-      shafts.height = 48;
+      shafts.width = width;
+      shafts.height = height;
       const sun = shafts.getContext('2d')!;
       sun.fillStyle = 'rgba(255,223,108,0.065)';
-      for (const start of [1, 9])
+      for (const start of region ? [1, 9, 70, 76, 169, 174, 202] : [1, 9])
         for (let row = 0; row < 29; row++)
           sun.fillRect(start + Math.floor(row * 0.8), row, row < 12 ? 3 : 4, 1);
       composite(shafts, 'add');
@@ -61,8 +72,8 @@ export function illuminate(parent: Container, texture: Lookup, sky: Sky, medium:
   }
   if (post && medium) {
     const mask = document.createElement('canvas');
-    mask.width = 80;
-    mask.height = 48;
+    mask.width = width;
+    mask.height = height;
     const ctx = mask.getContext('2d')!;
     // Separable [1 4 6 4 1] kernel evaluated on the two sparse emitter impulses.
     const weights = [1, 4, 6, 4, 1];

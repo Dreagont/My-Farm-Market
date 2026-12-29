@@ -27,9 +27,16 @@ export function farm(s: GameState) {
   const fit = l.shelfCapacity - shelf;
   const price = BigInt(balance.seedChests.productionCost);
   const plots = s.world.maps.farm_home!.ownedPlotIds.length;
-  const land = BigInt(balance.land.homePriceByOrdinal[1]!);
+  const home = s.world.maps.farm_home!;
+  const land = BigInt(balance.land.homePriceByOrdinal[plots] ?? 0);
   return Object.freeze({
     ...summary(s),
+    saveId: s.header.saveId,
+    stage: s.world.businessStage,
+    variant: home.variant!,
+    tier: s.store.tier,
+    owned: [...home.ownedPlotIds],
+    fieldPlot: Object.keys(home.placements).find((k) => home.placements[k] === f.id)!,
     fieldId: f.id,
     storeId: s.store.id,
     kind: crop.kind,

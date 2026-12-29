@@ -1,0 +1,184 @@
+.boot-shell.playing {
+  display: grid;
+  height: 100dvh;
+  padding: 0;
+  grid-template-rows: 56px minmax(0, 1fr) 60px;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 384px);
+  background: #101923;
+}
+.playing :is(.boot-main, .boot-intro) {
+  display: contents;
+}
+.playing
+  :is(.boot-header, .boot-footer, .boot-description, .eyebrow, h1, .demo-link, .scene-options details) {
+  display: none;
+}
+.playing .boot-art {
+  grid-row: 2;
+  grid-column: 1;
+  display: block;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+.playing .boot-canvas-host {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  display: block;
+  box-shadow: none;
+}
+.playing canvas {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+.playing canvas:focus-visible {
+  outline-offset: -3px;
+}
+.playing .boot-card {
+  grid-row: 2;
+  grid-column: 2;
+  align-self: stretch;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #829bb2 #152234;
+}
+.playing .farm-panel {
+  align-items: stretch;
+  gap: 10px;
+}
+.playing .farm-panel h2 {
+  color: var(--primary);
+  font-size: 20px;
+  order: -1;
+}
+.playing .farm-panel button {
+  flex: auto;
+}
+.playing .farm-panel .amount {
+  font-size: 17px;
+}
+.playing .farm-panel .reason {
+  font-size: 14px;
+}
+.playing .scene-options {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  margin: 0;
+  background: var(--panel);
+}
+.playing .scene-options:has(.scene-note:empty):has(button[hidden]) {
+  display: none;
+}
+.farm-header,
+.farm-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  padding: 0 12px;
+  grid-column: 1/-1;
+}
+.farm-header {
+  grid-row: 1;
+  border-bottom: 2px solid #536079;
+  justify-content: space-between;
+  color: var(--gold-light);
+  font-size: 16px;
+  font-weight: 700;
+}
+.farm-header button {
+  color: var(--focus);
+}
+.farm-tools {
+  grid-row: 3;
+  border-top: 2px solid #536079;
+  justify-content: center;
+}
+.farm-tools button:nth-child(4) {
+  margin: 0 14px;
+  color: var(--gold-light);
+}
+.farm-prompt {
+  grid-row: 1;
+  grid-column: 1/-1;
+  justify-self: end;
+  align-self: center;
+  margin: 0 86px 0 0;
+  font-size: 14px;
+  max-width: 40%;
+  color: var(--secondary);
+  pointer-events: none;
+}
+.farm-header p:nth-child(2) {
+  margin-right: auto;
+  padding-left: 12px;
+}
+.farm-dialog {
+  padding: 20px;
+  width: min(560px, 90vw);
+  border-radius: 4px;
+  border: 2px solid #829bb2;
+  background: var(--panel);
+  color: var(--primary);
+  box-shadow: 0 5px #080e16;
+}
+.farm-dialog::backdrop {
+  background: #09121ed9;
+}
+.farm-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  color: var(--gold-light);
+}
+.panel-body {
+  display: grid;
+  gap: 8px;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 6px;
+  overscroll-behavior: contain;
+}
+.panel-body button {
+  text-align: left;
+}
+.panel-body p {
+  margin: 0;
+  color: var(--secondary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.farm-dialog > button {
+  width: 100%;
+  margin-top: 16px;
+}
+@media (max-width: 1150px) {
+  .farm-header p:nth-child(2) {
+    font-size: 14px;
+  }
+  .farm-header button {
+    padding: 6px;
+  }
+  .farm-prompt {
+    max-width: 44%;
+  }
+}
+@media (max-width: 900px) {
+  .playing .farm-tools {
+    overflow: auto;
+    justify-content: flex-start;
+  }
+  .farm-header p:nth-child(2) {
+    display: none;
+  }
+  .playing .farm-tools button {
+    flex: none;
+  }
+  .farm-prompt {
+    font-size: 12px;
+  }
+}
