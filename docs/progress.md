@@ -6,7 +6,7 @@
 
 **26/268 VERIFIED hoặc DEPLOYED. Tiếp theo P15.01**
 
-Checkpoint P15 / [P15.01](phases/P15/TASKS.md#task-p15-01) · P01 deployed at 9a0d111, tag v3-p01. Stop before P15.
+Checkpoint P15 / [P15.01](phases/P15/TASKS.md#task-p15-01) · P15 on codex/p15-render-foundation from 98af418. Review pending integrated captures.
 
 - Build — 0.1.0-e51ad94b19e1
 - Content — 3.0.0 / WEB_BALANCE_V3
@@ -14,35 +14,32 @@ Checkpoint P15 / [P15.01](phases/P15/TASKS.md#task-p15-01) · P01 deployed at 9a
 
 ## Next action
 
-Plan 3.1.0 applies from P15.01 (eligible, not started) before P02. English-only desktop PC. See docs/decisions.md and the UI contract.
+Continue P15 only. Record task verdicts after inspection on the same build.
 
-Remaining — P15 onward in dependency order.
+Remaining — P15 technical scene and integrated acceptance.
 
 ## Changed
 
+- art/
+- public/assets/
+- references/assets/
 - src/
-- tests/
+- tools/assets/
+- docs/
 - package.json
 - package-lock.json
-- vitest.config.ts
-- vite.config.ts
-- tools/qa/smoke-profile.mjs
-- .github/workflows/deploy.yml
-- docs/
 
 ## Decisions
 
-Use the existing preview, one global ledger and lease-guarded snapshots. Preserve the demo and canonical balance. · Use the post-deployment smoke job to check the exact published ID and browser reload. · [Decision log](decisions.md)
+Original native stamps, six hashed bundles. Keep approval scoped to inspected exports. · [Decision log](decisions.md)
 
 ## Observed results
 
-- Dev CI 52491876096 and main CI 52492612344 passed 55 Vitest, 60 documentation checks, tag regression, content, typecheck, lint, Vite and 14 Chromium cases. Browser and headless states matched.
-- Desktop and narrow mobile reviewed in P01_FOUNDATION. The sprout border fits, literal farm name wraps, confirmation is distinct from Back and the recovery action remains visible.
-- Pages 52493017203, smoke job 162395884394 verified legacy cash, preview build 0.1.0-e51ad94b19e1, new farm and reload.
+- Reference bytes matched and native review recorded. Asset tests passed. Pixi 8.24 WebGL 2 target smoke passed.
 
 ## Defects and limits
 
-- Full F53 replay awaits P17/P18. No real device, power-cut or later-schema migration certification.
+- Integrated scene, English copy and runtime gates pending.
 
 ## Context
 

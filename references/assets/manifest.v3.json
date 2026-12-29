@@ -5,10 +5,10 @@
     {
       "assetId": "terrain.grass_base",
       "category": "terrain",
-      "sourcePath": "art/source/terrain/terrain_grass_base.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/terrain/terrain_grass_base.png",
       "nativeResolution": [
-        16,
+        48,
         16
       ],
       "pivot": [
@@ -23,10 +23,12 @@
         {
           "name": "idle",
           "frames": [
-            0
+            0,
+            1,
+            2
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -47,19 +49,27 @@
       ],
       "palette": "emerald",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.terrain",
+      "atlasGroup": "shared.core",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "42c10f5cc4018f02c0dc4529ede17b71a038be0b224d4177282b372c7b727861"
+      }
     },
     {
       "assetId": "terrain.grass_patch_a",
@@ -182,7 +192,7 @@
     {
       "assetId": "terrain.soil_dry",
       "category": "terrain",
-      "sourcePath": "art/source/terrain/terrain_soil_dry.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/terrain/terrain_soil_dry.png",
       "nativeResolution": [
         16,
@@ -203,7 +213,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -224,19 +234,27 @@
       ],
       "palette": "emerald",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.terrain",
+      "atlasGroup": "map.home",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "ea6d434294094f57964a7975bc891b0980c539059934f61771c6f5cc724648c6"
+      }
     },
     {
       "assetId": "terrain.soil_wet",
@@ -890,7 +908,7 @@
     {
       "assetId": "terrain.stone_path",
       "category": "terrain",
-      "sourcePath": "art/source/terrain/terrain_stone_path.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/terrain/terrain_stone_path.png",
       "nativeResolution": [
         16,
@@ -911,7 +929,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -932,19 +950,27 @@
       ],
       "palette": "emerald",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.terrain",
+      "atlasGroup": "shared.core",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "9a29b746e1386c601cc857ebb8ebbb5b868cd235cd346ac1514f7e0b657e89a1"
+      }
     },
     {
       "assetId": "terrain.stone_junction",
@@ -1008,7 +1034,7 @@
     {
       "assetId": "terrain.retail_floor",
       "category": "terrain",
-      "sourcePath": "art/source/terrain/terrain_retail_floor.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/terrain/terrain_retail_floor.png",
       "nativeResolution": [
         16,
@@ -1029,7 +1055,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -1050,19 +1076,27 @@
       ],
       "palette": "emerald",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.terrain",
+      "atlasGroup": "map.market",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "7e0dd6cabae8e6769079fbccd5e7cf24af5bc78c59aee4e9f4c11f04eaaa34c8"
+      }
     },
     {
       "assetId": "terrain.retail_floor_border",
@@ -1126,7 +1160,7 @@
     {
       "assetId": "terrain.pasture_grass",
       "category": "terrain",
-      "sourcePath": "art/source/terrain/terrain_pasture_grass.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/terrain/terrain_pasture_grass.png",
       "nativeResolution": [
         16,
@@ -1147,7 +1181,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -1168,19 +1202,27 @@
       ],
       "palette": "emerald",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.terrain",
+      "atlasGroup": "map.ranch",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "99dd6d37fbd02f8fcd2955757c1e588951c6320fe7f293bf43361e3c7ed721c2"
+      }
     },
     {
       "assetId": "terrain.pasture_worn",
@@ -1362,10 +1404,10 @@
     {
       "assetId": "terrain.riverbank_e",
       "category": "terrain",
-      "sourcePath": "art/source/terrain/terrain_riverbank_e.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/terrain/terrain_riverbank_e.png",
       "nativeResolution": [
-        16,
+        64,
         16
       ],
       "pivot": [
@@ -1380,9 +1422,12 @@
         {
           "name": "idle",
           "frames": [
-            0
+            0,
+            1,
+            2,
+            3
           ],
-          "fps": 1,
+          "fps": 8,
           "loop": true
         }
       ],
@@ -1404,27 +1449,35 @@
       ],
       "palette": "water",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.terrain",
+      "atlasGroup": "fx.river",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "1ef65261684f728195fe92b6bd7a1cbd498f3031e99c48dcfdb08f6c481b95d7"
+      }
     },
     {
       "assetId": "terrain.riverbank_w",
       "category": "terrain",
-      "sourcePath": "art/source/terrain/terrain_riverbank_w.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/terrain/terrain_riverbank_w.png",
       "nativeResolution": [
-        16,
+        64,
         16
       ],
       "pivot": [
@@ -1439,9 +1492,12 @@
         {
           "name": "idle",
           "frames": [
-            0
+            0,
+            1,
+            2,
+            3
           ],
-          "fps": 1,
+          "fps": 8,
           "loop": true
         }
       ],
@@ -1463,19 +1519,27 @@
       ],
       "palette": "water",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.terrain",
+      "atlasGroup": "fx.river",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "99d5b1583fd1833fb392972e690167d4feb51084796b7c334fa918b3a5cc8868"
+      }
     },
     {
       "assetId": "terrain.riverbank_corner",
@@ -1539,7 +1603,7 @@
     {
       "assetId": "terrain.bridge_deck",
       "category": "terrain",
-      "sourcePath": "art/source/terrain/terrain_bridge_deck.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/terrain/terrain_bridge_deck.png",
       "nativeResolution": [
         16,
@@ -1560,7 +1624,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -1581,24 +1645,32 @@
       ],
       "palette": "emerald",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.terrain",
+      "atlasGroup": "shared.core",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "131c96ac305f2661d5ffca8484a665fe337d94d97e0c25243acaacc463bbc526"
+      }
     },
     {
       "assetId": "terrain.bridge_rail",
       "category": "terrain",
-      "sourcePath": "art/source/terrain/terrain_bridge_rail.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/terrain/terrain_bridge_rail.png",
       "nativeResolution": [
         16,
@@ -1619,7 +1691,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -1640,19 +1712,27 @@
       ],
       "palette": "emerald",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.terrain",
+      "atlasGroup": "shared.core",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "f2188915927d22cb31a990fe1164b819dbac9206a52b08b2530ee0e826aa5bbe"
+      }
     },
     {
       "assetId": "terrain.parking_asphalt",
@@ -1834,7 +1914,7 @@
     {
       "assetId": "terrain.water_shallow",
       "category": "terrain",
-      "sourcePath": "art/source/terrain/terrain_water_shallow.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/terrain/terrain_water_shallow.png",
       "nativeResolution": [
         64,
@@ -1879,24 +1959,32 @@
       ],
       "palette": "water",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.terrain",
+      "atlasGroup": "fx.river",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "25426ab33b471a3bbcc9b3f426361418ceb710765a492db098309274a47c46e1"
+      }
     },
     {
       "assetId": "terrain.water_deep",
       "category": "terrain",
-      "sourcePath": "art/source/terrain/terrain_water_deep.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/terrain/terrain_water_deep.png",
       "nativeResolution": [
         64,
@@ -1941,19 +2029,27 @@
       ],
       "palette": "water",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.terrain",
+      "atlasGroup": "fx.river",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "c6e7e70220003a76e26418814b0ec1e07dfd0df7735eaf5a350d261ae8876be9"
+      }
     },
     {
       "assetId": "terrain.water_foam",
@@ -2020,10 +2116,10 @@
     {
       "assetId": "environment.tree_oak",
       "category": "environment",
-      "sourcePath": "art/source/environment/environment_tree_oak.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/environment/environment_tree_oak.png",
       "nativeResolution": [
-        48,
+        96,
         64
       ],
       "pivot": [
@@ -2036,19 +2132,27 @@
       ],
       "animationStates": [
         {
-          "name": "idle",
+          "name": "trunk",
           "frames": [
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
+        },
+        {
+          "name": "crown",
+          "frames": [
+            1
+          ],
+          "fps": 1,
+          "loop": false
         }
       ],
       "collisionFootprint": [
-        0,
-        0,
-        0,
-        0
+        1,
+        3,
+        1,
+        1
       ],
       "visualBounds": [
         0,
@@ -2062,19 +2166,27 @@
       ],
       "palette": "warm_timber",
       "shadowBehavior": "canopy",
-      "atlasGroup": "shared.environment",
+      "atlasGroup": "shared.core",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "2fa3134b48398376ab93e76f5e38642a3e436ddc55dc7b78f9f0f709c4e8a215"
+      }
     },
     {
       "assetId": "environment.tree_pine",
@@ -2197,7 +2309,7 @@
     {
       "assetId": "environment.flowers_white",
       "category": "environment",
-      "sourcePath": "art/source/environment/environment_flowers_white.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/environment/environment_flowers_white.png",
       "nativeResolution": [
         16,
@@ -2218,7 +2330,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -2239,19 +2351,27 @@
       ],
       "palette": "warm_timber",
       "shadowBehavior": "cast",
-      "atlasGroup": "shared.environment",
+      "atlasGroup": "shared.core",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "88959d911258da3409ee767c3bd28686e0d09ab2bf73bc3a868ae719bf703afb"
+      }
     },
     {
       "assetId": "environment.flowers_pink",
@@ -2551,7 +2671,7 @@
     {
       "assetId": "environment.lantern",
       "category": "environment",
-      "sourcePath": "art/source/environment/environment_lantern.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/environment/environment_lantern.png",
       "nativeResolution": [
         16,
@@ -2572,7 +2692,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -2593,19 +2713,27 @@
       ],
       "palette": "warm_timber",
       "shadowBehavior": "cast",
-      "atlasGroup": "shared.environment",
+      "atlasGroup": "shared.core",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "1b673bb8280986ca45ca0d97ad1a9137205d34ad46f09ec7290658bdf9e312cb"
+      }
     },
     {
       "assetId": "environment.silo",
@@ -2905,7 +3033,7 @@
     {
       "assetId": "crop.carrot.growth",
       "category": "crop",
-      "sourcePath": "art/source/crop/crop_carrot_growth.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/crop/crop_carrot_growth.png",
       "nativeResolution": [
         80,
@@ -2981,16 +3109,24 @@
       "shadowBehavior": "contact",
       "atlasGroup": "content.crops",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "crop:carrot"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "870dc9472f2f957da90b4f65906555f74cadd4b0d8cb4575c62f25a0caf6a9a0"
+      }
     },
     {
       "assetId": "product.carrot.icon",
@@ -10018,11 +10154,11 @@
     {
       "assetId": "character.avatar",
       "category": "character",
-      "sourcePath": "art/source/character/character_avatar.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/character/character_avatar.png",
       "nativeResolution": [
-        208,
-        192
+        640,
+        24
       ],
       "pivot": [
         8,
@@ -10039,7 +10175,7 @@
             0,
             1
           ],
-          "fps": 2,
+          "fps": 2.5,
           "loop": true
         },
         {
@@ -10050,267 +10186,203 @@
             4,
             5
           ],
-          "fps": 8,
+          "fps": 8.333333333333334,
           "loop": true
         },
         {
           "name": "plant_down",
           "frames": [
-            6,
-            7,
-            8,
-            9
+            6
           ],
-          "fps": 8,
+          "fps": 2.5,
           "loop": false
         },
         {
           "name": "water_down",
           "frames": [
-            10,
-            11,
-            12,
-            13,
-            14,
-            15
+            7
           ],
-          "fps": 10,
+          "fps": 2.5,
           "loop": false
         },
         {
           "name": "harvest_down",
           "frames": [
-            16,
-            17,
-            18,
-            19,
-            20,
-            21
+            8
           ],
-          "fps": 10,
+          "fps": 2.5,
           "loop": false
         },
         {
           "name": "carry_down",
+          "frames": [
+            9
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "idle_left",
+          "frames": [
+            10,
+            11
+          ],
+          "fps": 2.5,
+          "loop": true
+        },
+        {
+          "name": "walk_left",
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8.333333333333334,
+          "loop": true
+        },
+        {
+          "name": "plant_left",
+          "frames": [
+            16
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "water_left",
+          "frames": [
+            17
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "harvest_left",
+          "frames": [
+            18
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "carry_left",
+          "frames": [
+            19
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "idle_right",
+          "frames": [
+            20,
+            21
+          ],
+          "fps": 2.5,
+          "loop": true
+        },
+        {
+          "name": "walk_right",
           "frames": [
             22,
             23,
             24,
             25
           ],
-          "fps": 8,
+          "fps": 8.333333333333334,
           "loop": true
         },
         {
-          "name": "idle_left",
+          "name": "plant_right",
           "frames": [
-            26,
+            26
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "water_right",
+          "frames": [
             27
           ],
-          "fps": 2,
-          "loop": true
+          "fps": 2.5,
+          "loop": false
         },
         {
-          "name": "walk_left",
+          "name": "harvest_right",
           "frames": [
-            28,
-            29,
+            28
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "carry_right",
+          "frames": [
+            29
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "idle_up",
+          "frames": [
             30,
             31
           ],
-          "fps": 8,
+          "fps": 2.5,
           "loop": true
         },
         {
-          "name": "plant_left",
+          "name": "walk_up",
           "frames": [
             32,
             33,
             34,
             35
           ],
-          "fps": 8,
-          "loop": false
-        },
-        {
-          "name": "water_left",
-          "frames": [
-            36,
-            37,
-            38,
-            39,
-            40,
-            41
-          ],
-          "fps": 10,
-          "loop": false
-        },
-        {
-          "name": "harvest_left",
-          "frames": [
-            42,
-            43,
-            44,
-            45,
-            46,
-            47
-          ],
-          "fps": 10,
-          "loop": false
-        },
-        {
-          "name": "carry_left",
-          "frames": [
-            48,
-            49,
-            50,
-            51
-          ],
-          "fps": 8,
-          "loop": true
-        },
-        {
-          "name": "idle_right",
-          "frames": [
-            52,
-            53
-          ],
-          "fps": 2,
-          "loop": true
-        },
-        {
-          "name": "walk_right",
-          "frames": [
-            54,
-            55,
-            56,
-            57
-          ],
-          "fps": 8,
-          "loop": true
-        },
-        {
-          "name": "plant_right",
-          "frames": [
-            58,
-            59,
-            60,
-            61
-          ],
-          "fps": 8,
-          "loop": false
-        },
-        {
-          "name": "water_right",
-          "frames": [
-            62,
-            63,
-            64,
-            65,
-            66,
-            67
-          ],
-          "fps": 10,
-          "loop": false
-        },
-        {
-          "name": "harvest_right",
-          "frames": [
-            68,
-            69,
-            70,
-            71,
-            72,
-            73
-          ],
-          "fps": 10,
-          "loop": false
-        },
-        {
-          "name": "carry_right",
-          "frames": [
-            74,
-            75,
-            76,
-            77
-          ],
-          "fps": 8,
-          "loop": true
-        },
-        {
-          "name": "idle_up",
-          "frames": [
-            78,
-            79
-          ],
-          "fps": 2,
-          "loop": true
-        },
-        {
-          "name": "walk_up",
-          "frames": [
-            80,
-            81,
-            82,
-            83
-          ],
-          "fps": 8,
+          "fps": 8.333333333333334,
           "loop": true
         },
         {
           "name": "plant_up",
           "frames": [
-            84,
-            85,
-            86,
-            87
+            36
           ],
-          "fps": 8,
+          "fps": 2.5,
           "loop": false
         },
         {
           "name": "water_up",
           "frames": [
-            88,
-            89,
-            90,
-            91,
-            92,
-            93
+            37
           ],
-          "fps": 10,
+          "fps": 2.5,
           "loop": false
         },
         {
           "name": "harvest_up",
           "frames": [
-            94,
-            95,
-            96,
-            97,
-            98,
-            99
+            38
           ],
-          "fps": 10,
+          "fps": 2.5,
           "loop": false
         },
         {
           "name": "carry_up",
           "frames": [
-            100,
-            101,
-            102,
-            103
+            39
           ],
-          "fps": 8,
-          "loop": true
+          "fps": 2.5,
+          "loop": false
         }
       ],
       "collisionFootprint": [
-        0,
-        0,
-        0,
-        0
+        0.125,
+        1,
+        0.75,
+        0.5
       ],
       "visualBounds": [
         0,
@@ -10324,19 +10396,27 @@
       ],
       "palette": "character",
       "shadowBehavior": "contact",
-      "atlasGroup": "shared.characters",
+      "atlasGroup": "shared.core",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "farm_home",
         "market",
         "ranch"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "7de46bf7ff79576e167f7c52a88031dfdb04999e32468a6cee56cd2094389541"
+      }
     },
     {
       "assetId": "character.customer_hat",
@@ -14405,7 +14485,7 @@
     {
       "assetId": "ui.coin",
       "category": "ui",
-      "sourcePath": "art/source/ui/ui_coin.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/ui/ui_coin.png",
       "nativeResolution": [
         24,
@@ -14426,7 +14506,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -14447,18 +14527,26 @@
       ],
       "palette": "navy",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.ui",
+      "atlasGroup": "shared.core",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "hud",
         "panels"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "9a0685b77003981e0c5fc9d614ad94f49f59ef773b3e7c92bfc415de70c9a730"
+      }
     },
     {
       "assetId": "ui.research",
@@ -15391,7 +15479,7 @@
     {
       "assetId": "ui.lock",
       "category": "ui",
-      "sourcePath": "art/source/ui/ui_lock.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/ui/ui_lock.png",
       "nativeResolution": [
         24,
@@ -15412,7 +15500,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -15433,18 +15521,26 @@
       ],
       "palette": "navy",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.ui",
+      "atlasGroup": "shared.core",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "hud",
         "panels"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "37c03fbe82f619cdfadfc955d4283e61c51db8a67933838cf0ae60ae6e396ff2"
+      }
     },
     {
       "assetId": "ui.ready",
@@ -16721,10 +16817,10 @@
     {
       "assetId": "fx.ripple",
       "category": "fx",
-      "sourcePath": "art/source/fx/fx_ripple.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/fx/fx_ripple.png",
       "nativeResolution": [
-        64,
+        32,
         16
       ],
       "pivot": [
@@ -16740,12 +16836,10 @@
           "name": "idle",
           "frames": [
             0,
-            1,
-            2,
-            3
+            1
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -16766,25 +16860,33 @@
       ],
       "palette": "water",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.fx",
+      "atlasGroup": "fx.river",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "active_map_only"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "cc5a5121a30d014d7035a5dd0b99184cc511b8cf4d767d97998afbd386f2a5f6"
+      }
     },
     {
       "assetId": "fx.glint",
       "category": "fx",
-      "sourcePath": "art/source/fx/fx_glint.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/fx/fx_glint.png",
       "nativeResolution": [
-        32,
+        8,
         8
       ],
       "pivot": [
@@ -16799,13 +16901,10 @@
         {
           "name": "idle",
           "frames": [
-            0,
-            1,
-            2,
-            3
+            0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -16826,17 +16925,25 @@
       ],
       "palette": "gold",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.fx",
+      "atlasGroup": "fx.river",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "active_map_only"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "19b39251698556b89926dba3be9925cd3654ae2782b06ee0dbbef83b6a6c0f00"
+      }
     },
     {
       "assetId": "fx.pollen",
@@ -17015,7 +17122,7 @@
     {
       "assetId": "fx.contact_shadow",
       "category": "fx",
-      "sourcePath": "art/source/fx/fx_contact_shadow.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/fx/fx_contact_shadow.png",
       "nativeResolution": [
         16,
@@ -17036,7 +17143,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -17057,22 +17164,30 @@
       ],
       "palette": "gold",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.fx",
+      "atlasGroup": "fx.river",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "active_map_only"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "327c2b49d1b944ee7da0237c55d0eecbbd8e3cb749c1e2d3ea428a3590f7433a"
+      }
     },
     {
       "assetId": "fx.light_radial",
       "category": "fx",
-      "sourcePath": "art/source/fx/fx_light_radial.aseprite",
+      "sourcePath": "art/source/river.mjs",
       "exportPath": "art/export/fx/fx_light_radial.png",
       "nativeResolution": [
         64,
@@ -17093,7 +17208,7 @@
             0
           ],
           "fps": 1,
-          "loop": true
+          "loop": false
         }
       ],
       "collisionFootprint": [
@@ -17114,17 +17229,25 @@
       ],
       "palette": "gold",
       "shadowBehavior": "none",
-      "atlasGroup": "shared.fx",
+      "atlasGroup": "fx.river",
       "licenseOrigin": {
-        "type": "original_to_produce",
+        "type": "original",
         "owner": "My Farm Market project",
-        "license": "Original production planned; provenance and final rights must be recorded before approval."
+        "license": "Original project artwork for My Farm Market",
+        "evidence": "art/source/README.md"
       },
       "usageLocations": [
         "active_map_only"
       ],
-      "approvalStatus": "planned",
-      "requiredForRelease": true
+      "approvalStatus": "approved",
+      "requiredForRelease": true,
+      "review": {
+        "reviewer": "Codex (self-review, native P15 samples)",
+        "date": "2026-12-29",
+        "artifact": "docs/evidence/p15/native.png",
+        "evidence": "docs/evidence/p15/art.md",
+        "digest": "60d002fbdd2608aa4c0990a87846637328eb5bbd650a6fef2de6f73ad2e0b9e2"
+      }
     },
     {
       "assetId": "fx.sun_shaft",

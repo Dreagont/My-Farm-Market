@@ -41,3 +41,14 @@ Giá, giờ, nhiệm vụ delivery, cần câu, kính thiên văn, số ô vẽ 
 [20 prompts](REFERENCE_GENERATION_PROMPTS.md) quy định từng concept. Mỗi concept ghi map/stage, mục tiêu, phiên bản prompt và review; runtime screenshot thêm build, fixture, camera, zoom, preset, viewport, DPR và người mở xem. Chụp cùng vị trí logic, không crop để che lỗi. So màu/silhouette/lớp; latency/animation dùng video. Không dùng một chỉ số giống ảnh giữa hai bố cục khác nhau để chứng minh nghệ thuật.
 
 P16 phải có scene nhỏ chạy thật, ảnh desktop rộng và thu gọn và review độc lập. Scene chưa đạt thì sửa mẫu trước khi làm toàn bộ 17 crop hoặc chín store tier. State/simulation độc lập visual approval vẫn tiếp tục. Cả hai ảnh gốc đang có; các concept V3 mới và toàn bộ runtime visual evidence vẫn chưa tạo.
+
+## P15 measurement log
+
+Both supplied originals opened at 1672×941. SHA-256 matches [the original names and byte records](../../references/approved/provenance.json). Coordinates below are visual estimates in source pixels, upper left inclusive, lower right exclusive, uncertain by about 2–4 px on soft edges. They describe silhouettes, never collision or a recovered native grid.
+
+| Original | Character (hat to feet) | Building excluding cast shadow | Relative scale and pixel marks |
+|---|---|---|---|
+| Master | Worker (236,215)–(275,264), 39×49 | Striped shop (80,315)–(673,638), 593×323 | Shop 6.6 worker heights tall. Apple crown and trunk (768,87)–(875,213) about 2.6 heights. Eyes near (251,236) about 3×5, path seams roughly 3 px. |
+| Endgame | North path (487,65)–(510,95), 23×30 | Red depot (18,373)–(317,548), 299×175 | Depot 5.8 heights. Bed (357,75)–(492,198) about 4.1 heights deep. Hat band roughly 2 px, river cross strokes about 2–3 px. |
+
+The smaller figures retain dark boots, a bright brim and compact face even as the buildings and plots change. At 1× use a 24 px canvas for a standing figure and a 96 px bed. Keep highlights clustered on the upper left, darker teal at the tree line and the path quieter than the crop. The P15 bridge study deliberately relocates the path and removes commerce to test style independently of the depicted layouts.

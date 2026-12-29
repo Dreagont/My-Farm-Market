@@ -1,0 +1,856 @@
+{
+  "bundles": {
+    "shared.core": "atlases/shared.core.a08967c6559d51bc.json",
+    "map.home": "atlases/map.home.24fd4d8345731eaf.json",
+    "map.market": "atlases/map.market.03078dcf455d713f.json",
+    "map.ranch": "atlases/map.ranch.ad96c687da2cc2da.json",
+    "fx.river": "atlases/fx.river.7b92a3f46cd5edcc.json",
+    "content.crops": "atlases/content.crops.3cc71a424aa0b804.json"
+  },
+  "aliases": {
+    "character.avatar": {
+      "group": "shared.core",
+      "keys": [
+        "character.avatar#0",
+        "character.avatar#1",
+        "character.avatar#2",
+        "character.avatar#3",
+        "character.avatar#4",
+        "character.avatar#5",
+        "character.avatar#6",
+        "character.avatar#7",
+        "character.avatar#8",
+        "character.avatar#9",
+        "character.avatar#10",
+        "character.avatar#11",
+        "character.avatar#12",
+        "character.avatar#13",
+        "character.avatar#14",
+        "character.avatar#15",
+        "character.avatar#16",
+        "character.avatar#17",
+        "character.avatar#18",
+        "character.avatar#19",
+        "character.avatar#20",
+        "character.avatar#21",
+        "character.avatar#22",
+        "character.avatar#23",
+        "character.avatar#24",
+        "character.avatar#25",
+        "character.avatar#26",
+        "character.avatar#27",
+        "character.avatar#28",
+        "character.avatar#29",
+        "character.avatar#30",
+        "character.avatar#31",
+        "character.avatar#32",
+        "character.avatar#33",
+        "character.avatar#34",
+        "character.avatar#35",
+        "character.avatar#36",
+        "character.avatar#37",
+        "character.avatar#38",
+        "character.avatar#39"
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "anchor": [
+        8,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle_down",
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 2.5,
+          "loop": true
+        },
+        {
+          "name": "walk_down",
+          "frames": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8.333333333333334,
+          "loop": true
+        },
+        {
+          "name": "plant_down",
+          "frames": [
+            6
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "water_down",
+          "frames": [
+            7
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "harvest_down",
+          "frames": [
+            8
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "carry_down",
+          "frames": [
+            9
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "idle_left",
+          "frames": [
+            10,
+            11
+          ],
+          "fps": 2.5,
+          "loop": true
+        },
+        {
+          "name": "walk_left",
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8.333333333333334,
+          "loop": true
+        },
+        {
+          "name": "plant_left",
+          "frames": [
+            16
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "water_left",
+          "frames": [
+            17
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "harvest_left",
+          "frames": [
+            18
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "carry_left",
+          "frames": [
+            19
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "idle_right",
+          "frames": [
+            20,
+            21
+          ],
+          "fps": 2.5,
+          "loop": true
+        },
+        {
+          "name": "walk_right",
+          "frames": [
+            22,
+            23,
+            24,
+            25
+          ],
+          "fps": 8.333333333333334,
+          "loop": true
+        },
+        {
+          "name": "plant_right",
+          "frames": [
+            26
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "water_right",
+          "frames": [
+            27
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "harvest_right",
+          "frames": [
+            28
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "carry_right",
+          "frames": [
+            29
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "idle_up",
+          "frames": [
+            30,
+            31
+          ],
+          "fps": 2.5,
+          "loop": true
+        },
+        {
+          "name": "walk_up",
+          "frames": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "fps": 8.333333333333334,
+          "loop": true
+        },
+        {
+          "name": "plant_up",
+          "frames": [
+            36
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "water_up",
+          "frames": [
+            37
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "harvest_up",
+          "frames": [
+            38
+          ],
+          "fps": 2.5,
+          "loop": false
+        },
+        {
+          "name": "carry_up",
+          "frames": [
+            39
+          ],
+          "fps": 2.5,
+          "loop": false
+        }
+      ]
+    },
+    "environment.flowers_white": {
+      "group": "shared.core",
+      "keys": [
+        "environment.flowers_white#0"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "environment.lantern": {
+      "group": "shared.core",
+      "keys": [
+        "environment.lantern#0"
+      ],
+      "pivot": [
+        8,
+        31
+      ],
+      "anchor": [
+        8,
+        31
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "environment.tree_oak": {
+      "group": "shared.core",
+      "keys": [
+        "environment.tree_oak#0",
+        "environment.tree_oak#1"
+      ],
+      "pivot": [
+        24,
+        63
+      ],
+      "anchor": [
+        24,
+        63
+      ],
+      "states": [
+        {
+          "name": "trunk",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "crown",
+          "frames": [
+            1
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "terrain.bridge_deck": {
+      "group": "shared.core",
+      "keys": [
+        "terrain.bridge_deck#0"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "terrain.bridge_rail": {
+      "group": "shared.core",
+      "keys": [
+        "terrain.bridge_rail#0"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "terrain.grass_base": {
+      "group": "shared.core",
+      "keys": [
+        "terrain.grass_base#0",
+        "terrain.grass_base#1",
+        "terrain.grass_base#2"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "terrain.stone_path": {
+      "group": "shared.core",
+      "keys": [
+        "terrain.stone_path#0"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "ui.coin": {
+      "group": "shared.core",
+      "keys": [
+        "ui.coin#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "ui.lock": {
+      "group": "shared.core",
+      "keys": [
+        "ui.lock#0"
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "anchor": [
+        12,
+        23
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "terrain.soil_dry": {
+      "group": "map.home",
+      "keys": [
+        "terrain.soil_dry#0"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "terrain.retail_floor": {
+      "group": "map.market",
+      "keys": [
+        "terrain.retail_floor#0"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "terrain.pasture_grass": {
+      "group": "map.ranch",
+      "keys": [
+        "terrain.pasture_grass#0"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "fx.contact_shadow": {
+      "group": "fx.river",
+      "keys": [
+        "fx.contact_shadow#0"
+      ],
+      "pivot": [
+        8,
+        7
+      ],
+      "anchor": [
+        8,
+        7
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "fx.glint": {
+      "group": "fx.river",
+      "keys": [
+        "fx.glint#0"
+      ],
+      "pivot": [
+        4,
+        7
+      ],
+      "anchor": [
+        4,
+        7
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "fx.light_radial": {
+      "group": "fx.river",
+      "keys": [
+        "fx.light_radial#0"
+      ],
+      "pivot": [
+        32,
+        63
+      ],
+      "anchor": [
+        32,
+        63
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "fx.ripple": {
+      "group": "fx.river",
+      "keys": [
+        "fx.ripple#0",
+        "fx.ripple#1"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    },
+    "terrain.riverbank_e": {
+      "group": "fx.river",
+      "keys": [
+        "terrain.riverbank_e#0",
+        "terrain.riverbank_e#1",
+        "terrain.riverbank_e#2",
+        "terrain.riverbank_e#3"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true
+        }
+      ]
+    },
+    "terrain.riverbank_w": {
+      "group": "fx.river",
+      "keys": [
+        "terrain.riverbank_w#0",
+        "terrain.riverbank_w#1",
+        "terrain.riverbank_w#2",
+        "terrain.riverbank_w#3"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true
+        }
+      ]
+    },
+    "terrain.water_deep": {
+      "group": "fx.river",
+      "keys": [
+        "terrain.water_deep#0",
+        "terrain.water_deep#1",
+        "terrain.water_deep#2",
+        "terrain.water_deep#3"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "flow",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true
+        }
+      ]
+    },
+    "terrain.water_shallow": {
+      "group": "fx.river",
+      "keys": [
+        "terrain.water_shallow#0",
+        "terrain.water_shallow#1",
+        "terrain.water_shallow#2",
+        "terrain.water_shallow#3"
+      ],
+      "pivot": [
+        8,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "states": [
+        {
+          "name": "flow",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true
+        }
+      ]
+    },
+    "crop.carrot.growth": {
+      "group": "content.crops",
+      "keys": [
+        "crop.carrot.growth#0",
+        "crop.carrot.growth#1",
+        "crop.carrot.growth#2",
+        "crop.carrot.growth#3",
+        "crop.carrot.growth#4"
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "anchor": [
+        8,
+        23
+      ],
+      "states": [
+        {
+          "name": "seed",
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "sprout",
+          "frames": [
+            1
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "growing",
+          "frames": [
+            2
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "mature",
+          "frames": [
+            3
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "ready",
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ]
+    }
+  },
+  "sampling": "nearest",
+  "mipmaps": false
+}

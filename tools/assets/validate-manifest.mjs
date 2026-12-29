@@ -1,4 +1,15 @@
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {PNG} from 'pngjs';
+
+export function fingerprint(asset,root=process.cwd()){
+  const record={...asset};
+  delete record.review;
+  return createHash('sha256').update(JSON.stringify(record))
+    .update(fs.readFileSync(path.join(root,asset.sourcePath)))
+    .update(fs.readFileSync(path.join(root,asset.exportPath))).digest('hex');
+}
+
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -82,6 +93,28 @@ export function validateManifest(manifest, root = process.cwd(), { release = fal
     for (const field of ['type', 'owner', 'license']) if (!asset.licenseOrigin?.[field]) fail(id, `licenseOrigin missing ${field}`);
     if (release && asset.requiredForRelease && asset.approvalStatus !== 'approved') fail(id, 'release requires approved asset');
     if (asset.approvalStatus === 'approved') {
+      const size = asset.category==='terrain' ? [16,16] : asset.category==='ui' ? [24,24]
+        : ['character.avatar','crop.carrot.growth'].includes(id) ? [16,24] : undefined;
+      if(size && size.join()!==asset.frameDimensions?.join?.())fail(id,'incorrect native density');
+      if(!asset.sourcePath?.startsWith?.('art/source/') || !asset.exportPath?.startsWith?.('art/export/')
+        || /placeholder|debug|backdrop/i.test([id,asset.sourcePath,asset.exportPath].join()))fail(id,'unapproved runtime source or placeholder');
+      if(safePath(asset.sourcePath)&&safePath(asset.exportPath)&&sheetValid&&frameValid){
+        try{
+          const png=PNG.sync.read(fs.readFileSync(path.join(root,asset.exportPath)));
+          if(png.width===asset.nativeResolution[0]&&png.height===asset.nativeResolution[1]){
+            const [fw,fh]=asset.frameDimensions;
+            for(let y=0;y<png.height;y+=fh)for(let x=0;x<png.width;x+=fw){
+              const colors=new Set();
+              for(let j=y;j<y+fh;j++)for(let k=x;k<x+fw;k++){
+                const offset=(j*png.width+k)*4;
+                if(png.data[offset+3])colors.add(png.data.readUInt32BE(offset));
+              }
+              if(!colors.size || (asset.category!=='fx'&&colors.size<2&&id!=='terrain.grass_base'))fail(id,'blank or flat frame');
+            }
+          }
+          if(asset.review?.digest!==fingerprint(asset,root))fail(id,'stale review digest');
+        }catch{fail(id,'unreadable source or PNG')}
+      }
       for (const field of ['reviewer', 'date', 'artifact', 'evidence']) if (!asset.review?.[field]) fail(id, `approved asset missing review.${field}`);
       for (const field of ['artifact', 'evidence']) {
         const value = asset.review?.[field];

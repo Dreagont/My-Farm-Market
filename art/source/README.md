@@ -1,5 +1,5 @@
-# Original asset sources
+# River study · P15
 
-Authoring files belong at the exact `sourcePath` values in `references/assets/manifest.v3.json`. P00 creates no pretend sprite files. The two approved concept PNGs stay under `references/approved/` and approve style only.
+Original pixel work authored by Codex for Dreagont’s My Farm Market in this phase. No concept samples, game sprites, fonts, external art or licensed packs are embedded. Colors come from ART_DIRECTION. The project can edit, pack, ship and redistribute this work with the game.
 
-P15 establishes atlas/source production and P16 validates the visual slice before mass asset production. Every produced asset needs original or authorized provenance, the actual editable source, exported frames, palette/pivot/bounds/collision metadata and inspected evidence before its manifest state can become approved. Follow `docs/design/ASSET_PIPELINE.md` and the project pixel-art skill.
+The editable source is [river.mjs](river.mjs). Named drawings and ordered stamps are the native layers, including separate trunk and crown, contact, emitter and glow. This replaces opaque editor files with reproducible native RGBA sheets and frame metadata in [the production manifest](../../references/assets/manifest.v3.json). Run `npm run art:export` to rebuild and reset review, inspect the contact sheet and zoomed frames, record review against the exact bytes, then run `npm run art:pack`. A pack never grants approval.

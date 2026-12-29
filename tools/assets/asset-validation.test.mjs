@@ -29,7 +29,8 @@ function rejectsLayout(name, mutate, pattern) {
 
 test('planned metadata is structurally valid without pretending assets are produced', () => {
   assert.deepEqual(validateManifest(manifest, root), []);
-  assert.equal(manifest.assets.filter(asset => asset.approvalStatus === 'approved').length, 0);
+  assert.equal(manifest.assets.filter(asset => asset.approvalStatus === 'approved').length, 22);
+  assert.equal(manifest.assets.filter(asset => asset.approvalStatus === 'planned').length, 226);
 });
 test('release mode rejects required assets still planned', () => {
   const errors = validateManifest(manifest, root, { release: true });
@@ -49,8 +50,8 @@ rejectsManifest('invalid frame index', m => m.assets[0].animationStates[0].frame
 rejectsManifest('nondivisible sheet size', m => m.assets[0].nativeResolution[0] += 1, /not multiples/);
 rejectsManifest('pivot outside frame', m => m.assets[0].pivot = [999,999], /pivot.*inside frame/);
 rejectsManifest('visual bounds outside frame', m => m.assets[0].visualBounds[2] = 999, /visualBounds outside frame/);
-rejectsManifest('missing produced source and export', m => m.assets[0].approvalStatus = 'draft', /produced (source|export) missing/);
-rejectsManifest('approval without real review evidence', m => m.assets[0].approvalStatus = 'approved', /approved asset missing review|review.*existing repo file/);
+rejectsManifest('missing produced source and export', m => m.assets[1].approvalStatus = 'draft', /produced (source|export) missing/);
+rejectsManifest('approval without real review evidence', m => m.assets[1].approvalStatus = 'approved', /approved asset missing review|review.*existing repo file/);
 
 test('real PNG fixture validates dimensions and fails corrupted dimensions/format', () => {
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'mfm-asset-fixture-'));
@@ -87,3 +88,14 @@ rejectsLayout('shelf blocks reserved queue', d => { const t=d.tiers[3]; t.shelfF
 rejectsLayout('fixture overlap', d => d.tiers[8].shelfFixtures[1].localRect=clone(d.tiers[8].shelfFixtures[0].localRect), /fixture overlap/);
 rejectsLayout('narrow choke point cannot pass as two-tile aisle', d => { const t=d.tiers[3]; t.shelfFixtures[0].localRect=[2,t.outerSize[1]-3,t.outerSize[0]-5,1]; }, /lacks a two-tile|no entrance-to/);
 rejectsLayout('canonical floor growth cannot exceed reserved lot', d => { d.tiers[8].outerSize=[100,90]; d.tiers[8].retailInteriorSize=[96,84]; }, /wrong canonical outer footprint|store overlaps/);
+
+rejectsManifest('CF-P15.02 doubled avatar density', m => {
+  const actor=m.assets.find(a=>a.assetId==='character.avatar');
+  actor.frameDimensions=[32,48];
+}, /character.avatar: incorrect native density/);
+rejectsManifest('CF-P15.04 reject concept backdrop',m=> {
+  m.assets[0].sourcePath='references/approved/ART_STYLE_MASTER.png';
+},/unapproved runtime source/);
+rejectsManifest('frame change invalidates native review',m=>{
+  m.assets.find(a=>a.assetId==='crop.carrot.growth').animationStates[4].frames=[0];
+},/stale review digest/);

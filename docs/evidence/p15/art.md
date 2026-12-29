@@ -1,0 +1,5 @@
+# Native review · River study
+
+Codex self-review, 2026-12-29. Opened both approved 1672×941 concepts and the original 22-sheet [contact proof](native.png) at native size and nearest 2×. Each manifest review binds source + raw RGBA + metadata, prior to packing. Approval is limited to these native foundation samples. No owner sign-off or P16 art gate is implied.
+
+The avatar brim stays broad with dark hair under the gold stripe. The first upward pose read as a solid brown slab. Replaced it with individual locks and an ivory collar, regenerated all sheets and reopened the native proof and 2× actor strip. Side eyes shift and the shoes alternate across walk poses. Seed, sprout, leaf fan, orange shoulder and full taper have different outlines. Lime clusters are strongest at the top left of the oak, dark emerald lobes along the bottom. Trunk and crown are separate. Check the seam where foam meets grass and where rails cross the river again after packing. The radial light is alpha data for additive blending. Neither the dark contact nor the light is a visible item.

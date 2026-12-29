@@ -1,0 +1,22 @@
+export const native = { tile: 16, plot: 96, actor: [16, 24], carrot: [16, 24], icon: 24 } as const;
+export const ramps = {
+  forest: ['#102D35', '#174B46', '#1C6850', '#248A55'],
+  emerald: ['#245A3C', '#3B8D43', '#69B84C', '#9DD853', '#CBED79'],
+  crop_leaves: ['#184F3A', '#267B3F', '#53B83C', '#9ADA4E'],
+  soil: ['#44312F', '#694336', '#95603D', '#C18A50'],
+  warm_timber: ['#503235', '#79503B', '#AA7349', '#D59A5F', '#F1C78D'],
+  stone: ['#59606E', '#8F8D93', '#BCB5B0', '#E2D9C2'],
+  water: ['#063D61', '#086B90', '#079AB4', '#22C7D0', '#8FEDE4', '#E8FFF2'],
+  carrot: ['#9F3E22', '#DF6A21', '#FF9D2E', '#FFD066'],
+  apple: ['#8B2638', '#CA3442', '#F55B43', '#FF9C67'],
+  wheat: ['#956023', '#CA922F', '#F3C741', '#FFE797'],
+  barn_roof: ['#612F40', '#9B3E47', '#D26150', '#F28C65'],
+  navy: ['#111823', '#1A2535', '#29374B', '#536079'],
+  ivory: ['#FFF5DB', '#D6CEBB', '#A6AFBE'],
+  gold: ['#A86624', '#E9B843', '#FFE58D'],
+  violet: ['#4D477C', '#7970BA', '#A99AE0', '#DED2FF'],
+  animal: ['#433A42', '#71615B', '#AC8E75', '#D9B895', '#FFF0CE'],
+  character: ['#473143', '#81564B', '#BB8262', '#E7B184', '#FFD9AC'],
+  metal: ['#354858', '#5C7884', '#94AEB1', '#D0DECC'],
+  mutation: ['#514780', '#9075C9', '#C7AFF3', '#F5E9FF'],
+} as const;

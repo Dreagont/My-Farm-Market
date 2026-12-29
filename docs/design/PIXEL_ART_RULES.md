@@ -38,3 +38,7 @@ Atlas mặc định 1024×1024, tối đa 2048×2048 nếu profile chấp nhận
 6. Lưu ảnh native/runtime, nguồn, license và người duyệt; không đổi acceptance để hợp thức hóa kết quả.
 
 Lỗi chặn: blur, density lẫn, sprite cắt, emoji, watermark không rõ quyền, copy asset game khác hoặc asset thiếu bị thay bằng rectangle. Lighting mềm chỉ ở lightmap/glow; base color không blur.
+
+## P15 production key
+
+[Native scales and material ramps](../../src/content/palettes.ts) transcribe ART_DIRECTION in dark-to-light order. Frames use top-left coordinates, x right, y down. At 16 px/tile an oak crown occupies up to 48×64 px but only the trunk base has a 1×1 tile footprint at (1,3). Its sorting foot is (24,63). Avatar and carrot feet are (8,23). A 0.75×0.5 tile foot area at (0.125,1) excludes the avatar hat. Terrain, crop samples, glows and icons never supply movement blockers. Use world terrain for river and bridge passability. The technical study does not grant land or instantiate gameplay collision.
