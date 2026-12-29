@@ -1,0 +1,714 @@
+{
+  "checkpoint": {
+    "phase": "P00",
+    "task": "P00.01",
+    "identity": "6b329ef90fa48b11dc532f29c2ece25f21186867 (nguồn đã kiểm tra trước khi thêm workflow)",
+    "build": "Chưa kiểm tra Pages",
+    "content": "WEB_BALANCE_V2 trong đặc tả, chưa có runtime",
+    "schema": "Chưa triển khai",
+    "changed": [
+      "AGENTS.md",
+      "START_HERE.md",
+      "MASTER_EXECUTION_PROMPT.md",
+      "RESUME_PROMPT.md",
+      "docs/",
+      "tools/validation/",
+      "references/"
+    ],
+    "decisions": [
+      "OPS-01",
+      "OPS-02",
+      "OPS-03",
+      "OPS-04"
+    ],
+    "results": [
+      "Node 24.24.0 · check đạt 15 phase, 208 task, 89 Test ID và 29 Fixture ID. audit xuất 4.145 dòng của hai nguồn.",
+      "node --test tools/validation/workflow.test.mjs · 7/7 nhóm đạt trên bản điều phối ban đầu. Mô phỏng tách riêng, chưa chạy gameplay hoặc kiểm live.",
+      "Kiểm độc lập đã phát hiện lỗi cổng trạng thái và ca CF. Đã sửa, chạy lại bộ kiểm tra. Xem tools/validation/workflow.test.mjs để tái hiện."
+    ],
+    "defects": [
+      "Xem KNOWN_ISSUES.md trước khi cấu hình shop và VIP."
+    ],
+    "remaining": "P00–P14. Chưa có project TypeScript, fixture chạy được hoặc kết quả benchmark.",
+    "next": "Đọc nhánh, HEAD mới, diff, cây file, nguồn Pages và workflow. Ghi hiện trạng thật vào docs/baseline.md theo P00.01.",
+    "docs": [
+      "AGENTS.md",
+      "docs/phases/P00/OVERVIEW.md",
+      "docs/phases/P00/TASKS.md",
+      "docs/KNOWN_ISSUES.md"
+    ]
+  },
+  "phases": {
+    "P00": {
+      "status": "PLANNED"
+    },
+    "P01": {
+      "status": "PLANNED"
+    },
+    "P02": {
+      "status": "PLANNED"
+    },
+    "P03": {
+      "status": "PLANNED"
+    },
+    "P04": {
+      "status": "PLANNED"
+    },
+    "P05": {
+      "status": "PLANNED"
+    },
+    "P06": {
+      "status": "PLANNED"
+    },
+    "P07": {
+      "status": "PLANNED"
+    },
+    "P08": {
+      "status": "PLANNED"
+    },
+    "P09": {
+      "status": "PLANNED"
+    },
+    "P10": {
+      "status": "PLANNED"
+    },
+    "P11": {
+      "status": "PLANNED"
+    },
+    "P12": {
+      "status": "PLANNED"
+    },
+    "P13": {
+      "status": "PLANNED"
+    },
+    "P14": {
+      "status": "PLANNED"
+    }
+  },
+  "tasks": {
+    "P00.01": {
+      "status": "PLANNED"
+    },
+    "P00.02": {
+      "status": "PLANNED"
+    },
+    "P00.03": {
+      "status": "PLANNED"
+    },
+    "P00.04": {
+      "status": "PLANNED"
+    },
+    "P00.05": {
+      "status": "PLANNED"
+    },
+    "P00.06": {
+      "status": "PLANNED"
+    },
+    "P00.07": {
+      "status": "PLANNED"
+    },
+    "P00.08": {
+      "status": "PLANNED"
+    },
+    "P00.09": {
+      "status": "PLANNED"
+    },
+    "P00.10": {
+      "status": "PLANNED"
+    },
+    "P00.11": {
+      "status": "PLANNED"
+    },
+    "P00.12": {
+      "status": "PLANNED"
+    },
+    "P01.01": {
+      "status": "PLANNED"
+    },
+    "P01.02": {
+      "status": "PLANNED"
+    },
+    "P01.03": {
+      "status": "PLANNED"
+    },
+    "P01.04": {
+      "status": "PLANNED"
+    },
+    "P01.05": {
+      "status": "PLANNED"
+    },
+    "P01.06": {
+      "status": "PLANNED"
+    },
+    "P01.07": {
+      "status": "PLANNED"
+    },
+    "P01.08": {
+      "status": "PLANNED"
+    },
+    "P01.09": {
+      "status": "PLANNED"
+    },
+    "P01.10": {
+      "status": "PLANNED"
+    },
+    "P01.11": {
+      "status": "PLANNED"
+    },
+    "P01.12": {
+      "status": "PLANNED"
+    },
+    "P01.13": {
+      "status": "PLANNED"
+    },
+    "P01.14": {
+      "status": "PLANNED"
+    },
+    "P02.01": {
+      "status": "PLANNED"
+    },
+    "P02.02": {
+      "status": "PLANNED"
+    },
+    "P02.03": {
+      "status": "PLANNED"
+    },
+    "P02.04": {
+      "status": "PLANNED"
+    },
+    "P02.05": {
+      "status": "PLANNED"
+    },
+    "P02.06": {
+      "status": "PLANNED"
+    },
+    "P02.07": {
+      "status": "PLANNED"
+    },
+    "P02.08": {
+      "status": "PLANNED"
+    },
+    "P02.09": {
+      "status": "PLANNED"
+    },
+    "P02.10": {
+      "status": "PLANNED"
+    },
+    "P02.11": {
+      "status": "PLANNED"
+    },
+    "P02.12": {
+      "status": "PLANNED"
+    },
+    "P03.01": {
+      "status": "PLANNED"
+    },
+    "P03.02": {
+      "status": "PLANNED"
+    },
+    "P03.03": {
+      "status": "PLANNED"
+    },
+    "P03.04": {
+      "status": "PLANNED"
+    },
+    "P03.05": {
+      "status": "PLANNED"
+    },
+    "P03.06": {
+      "status": "PLANNED"
+    },
+    "P03.07": {
+      "status": "PLANNED"
+    },
+    "P03.08": {
+      "status": "PLANNED"
+    },
+    "P03.09": {
+      "status": "PLANNED"
+    },
+    "P03.10": {
+      "status": "PLANNED"
+    },
+    "P03.11": {
+      "status": "PLANNED"
+    },
+    "P03.12": {
+      "status": "PLANNED"
+    },
+    "P03.13": {
+      "status": "PLANNED"
+    },
+    "P04.01": {
+      "status": "PLANNED"
+    },
+    "P04.02": {
+      "status": "PLANNED"
+    },
+    "P04.03": {
+      "status": "PLANNED"
+    },
+    "P04.04": {
+      "status": "PLANNED"
+    },
+    "P04.05": {
+      "status": "PLANNED"
+    },
+    "P04.06": {
+      "status": "PLANNED"
+    },
+    "P04.07": {
+      "status": "PLANNED"
+    },
+    "P04.08": {
+      "status": "PLANNED"
+    },
+    "P04.09": {
+      "status": "PLANNED"
+    },
+    "P04.10": {
+      "status": "PLANNED"
+    },
+    "P04.11": {
+      "status": "PLANNED"
+    },
+    "P04.12": {
+      "status": "PLANNED"
+    },
+    "P05.01": {
+      "status": "PLANNED"
+    },
+    "P05.02": {
+      "status": "PLANNED"
+    },
+    "P05.03": {
+      "status": "PLANNED"
+    },
+    "P05.04": {
+      "status": "PLANNED"
+    },
+    "P05.05": {
+      "status": "PLANNED"
+    },
+    "P05.06": {
+      "status": "PLANNED"
+    },
+    "P05.07": {
+      "status": "PLANNED"
+    },
+    "P05.08": {
+      "status": "PLANNED"
+    },
+    "P05.09": {
+      "status": "PLANNED"
+    },
+    "P05.10": {
+      "status": "PLANNED"
+    },
+    "P05.11": {
+      "status": "PLANNED"
+    },
+    "P05.12": {
+      "status": "PLANNED"
+    },
+    "P06.01": {
+      "status": "PLANNED"
+    },
+    "P06.02": {
+      "status": "PLANNED"
+    },
+    "P06.03": {
+      "status": "PLANNED"
+    },
+    "P06.04": {
+      "status": "PLANNED"
+    },
+    "P06.05": {
+      "status": "PLANNED"
+    },
+    "P06.06": {
+      "status": "PLANNED"
+    },
+    "P06.07": {
+      "status": "PLANNED"
+    },
+    "P06.08": {
+      "status": "PLANNED"
+    },
+    "P06.09": {
+      "status": "PLANNED"
+    },
+    "P06.10": {
+      "status": "PLANNED"
+    },
+    "P06.11": {
+      "status": "PLANNED"
+    },
+    "P06.12": {
+      "status": "PLANNED"
+    },
+    "P07.01": {
+      "status": "PLANNED"
+    },
+    "P07.02": {
+      "status": "PLANNED"
+    },
+    "P07.03": {
+      "status": "PLANNED"
+    },
+    "P07.04": {
+      "status": "PLANNED"
+    },
+    "P07.05": {
+      "status": "PLANNED"
+    },
+    "P07.06": {
+      "status": "PLANNED"
+    },
+    "P07.07": {
+      "status": "PLANNED"
+    },
+    "P07.08": {
+      "status": "PLANNED"
+    },
+    "P07.09": {
+      "status": "PLANNED"
+    },
+    "P07.10": {
+      "status": "PLANNED"
+    },
+    "P07.11": {
+      "status": "PLANNED"
+    },
+    "P07.12": {
+      "status": "PLANNED"
+    },
+    "P07.13": {
+      "status": "PLANNED"
+    },
+    "P07.14": {
+      "status": "PLANNED"
+    },
+    "P07.15": {
+      "status": "PLANNED"
+    },
+    "P07.16": {
+      "status": "PLANNED"
+    },
+    "P08.01": {
+      "status": "PLANNED"
+    },
+    "P08.02": {
+      "status": "PLANNED"
+    },
+    "P08.03": {
+      "status": "PLANNED"
+    },
+    "P08.04": {
+      "status": "PLANNED"
+    },
+    "P08.05": {
+      "status": "PLANNED"
+    },
+    "P08.06": {
+      "status": "PLANNED"
+    },
+    "P08.07": {
+      "status": "PLANNED"
+    },
+    "P08.08": {
+      "status": "PLANNED"
+    },
+    "P08.09": {
+      "status": "PLANNED"
+    },
+    "P08.10": {
+      "status": "PLANNED"
+    },
+    "P08.11": {
+      "status": "PLANNED"
+    },
+    "P08.12": {
+      "status": "PLANNED"
+    },
+    "P08.13": {
+      "status": "PLANNED"
+    },
+    "P08.14": {
+      "status": "PLANNED"
+    },
+    "P08.15": {
+      "status": "PLANNED"
+    },
+    "P08.16": {
+      "status": "PLANNED"
+    },
+    "P09.01": {
+      "status": "PLANNED"
+    },
+    "P09.02": {
+      "status": "PLANNED"
+    },
+    "P09.03": {
+      "status": "PLANNED"
+    },
+    "P09.04": {
+      "status": "PLANNED"
+    },
+    "P09.05": {
+      "status": "PLANNED"
+    },
+    "P09.06": {
+      "status": "PLANNED"
+    },
+    "P09.07": {
+      "status": "PLANNED"
+    },
+    "P09.08": {
+      "status": "PLANNED"
+    },
+    "P09.09": {
+      "status": "PLANNED"
+    },
+    "P09.10": {
+      "status": "PLANNED"
+    },
+    "P09.11": {
+      "status": "PLANNED"
+    },
+    "P09.12": {
+      "status": "PLANNED"
+    },
+    "P09.13": {
+      "status": "PLANNED"
+    },
+    "P09.14": {
+      "status": "PLANNED"
+    },
+    "P09.15": {
+      "status": "PLANNED"
+    },
+    "P09.16": {
+      "status": "PLANNED"
+    },
+    "P10.01": {
+      "status": "PLANNED"
+    },
+    "P10.02": {
+      "status": "PLANNED"
+    },
+    "P10.03": {
+      "status": "PLANNED"
+    },
+    "P10.04": {
+      "status": "PLANNED"
+    },
+    "P10.05": {
+      "status": "PLANNED"
+    },
+    "P10.06": {
+      "status": "PLANNED"
+    },
+    "P10.07": {
+      "status": "PLANNED"
+    },
+    "P10.08": {
+      "status": "PLANNED"
+    },
+    "P10.09": {
+      "status": "PLANNED"
+    },
+    "P10.10": {
+      "status": "PLANNED"
+    },
+    "P10.11": {
+      "status": "PLANNED"
+    },
+    "P10.12": {
+      "status": "PLANNED"
+    },
+    "P10.13": {
+      "status": "PLANNED"
+    },
+    "P10.14": {
+      "status": "PLANNED"
+    },
+    "P10.15": {
+      "status": "PLANNED"
+    },
+    "P10.16": {
+      "status": "PLANNED"
+    },
+    "P11.01": {
+      "status": "PLANNED"
+    },
+    "P11.02": {
+      "status": "PLANNED"
+    },
+    "P11.03": {
+      "status": "PLANNED"
+    },
+    "P11.04": {
+      "status": "PLANNED"
+    },
+    "P11.05": {
+      "status": "PLANNED"
+    },
+    "P11.06": {
+      "status": "PLANNED"
+    },
+    "P11.07": {
+      "status": "PLANNED"
+    },
+    "P11.08": {
+      "status": "PLANNED"
+    },
+    "P11.09": {
+      "status": "PLANNED"
+    },
+    "P11.10": {
+      "status": "PLANNED"
+    },
+    "P11.11": {
+      "status": "PLANNED"
+    },
+    "P11.12": {
+      "status": "PLANNED"
+    },
+    "P11.13": {
+      "status": "PLANNED"
+    },
+    "P11.14": {
+      "status": "PLANNED"
+    },
+    "P11.15": {
+      "status": "PLANNED"
+    },
+    "P12.01": {
+      "status": "PLANNED"
+    },
+    "P12.02": {
+      "status": "PLANNED"
+    },
+    "P12.03": {
+      "status": "PLANNED"
+    },
+    "P12.04": {
+      "status": "PLANNED"
+    },
+    "P12.05": {
+      "status": "PLANNED"
+    },
+    "P12.06": {
+      "status": "PLANNED"
+    },
+    "P12.07": {
+      "status": "PLANNED"
+    },
+    "P12.08": {
+      "status": "PLANNED"
+    },
+    "P12.09": {
+      "status": "PLANNED"
+    },
+    "P12.10": {
+      "status": "PLANNED"
+    },
+    "P12.11": {
+      "status": "PLANNED"
+    },
+    "P12.12": {
+      "status": "PLANNED"
+    },
+    "P12.13": {
+      "status": "PLANNED"
+    },
+    "P13.01": {
+      "status": "PLANNED"
+    },
+    "P13.02": {
+      "status": "PLANNED"
+    },
+    "P13.03": {
+      "status": "PLANNED"
+    },
+    "P13.04": {
+      "status": "PLANNED"
+    },
+    "P13.05": {
+      "status": "PLANNED"
+    },
+    "P13.06": {
+      "status": "PLANNED"
+    },
+    "P13.07": {
+      "status": "PLANNED"
+    },
+    "P13.08": {
+      "status": "PLANNED"
+    },
+    "P13.09": {
+      "status": "PLANNED"
+    },
+    "P13.10": {
+      "status": "PLANNED"
+    },
+    "P13.11": {
+      "status": "PLANNED"
+    },
+    "P13.12": {
+      "status": "PLANNED"
+    },
+    "P13.13": {
+      "status": "PLANNED"
+    },
+    "P13.14": {
+      "status": "PLANNED"
+    },
+    "P14.01": {
+      "status": "PLANNED"
+    },
+    "P14.02": {
+      "status": "PLANNED"
+    },
+    "P14.03": {
+      "status": "PLANNED"
+    },
+    "P14.04": {
+      "status": "PLANNED"
+    },
+    "P14.05": {
+      "status": "PLANNED"
+    },
+    "P14.06": {
+      "status": "PLANNED"
+    },
+    "P14.07": {
+      "status": "PLANNED"
+    },
+    "P14.08": {
+      "status": "PLANNED"
+    },
+    "P14.09": {
+      "status": "PLANNED"
+    },
+    "P14.10": {
+      "status": "PLANNED"
+    },
+    "P14.11": {
+      "status": "PLANNED"
+    },
+    "P14.12": {
+      "status": "PLANNED"
+    },
+    "P14.13": {
+      "status": "PLANNED"
+    },
+    "P14.14": {
+      "status": "PLANNED"
+    },
+    "P14.15": {
+      "status": "PLANNED"
+    }
+  }
+}

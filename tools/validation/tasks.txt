@@ -1,0 +1,224 @@
+# Mỗi phase theo thứ tự §10. Trường: task trước trong phase / mục hợp đồng / Test ID hoặc mục kiểm / phép thử thay đổi đầu vào → dấu hiệu phân biệt.
+[P00]
+- 0.4 12.2 Đổi HEAD trong checkout thử → biên bản lấy SHA mới và phát hiện diff cũ.
+1 0.4 12.4 Mở lại snapshot trước scaffold → khớp byte demo và hai nguồn.
+1 2.1 11.6 Xoá node_modules ở checkout thử → npm ci và build bằng lockfile.
+3 2.2 SIM-01 Import sim trong tiến trình thiếu window → không nạp Pixi hoặc DOM.
+3 2.1 11.6 Cài lỗi kiểu trên nhánh thử → typecheck phải trả mã lỗi.
+2,3 2.3 WEB-01 Serve dưới thư mục con → hai entry tải asset không quay về origin root.
+6 2.3 WEB-01 Ngắt một asset lúc boot rồi Retry → đúng build ID, chỉ một app sống.
+4,5 11.6 11.6 Thay một asset key bằng ID lạ → chỉ rõ file, ID và field.
+5,6,8 2.1 WEB-01 Làm hỏng một import trong PR thử → check đỏ, sửa xong mới xanh.
+9 2.1 WEB-01 Check thất bại → không publish artifact lỗi, kiểm build ID bản đang chạy.
+1 9.2 11.2 Bỏ quyền dùng một sprite khỏi manifest thử → rà soát chặn đưa vào release.
+6,10 12.4 WEB-01 Mở hướng dẫn từ checkout sạch và phục hồi artifact cũ ở môi trường thử → xem đúng build.
+[P01]
+- 2.4 NUM-01 Đổi ví thành 10²⁴+1 → codec giữ đúng chữ số cuối sau trừ 1.
+1 2.5 WEB-02 Khởi tạo hai farm liên tiếp → mỗi saveId chỉ có quyền gieo của chính nó, không có tiền demo.
+1 3.2 SIM-02 Chia đôi đoạn tại deadline → không lặp event đúng biên.
+1 3.9 SIM-01 Tăng 100 particle → cursor RNG gameplay không đổi.
+2,3,4 3.1 CMD-01,CMD-02 Gửi lại cùng commandId rồi hai lệnh khác cùng revision → không tiêu hai lần.
+5 3.5 INV-01 Đổi hàng từ free sang reserved → available giảm, tổng sở hữu và tiền giữ.
+2 4.2 SAVE-03 Abort sau write trước complete → reload không thấy nửa giao dịch.
+5,7 4.3 SAVE-03 Cắt nguồn sau lệnh critical trước mốc 10 s → current hoặc backup nguyên vẹn.
+7 4.4 SAVE-01,SAVE-02 Đánh thức writer cũ sau đổi epoch → CAS cũ bị từ chối.
+8,9 4.6 SAVE-04,SAVE-05,WEB-03 Nhập schema tương lai sau preview → main và backup giữ nguyên.
+8 4.5 SAVE-07 Làm hỏng cả hai bản → cho xuất bản lỗi, không tự NewGame.
+8,9 4.2 SAVE-08 Rút quota lúc lưu → không báo Saved, vẫn có hành động phục hồi.
+5,6 4.14 SIM-02,SAVE-09 Replay lại seed với bước đồng hồ khác → state và RNG khớp.
+10,11,12 8.18 WEB-03,WEB-04 Mở title từ tab chỉ đọc → không có đường ghi đè save.
+[P02]
+- 8.1 11.6 Dịch một shop thử ra ngoài bounds → báo footprint lỗi.
+1 9.3 VIEW-01 Đi từ sau ra trước tán → đổi thứ tự vẽ theo chân, HUD luôn trên.
+1,2 8.2 UI-02 Đổi ô sát cạnh thành chỉ chạm góc → mất viền mua được.
+1 8.3 SIM-01 Đi và đứng yên cùng elapsed → kinh tế như nhau.
+1,4 8.3 UI-02 Click bờ bên kia rồi đổi đích giữa đường → bỏ path cũ và chỉ qua cầu.
+4 8.4 UI-03 Gõ W/E trong textbox → player đứng yên.
+4 8.4 UI-01 Hủy pointer sau pinch → không phát tap lúc thả ngón cuối.
+2 8.5 UI-02 Đổi DPR khi zoom rồi resize → trỏ đúng cùng plot.
+5,8 8.3 CMD-02 Xóa mục tiêu lúc đang đi → không thực hiện lệnh tới ID cũ.
+6,7 8.6 UI-04,UI-06 Cuộn modal trên vị trí ruộng → không zoom hoặc tương tác world.
+2,4 9.3 UI-02 Mờ mái và hiện mái tại cùng điểm chạm → hitbox không đổi.
+2,8 9.6 VIEW-01 Mất context khi pan → khôi phục camera và state, không tạo farm mới.
+[P03]
+- 5.3 11.6 Đặt duration bằng 0 trong fixture → validator bắt đúng carrot.
+1 6.1 FARM-01 Yêu cầu đổi giống khi Growing rồi hủy xác nhận → giữ cycleId và snapshot. Xác nhận hủy vụ thì mất hạt, không yield/XP.
+2 6.1 CMD-01 Gieo hai lần ở cùng ô → không có hai quyền gieo đầu.
+3 3.3 SIM-01 So 14.999 ms và 15.000 ms khi không buff ở ba FPS → đúng một biên chín.
+4 3.5 FARM-01,INV-01 Thu khi kho chật, tắt animation và thử lại → sản phẩm còn tại nguồn hoặc đúng một lô.
+5 3.6 INV-01 Stock vượt available một món → không âm kho, không tăng tiền.
+6 3.8 SHOP-02,INV-01 Để kệ rỗng qua nhiều lượt rồi nạp 4 → không tích lượt bán khống, tối đa 160 ở giá gốc.
+7 6.6 SHOP-03 Tắt NPC hoặc đổi pool 8→16 → tổng món bán, tồn và tiền như nhau, giỏ phải khớp khi bật.
+7 8.20 WEB-02 Chờ lâu mà chưa bán → mục tiêu sale chưa hoàn thành.
+5,7 8.21 WEB-02 Giữ món cuối trên kệ → không nhận rescue, sau đó thử tình huống thực sự cạn nguồn.
+5,7 9.4 UI-07 Bỏ frame thu cuối → kho vẫn nhận đúng một lô, kệ đọc được.
+7,9,10 4.2 WEB-02,SAVE-03 Reload từng bước khi còn 3 món trên kệ → không tái cấp lượt gieo hoặc trả lại món đã bán.
+8,11,12 4.1 WEB-01,WEB-02 Đã có save preview → root tách hồ sơ, nhập theo xác nhận mới đổi dữ liệu.
+[P04]
+- 5.2 11.6 Mua ô thứ ba ở tọa độ cạnh khác → cùng giá 250, ô chéo bị chặn.
+1 8.12 CMD-02 Giảm ví sau preview và double-click → không mua theo ví cũ.
+2 6.13 BUILD-01,BUILD-03 Dời ruộng đang lớn rồi thử cất → giữ vụ khi dời, chặn cất.
+3 8.2 BUILD-01 Chắn điểm tiếp cận cuối rồi Cancel → không mất phí hay kẹt nhân vật.
+- 5.5 INV-01 Nâng khi kệ đầy → còn đúng số hàng ở chính frontage cũ.
+3 5.3 FARM-01 Chưa có tut.restaurant → wheat chưa mở, apple tái vụ không clone cây.
+6 5.4 CMD-02 Để panel mở xuyên epoch rồi mua offer cũ → kiểm lại epoch và stock.
+- 6.6 SHOP-02 Đổi kỳ giữa hai sale → receipt cũ giữ giá, món sau theo kỳ mới.
+5 8.11 INV-02 Chỉ còn hàng reserved → restock không rút nguyên liệu.
+- 5.6 INV-03 Kho 400/400 rồi giải phóng chỗ → giữ và nhận output đúng một lần.
+2,5 8.8 UI-08 Trừ tiền khả dụng bằng giao dịch khác → gợi ý mua cập nhật ngay.
+3,5,7,10 4.7 SAVE-06 Mở lại fixture P03 với kệ dở → giữ ownership, tier và đất.
+[P05]
+- 6.7 SHOP-01 Bán hết trước khi gọi Rush → vé chưa dùng không mất.
+1 6.7 SHOP-01 Chờ qua mốc khi chưa có sale → không khởi chạy bằng giờ đơn thuần.
+2 6.7 SHOP-01,SHOP-03 Tăng NPC nhưng chỉ có một món → không trả tiền combo hoặc lượt dư.
+3 8.11 UI-08 Chỉ tiếp kệ nửa sau event → tách rõ nhu cầu hụt và lượng bán thật.
+3 6.7 SHOP-01 Đóng/mở summary hai lần → tổng receipt không đổi, không thưởng thêm.
+- 6.9 MEGA-01 Đặt bệ trên map có lưới 36 ô, thử lại F20 ở P11 → bệ vẫn riêng, không có chu kỳ thứ hai đồng thời.
+6 6.9 SIM-02 Không chăm lượt đầu → đủ cẩu theo thời gian cơ bản 7 phút.
+7 6.9 MEGA-03 Feed khi chỉ có sample khóa hoặc hàng escrow → không tiêu.
+7 6.9 11.11 Đổi cân nặng qua 10.000 kg → số thật tăng, bounds hiển thị chịu trần.
+7 6.9 MEGA-01,MEGA-02 Reload giữa cẩu và Resolve → một PendingChoice, không tự bán.
+10 9.4 MEGA-02,UI-07 Skip hai lần rồi trưng bày → không trả tiền hay reroll.
+3,10 9.8 SIM-03 Ép xe ghé khi chọn Mega → không giật camera hoặc làm mất lựa chọn.
+[P06]
+- 6.2 LUCK-01 Ép mẫu ở hai phía mọi ranh giới nửa mở → đúng một nhánh, bảng thật giữ nguyên.
+1 3.9 FARM-01,FARM-03 Reload sát lần Golden và thu lại → một grant thay roll thường.
+2 6.3 FARM-02,LUCK-01 Ép nhánh Giant cùng mutation → tối đa một candidate.
+3 6.5 INV-01 Ép mẫu trên yield 1 → ordinary 0, sample 1.
+4 6.2 FARM-02 Tách lô rồi nhập lại → không nhân bonus hay sinh hạt mới.
+4 6.5 INV-02 Khóa mẫu duy nhất và chạy mọi consumer → không nguồn tự động nào lấy được.
+6 6.5 INV-02 Đổi mẫu trưng bày → không clone bản cũ và không mất kỷ lục.
+7 3.10 OFF-10 Gộp pile lớn có record và lock riêng → giữ cả hai cùng tổng qty.
+- 6.8 CMD-02 Reload giữa kỳ sau mua → giữ nguyên ba offer và stock đã trừ.
+9 6.8 CMD-01,11.8 Nhận táo tại shop rồi thử lại trên xe → chung grant, không phát lần hai.
+9 9.8 UI-02 Cho xe đỗ sát đường đi → không sửa walkability hoặc nhầm chức năng xe.
+2,6 9.4 LUCK-02 Tắt FX trước lúc thu rồi reload → giữ mẫu, record, cursor và thông báo quan trọng.
+[P07]
+- 6.11 INV-01 Giao 7 rồi đủ 8 carrot trước khi có Export → chỉ đủ 8 mới nhận kit một lần.
+1 5.7 SIM-02 Cắt feed giữa hai chu kỳ rồi thêm lại → không chết hoặc sản xuất miễn phí.
+2 5.7 UI-08 Dùng hết starter feed → còn đường mua lại, không tự cấp bộ mới.
+- 5.8 MACH-01,MACH-02 Đổi recipe giữa mẻ và dời máy → 3 táo đã trừ chỉ ra 1 juice.
+4 3.6 INV-01 Hai máy cùng đòi 3 táo cuối → chỉ một máy nhận đủ nguyên liệu.
+4,5 6.10 INV-03,MACH-01 Kho đầy lúc máy xong, reload rồi giải phóng 1 chỗ → nhận đúng một juice.
+- 5.9 SIM-02 Tắt giữa vụ rồi bật lại → không hồi tố hoặc tạo duration 0.
+7 5.9 OFF-05 Thiếu hạt và còn tiền đúng bằng reserve → không mua hoặc đổi giống ngầm.
+5 6.1 FARM-01 Thu tay trùng deadline auto → một cycleId chỉ ra một lần hàng.
+5 3.6 INV-02 Chỉ còn 3 táo giữ cho máy và mẫu khóa → kệ trống, máy vẫn có quyền dùng phần giữ.
+2,5 5.9 INV-01 Hai chuồng tranh feed sát mức giữ → đúng ưu tiên, không ăn vào dự trữ.
+9 2.7 FARM-01 Chọn ô chín và chưa chín → chỉ ô hợp lệ thay đổi, có kết quả riêng.
+3,6,8,9,10,11 8.13 UI-08 Tắt công cụ rồi làm đầy kho → UI phân biệt Off và Blocked, mở đúng nơi sửa.
+1,4,5 7.13 11.8 Bán táo trước hướng dẫn rồi reload → còn đường trồng lại, không nhận grant lặp.
+5,10 7.9 INV-01 Khóa toàn bộ input → actual giảm dù capacity lý thuyết giữ nguyên.
+15 8.17 UI-08 Cùng output nhưng kệ là nút thắt → gợi ý đổi theo bottleneck, không spam tăng yield.
+[P08]
+- 7.1 INV-01 Có tier 4 và ba SKU chỉ chuyển kho → bến chưa mở cho tới khi đủ SKU thực bán.
+1 7.4 EXP-13 Đổi năng lực nguồn trước khi tạo thẻ → chuyến đầu theo snapshot riêng, không áp 1.000 cứng.
+2 7.3 EXP-06 Nâng năng suất ngay sau Accept → quota, tuyến và thưởng vẫn cố định.
+3 7.5 EXP-04 Hủy và giao tại cùng Ready → chỉ một trạng thái cuối.
+3 3.7 EXP-01,EXP-03 Chia lô 4 thành 1+1+1+1 ở 25% → cùng xuất 1 với remainder đúng.
+5 3.6 EXP-02,ALLOC-BLOCK-01 Giải phóng dần kho sau khi chia 100 → escrow vẫn 25, không chia lại 75.
+6 7.5 INV-02 Đặt reserve sau preview → deposit từ chối lượng đã bị giữ.
+4,6 7.5 EXP-09,SAVE-03 Ngắt sau commit trước hiệu ứng rồi Dispatch lại → không thêm RP hoặc tiền.
+4,6 7.5 EXP-05 Hủy khi kho đầy → nhận dần đủ lượng cũ, không RP.
+5 7.6 EXP-06 Tắt nguồn SKU cuối → không còn ETA hữu hạn, có lý do.
+8 7.11 RES-01 Bấm mua hai lần với đúng 10 RP → một hiệu ứng đo được, ví RP về 0.
+- 6.11 INV-02 Khóa món được VIP hỏi sau lúc hiện offer → không bán đồ bị khóa hoặc thay ngầm.
+- 9.14 SIM-03 Đã có mưa tự nhiên trước mốc → không buộc đợi hoặc tặng trùng mưa hướng dẫn.
+1,10,11,12,13 8.20 11.8 Bỏ hint và hoàn thành sớm một nhánh → quyền mở theo hành động, không softlock.
+7,9,14 7.14 11.7 Không có bonus ngoài lượt bắt buộc → ghi giờ thật và cashflow đến Research, giữ quà tutorial, cấm dev grant.
+15 8.21 11.8 Lỡ xe, bán táo và trưng bày Mega → vẫn mở đường tới Research khi tải lại.
+[P09]
+- 5.3 11.6 Gỡ nguồn mở của một giống → validator báo đích không thể tới dù sprite đủ.
+1 5.5 11.6,BUILD-02 Tạo điều kiện mở tự phụ thuộc → phát hiện vòng, không cấp free để vượt.
+- 7.8 NUM-03 Đo ở hai phía điểm neo 250 → không tụt yield hay sai giá trị mốc.
+3 7.8 NUM-03 So 1.000 và 1.100 cùng modifier → gấp đôi theo công thức số nguyên.
+- 7.8 MACH-03 Tăng batch mà chỉ còn đủ một mẻ → không có mẻ miễn phí.
+- 7.9 SHOP-03 Chỉ tăng demand khi checkout nghẽn → bán không vượt trần checkout.
+4,5,6 7.8 NUM-02 Đặt ví thiếu 1 để mua 100 → Max và mua từng cấp cho cùng số dư.
+1 7.10 PROG-02 Chuyển lô qua ba kho và bán → mastery không tăng ngoài lần thu.
+- 7.10 PROG-01 Hoàn hàng, nhận quà rồi chi tiền → rank không đổi do ba thao tác.
+1,2 7.3 EXP-06,EXP-14 Tăng ví và năng suất sau nhận, đủ 5 chuyến thiếu mốc → quota giữ, tuyến kế khóa.
+10 7.6 EXP-07,EXP-12 Tắt orchard phụ khi cần táo và nước → không đếm hai lần nguồn chung.
+10,11 7.7 EXP-10,EXP-11,EXP-13 Đủ hàng sau 30 giây work khi lặp Express → không giao trước mốc 60 giây.
+- 7.11 RES-02 Mua tiếp ở trần offline → không vượt 90% hay làm chu kỳ 0.
+12,13 7.11 RES-03 Đủ 3 chuyến, chưa mua research → dùng được Dispatch cơ bản.
+6,11,12 8.17 UI-08 Đổi chia xuất 0→100% → kế hoạch chỉ rõ thiếu hàng bán nếu có.
+7,8,9,14,15 7.9 NUM-01,INV-01 Giữ rate 120/30/60, giảm chỗ trống từ 300 xuống 150 → ETA đầy từ 10 xuống 5 phút.
+[P10]
+- 4.8 OFF-01 Phát hide hai lần trước resume → chỉ tính một đoạn vắng.
+1 3.3 OFF-01 So F30 ở 70% và 90% trong 8 giờ → đúng 5h36 và 7h12 work.
+2 4.10 OFF-02,SIM-03 Buff hết giữa khoảng vắng → sau deadline dùng tốc độ mới, không kéo dài buff.
+3 3.2 SIM-02 Chia 24 giờ thành 24 đoạn offline cùng lịch/seed, giữ remainder → cùng state kinh tế.
+4 4.11 SIM-02 So batch với engine tham chiếu trước và sau ngưỡng đầy kho → ledger và cursor trùng.
+4 3.9 OFF-10 Đổi kích thước chunk → cùng record, protected qty và trạng thái RNG.
+2 4.9 OFF-03 Có Harvester nhưng tắt so với chưa mua → cùng dừng ở một vụ chín.
+4,7 4.10 OFF-04,ALLOC-BLOCK-01 Đầy kho, Auto Stocker bật và kệ đang bán → consumer giải phóng chỗ, nguồn chạy lại, không chia lặp.
+4 4.12 OFF-08 Tắt worker sau READY trước COMMITTED → resume từ mốc durable gần nhất.
+1 4.8 OFF-09 Lùi đồng hồ một ngày rồi trả lại → không giảm watermark hoặc cấp lại quà.
+7,8 4.13 OFF-07 Thêm chi phí feed trong khoảng vắng → báo net khớp ví, không nhầm gross.
+6,11 4.13 UI-07 Tắt FX sau 30 ngày → còn lựa chọn chờ và record thật, không phát từng chuyến.
+9,11 4.3 OFF-07,OFF-08 Abort commit report → không có watermark mới với state cũ hoặc nhân thưởng.
+5,6,8,10,13 4.14 OFF-06 So 30 ngày với 1+7+22 cùng mode → cùng kinh tế, ghi cả thời gian và bộ nhớ.
+7 5.9 OFF-05 Tách chunk trước/sau biên giờ → chỉ reset theo kỳ, không theo số lần mở lại.
+11 8.18 WEB-03 Mở browser khác với profile trống → thấy đường backup/import và giải thích save cục bộ.
+[P11]
+- 8.2 UI-02 Lấp 36 ô rồi đổi bố trí → vẫn tương tác được mọi công trình.
+1 5.5 BUILD-03 Nâng tuần tự 6→7→8→9 khi đất kín → quầy không lấn ô, còn hàng và chính sách.
+- 5.3 11.6 Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn.
+3 6.4 LUCK-01,INV-02 Ép ba kết quả muộn tại biên nguồn thích hợp → đúng protection và Collection.
+3 5.8 MACH-02 Đổi trái cây sẵn có giữa mẻ kem → output không đổi theo kho mới.
+- 5.7 INV-01 Chỉ có sữa dê với recipe yêu cầu sữa bò → không tự thay SKU.
+1,5 5.9 INV-02,EXP-06 Áp preset cũ khi có đơn mới và mẫu khóa → revalidate, không tiêu khóa hoặc đổi quota.
+3,5,6 7.2 EXP-14 Đủ 5 chuyến nhưng chưa xong đơn mốc → không mở tắt tuyến kế.
+8 7.12 EXP-15 Tăng bậc Galaxy nhiều lần rồi về tuyến cũ → vẫn chơi được, quota cũ giữ.
+3 7.10 PROG-02 Mở skin ở ngưỡng mastery → không ép roll hiếm cho vụ sau.
+- 7.10 PROG-01,NUM-01 So 10²⁴−1 với 10²⁴ và ×1000 → đúng ranh giới bậc.
+11 8.7 NUM-02,UI-05 Hai ví rút gọn giống nhau lệch 1 → tooltip và giao dịch vẫn phân biệt.
+7,8 8.17 UI-08 Đổi giữa ba preset với cùng input → thấy đánh đổi rate và nơi nghẽn.
+4,5,6,7,9 4.7 SAVE-06 Gặp ID lạ trong save P10 → giữ bản gốc, không xóa đơn hoặc mẻ.
+9,10,12,14 9.6 OFF-10,VIEW-02 Tăng qty 1.000→10²¹ cùng bố cục → số sprite không tăng theo qty.
+[P12]
+- 9.14 OFF-09 Cùng UTC khác timezone → cùng epoch và entitlement.
+1 9.14 LUCK-02 So phút 9 và phút 12 với FX tắt → đổi weather đúng biên thật.
+2 6.4 SIM-03 Vụ đi qua biên mưa rồi reload → đúng timeline và chỉ một kết quả mẫu.
+1 9.14 VIP-OFF-01 Vắng 60 phút → không phát bù hàng loạt VIP. Dựng riêng scheduler bận Rush khi quay lại như VIP-OFF-01, đối chứng bằng quay lại trong 60 giây Rush thật.
+4 9.14 EVENT-CAP-01 Ghép Black Friday với Rush → checkout event tối đa ×10 và giá không nhân.
+4 9.14 NIGHT-01 Khóa hoặc chuyển mẫu sau snapshot → không bán mẫu thay thế, cần đúng xác nhận.
+4 9.14 FEST-01 Đổi lượng góp từ thiếu 1 sang đủ trước hạn → hoàn hoặc grant, không cả hai.
+4 7.5 EXP-08 Hai bản sao cùng state, thử riêng ngay trước và đúng deadline → hết hạn thắng khi trùng, đơn thường vẫn mở.
+1 9.14 QUEST-ROLL-01 Đủ mục tiêu trước 00:00 UTC 1 ms, claim sau → giữ quyền cũ, chưa mở Export không nhận RP.
+9 9.14 QUEST-ROLL-01 Sang tuần sau kỷ lục → chỉ reset bảng tuần, không mất lifetime.
+9 4.3 OFF-09,CMD-01 Lùi giờ rồi claim cùng kỳ từ tab khác → không nhân quà.
+9 9.10 QUEST-ROLL-01 Tăng lịch sử qua nhiều kỳ → gộp log không xóa earned entitlement.
+4 8.21 11.8 Vắng 7 ngày, bỏ qua xe → nhận táo ở shop đúng một lần, còn nguồn hạt cơ bản.
+[P13]
+- 9.2 11.6 Xóa một frame ready khỏi manifest thử → phát hiện đúng contentId và state.
+1 9.1 UI-02 Pan ở các zoom qua bờ sông và cầu → không hở đường ghép, hit vẫn đúng.
+1 9.5 LUCK-02 Đổi sản lượng và preset cùng cây hiếm → giữ dấu chín, tối đa 49 cây minh họa mỗi ruộng gần.
+1 9.5 11.6 Bỏ nhãn màu và đối chiếu từng tier/máy/loài → còn phân biệt bằng hình và icon.
+1 9.4 VIEW-02 Sau 100 lượt, về cảnh nhẹ → actor/pool không tăng vô hạn.
+4 8.13 UI-08 Chuyển starved↔blocked với màu bị loại → đọc được bằng biểu tượng và lý do.
+2 9.6 SIM-01 Tắt shader trong mưa và ban đêm → vẫn đọc world, cùng tiến trình thu.
+9 9.7 AUDIO-01 Mute rồi ẩn/hiện tab → không dồn âm và còn feedback bằng hình.
+- 9.7 11.13 Bỏ chứng từ nguồn một track thử → không đưa track đó vào artifact.
+- 8.6 UI-05,UI-06 Xoay ngang và bật bàn phím ở panel dài → còn CTA, không chạm nhầm.
+10 8.4 UI-03,UI-04,UI-07 Dùng phím và tắt tiếng/chuyển động → vẫn hoàn thành loop, focus trở về.
+5,6 9.4 UI-07 Cho Rush, record và VIP trùng lúc → không mất hoặc che lựa chọn.
+2,3,4,5,6,7,8,11,12 11.10 UI-05,VIEW-01 Giữ seed/camera khi đổi viewport và preset → đọc ảnh mới, ghi clipping và chụp lại sau sửa.
+- 9.11 11.13 Dùng production bundle từ profile sạch → không mở được debug/grant từ UI.
+[P14]
+- 11.1 11.13 Bỏ một ca chặn release khỏi biên bản → không thể kết luận sẵn sàng.
+- 11.7 11.8 Bỏ xe và giữ Mega trong đường không may → đo tới Research bằng UI và ghi chỗ kẹt.
+- 12.6 11.7 Đổi chiến lược đầu tư ở cùng seed → ghi dòng tiền và ETA cho từng mốc, phân biệt người và bot.
+3 7.8 NUM-02,PROG-01 Mua Max rồi hoàn/hủy luân phiên → không tạo lợi nhuận rỗng hoặc tăng Rank.
+- 11.10 WEB-02,UI-01 Cùng save và viewport trên ba engine → ghi sai khác, tách thiết bị thật.
+5 11.11 VIEW-02 So cảnh nhẹ và nặng trên cùng preset → lưu mẫu p95 và diễn biến bộ nhớ 30 phút.
+6 11.11 OFF-06,VIEW-02 Thêm Rush và mưa vào farm kín → đo lại chi phí, không gỡ nội dung.
+- 4.7 SAVE-05,SAVE-06 Thử từng schema đã phát hành và schema tương lai → không reset hay ghi đè save lạ.
+8 4.4 SAVE-03,SAVE-08,VIEW-01 Ngắt giữa commit khi mất writer → không nhân tiền, có lối phục hồi.
+- 11.6 EXP-14 Xóa nguồn mở SKU trong bản thử → chặn dù vẫn đủ số ID.
+- 9.11 WEB-03 Từ chối xuất dữ liệu rồi xem request mạng → không có save hoặc telemetry tự gửi.
+1,2,4,5,7,9,10,11 11.13 12.4 Đổi build sau báo cáo → không dùng chứng cứ cũ cho candidate mới khi chưa đối chiếu.
+12 2.1 WEB-01,WEB-02 Mở URL HTTPS từ cache cũ rồi refresh → build ID và base đúng, save còn nguyên.
+12 4.7 SAVE-10 Dùng artifact trước không đọc schema mới trong môi trường thử → ngăn ghi, thử hotfix tương thích.
+13,14 11.12 11.13 Còn một blocker trong danh sách → không đóng P14 hay đẩy hạng mục bắt buộc qua roadmap.

@@ -1,0 +1,12 @@
+# Từ content ID tới asset được đóng gói
+
+Hợp đồng nằm ở [§9.2](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2439-L2466), [§2.2](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L216-L255) và [§11.6](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3363-L3378). Đọc đủ từng hàng §9.2 khi duyệt bộ cuối, kể cả kho phụ, cầu, VIP, icon trạng thái, dây cẩu và xe theo tuyến.
+
+1. **P00.08 và P00.11** chốt vị trí nguồn, `public/assets/manifest.json`, cách đặt ID và quyền sử dụng. Bản thiết kế hiện chỉ quy định đường dẫn mục tiêu. Không đóng gói ảnh tham khảo, nguồn làm việc hoặc file lưu cá nhân vào artifact.
+2. **Trước khi làm song song** thống nhất ID content, trạng thái, kích thước gốc, pivot và các frame với người làm renderer. Ghi nguồn trong [hồ sơ asset](../../references/assets/README.md). Lập bảng hai chiều từ `usageIds` tới mục đang bật rồi từ `iconKey` và sprite state về manifest.
+3. **Khi nhập từng bộ**, kiểm `assetId`, `category`, `sourcePath`, `atlasKey`, `frameRect`, `anchor`, `visualBounds`, `shadowKey`, `animationId`, `licenseOrOrigin`, `usageIds`. Sprite động thêm hướng, số frame và thời lượng. So frame cuối với kích thước texture, neo chân với đường đi, mép cắt với bóng, icon UI ở 2× với nền sáng và tối.
+4. **Từng phase** chạy validator trên catalog thật. [§5](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1013-L1020) cho phép mục tương lai còn disabled chưa tải asset. Mục enabled thiếu key hay đường mở phải dừng build. P02 được dùng hình tạm đọc được, đúng footprint và trạng thái, đánh dấu để thay. Mỗi giống mở phải đủ icon, năm giai đoạn, dáng chín, tên tiếng Việt, âm dùng lại có quyền. Cây lâu năm còn có các trạng thái quả.
+5. **P13.01–P13.09** rà tất cả bộ, gồm 17 giống, 9 tier quầy, 6 máy, 6 loài, 7 công cụ tự động và máy kéo, 10 xe tuyến + badge Galaxy. Đối chiếu ánh xạ thiếu, key trùng, asset không ai dùng và license chưa rõ. Xác minh lý do trước khi loại asset dùng động. Dùng [hướng dẫn audio](AUDIO.md) cho âm gốc.
+6. **P14.10 và P14.13** kiểm artifact trên đường dẫn con bằng WEB-01, mở cả màn tải muộn. Đổi thử một key ở fixture lỗi hoặc cho tải atlas thất bại để chứng minh validator dừng và UI có Retry. Bản phát hành phải sạch placeholder và đường dẫn máy cá nhân.
+
+Ghi resource bị lỗi theo `file / ID / field / state`, đường dẫn đã resolve, build, kết quả trước và sau sửa. Khi đổi atlas cần chụp lại cảnh cùng camera để phát hiện đổi pivot hoặc lệch một pixel.

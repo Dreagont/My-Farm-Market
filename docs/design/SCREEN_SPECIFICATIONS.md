@@ -1,0 +1,21 @@
+# Hợp đồng từng màn và đường phục hồi
+
+Đọc hàng liên quan rồi mở đoạn nguồn cùng hàng để lấy đủ trường và hành động. [Quy tắc chung](UI_DESIGN_SYSTEM.md) áp dụng cả khi chuyển màn trong lúc simulation đang tiến. Chỉ hiện chức năng có thật hoặc điều kiện mở cụ thể của nội dung đã triển khai.
+
+| Màn và phase đầu | Dữ liệu và thao tác thật | Nhánh QA bắt buộc |
+|---|---|---|
+| [Khởi động](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L257-L278) P00–P01 | Tiến độ, build, trạng thái quyền ghi, kiểm dữ liệu, thử lại | Lỗi storage, thiếu catalog/atlas, WebGL mất. Phục hồi từ dữ liệu hợp lệ, giữ bản lỗi để xuất |
+| [HUD](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2178-L2191) P02 | Tiền, cấp quầy, mục tiêu chính, kho, lưu và RP khi mở | Bước hoàn tất trước ghi nhận ngay, lỗi lưu không biến mất sau toast, tối đa hai icon sự kiện |
+| [Ruộng](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2193-L2204) P03 | Empty → Growing → Ready → thu. Hiện giá gieo, quyền tưới, lượng dự kiến và thay đổi do nâng | OutputBlocked chỉ nhận phần chờ, không roll lại. Tắt planter không hoàn hạt. Đổi cây lâu năm phải xác nhận tổn thất |
+| [Kho](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2206-L2222) P03 | Sáu tab theo location, phân biệt có thể dùng, đã giữ, khóa, chờ nhận và depot | Hiện lượng chuyển được khi chỉ đủ chỗ một phần. Xóa bộ lọc rỗng. Không gom mẫu khóa vào lựa chọn hàng loạt |
+| [Quầy](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2224-L2236) P03–P05 | Kệ, nâng cấp, tự động, phân tích. Xem giá hiện tại và biên lai theo SKU, tiếp hàng nhanh | Quầy trống dẫn tới kho hoặc nguồn. Đối chiếu Rush summary với ledger. Mở lại báo cáo không tăng tiền |
+| [Đất, xây, shop](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2238-L2252) P04 | Preview giá, footprint và số dư. Mua 1/10/100/Max, kiểm vật tư trước bấm | Offer đổi kỳ khi đang xem phải chọn lại. Cất khi còn mẻ bị từ chối. Đặt lại từ depot miễn phí và nhắc bật lại tự động |
+| [Mega, Collection](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2268-L2284) P05–P06 | Xem cân, ngưỡng, chi phí chăm. Gọi cẩu hoặc tiếp tục. So mẫu, khóa, trưng bày hoặc bán | Reload giữa cẩu giữ một lựa chọn. Bán trực tiếp mẫu bảo vệ phải chủ động mở khóa và xác nhận. Lô gộp chỉ nêu cân đã ghi |
+| [Máy và chuồng](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2254-L2266) P07 | Chọn công thức, xem mẻ đang chạy và mẻ tiếp, input đã tiêu, feed và mức thiếu | Đổi công thức giữ mẻ cũ. Dừng tự động không hủy mẻ. Thiếu thức ăn có lối mua, kẹt đầu ra có lối giải phóng |
+| [VIP](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2286-L2293) P08 | Chọn đúng nguồn, lượng và giá, chấp nhận hoặc từ chối | `EXPIRED_OFFER` không rút hàng. Không lấy showcase, không cản đường mở bến |
+| [Export](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2295-L2321) P08–P11 | Ba offer, snapshot khi nhận, tiến độ từng SKU, 0/25/50/75/100%, xe, tuyến, hàng đợi | Thiếu nguồn giải thích ETA. Xe bận giữ Ready. Hủy khi kho đầy hiện phần chờ nhận. Receipt trước cảnh giao. Thử quay từ Galaxy về tuyến cũ |
+| [Research, mastery, rank, kế hoạch](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2323-L2334) P08–P10 | So node trước/sau, xem mốc đã mở và dự báo 1/4/8 giờ | Hiệu suất đạt trần chuyển sang công suất theo content. Dự báo không tự chi. Tiêu tiền không làm tụt rank |
+| [Save, Settings, báo cáo](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2336-L2350) P01/P10 | Xem trước khi nhập, sao lưu, reset có xác nhận, quyền ghi. Catch-up có tiến độ và tạm dừng tại checkpoint | Không thao tác kinh tế khi đang bù. Đóng report không claim. Lỗi lưu có đường thử lại và xuất dữ liệu |
+| [Lịch, Nhật ký, thành tích](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2559-L2585) P12 | Xem kỳ đang chạy, kỳ tới được phép công bố, từng slot và grant đã kiếm | Theo [ngoại lệ từng sự kiện](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2662-L2733). Night Market xác nhận chính xác mẫu và location đã chốt. Festival hiển thị deadline và hàng hoàn. Đổi kỳ không mất quyền claim |
+
+Lấy đúng chuỗi và cách khắc phục tại [§8.19](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2352-L2371). Chạy các nhánh nhạy cảm tại [§8.20–8.21](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2373-L2414) và [§11.8](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3405-L3418), gồm bỏ gợi ý, mở sớm, bán táo và bỏ qua khách đặc biệt.
