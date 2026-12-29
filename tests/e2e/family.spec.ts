@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { advance, disk, pauseOnline, submitOnline } from './online';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
@@ -67,20 +68,6 @@ async function settledReveal(p: Page, name: 'arrive' | 'crest', seconds: number)
   await expect(p.locator('.animated')).toHaveCount(0);
   await expect(button(p, 'Skip')).toHaveCount(0);
   await expect(button(p, 'Close')).toBeFocused();
-}
-async function disk(p: Page) {
-  return p.evaluate(async () => {
-    const db = await new Promise<IDBDatabase>((resolve) => {
-      const r = indexedDB.open('my-farm-market');
-      r.onsuccess = () => resolve(r.result);
-    });
-    const r = db.transaction('profiles').objectStore('profiles').get('main');
-    const text = await new Promise<string>((resolve) => {
-      r.onsuccess = () => resolve(r.result);
-    });
-    db.close();
-    return JSON.parse(text).save;
-  });
 }
 async function profileFullDistrict(p: Page) {
   const canvas = p.locator('canvas[data-world]');
@@ -181,22 +168,23 @@ test('Family Farm · guaranteed first duplicate, seven paid units and the same c
   await click('New Farm');
   await click('Confirm');
   await p.locator('canvas[data-world]').waitFor();
+  await pauseOnline(p);
   await click('Plant carrots · Free');
   const harvest = async () => {
     await expect(button(p, 'Cancel crop')).toBeVisible();
-    for (let i = 0; i < 4; i++) await p.clock.fastForward(4000);
+    await advance(p, 4);
     await click('Harvest');
     await expect(button(p, 'Plant carrots · Free')).toBeVisible();
   };
   const stock = async (n: number) => {
     await click('Inventory');
     await p.getByRole('spinbutton').fill(String(n));
-    await click('Move to shelf');
+    await submitOnline(p, button(p, 'Move to shelf'));
     await expect(p.getByRole('dialog')).toHaveCount(0);
     await expect(p.locator('.farm-panel')).toContainText('Moved ' + n + ' carrot');
   };
   const sales = async (n: number) => {
-    for (let i = 0; i < n; i++) await p.clock.fastForward(5000);
+    await advance(p, n, 5000);
   };
   await harvest();
   await stock(3);
@@ -204,6 +192,7 @@ test('Family Farm · guaranteed first duplicate, seven paid units and the same c
   await expect(p.locator('.farm-panel .amount')).toContainText('120 coins');
   const land = button(p, 'Buy plot · 150 coins');
   await expect(land).toBeDisabled();
+  await p.clock.resume();
   await click('Seed chests');
   await expect(p.locator('.odds')).toContainText('100 / 100 · 100%');
   await expect(p.getByRole('dialog')).toContainText('no immediate speed gain');
@@ -224,6 +213,7 @@ test('Family Farm · guaranteed first duplicate, seven paid units and the same c
   await click('Close');
   await expect.poll(async () => (await disk(p)).family.chest.unread).toBeUndefined();
   await expect(button(p, 'Seed chests')).toBeFocused();
+  await pauseOnline(p);
   await click('Plant carrots · Free');
   await expect(p.locator('.farm-panel')).toContainText('Seed level 1');
   await harvest();
@@ -235,13 +225,14 @@ test('Family Farm · guaranteed first duplicate, seven paid units and the same c
   await sales(3);
   await expect(p.locator('.paid')).toContainText('Receipt #7');
   await expect(land).toBeEnabled();
-  await land.click();
+  await submitOnline(p, land);
   // Garden 2 rebuilds the district. Wait for the new scene's first projection.
   await p.getByRole('button', { name: /^Mega Crop.*Free seed/ }).waitFor();
   expect((await disk(p)).receipts.at(-1).events[0].type).toBe('PurchasePlot');
   await expect(p.locator('.amount')).toContainText('2 plots');
   await click('Plant carrots · Free');
   await expect(button(p, 'Cancel crop')).toBeVisible();
+  await p.clock.resume();
   const before = (await disk(p)).fields[0];
   const move = async () => {
     await click('Build & land');

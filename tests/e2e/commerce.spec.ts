@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { disk as releaseSave, pauseOnline, submitOnline } from './online';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
@@ -10,19 +11,7 @@ test('P04 root · depot, orchard, T2–3 retail, supply watermark, warehouse and
   p.on('pageerror', (e) => errors.push(e.message));
   const b = (name: string | RegExp) => p.getByRole('button', { name, exact: typeof name === 'string' });
   const click = (name: string | RegExp) => b(name).click();
-  const disk = async () =>
-    p.evaluate(async () => {
-      const db = await new Promise<IDBDatabase>((resolve) => {
-        const r = indexedDB.open('my-farm-market');
-        r.onsuccess = () => resolve(r.result);
-      });
-      const r = db.transaction('profiles').objectStore('profiles').get('main');
-      const raw = await new Promise<string>((resolve) => {
-        r.onsuccess = () => resolve(r.result);
-      });
-      db.close();
-      return JSON.parse(raw).save;
-    });
+  const disk = () => releaseSave(p);
   const dialog = p.getByRole('dialog');
   const world = p.locator('canvas[data-world]');
   const captures: unknown[] = [];
@@ -64,80 +53,89 @@ test('P04 root · depot, orchard, T2–3 retail, supply watermark, warehouse and
     .setInputFiles({ name: 'early.json', mimeType: 'application/json', buffer });
   await click('Confirm import');
   await world.waitFor();
+  await pauseOnline(p);
   await click('Inventory');
   await click('Manage warehouse');
   await expect(dialog).toContainText('400 / 400');
   await shot('full-storage');
-  await click('Upgrade warehouse');
+  await submitOnline(p, b('Upgrade warehouse'));
   await expect(dialog).toContainText('400 / 800');
   await click('Close');
-  await click('Buy plot · 150 coins');
+  await submitOnline(p, b('Buy plot · 150 coins'));
   // Garden 2 rebuilds the district. Wait for the new scene's first projection.
   await p.getByRole('button', { name: /^Mega Crop.*Free seed/ }).waitFor();
   expect((await disk()).receipts.at(-1).events[0].type).toBe('PurchasePlot');
   await expect(p.locator('.amount')).toContainText('2 plots');
-  const land = () => click('Build & land');
+  const land = () => b('Build & land').press('Enter');
   await land();
   await click(/^Garden 1 · Field/);
-  await click('Pack building');
+  await submitOnline(p, b('Pack building'));
   await expect(dialog).toHaveCount(0);
   await expect.poll(async () => Object.keys((await disk()).world.maps.farm_home.placements)).toHaveLength(0);
   await land();
   await click(/^Garden 1 · Open/);
   await click(/^Place stored Field/);
-  await click('Confirm place stored');
+  await submitOnline(p, b('Confirm place stored'));
   await expect(dialog).toHaveCount(0);
   expect((await disk()).world.maps.farm_home.placements).toEqual({ 'plot:farm_home:0:0': 'entity:1' });
   await land();
   await click(/Open for building/);
   await click('Build orchard · Free');
   await shot('orchard-preview');
-  await click('Confirm build');
+  await submitOnline(p, b('Confirm build'));
   await expect(dialog).toHaveCount(0);
   const store = async (tier: number) => {
-    await click('Inventory');
-    await click('Store · Tier ' + tier);
+    await b('Inventory').press('Enter');
+    await b('Store · Tier ' + tier).press('Enter');
+  };
+  const upgrade = async (tier: 2 | 3, name: string) => {
+    await b('Upgrade to Tier ' + tier).press('Enter');
+    await submitOnline(p, b('Confirm upgrade'));
+    // The tier changes the district footprint. Observe the new projection
+    // before checking its committed upgrade, as for the second plot above.
+    const shelf = p.locator('.shelf');
+    await shelf.filter({ hasText: name }).waitFor();
+    const saved = await disk();
+    expect(saved.store.tier).toBe(tier);
+    expect(saved.receipts.at(-1).events[0].type).toBe('UpgradeStore');
+    await expect(shelf).toContainText(name);
   };
   await store(1);
-  await click('Upgrade to Tier 2');
-  await click('Confirm upgrade');
-  await expect.poll(async () => (await disk()).store.tier).toBe(2);
+  await upgrade(2, 'Wooden Market Stall');
   await click('Watch stall');
   await expect(p.locator('.shelf')).toContainText('Wooden Market Stall');
   await shot('tier-two');
   await click('Seed chests');
-  await click('Claim Apple pack · Free');
+  await submitOnline(p, b('Claim Apple pack · Free'));
   await expect(dialog).toContainText('Apple pack claimed');
   await click('Close');
   await land();
   await click(/Orchard · Level 1 · Empty/);
-  await click(/^Plant Apple/);
+  await submitOnline(p, b(/^Plant Apple/));
   await expect(dialog).toHaveCount(0);
   await p.setViewportSize({ width: 1366, height: 768 });
   await store(2);
-  await click('Pin Apple');
+  await submitOnline(p, b('Pin Apple'));
   await expect(b('Pin Apple')).toHaveAttribute('aria-pressed', 'true');
   await click('Supply shop');
   const offer = b(/^Buy 1 /).first();
-  await offer.click();
+  await submitOnline(p, offer);
   await expect(offer).toBeDisabled();
   await shot('supply');
   await click('Back to store');
-  await click('Upgrade to Tier 3');
-  await click('Confirm upgrade');
-  await expect.poll(async () => (await disk()).store.tier).toBe(3);
-  await expect(p.locator('.shelf')).toContainText('Small Grocery Store');
+  await upgrade(3, 'Small Grocery Store');
   await click('Inventory');
   await p.getByLabel('Product', { exact: true }).selectOption('apple');
   await p.setViewportSize({ width: 1024, height: 768 });
   await p.getByRole('spinbutton', { name: 'Quantity to display' }).fill('3');
   await shot('restock');
-  await click('Move to shelf');
+  await submitOnline(p, b('Move to shelf'));
   await expect(dialog).toHaveCount(0);
   await expect.poll(async () => (await disk()).inventory.stacks.some((item: { place: string }) => item.place === 'store.shelf')).toBeTruthy();
   await shot('stocked');
   await p.setViewportSize({ width: 1366, height: 768 });
   await p.clock.fastForward(4000);
+  await p.clock.resume();
   await expect(p.locator('.paid')).toContainText('Apple');
   await store(3);
   await expect(dialog).toContainText('Last sale · Apple');

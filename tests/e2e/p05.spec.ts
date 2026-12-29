@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { advance, disk, pauseOnline, submitOnline } from './online';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -39,23 +40,6 @@ async function shot(p: Page, name: string) {
   writeFileSync(root + '/' + name + '.json', JSON.stringify(info, null, 2) + '\n');
   await p.screenshot({ path: root + '/' + name + '.png' });
 }
-async function disk(p: Page) {
-  return p.evaluate(async () => {
-    const db = await new Promise<IDBDatabase>((resolve) => {
-      const req = indexedDB.open('my-farm-market');
-      req.onsuccess = () => resolve(req.result);
-    });
-    const req = db.transaction('profiles').objectStore('profiles').get('main');
-    const text = await new Promise<string>((resolve) => {
-      req.onsuccess = () => resolve(req.result);
-    });
-    db.close();
-    return JSON.parse(text).save;
-  });
-}
-async function advance(p: Page, n: number) {
-  for (let i = 0; i < n; i++) await p.clock.fastForward(4000);
-}
 test.describe.configure({ timeout: 90000 });
 
 test('CF-P05.04/05 · late real restock, distinct demand, no report bonus', async ({ page: p }) => {
@@ -70,13 +54,7 @@ test('CF-P05.04/05 · late real restock, distinct demand, no report bonus', asyn
       await disk(p);
     }
   };
-  const elapse = async (steps: number) => {
-    for (let i = 0; i < steps; i++) {
-      await p.clock.fastForward(4000);
-      await disk(p);
-    }
-  };
-  await p.clock.pauseAt(new Date((await p.evaluate(() => Date.now())) + 4000));
+  await pauseOnline(p);
   await button(p, 'Watch stall').click();
   await button(p, /^Shopping Rush/).click();
   const call = button(p, 'Call bus · Use ticket');
@@ -89,7 +67,7 @@ test('CF-P05.04/05 · late real restock, distinct demand, no report bonus', asyn
   await expect(modal(p)).toContainText('Bus in');
   await shot(p, 'warning');
   await button(p, 'Close').click();
-  await elapse(8);
+  await advance(p, 8);
   await until(
     async () =>
       (await disk(p)).rush.phase === 'Active' &&
@@ -98,7 +76,7 @@ test('CF-P05.04/05 · late real restock, distinct demand, no report bonus', asyn
   await expect(button(p, /^Shopping Rush/)).toContainText('Restock!');
   await shot(p, 'arrivals');
   await p.setViewportSize({ width: 1024, height: 768 });
-  await elapse(8);
+  await advance(p, 8);
   await button(p, /^Shopping Rush/).click();
   await expect(modal(p)).toContainText('0 sold');
   await expect(modal(p)).toContainText('potential sales');
@@ -115,7 +93,7 @@ test('CF-P05.04/05 · late real restock, distinct demand, no report bonus', asyn
     .poll(() => world(p).evaluate((el) => JSON.parse(el.getAttribute('data-world')!).retail.group))
     .toBeGreaterThan(0);
   await shot(p, 'checkout');
-  await elapse(8);
+  await advance(p, 8);
   await until(async () => (await disk(p)).rush.phase === 'Summary' && button(p, 'Done').isVisible());
   await p.clock.resume();
   await expect(button(p, 'Done')).toBeFocused();
@@ -154,8 +132,11 @@ test('MEGA-01/02 · crane completion, two skips, reload and display retain one s
       });
   });
   await button(p, 'Call crane').click();
+  // The harvest command saves its choice before replacing the crop panel.
+  await p.getByRole('dialog', { name: 'Mega harvest' }).waitFor();
   await expect(button(p, 'Skip')).toBeFocused();
   const before = await disk(p);
+  expect(before.mega.cycle.pending).toBeDefined();
   await expect(p.locator('body')).toHaveAttribute('data-crane', /animationstart/);
   await shot(p, 'hook');
   await expect(p.locator('body')).toHaveAttribute('data-crane', '["animationend",4.6]', { timeout: 15000 });
@@ -167,21 +148,26 @@ test('MEGA-01/02 · crane completion, two skips, reload and display retain one s
   await expect(button(p, 'Skip')).toBeFocused();
   await p.reload();
   await expect(button(p, 'New Farm')).toBeEnabled({ timeout: 30000 });
+  // Restore the wide-screen harvest on a narrower desktop after reload.
+  await p.setViewportSize({ width: 1024, height: 768 });
   await button(p, 'Continue').click();
   await expect(button(p, 'Display')).toBeEnabled({ timeout: 30000 });
   expect((await disk(p)).mega).toEqual(before.mega);
-  for (let i = 0; i < 2; i++) {
-    await button(p, 'Replay lift').click();
-    await button(p, 'Skip').click();
-    await expect(button(p, 'Close')).toBeFocused();
-  }
+  await button(p, 'Replay lift').click();
+  await button(p, 'Skip').click();
+  await expect(button(p, 'Close')).toBeFocused();
+  await button(p, 'Replay lift').press('Enter');
+  await expect(button(p, 'Skip')).toBeFocused();
+  await p.keyboard.press('Enter');
+  await expect(button(p, 'Close')).toBeFocused();
   await button(p, 'Display').click();
   await expect(modal(p)).toHaveCount(0);
   const after = await disk(p);
   expect(after.wallet).toEqual(before.wallet);
   expect(after.inventory.megaShowcase).toEqual([before.mega.cycle.pending]);
-  await button(p, /^Mega Crop/).click();
-  await button(p, 'Showcase · 1').click();
+  await button(p, /^Mega Crop/).press('Enter');
+  await button(p, 'Showcase · 1').press('Enter');
+  await expect(modal(p)).toContainText(before.mega.cycle.pending.megaCycleId);
   await shot(p, 'display');
 });
 
@@ -210,10 +196,11 @@ test('CF-P05.08 · sow, water, enter exact feed quantity and preview the cost', 
   await p.clock.install();
   await p.setViewportSize({ width: 1024, height: 768 });
   await open(p, 'ready');
+  await pauseOnline(p);
   const start = await disk(p);
   await button(p, /^Mega Crop/).click();
-  await button(p, 'Sow Mega carrot · Free').click();
-  await button(p, 'Water · +15 seconds').click();
+  await submitOnline(p, button(p, 'Sow Mega carrot · Free'));
+  await submitOnline(p, button(p, 'Water · +15 seconds'));
   await expect(button(p, /^Water in/)).toBeDisabled();
   await button(p, 'Feed crop').click();
   await button(p, /^Carrot · 400 available/).click();
@@ -225,7 +212,7 @@ test('CF-P05.08 · sow, water, enter exact feed quantity and preview the cost', 
   await expect(modal(p)).toContainText('Retail value given up');
   await shot(p, 'feed');
   const before = await disk(p);
-  await button(p, 'Confirm feed').click();
+  await submitOnline(p, button(p, 'Confirm feed'));
   await expect(modal(p)).toContainText('Fed · 4 Carrot');
   const after = await disk(p);
   expect(after.mega.cycle.waterCount).toBe(1);
@@ -235,6 +222,7 @@ test('CF-P05.08 · sow, water, enter exact feed quantity and preview the cost', 
   );
   expect(after.wallet).toEqual(start.wallet);
   await advance(p, 16);
+  await p.clock.resume();
   await expect(button(p, 'Water · +15 seconds')).toBeEnabled();
   await shot(p, 'care');
 });
@@ -243,7 +231,10 @@ test('CF-P05.12 · deferred report yields to pending harvest while restocking', 
   await p.clock.install();
   await open(p, 'overlap');
   await expect(button(p, 'Display')).toBeEnabled({ timeout: 30000 });
+  // Keep the pending choice online while the renderer switches panels.
+  await pauseOnline(p);
   const before = await disk(p);
+  expect(before.rush.phase).toBe('Active');
   const camera = () =>
     world(p).evaluate((el) => {
       const { x, y, z, selection } = JSON.parse(el.getAttribute('data-world')!);
@@ -263,6 +254,8 @@ test('CF-P05.12 · deferred report yields to pending harvest while restocking', 
   expect(await camera()).toEqual(original);
   await shot(p, 'priority');
   await button(p, 'Display').click();
+  await p.clock.resume();
+  await p.getByRole('dialog', { name: 'Rush report' }).waitFor();
   await expect(button(p, 'Done')).toBeFocused();
   expect((await disk(p)).inventory.megaShowcase).toEqual([before.mega.cycle.pending]);
 });
