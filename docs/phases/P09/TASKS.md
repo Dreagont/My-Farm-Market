@@ -18,7 +18,7 @@ Làm theo thứ tự dưới đây. “Đầu vào” ghi phụ thuộc bổ sun
 
 **Đầu vào** cổng đầu phase · [§5.3](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1067-L1101) · [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3045)
 
-**CF-P09.01** Gỡ nguồn mở của một giống → validator báo đích không thể tới dù sprite đủ.
+**CF-P09.01** Gỡ nguồn mở của một giống → validator báo đích không thể tới dù sprite đủ. Khi cả hai Legendary có ưu đãi, mua thanh long rồi reload → thanh long còn 0, khế sao còn 1. Xem §5.4.
 
 **Đối chiếu** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3363-L3379)
 

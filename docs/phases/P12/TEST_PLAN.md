@@ -21,7 +21,7 @@ Dựng theo [CLOCK_01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L998) · [F
 | [OFF-09](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3350) | Clock lùi rồi tiến lại | Không giảm watermark, không nhận lại grant/kỳ | P10/P12 |
 | [LUCK-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3296) | Đổi chế độ full/reduced-quality | Distribution và state kinh tế không đổi | P06/P13 |
 | [SIM-03](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3280) | Buff hết, vụ chín, đơn đủ cùng timestamp | Thứ tự sự kiện đúng chương 3; kết quả ổn định | P05/P08/P10 |
-| [VIP-OFF-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3335) | Offline qua 60 phút; vào lại khi Rush đang chạy | Không tạo 60 check/offer; tối đa một check mới chờ, offer khi phát có 90 giây thật | P12 |
+| [VIP-OFF-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3335) | Hai lần thử độc lập với VIP thường. A ẩn 60 phút giữa Rush. B ẩn ngắn rồi quay lại trước khi Rush kết thúc, đi qua mốc phút UTC khi đã active | A Rush cũ kết thúc, không bù 60 lượt. B chờ tối đa một lượt mới, xét một lần khi hết Rush hoặc bỏ nếu ẩn lại. Offer có đủ 90 giây thực từ lúc phát | P12 |
 | [EVENT-CAP-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3332) | Black Friday trùng Rush | Checkout event multiplier ×10, không ×20; giá không bị BF nhân | P12 |
 | [NIGHT-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3333) | Offer snapshot mẫu đã khóa; đổi nguồn rồi bấm nhận | Yêu cầu xác nhận đúng mẫu; nguồn không còn hợp lệ thì fail, không thay mẫu/reroll | P12 |
 | [FEST-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3334) | Cargo chưa đủ tại deadline hoặc hoàn thành trước deadline | Chưa đủ hoàn cargo; hoàn thành giữ entitlement grant 110% base +2 phân, không RP/Rank | P12 |
@@ -36,7 +36,7 @@ Dựng theo [CLOCK_01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L998) · [F
 | [P12.01](TASKS.md#task-p12-01) | Cùng UTC khác timezone → cùng epoch và entitlement. |
 | [P12.02](TASKS.md#task-p12-02) | So phút 9 và phút 12 với FX tắt → đổi weather đúng biên thật. |
 | [P12.03](TASKS.md#task-p12-03) | Vụ đi qua biên mưa rồi reload → đúng timeline và chỉ một kết quả mẫu. |
-| [P12.04](TASKS.md#task-p12-04) | Vắng 60 phút → không phát bù hàng loạt VIP. Dựng riêng scheduler bận Rush khi quay lại như VIP-OFF-01, đối chứng bằng quay lại trong 60 giây Rush thật. |
+| [P12.04](TASKS.md#task-p12-04) | A vắng 60 phút → Rush hết, không bù lượt. B trở lại trước khi Rush hết, đi qua mốc phút khi đang chơi → xét một lượt chờ lúc hết bận, phát thì có đủ 90 giây. Ẩn lại trước khi xét phải bỏ lượt. Xem hai nhánh trong INTEGRATION_TESTS. |
 | [P12.05](TASKS.md#task-p12-05) | Ghép Black Friday với Rush → checkout event tối đa ×10 và giá không nhân. |
 | [P12.06](TASKS.md#task-p12-06) | Khóa hoặc chuyển mẫu sau snapshot → không bán mẫu thay thế, cần đúng xác nhận. |
 | [P12.07](TASKS.md#task-p12-07) | Đổi lượng góp từ thiếu 1 sang đủ trước hạn → hoàn hoặc grant, không cả hai. |

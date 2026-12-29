@@ -43,7 +43,7 @@ Dựng theo [NUM_BIGINT_01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L984) 
 
 | Task | Thay điều kiện và kiểm kết quả |
 |---|---|
-| [P09.01](TASKS.md#task-p09-01) | Gỡ nguồn mở của một giống → validator báo đích không thể tới dù sprite đủ. |
+| [P09.01](TASKS.md#task-p09-01) | Gỡ nguồn mở của một giống → validator báo đích không thể tới dù sprite đủ. Khi cả hai Legendary có ưu đãi, mua thanh long rồi reload → thanh long còn 0, khế sao còn 1. Xem §5.4. |
 | [P09.02](TASKS.md#task-p09-02) | Tạo điều kiện mở tự phụ thuộc → phát hiện vòng, không cấp free để vượt. |
 | [P09.03](TASKS.md#task-p09-03) | Đo ở hai phía điểm neo 250 → không tụt yield hay sai giá trị mốc. |
 | [P09.04](TASKS.md#task-p09-04) | So 1.000 và 1.100 cùng modifier → gấp đôi theo công thức số nguyên. |

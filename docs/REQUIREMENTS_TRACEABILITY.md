@@ -24,7 +24,7 @@ Các mục tham chiếu trạng thái của phase liên quan, không chứng nh�
 | [M·1.3 · L122–131](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L122-L131) | 1.3. Đâu là “hoàn chỉnh” trong từng giai đoạn | [HARD_CONSTRAINTS](rules/HARD_CONSTRAINTS.md) | 00-14 | 11.13 | PLANNED |
 | [M·1.4 · L132–146](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L132-L146) | 1.4. Những quyết định triển khai đã chốt | [HARD_CONSTRAINTS](rules/HARD_CONSTRAINTS.md) | 00-14 | 11.13 | PLANNED |
 | [M·1.5 · L147–150](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L147-L150) | 1.5. Sau bản 1.0 | [HARD_CONSTRAINTS](rules/HARD_CONSTRAINTS.md) | 00-14 | 11.13 | PLANNED |
-| [M·1.6 · L151–167](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L151-L167) | 1.6. Sổ quyết định của bản 2.0 | [HARD_CONSTRAINTS](rules/HARD_CONSTRAINTS.md) | 00-14 | 11.13 | PLANNED |
+| [M·1.6 · L151–167](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L151-L167) | 1.6. Sổ quyết định của bản 2.0.1 | [HARD_CONSTRAINTS](rules/HARD_CONSTRAINTS.md) | 00-14 | 11.13 | PLANNED |
 | [M·1.7 · L168–191](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L168-L191) | 1.7. Luồng hàng dùng chung cho mọi hệ thống | [CORE_LOOP](gameplay/CORE_LOOP.md) | 03-14 | WEB-02 · INV-01 | PLANNED |
 | [M·2 · L192–193](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L192-L193) | 2. Kiến trúc thực thi và ranh giới module | [SYSTEM_ARCHITECTURE](architecture/SYSTEM_ARCHITECTURE.md) | 00-14 | WEB-01 | PLANNED |
 | [M·2.1 · L194–215](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L194-L215) | 2.1. Những quyết định đã chốt cho bản web | [SYSTEM_ARCHITECTURE](architecture/SYSTEM_ARCHITECTURE.md) | 00-14 | WEB-01 | PLANNED |
@@ -278,7 +278,7 @@ Các mục tham chiếu trạng thái của phase liên quan, không chứng nh�
 | [L2899](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2899) | [P04.04](phases/P04/TASKS.md#task-p04-04) | [WORLD_DESIGN](design/WORLD_DESIGN.md) | BUILD-01 · CF-P04.04 | PLANNED |
 | [L2900](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2900) | [P04.05](phases/P04/TASKS.md#task-p04-05) | [RETAIL](gameplay/RETAIL.md) | INV-01 · CF-P04.05 | PLANNED |
 | [L2901](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2901) | [P04.06](phases/P04/TASKS.md#task-p04-06) | [CONTENT_CATALOG](economy/CONTENT_CATALOG.md) | FARM-01 · CF-P04.06 | PLANNED |
-| [L2902](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2902) | [P04.07](phases/P04/TASKS.md#task-p04-07) | [CONTENT_CATALOG](economy/CONTENT_CATALOG.md) | CMD-02 · CF-P04.07 | PLANNED |
+| [L2902](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2902) | [P04.07](phases/P04/TASKS.md#task-p04-07) | [CONTENT_CATALOG](economy/CONTENT_CATALOG.md) | CMD-02 · 11.6 · CF-P04.07 | PLANNED |
 | [L2903](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2903) | [P04.08](phases/P04/TASKS.md#task-p04-08) | [RETAIL](gameplay/RETAIL.md) | SHOP-02 · CF-P04.08 | PLANNED |
 | [L2904](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2904) | [P04.09](phases/P04/TASKS.md#task-p04-09) | [SCREEN_SPECIFICATIONS](design/SCREEN_SPECIFICATIONS.md) | INV-02 · CF-P04.09 | PLANNED |
 | [L2905](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2905) | [P04.10](phases/P04/TASKS.md#task-p04-10) | [INVENTORY](gameplay/INVENTORY.md) | INV-03 · CF-P04.10 | PLANNED |
@@ -335,7 +335,7 @@ Các mục tham chiếu trạng thái của phase liên quan, không chứng nh�
 | [L3020](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3020) | [P08.09](phases/P08/TASKS.md#task-p08-09) | [EXPORT](gameplay/EXPORT.md) | EXP-05 · CF-P08.09 | PLANNED |
 | [L3021](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3021) | [P08.10](phases/P08/TASKS.md#task-p08-10) | [EXPORT](gameplay/EXPORT.md) | EXP-06 · CF-P08.10 | PLANNED |
 | [L3022](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3022) | [P08.11](phases/P08/TASKS.md#task-p08-11) | [RESEARCH](gameplay/RESEARCH.md) | RES-01 · CF-P08.11 | PLANNED |
-| [L3023](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3023) | [P08.12](phases/P08/TASKS.md#task-p08-12) | [CUSTOMERS](gameplay/CUSTOMERS.md) | INV-02 · CF-P08.12 | PLANNED |
+| [L3023](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3023) | [P08.12](phases/P08/TASKS.md#task-p08-12) | [CUSTOMERS](gameplay/CUSTOMERS.md) | INV-02 · CMD-02 · CF-P08.12 | PLANNED |
 | [L3024](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3024) | [P08.13](phases/P08/TASKS.md#task-p08-13) | [EVENTS](gameplay/EVENTS.md) | SIM-03 · CF-P08.13 | PLANNED |
 | [L3025](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3025) | [P08.14](phases/P08/TASKS.md#task-p08-14) | [ONBOARDING](gameplay/ONBOARDING.md) | 11.8 · CF-P08.14 | PLANNED |
 | [L3026](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3026) | [P08.15](phases/P08/TASKS.md#task-p08-15) | [FIRST_30_MINUTES](economy/FIRST_30_MINUTES.md) | 11.7 · CF-P08.15 | PLANNED |
@@ -440,7 +440,7 @@ Các mục tham chiếu trạng thái của phase liên quan, không chứng nh�
 | [SIM-02](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3279) | 11.3 | P01 · P05 · P07 · P10 · P14 | So kết quả bắt buộc với thực đo |
 | [SIM-03](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3280) | 11.3 | P05 · P08 · P10 · P12 · P14 | So kết quả bắt buộc với thực đo |
 | [CMD-01](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3281) | 11.3 | P01 · P03 · P06 · P12 · P14 | So kết quả bắt buộc với thực đo |
-| [CMD-02](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3282) | 11.3 | P01 · P02 · P04 · P06 · P14 | So kết quả bắt buộc với thực đo |
+| [CMD-02](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3282) | 11.3 | P01 · P02 · P04 · P06 · P08 · P14 | So kết quả bắt buộc với thực đo |
 | [NUM-01](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3283) | 11.3 | P01 · P09 · P11 · P14 | So kết quả bắt buộc với thực đo |
 | [NUM-02](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3284) | 11.3 | P09 · P11 · P14 | So kết quả bắt buộc với thực đo |
 | [NUM-03](../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3285) | 11.3 | P09 · P11 · P14 | So kết quả bắt buộc với thực đo |

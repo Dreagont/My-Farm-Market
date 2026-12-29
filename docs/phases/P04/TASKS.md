@@ -102,9 +102,9 @@ Seed Shop: 3 nhóm luôn bán/stock theo kỳ/chưa mở; epoch 5 phút
 
 **Đầu vào** P04.06 · [§5.4](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1102-L1122) · [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2902)
 
-**CF-P04.07** Để panel mở xuyên epoch rồi mua offer cũ → kiểm lại epoch và stock.
+**CF-P04.07** Để panel mở xuyên kỳ, thử Max khi còn 1 gói rồi reload → từ chối offer cũ, không hồi stock hoặc tự bù giá chuẩn. Kiểm hai Legendary khi P09 mở.
 
-**Đối chiếu** [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3282)
+**Đối chiếu** [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3282) · [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3363-L3379)
 
 <a id="task-p04-08"></a>
 

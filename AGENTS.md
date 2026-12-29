@@ -4,7 +4,7 @@ Bản web 2D single-player là game hoàn chỉnh. Người chơi biến hai ô 
 
 ## Quyền quyết định
 
-Theo yêu cầu mới rõ ràng của chủ dự án, sau đó [Master Plan v2.0](MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L48-L67) theo thứ tự §1 và hợp đồng web → WEB_BALANCE_V2 §5–7, §9.14 → [GDD](MY_FARM_MARKET_GDD.md) cho ý đồ còn phù hợp → code hiện hữu để xác định hiện trạng. Tài liệu con chỉ hướng dẫn thực hiện. Ghi xung đột vào [decisions](docs/decisions.md). Bảo vệ diff của người dùng.
+Theo yêu cầu mới rõ ràng của chủ dự án, sau đó [Master Plan v2.0.1](MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L48-L67) theo thứ tự §1 và hợp đồng web → WEB_BALANCE_V2 §5–7, §9.14 → [GDD](MY_FARM_MARKET_GDD.md) cho ý đồ còn phù hợp → code hiện hữu để xác định hiện trạng. Tài liệu con chỉ hướng dẫn thực hiện. Ghi xung đột vào [decisions](docs/decisions.md). Bảo vệ diff của người dùng.
 
 Giữ TypeScript strict, Vite, PixiJS v8, HTML/CSS, IndexedDB, GitHub Pages. Xem [giới hạn](docs/rules/HARD_CONSTRAINTS.md). Mọi thay đổi kinh tế qua command và simulation, số nguyên chính xác. Không cộng tiền từ view, reroll khi reload, tự dùng đồ khóa, tăng quota đã nhận, cắt ngày offline hoặc đổi giá/xác suất để đạt test. Không đưa logic Roblox vào web.
 

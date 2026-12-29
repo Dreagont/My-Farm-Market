@@ -61,7 +61,7 @@
 3 8.2 BUILD-01 Chắn điểm tiếp cận cuối rồi Cancel → không mất phí hay kẹt nhân vật.
 - 5.5 INV-01 Nâng khi kệ đầy → còn đúng số hàng ở chính frontage cũ.
 3 5.3 FARM-01 Chưa có tut.restaurant → wheat chưa mở, apple tái vụ không clone cây.
-6 5.4 CMD-02 Để panel mở xuyên epoch rồi mua offer cũ → kiểm lại epoch và stock.
+6 5.4 CMD-02,11.6 Để panel mở xuyên kỳ, thử Max khi còn 1 gói rồi reload → từ chối offer cũ, không hồi stock hoặc tự bù giá chuẩn. Kiểm hai Legendary khi P09 mở.
 - 6.6 SHOP-02 Đổi kỳ giữa hai sale → receipt cũ giữ giá, món sau theo kỳ mới.
 5 8.11 INV-02 Chỉ còn hàng reserved → restock không rút nguyên liệu.
 - 5.6 INV-03 Kho 400/400 rồi giải phóng chỗ → giữ và nhận output đúng một lần.
@@ -122,13 +122,13 @@
 4,6 7.5 EXP-05 Hủy khi kho đầy → nhận dần đủ lượng cũ, không RP.
 5 7.6 EXP-06 Tắt nguồn SKU cuối → không còn ETA hữu hạn, có lý do.
 8 7.11 RES-01 Bấm mua hai lần với đúng 10 RP → một hiệu ứng đo được, ví RP về 0.
-- 6.11 INV-02 Khóa món được VIP hỏi sau lúc hiện offer → không bán đồ bị khóa hoặc thay ngầm.
+- 6.11 INV-02,CMD-02 Một món ở kho và một trên kệ → giữ quyền, chưa tính giờ. Đủ 2 cùng SKU tại một nguồn thì phát 90 giây khi hết bận. Khóa hàng sau preview không được bán hoặc tự đổi nguồn.
 - 9.14 SIM-03 Đã có mưa tự nhiên trước mốc → không buộc đợi hoặc tặng trùng mưa hướng dẫn.
 1,10,11,12,13 8.20 11.8 Bỏ hint và hoàn thành sớm một nhánh → quyền mở theo hành động, không softlock.
 7,9,14 7.14 11.7 Không có bonus ngoài lượt bắt buộc → ghi giờ thật và cashflow đến Research, giữ quà tutorial, cấm dev grant.
 15 8.21 11.8 Lỡ xe, bán táo và trưng bày Mega → vẫn mở đường tới Research khi tải lại.
 [P09]
-- 5.3 11.6 Gỡ nguồn mở của một giống → validator báo đích không thể tới dù sprite đủ.
+- 5.3 11.6 Gỡ nguồn mở của một giống → validator báo đích không thể tới dù sprite đủ. Khi cả hai Legendary có ưu đãi, mua thanh long rồi reload → thanh long còn 0, khế sao còn 1. Xem §5.4.
 1 5.5 11.6,BUILD-02 Tạo điều kiện mở tự phụ thuộc → phát hiện vòng, không cấp free để vượt.
 - 7.8 NUM-03 Đo ở hai phía điểm neo 250 → không tụt yield hay sai giá trị mốc.
 3 7.8 NUM-03 So 1.000 và 1.100 cùng modifier → gấp đôi theo công thức số nguyên.
@@ -164,7 +164,7 @@
 [P11]
 - 8.2 UI-02 Lấp 36 ô rồi đổi bố trí → vẫn tương tác được mọi công trình.
 1 5.5 BUILD-03 Nâng tuần tự 6→7→8→9 khi đất kín → quầy không lấn ô, còn hàng và chính sách.
-- 5.3 11.6 Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn.
+- 5.3 11.6 Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn. So thêm hạn mức §5.4 cho cả 17 giống, từng giống Legendary, Mythic, Secret được chọn có 1 gói.
 3 6.4 LUCK-01,INV-02 Ép ba kết quả muộn tại biên nguồn thích hợp → đúng protection và Collection.
 3 5.8 MACH-02 Đổi trái cây sẵn có giữa mẻ kem → output không đổi theo kho mới.
 - 5.7 INV-01 Chỉ có sữa dê với recipe yêu cầu sữa bò → không tự thay SKU.
@@ -181,7 +181,7 @@
 - 9.14 OFF-09 Cùng UTC khác timezone → cùng epoch và entitlement.
 1 9.14 LUCK-02 So phút 9 và phút 12 với FX tắt → đổi weather đúng biên thật.
 2 6.4 SIM-03 Vụ đi qua biên mưa rồi reload → đúng timeline và chỉ một kết quả mẫu.
-1 9.14 VIP-OFF-01 Vắng 60 phút → không phát bù hàng loạt VIP. Dựng riêng scheduler bận Rush khi quay lại như VIP-OFF-01, đối chứng bằng quay lại trong 60 giây Rush thật.
+1 9.14 VIP-OFF-01 A vắng 60 phút → Rush hết, không bù lượt. B trở lại trước khi Rush hết, đi qua mốc phút khi đang chơi → xét một lượt chờ lúc hết bận, phát thì có đủ 90 giây. Ẩn lại trước khi xét phải bỏ lượt. Xem hai nhánh trong INTEGRATION_TESTS.
 4 9.14 EVENT-CAP-01 Ghép Black Friday với Rush → checkout event tối đa ×10 và giá không nhân.
 4 9.14 NIGHT-01 Khóa hoặc chuyển mẫu sau snapshot → không bán mẫu thay thế, cần đúng xác nhận.
 4 9.14 FEST-01 Đổi lượng góp từ thiếu 1 sang đủ trước hạn → hoàn hoặc grant, không cả hai.

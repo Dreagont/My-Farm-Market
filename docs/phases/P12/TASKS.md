@@ -60,7 +60,7 @@ Scheduler 15 phút, active 5 phút; luân phiên 4 sự kiện và Bus Visit the
 
 **Đầu vào** P12.01 · [§9.14](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2631-L2736) · [EVENTS](../../gameplay/EVENTS.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3142)
 
-**CF-P12.04** Vắng 60 phút → không phát bù hàng loạt VIP. Dựng riêng scheduler bận Rush khi quay lại như VIP-OFF-01, đối chứng bằng quay lại trong 60 giây Rush thật.
+**CF-P12.04** A vắng 60 phút → Rush hết, không bù lượt. B trở lại trước khi Rush hết, đi qua mốc phút khi đang chơi → xét một lượt chờ lúc hết bận, phát thì có đủ 90 giây. Ẩn lại trước khi xét phải bỏ lượt. Xem hai nhánh trong INTEGRATION_TESTS.
 
 **Đối chiếu** [VIP-OFF-01](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3335)
 

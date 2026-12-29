@@ -172,9 +172,9 @@ VIP offer giá/lượng/hạn, tự chọn chấp nhận; không lấy display
 
 **Đầu vào** cổng đầu phase · [§6.11](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1553-L1573) · [CUSTOMERS](../../gameplay/CUSTOMERS.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3023)
 
-**CF-P08.12** Khóa món được VIP hỏi sau lúc hiện offer → không bán đồ bị khóa hoặc thay ngầm.
+**CF-P08.12** Một món ở kho và một trên kệ → giữ quyền, chưa tính giờ. Đủ 2 cùng SKU tại một nguồn thì phát 90 giây khi hết bận. Khóa hàng sau preview không được bán hoặc tự đổi nguồn.
 
-**Đối chiếu** [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3287)
+**Đối chiếu** [INV-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3287) · [CMD-02](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3282)
 
 <a id="task-p08-13"></a>
 

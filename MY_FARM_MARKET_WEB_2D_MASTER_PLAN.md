@@ -1,12 +1,12 @@
 # My Farm Market · Master plan triển khai web 2D single-player
 
-**Phiên bản tài liệu: 2.0 · Ngày: 29/12/2026 · Bộ cân bằng đề xuất: WEB_BALANCE_V2**
+**Phiên bản tài liệu: 2.0.1 · Ngày: 29/12/2026 · Bộ cân bằng đề xuất: WEB_BALANCE_V2**
 
 **Mục tiêu:** xây một game web 2D hoàn chỉnh, chơi dài hạn, lưu được tiến trình, phát hành qua GitHub Pages; người viết code có thể thực hiện lần lượt từng phase mà không phải tự nghĩ lại luật gameplay.
 
 Đây là đặc tả để triển khai. Các checkbox chưa đánh dấu không phải tính năng đã hoàn thành. Các con số mới là mặc định thiết kế có thể đưa vào config ngay, sau đó đo và điều chỉnh; không phải số liệu đã được playtest chứng minh.
 
-Nguồn gốc thiết kế là [MY_FARM_MARKET_GDD.md](https://github.com/Dreagont/My-Farm-Market/blob/main/MY_FARM_MARKET_GDD.md) v2.1 và master plan v1.0. Bản 2.0 thay thế toàn bộ master plan v1.0. GDD tiếp tục mô tả ý tưởng chung và hướng Roblox; tài liệu này quyết định cách làm bản web single-player khi hai nền tảng khác nhau.
+Nguồn gốc thiết kế là [MY_FARM_MARKET_GDD.md](https://github.com/Dreagont/My-Farm-Market/blob/main/MY_FARM_MARKET_GDD.md) v2.1 và master plan v1.0. Bản 2.0 thay thế toàn bộ master plan v1.0. GDD tiếp tục mô tả ý tưởng chung và hướng Roblox; tài liệu này quyết định cách làm bản web single-player khi hai nền tảng khác nhau. Xem [ba quyết định SPEC-01–03 của bản 2.0.1](docs/decisions.md).
 
 ## Mục lục
 
@@ -48,7 +48,7 @@ Các mục 2–9 là **hợp đồng chức năng**; mục 10 là **thứ tự t
 ### 0.2. Quy tắc ưu tiên
 
 1. Yêu cầu mới, rõ ràng của chủ dự án.
-2. Quyết định chuyển thể web trong mục 1 và các hợp đồng chi tiết của bản 2.0.
+2. Quyết định chuyển thể web trong mục 1 và các hợp đồng chi tiết của bản 2.0.1.
 3. Giá trị có tên trong WEB_BALANCE_V2 ở mục 5–7 và lịch ở 9.14.
 4. GDD v2.1 cho ý định thiết kế chưa bị thay thế.
 5. Mã hiện tại là bằng chứng trạng thái thực tế, không tự động là luật đúng nếu đang là demo.
@@ -148,7 +148,7 @@ Sau khi đã kín 36 ô, câu hỏi tiếp theo phải là: “Tăng khâu nào 
 
 Multiplayer thật, tài khoản, cloud save, chống gian lận máy chủ, chuyển sang Roblox/3D, giao hàng tự lái và monetization là các dự án tiếp theo. Có ranh giới command/state để thuận tiện chuyển đổi, nhưng không xây server rỗng, màn hình đăng nhập giả hoặc thanh toán trong phạm vi này.
 
-### 1.6. Sổ quyết định của bản 2.0
+### 1.6. Sổ quyết định của bản 2.0.1
 
 | ID | Vấn đề ở bản 1.0 | Quyết định cần thực thi |
 |---|---|---|
@@ -1104,17 +1104,17 @@ Fixture chỉ kiểm lõi cần bảo toàn dữ liệu và tính toán. Không 
 | Phần của shop | Nội dung | Giá / hạn mức | Khi reload |
 |---|---|---|---|
 | Danh mục chuẩn | Tất cả giống đã mở | Giá bảng; luôn mua được | Không đổi |
-| Ưu đãi 5 phút | 3 giống khác nhau trong nhóm đã mở | Giảm 10%; Common 10 gói, Uncommon 5, Rare 3, Epic 2, Mythic/Secret 1 | Cùng kỳ giữ cùng hàng và lượng đã mua |
+| Ưu đãi 5 phút | 3 giống khác nhau trong nhóm đã mở | Giảm 10% theo từng giống được chọn mỗi kỳ. Common 10 gói, Uncommon 5, Rare 3, Epic 2, Legendary 1, Mythic 1, Secret 1 | Cùng kỳ giữ cùng hàng và lượng đã mua |
 | Vật tư | Feed, phân cơ bản, hạt Mega | Giá cố định | Không tự refill quà |
 | Quà hướng dẫn | Gói apple chưa nhận nếu đã đủ điều kiện | Miễn phí một lần | Chung `grantId` với xe Mystery |
 | Giống chưa mở | Thẻ xem trước | Nút dẫn tới điều kiện còn thiếu | Không cho mua nhầm |
 
 - `shopPeriodId = floor(realUtcMs / 300000)`; seed danh mục phụ thuộc save seed, period ID và shop ID.
 - Tiền trong ví, số lần mở bảng và thời điểm click không được tham gia seed của danh mục.
-- Chỉ reroll khi period thật đổi. Nhập save không tạo lại stock đã mua trong cùng period.
+- Chỉ làm mới khi đổi kỳ. Theo dõi lượng ưu đãi đã mua theo `saveId + shopPeriodId + cropId`. Mỗi giống Legendary đã mở có thể được chọn, không bảo đảm xuất hiện. Mua hết một giống không ảnh hưởng giống khác. Reload hoặc nhập lại cùng save trong kỳ không phục hồi lượt đã mua.
 - Khi người chơi lùi đồng hồ, không phục hồi stock của một period đã đi qua; dùng mốc period lớn nhất đã xử lý.
 - Nếu ít hơn 3 giống đã mở, điền bằng vật tư có ích, không tạo ba thẻ cùng một món.
-- Nút `Mua 1 / 5 / 10 / Tối đa` tính tổng tiền, stock và kho hạt trước khi commit. Thất bại không mua một phần ngoài ý muốn.
+- `Mua 1 / 5 / 10 / Tối đa` kiểm tiền, tồn ưu đãi và chỗ trống trước khi commit. Số lượng cố định phải đủ toàn bộ, Tối đa chỉ tính phần còn mua được theo giá đang xem. Hết ưu đãi vẫn mua được ở danh mục chuẩn theo giá gốc nếu người chơi chủ động chọn. Không tự bù phần thiếu bằng giá gốc.
 - Hạt, kit và vật tư lưu trong kho vật tư riêng; không chiếm 400 chỗ hàng nông sản. Mọi loại có stack `bigint`, không tạo object từng hạt.
 - Hạt Secret do Lucky có thể đến trước điều kiện trồng. Giữ trong sưu tập hạt, ghi rõ điều kiện còn thiếu; không tự mở toàn bộ endgame.
 - Lối cứu trợ: chỉ cấp một quyền gieo carrot khi không có tiền mua hạt, không có hạt dùng được, không có sản phẩm bán được và không có nguồn sản xuất sắp cho hàng. Không cấp nếu còn tiền trong kệ chờ bán, hàng thường ở pending hoặc máy đang chạy.
@@ -1563,11 +1563,11 @@ Fixture chỉ kiểm lõi cần bảo toàn dữ liệu và tính toán. Không 
 
 **VIP**
 
-- Tutorial VIP xuất hiện sau tier 4 và có một hàng thường bán được. Chọn một SKU trong free inventory hoặc trên kệ mà người chơi có thể lấy lại; không chọn locked/quest/order.
-- Offer có quantity 2–5, không vượt lượng sẵn, và giá bằng ×2 base price của lô. Snapshot giá và quantity trong 90 giây thực.
+- Từ tier ≥ 4, giữ quyền `tut.vip_1` cho tới khi được xử lý theo §8.20. Chỉ phát đề nghị khi tab đang hoạt động, đã tính bù xong, hết bận theo §9.14C và có ít nhất 2 món thường cùng SKU tại **một nguồn** (hàng rảnh trong kho hoặc hàng trên kệ có thể lấy lại). Không cộng kho với kệ hay hai SKU khác nhau. Loại mẫu, hàng khóa, trưng bày, dự trữ, quest, escrow và pending.
+- Nếu chưa đủ hàng, chỉ hiện gợi ý chuẩn bị, không bắt đầu đếm giờ hay mất quyền. Xét lại khi nguồn, tier hoặc trạng thái bận thay đổi. Khi phát, chốt SKU, lượng từ 2 đến `min(5, available)` của nguồn đủ hàng và giá lô. VIP hướng dẫn trả ×2 giá cơ bản, VIP thường áp thêm điều chỉnh Marketing nếu có theo §7.9. Thời hạn 90 giây thực tính từ lúc phát.
 - Panel so sánh với giá quầy hiện tại, gồm Market Demand. Chấp nhận VIP có thể kém lời hơn thị trường ×5; đây là lựa chọn có thông tin.
-- Chấp nhận thực hiện một giao dịch lấy đúng location đã chọn và trả tiền; nếu hàng vừa bị bán, báo thiếu và cập nhật offer, không trừ nửa chừng.
-- Offer hết hạn không lấy hàng, không phạt và không chặn tutorial chính. Nếu tutorial chưa hoàn, có nút gọi lại khi có hàng; không nhận thêm quà ngoài tiền hàng thực.
+- Đề nghị không giữ hàng. Khi nhận, kiểm lại ID, hạn và lượng tại đúng nguồn người chơi chọn. Nếu thiếu thì báo thiếu, giữ nguyên giá, lượng và hạn, cho bổ sung hàng hoặc chủ động chọn lại nguồn đủ điều kiện. Không tự đổi nguồn, chia nhỏ hoặc đổi SKU. Trừ hàng và trả tiền trong cùng một giao dịch.
+- Hết hạn không lấy hàng, không phạt và không chặn Export. Nếu người chơi chưa xem đề nghị hướng dẫn trước khi hết hạn, giữ quyền và cho gọi lại khi đủ điều kiện. Một khi đã xem và nhận, từ chối hoặc để hết hạn, đánh dấu hoàn tất đúng một lần. Không thưởng thêm ngoài tiền bán thật.
 - Khách VIP thường dùng marketing probability đã cap; mỗi offer cần active interaction, không tự lấy rare stack khi người chơi offline.
 - VIP tính là bán lẻ hợp lệ cho sold SKU và recognized revenue. Không tạo RP.
 
@@ -1968,7 +1968,7 @@ Thời gian ở cột đầu là mục tiêu quan sát. Cờ gameplay quyết đ
 | ~15:00 | `tut.weather_rain` | Đã làm juice, chưa thấy mưa | Một lượt mưa hướng dẫn dùng profile thật, chỉ 1 lần |
 | ~17:00 | `tut.harvester` | Có Planter + 30 cycles → mua Harvester | Hiện công tắc automation |
 | ~20:00 | `tut.store_4` | Tier 3 + đã bán 80 món + 8.000 → tier 4 | Bến hiện điều kiện 3 SKU |
-| ~22:00 | `tut.vip_1` | Tier 4 + có hàng → nhận/từ chối offer | Dạy so giá; không chặn Export |
+| ~22:00 | `tut.vip_1` | Tier ≥ 4 mở quyền. Có ít nhất 2 món thường cùng SKU ở một nguồn và hết bận → xem đề nghị | Dạy so giá và nhận hoặc từ chối. Không chặn Export |
 | ~25:00 | `tut.export_1` | Tier 4 + 3 SKU → nhận/giao tutorial | 80% giá trị cơ bản + 10 RP |
 | ~30:00 | `tut.research_1` | Mua 1 research bằng RP thực có | Hiện đơn kế và kế hoạch offline |
 
@@ -2242,7 +2242,7 @@ Chọn nhiều SKU thường có preview tổng số lượng và sức chứa k
 - Mua đất mở preview ô mới và giá theo số ô đang sở hữu. Nếu một thao tác khác đã mở đất, giá được tính lại trước xác nhận.
 - Panel upgrade dùng cùng hàng điều khiển **1 / 10 / 100 / Tối đa**. Tổng giá phải bằng tổng các cấp liên tiếp, không lấy giá cấp đầu nhân số cấp.
 - “Tối đa” hiển thị số cấp và tiền còn lại trước khi mua. Nếu không mua được một cấp, nút bị khóa và hiển thị số tiền thiếu.
-- Seed Shop có tab Giống cơ bản luôn còn, Danh sách luân phiên, Quà hướng dẫn. Thẻ luân phiên hiển thị mã kỳ nội bộ qua debug, thời gian đổi hàng qua UI thường.
+- Seed Shop có tab Giống cơ bản luôn còn, Danh sách luân phiên và Quà hướng dẫn. Thẻ ưu đãi ghi giá, lượng còn theo giống và thời gian đổi kỳ, mã kỳ chỉ hiện khi debug. Hết ưu đãi thì khóa mua ở thẻ này và cho mở danh mục giá chuẩn riêng.
 - Mua sát lúc đổi kỳ nếu offer cũ hết hạn phải làm mới thẻ và hỏi chọn lại; không tự chuyển sang món mới ở cùng vị trí.
 - Equipment Shop giải thích từng công cụ tác động việc nào, cần đầu vào gì, bật ở đâu; công cụ mua xong có nút “Thiết lập”.
 - Animal Shop hiển thị loài, sản phẩm, chu kỳ, thức ăn và chuồng cần dùng. Có nút mua thức ăn chuẩn ngay cả khi chưa mở nguồn tự sản xuất tương ứng.
@@ -2285,9 +2285,9 @@ Máy có hai vùng tách biệt “Mẻ đang chạy” và “Công thức mẻ
 
 ### 8.15. VIP và các đề nghị mua đặc biệt
 
-- Thẻ VIP có tên loại khách hư cấu, hàng cần, số lượng, giá đề nghị, so với giá cơ bản, thời hạn nếu có và nút nhận/từ chối.
-- Chọn chấp nhận mở preview hàng từ kho thường; người chơi có thể chọn riêng nguồn trên kệ nếu offer cho phép. UI nêu rõ location và qty trước khi xác nhận. Không tự đổi nguồn, rút đồ khóa hoặc lấy đồ đang giữ.
-- Nếu VIP yêu cầu mẫu, người chơi phải chọn mẫu cụ thể; mặc định không chọn mẫu đang trưng bày.
+- Khi quyền hướng dẫn đã mở mà thiếu hàng, gợi ý “Để ít nhất 2 món cùng loại trong kho hoặc trên cùng một kệ” kèm lối mở kho. Chưa hiện đồng hồ hoặc nút giao. Thẻ VIP khi phát có tên khách hư cấu, SKU, số lượng, giá đề nghị, giá cơ bản và giá quầy để so, thời hạn và nút nhận/từ chối.
+- Mở preview với nguồn đủ lượng, ưu tiên kho thường. Người chơi có thể chọn riêng kệ hợp lệ nếu offer cho phép. Hiện rõ location và qty trước khi xác nhận. Không tự đổi nguồn, rút đồ khóa hoặc lấy đồ đang giữ.
+- Đề nghị hướng dẫn chỉ dùng hàng thường. Nếu một đề nghị đặc biệt khác yêu cầu mẫu, người chơi phải chọn mẫu cụ thể. Không tự chọn mẫu trưng bày.
 - Hết hạn trong khi panel đang mở chuyển sang thẻ hết hạn; chấp nhận cũ trả `EXPIRED_OFFER`, không cấp tiền và không lấy hàng.
 - Khách đặc biệt không cướp focus hoặc đứng chặn điểm tương tác. Có thể bỏ qua và tiếp tục loop chính.
 - Nút từ chối không làm giảm progression và không cắt nguồn hàng cơ bản. Lưu kết quả đã xử lý để reload không phục hồi cùng offer.
@@ -2392,7 +2392,7 @@ Không đưa stack trace, IndexedDB transaction code hoặc tên nội bộ dài
 | `tut.weather_rain` | Xem ảnh hưởng của mưa | Đã thấy thẻ thời tiết sau khi sự kiện hợp lệ bắt đầu | Mưa hướng dẫn một lần nếu chưa gặp tự nhiên |
 | `tut.harvester` | Cho ruộng tự thu | Công cụ đã mở; một auto harvest hợp lệ được quan sát | Hiện công cụ tắt hoặc kho đầy nếu chưa tự thu |
 | `tut.store_4` | Mở Tiệm trái cây | Tier cửa hàng đạt ít nhất bốn | Nêu tiền/điều kiện thiếu, không khóa bằng phút 20 |
-| `tut.vip_1` | Xem một đề nghị của VIP | Đề nghị đầu được xem và xử lý/đã hết hạn | Không bắt phải chấp nhận để mở bến |
+| `tut.vip_1` | Xem một đề nghị hướng dẫn theo §6.11 | Đã xem rồi nhận, từ chối hoặc hết hạn. Chưa xem mà hết hạn thì có thể gọi lại | Không bắt phải chấp nhận để mở bến |
 | `tut.export_1` | Giao chuyến xuất khẩu đầu | `DispatchOrder` tạo receipt hợp lệ | Dẫn tỷ lệ chia, nêu nguồn bị thiếu |
 | `tut.research_1` | Mua công nghệ đầu tiên | `BuyResearch` thành công | Đưa ba lựa chọn đủ RP, giải thích hiệu ứng |
 
@@ -2689,11 +2689,11 @@ Các hằng số dưới đây bổ sung phần lịch còn khái quát của GD
 **C. Nhịp VIP**
 
 - Chỉ kiểm tra VIP thường khi tab active và đã mở VIP. Mỗi mốc UTC 60 giây có `vipMinuteId`; odds `min(2000,100+25×marketingLevel)` bps, tối thiểu 100 bps khi đã unlock.
-- Mỗi minute ID roll tối đa một lần. Không kiểm tra lại các phút đã bỏ lỡ lúc offline hoặc lúc app đang catch-up; không phát hàng loạt offer khi mở lại.
-- Nếu đang có VIP hoặc Rush Announced/Running, giữ tối đa **một** minute ID chờ kiểm tra; các phút bận tiếp theo không nối thêm hàng đợi. Khi hết bận, xử lý ID đó một lần, không quay clock về thời điểm cũ.
-- Offer được tạo sau khi roll thành công và không bận: snapshot hàng khả dụng theo 6.11, `issuedAt=currentUtc`, `expiresAt=issuedAt+90000`. Không backdate offer làm nó vừa hiện đã hết hạn.
+- Mỗi `vipMinuteId` chỉ xét tối đa một lần. Chỉ mốc phút UTC đi qua khi tab hoạt động sau khi tính bù xong mới tạo lượt kiểm tra. Mở lại tab hoặc hoàn tất tính bù không tự sinh lượt. Bỏ qua mọi phút đã lỡ khi ẩn, đóng hoặc đang tính bù.
+- Khi có VIP hoặc Rush `Announced`/`Running` (Warning/Active trong P05), giữ tối đa một ID phút hợp lệ đầu tiên chưa xét. Bỏ qua các mốc bận tiếp theo. Khi hết bận, xét ID chờ đúng một lần tại giờ hiện tại. Nếu trùng mốc phút mới, chỉ xử lý ID chờ và bỏ mốc trùng.
+- Lúc xét VIP thường, nếu không có nguồn đủ hàng theo §6.11 thì bỏ lượt, không tích lũy. Nếu đủ và roll thành công, chốt SKU, lượng, giá khi phát. Mọi offer VIP có `issuedAt=currentUtc`, `expiresAt=issuedAt+90000`, chỉ nhận khi `now < expiresAt`. Không lùi thời điểm phát về phút đã chờ.
 - Nếu tab ẩn/đóng trước lúc xử lý check chờ, bỏ check chờ; offer đã thực sự phát thì giữ deadline thật và có thể hết hạn offline. Không giữ một queue VIP chưa phát để claim về sau.
-- Tutorial VIP dùng entitlement riêng, bỏ qua random roll nhưng vẫn chờ hết Rush/offer hiện có. Từ chối hoặc hết hạn không khóa Export; quyền tutorial đã hoàn không tạo tiền thưởng thêm.
+- VIP hướng dẫn có quyền riêng, không roll và không phải chờ mốc phút. Khi hết bận và đủ điều kiện §6.11, ưu tiên phát hướng dẫn trước VIP thường. Nếu quyền gọi lại đang chờ người chơi thì chỉ phát lại theo yêu cầu. Trong khi đó vẫn áp giới hạn một lượt thường chờ. Từ chối hoặc hết hạn không khóa Export, không thêm thưởng khi đã hoàn thành.
 
 **D. Nhiệm vụ ngày và tuần: đúng ba slot mỗi bảng**
 
@@ -3332,7 +3332,7 @@ Mỗi fixture có `fixtureVersion`, `contentVersion`, seed, t 0 UTC, command log
 | `EVENT-CAP-01` | Black Friday trùng Rush | Checkout event multiplier ×10, không ×20; giá không bị BF nhân | P12 |
 | `NIGHT-01` | Offer snapshot mẫu đã khóa; đổi nguồn rồi bấm nhận | Yêu cầu xác nhận đúng mẫu; nguồn không còn hợp lệ thì fail, không thay mẫu/reroll | P12 |
 | `FEST-01` | Cargo chưa đủ tại deadline hoặc hoàn thành trước deadline | Chưa đủ hoàn cargo; hoàn thành giữ entitlement grant 110% base +2 phân, không RP/Rank | P12 |
-| `VIP-OFF-01` | Offline qua 60 phút; vào lại khi Rush đang chạy | Không tạo 60 check/offer; tối đa một check mới chờ, offer khi phát có 90 giây thật | P12 |
+| `VIP-OFF-01` | Hai lần thử độc lập với VIP thường. A ẩn 60 phút giữa Rush. B ẩn ngắn rồi quay lại trước khi Rush kết thúc, đi qua mốc phút UTC khi đã active | A Rush cũ kết thúc, không bù 60 lượt. B chờ tối đa một lượt mới, xét một lần khi hết Rush hoặc bỏ nếu ẩn lại. Offer có đủ 90 giây thực từ lúc phát | P12 |
 | `QUEST-ROLL-01` | Complete chưa claim rồi rollover ngày/tuần | Reward snapshot còn; fallback không đổi giữa kỳ và chưa Export không cấp RP | P12 |
 
 ### 11.5. Offline, lưu và khôi phục
@@ -3367,7 +3367,7 @@ Validator đọc chính content sẽ ship, không đọc một bản bảng rút
 - ID duy nhất; mọi tham chiếu crop/product/recipe/tool/research/unlock đều tồn tại.
 - Có đủ 17 giống, 9 tier, 6 size, 9 mutation, 6 máy và tuyến đã bật ở milestone tương ứng; bản trung gian chỉ bắt số lượng thuộc phase.
 - Mọi recipe có nguồn đầu vào khả dụng theo graph unlock; không có vòng “cần phô mai để mở máy làm phô mai” không có đường gỡ.
-- Giá, qty, time, basis point và giới hạn đều thuộc miền hợp lệ; không âm, không chia 0, không có chu kỳ 0.
+- Giá, qty, time, basis point và giới hạn đều thuộc miền hợp lệ; không âm, không chia 0, không có chu kỳ 0. Mỗi nhóm giống tham gia Seed Shop có hạn mức ưu đãi rõ theo §5.4, không dùng mặc định ngầm khi thiếu nhóm.
 - Mọi bảng phân phối loại trừ nhau cộng đúng 10.000; các odds có điều kiện không bị cộng thẳng như tỷ lệ độc lập.
 - Công suất/yield/giá nâng tăng theo quy tắc dự kiến; mọi mốc neo level giữ đúng.
 - Mỗi SKU đã mở có tên, icon, nguồn, giá và chỗ hiển thị; mỗi công trình có footprint/điểm thao tác hợp lệ.
@@ -3509,7 +3509,7 @@ Không coi lệnh build thành công là Pages đã deploy. Bằng chứng deplo
 ~~~md
 # My Farm Market · Tiến độ
 
-Plan: WEB_2D_MASTER_PLAN v2.0
+Plan: WEB_2D_MASTER_PLAN v2.0.1
 Commit đã kiểm tra:
 Build đang chạy:
 Content version:
@@ -3571,7 +3571,7 @@ Nếu người dùng đã giao làm toàn bộ hoặc nhiều phase, tiếp tụ
 Đoạn dưới đây là prompt vận hành. Điền phase hoặc phạm vi cần làm vào dòng đầu; toàn bộ luật chi tiết vẫn nằm trong tài liệu này.
 
 ~~~text
-Làm My Farm Market web 2D single-player theo master plan v2.0.
+Làm My Farm Market web 2D single-player theo master plan v2.0.1.
 Phạm vi phiên này: [Pxx hoặc dải phase được giao].
 
 Đọc trước:

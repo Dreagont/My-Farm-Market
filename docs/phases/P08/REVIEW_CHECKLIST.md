@@ -24,7 +24,7 @@
 - [ ] [P08.09](TASKS.md#task-p08-09) · Hủy khi kho đầy → nhận dần đủ lượng cũ, không RP.
 - [ ] [P08.10](TASKS.md#task-p08-10) · Tắt nguồn SKU cuối → không còn ETA hữu hạn, có lý do.
 - [ ] [P08.11](TASKS.md#task-p08-11) · Bấm mua hai lần với đúng 10 RP → một hiệu ứng đo được, ví RP về 0.
-- [ ] [P08.12](TASKS.md#task-p08-12) · Khóa món được VIP hỏi sau lúc hiện offer → không bán đồ bị khóa hoặc thay ngầm.
+- [ ] [P08.12](TASKS.md#task-p08-12) · Một món ở kho và một trên kệ → giữ quyền, chưa tính giờ. Đủ 2 cùng SKU tại một nguồn thì phát 90 giây khi hết bận. Khóa hàng sau preview không được bán hoặc tự đổi nguồn.
 - [ ] [P08.13](TASKS.md#task-p08-13) · Đã có mưa tự nhiên trước mốc → không buộc đợi hoặc tặng trùng mưa hướng dẫn.
 - [ ] [P08.14](TASKS.md#task-p08-14) · Bỏ hint và hoàn thành sớm một nhánh → quyền mở theo hành động, không softlock.
 - [ ] [P08.15](TASKS.md#task-p08-15) · Không có bonus ngoài lượt bắt buộc → ghi giờ thật và cashflow đến Research, giữ quà tutorial, cấm dev grant.

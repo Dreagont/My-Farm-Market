@@ -16,7 +16,7 @@
 - [ ] [P12.01](TASKS.md#task-p12-01) · Cùng UTC khác timezone → cùng epoch và entitlement.
 - [ ] [P12.02](TASKS.md#task-p12-02) · So phút 9 và phút 12 với FX tắt → đổi weather đúng biên thật.
 - [ ] [P12.03](TASKS.md#task-p12-03) · Vụ đi qua biên mưa rồi reload → đúng timeline và chỉ một kết quả mẫu.
-- [ ] [P12.04](TASKS.md#task-p12-04) · Vắng 60 phút → không phát bù hàng loạt VIP. Dựng riêng scheduler bận Rush khi quay lại như VIP-OFF-01, đối chứng bằng quay lại trong 60 giây Rush thật.
+- [ ] [P12.04](TASKS.md#task-p12-04) · A vắng 60 phút → Rush hết, không bù lượt. B trở lại trước khi Rush hết, đi qua mốc phút khi đang chơi → xét một lượt chờ lúc hết bận, phát thì có đủ 90 giây. Ẩn lại trước khi xét phải bỏ lượt. Xem hai nhánh trong INTEGRATION_TESTS.
 - [ ] [P12.05](TASKS.md#task-p12-05) · Ghép Black Friday với Rush → checkout event tối đa ×10 và giá không nhân.
 - [ ] [P12.06](TASKS.md#task-p12-06) · Khóa hoặc chuyển mẫu sau snapshot → không bán mẫu thay thế, cần đúng xác nhận.
 - [ ] [P12.07](TASKS.md#task-p12-07) · Đổi lượng góp từ thiếu 1 sang đủ trước hạn → hoàn hoặc grant, không cả hai.

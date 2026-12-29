@@ -46,7 +46,7 @@ Thêm Sunflower King và Galaxy Fruit để đủ 17 giống
 
 **Đầu vào** cổng đầu phase · [§5.3](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1067-L1101) · [CONTENT_CATALOG](../../economy/CONTENT_CATALOG.md) · [dòng gốc](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3111)
 
-**CF-P11.03** Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn.
+**CF-P11.03** Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn. So thêm hạn mức §5.4 cho cả 17 giống, từng giống Legendary, Mythic, Secret được chọn có 1 gói.
 
 **Đối chiếu** [§11.6](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3363-L3379)
 

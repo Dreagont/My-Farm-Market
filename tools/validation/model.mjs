@@ -16,7 +16,7 @@ const config = name => read('tools/validation/' + name + '.txt').split('\n').fil
 
 function source(path, hash) {
   const content = read(path)
-  expect(createHash('sha256').update(content).digest('hex') === hash, path + ' khác mốc 6b329ef. Đối chiếu bản nguồn và mapping trước khi nâng phiên bản.')
+  expect(createHash('sha256').update(content).digest('hex') === hash, path + ' khác mốc đã duyệt (Master Plan 2.0.1, GDD 2.1). Đối chiếu bản nguồn và mapping trước khi nâng phiên bản.')
   return content.trimEnd().split('\n')
 }
 
@@ -51,7 +51,7 @@ export function graph(nodes) {
 }
 
 export function load() {
-  const mp = source(master,'ab683cd4b3a27e5f37cadb75bd12ac02c9743b4c95fa78250bac470b195436e5')
+  const mp = source(master,'12ba600eb8c0dab3edaf3b785782e996dfd73d530f90ef7b751b435006961c76')
   const gd = source(gdd,'0012a07adb3a15a5995fbf57c631096234f1ebbad5d452e15e60991c1aae9a04')
   const groups = [...sections(mp,true),...sections(gd,false)]
   const sectionsByKey = new Map(groups.map(s => [s.key,s]))

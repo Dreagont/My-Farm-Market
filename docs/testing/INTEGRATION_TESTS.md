@@ -23,7 +23,23 @@ Dùng [fixture](FIXTURES.md) trên bản sao, adapter thật với clock điều
 | [EXP-13](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3326) · [EXP-14](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3327) · [EXP-15](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3328) | Tách cooldown tutorial, đơn mốc và Galaxy. Thử quay lại tuyến thấp, nâng bậc khi đang gom đơn |
 | [RES-01](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3329) · [RES-02](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3330) · [RES-03](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3331) | Đối chiếu mức trừ RP và thay đổi throughput có thể quan sát. Kiểm cap và quyền đã mở qua reload |
 | [EVENT-CAP-01](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3332) · [NIGHT-01](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3333) · [FEST-01](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3334) | Chồng Rush với Black Friday, đổi vị trí mẫu sau chốt offer, đóng góp Festival trước và đúng hạn. Đối chiếu cap, hoàn hàng và grant theo [§9.14 B](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2662-L2687) |
-| [VIP-OFF-01](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3335) · [QUEST-ROLL-01](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3336) | Vắng qua nhiều mốc VIP, trở về khi đang Rush. Chuyển tuần khi đã kiếm quyền nhưng chưa claim. So grant ID, fallback đã chốt và thời hạn offer thực |
+| [VIP-OFF-01](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3335) · [QUEST-ROLL-01](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3336) | Tách hai phiên VIP như bên dưới. Chuyển tuần khi đã kiếm quyền nhưng chưa claim. So grant ID, fallback đã chốt và thời hạn offer thực |
+
+<a id="vip-off-01"></a>
+
+### VIP-OFF-01 · Hai lần chạy độc lập
+
+Chuẩn bị hai bản sao cùng thiết lập từ F32. Đã xong VIP hướng dẫn, VIP thường đã mở, không có đề nghị hay lượt chờ cũ. Có hàng trên kệ để gọi Rush. Giữ 5 táo thường rảnh trong kho, tắt Auto Stocker và mọi nguồn tiêu táo. Dùng clock UTC cố định và seed hoặc fixture RNG để lần kiểm hợp lệ đầu tiên trúng. Không tăng xác suất thật. Ghi lịch Rush, minute ID, số roll, issuedAt, expiresAt, ví và vị trí từng lô.
+
+| Nhánh | Đồng hồ UTC | Kỳ vọng |
+|---|---|---|
+| Chung | Gọi xe 12:00:10, bắt đầu Rush 12:00:40, ẩn 12:00:45 | Giữ hạn kết thúc 12:01:40 theo thời gian thực. Tạo hai lần chạy riêng từ đây |
+| A · Vắng dài | Trở lại 13:00:45, hoàn tất tính bù trước 13:01:00 | Rush đã hết. Không có 60 lượt VIP bù, không tự roll lúc trở lại. Phút mới đầu tiên được xét là 13:01:00 nếu đang hoạt động |
+| B · Vắng ngắn | Trở lại 12:00:55, hoàn tất tính bù trước 12:01:00 | Rush còn chạy. Mốc 12:01:00 chỉ tạo một lượt chờ. Chưa roll và chưa phát đề nghị |
+| B · Hết bận | Tab liên tục hoạt động tới 12:01:40 | Xét lượt chờ đúng một lần. Với roll trúng và còn đủ táo, đề nghị phát lúc 12:01:40, hết hạn 12:03:10 |
+| B · Biến thể | Từ trạng thái chờ, ẩn lần nữa lúc 12:01:15 và trở lại 12:01:45 | Bỏ lượt chờ khi ẩn. Không khôi phục lượt đó khi mở lại |
+
+Kiểm riêng với hai bản sao của cùng offer, cùng ID và nguồn hợp lệ, không phát sinh đề nghị thay thế. Nhận trước hạn 1 ms thì trả tiền một lần, đúng hạn phải trả `EXPIRED_OFFER` và giữ nguyên hàng. Nếu ẩn sau khi đã phát rồi reload giữa hạn, thời điểm hết hạn không thay đổi. Đối chiếu [§6.7](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1446-L1466) và [§9.14C](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2689-L2696).
 
 ## Worker, ownership và recovery
 

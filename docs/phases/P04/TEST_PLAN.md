@@ -39,7 +39,7 @@ Dựng theo [F01_EARLY_STORE](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L325
 | [P04.04](TASKS.md#task-p04-04) | Chắn điểm tiếp cận cuối rồi Cancel → không mất phí hay kẹt nhân vật. |
 | [P04.05](TASKS.md#task-p04-05) | Nâng khi kệ đầy → còn đúng số hàng ở chính frontage cũ. |
 | [P04.06](TASKS.md#task-p04-06) | Chưa có tut.restaurant → wheat chưa mở, apple tái vụ không clone cây. |
-| [P04.07](TASKS.md#task-p04-07) | Để panel mở xuyên epoch rồi mua offer cũ → kiểm lại epoch và stock. |
+| [P04.07](TASKS.md#task-p04-07) | Để panel mở xuyên kỳ, thử Max khi còn 1 gói rồi reload → từ chối offer cũ, không hồi stock hoặc tự bù giá chuẩn. Kiểm hai Legendary khi P09 mở. |
 | [P04.08](TASKS.md#task-p04-08) | Đổi kỳ giữa hai sale → receipt cũ giữ giá, món sau theo kỳ mới. |
 | [P04.09](TASKS.md#task-p04-09) | Chỉ còn hàng reserved → restock không rút nguyên liệu. |
 | [P04.10](TASKS.md#task-p04-10) | Kho 400/400 rồi giải phóng chỗ → giữ và nhận output đúng một lần. |

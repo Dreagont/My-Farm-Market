@@ -11,10 +11,19 @@ Khách vào, chọn, chờ và rời theo tín hiệu nhu cầu và biên lai. H
 
 ## Một VIP là một lựa chọn
 
-Sau tier 4, tutorial có quyền riêng, chờ hết Rush hoặc đề nghị đang mở. Chọn hàng thường khả dụng trong kho hoặc trên kệ với nguồn được ghi rõ. Đề nghị hướng dẫn chốt 2–5 món trong giới hạn tồn, trả ×2 giá cơ bản, hạn 90 giây thực. So cùng lượng với giá quầy hiện tại kể cả khi quầy đang ×5. Từ chối hay hết hạn vẫn cho tiến đến Export.
+Từ tier 4, farm có quyền gặp VIP hướng dẫn. Khi tab hoạt động, đã tính bù xong và không còn Rush thông báo/đang chạy hoặc VIP khác, tìm **ít nhất 2 món thường cùng SKU ở một nguồn**. Chỉ tính hàng rảnh trong kho hoặc hàng có thể lấy lại trên kệ. Nếu thiếu thì nhắc chuẩn bị hàng, giữ quyền và chưa chạy đồng hồ. Xét lại khi đủ điều kiện. VIP hướng dẫn không cần trúng roll.
 
-Ngay lúc nhận, kiểm tra hạn, đúng nguồn, ID và lượng. Bán mất hàng giữa preview và xác nhận phải cập nhật tình trạng thiếu, không tự bù bằng đồ khóa. Giao dịch thành công tăng tiền, thống kê SKU bán lẻ và doanh thu, không cấp RP.
+| Hàng có thể bán | Kết quả khi hết bận |
+|---|---|
+| 1 táo, hoặc 1 táo + 1 cà rốt | Chờ đủ hai món cùng loại |
+| 1 táo kho + 1 táo kệ, hoặc 1 táo kho + 1 táo reserved | Chưa có một nguồn đủ hai món |
+| 2 táo cùng kệ | Có thể phát đề nghị 2 táo. Người chơi phải chủ động chọn nguồn bán |
+| 6 táo rảnh trong kho | Chốt 2–5 táo một lần. Reload không đổi lượng, giá hoặc hạn |
 
-Dùng `VIP-OFF-01` và `F32_CALENDAR_BOUNDARY`. VIP thường chỉ xét khi active, một lần mỗi phút UTC đủ điều kiện. Khi bận giữ tối đa một lượt chờ, bỏ nếu ẩn tab. Không phát bù các phút đã lỡ. Đếm hạn từ khi thực sự phát.
+Đề nghị chốt từ 2 đến `min(5, available)` món theo nguồn hợp lệ. VIP hướng dẫn trả ×2 giá cơ bản, so với giá quầy có Market Demand. VIP thường áp Marketing theo [§7.9](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1828-L1833). Đếm 90 giây thực từ lúc phát. Không bắt bán cho VIP để mở Export.
 
-**Điểm cần chốt trước ca biên P08.12** — §6.11 nói có hàng khi mở tutorial nhưng quy định tối thiểu 2 món. Với duy nhất 1 món khả dụng, giữ nguyên giới hạn đã ghi, ghi nhận câu hỏi về thời điểm hiện đề nghị. Không tự cấp món thứ hai hoặc ép giao.
+Đề nghị không đặt giữ hàng. Khi xác nhận, kiểm ID, hạn và lượng ở đúng nguồn đã chọn. Nếu thiếu, giữ nguyên đề nghị đến hạn, cho bổ sung hàng hoặc người chơi chọn lại nguồn đủ lượng. Không bán một phần, tự lấy đồ khóa hay tự chuyển nguồn. Hết hạn có ưu tiên tại đúng mốc. Bán thành công tăng tiền, thống kê SKU và doanh thu đúng một lần, không cấp RP.
+
+Khi đã xem đề nghị hướng dẫn, việc nhận, từ chối hoặc để hết hạn kết thúc bước này. Nếu chưa từng xem mà hết hạn, có thể chủ động gọi lại khi đủ điều kiện. Không tự mở lặp và không cấp quà.
+
+VIP thường dùng lượt theo phút UTC ở [§9.14C](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2689-L2696). Chỉ kiểm khi đang chơi sau tính bù. Nếu đang bận giữ tối đa một lượt chờ, ẩn tab thì bỏ lượt chờ. Thiếu nguồn khi xét thì bỏ lượt thường. Xem [hai nhánh VIP-OFF-01](../testing/INTEGRATION_TESTS.md#vip-off-01).

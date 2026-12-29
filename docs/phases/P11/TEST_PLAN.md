@@ -44,7 +44,7 @@ Dựng theo [F20_FULL_FARM](../../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L3263)
 |---|---|
 | [P11.01](TASKS.md#task-p11-01) | Lấp 36 ô rồi đổi bố trí → vẫn tương tác được mọi công trình. |
 | [P11.02](TASKS.md#task-p11-02) | Nâng tuần tự 6→7→8→9 khi đất kín → quầy không lấn ô, còn hàng và chính sách. |
-| [P11.03](TASKS.md#task-p11-03) | Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn. |
+| [P11.03](TASKS.md#task-p11-03) | Không trúng hạt hiếm → vẫn mở được hai giống cuối bằng điều kiện chuẩn. So thêm hạn mức §5.4 cho cả 17 giống, từng giống Legendary, Mythic, Secret được chọn có 1 gói. |
 | [P11.04](TASKS.md#task-p11-04) | Ép ba kết quả muộn tại biên nguồn thích hợp → đúng protection và Collection. |
 | [P11.05](TASKS.md#task-p11-05) | Đổi trái cây sẵn có giữa mẻ kem → output không đổi theo kho mới. |
 | [P11.06](TASKS.md#task-p11-06) | Chỉ có sữa dê với recipe yêu cầu sữa bò → không tự thay SKU. |

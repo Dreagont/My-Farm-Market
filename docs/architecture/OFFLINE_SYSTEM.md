@@ -27,7 +27,7 @@ P10.01–P10.16 dựa trên [mô phỏng](SIMULATION.md), [quyền ghi](SAVE_SYS
 | Auto-buy tắt hoặc chạm trần | Không tự vượt quyền chi. Dùng fixed UTC hour ID cùng số đã chi kể cả khi đóng tab giữa giờ theo [§5.9](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L1234-L1245) |
 | Xe đủ hàng nhưng chưa bật Auto Dispatch | Giữ Ready. Có tự giao vẫn phải tuân cooldown. Queue và repeat chỉ theo lựa chọn hợp lệ |
 | Mega đạt ngưỡng hoặc còn lựa chọn | Không tự bán, giữ nguyên quyền chọn và kết quả đã chốt |
-| Qua kỳ VIP hoặc hết hạn event | Không chạy bù các lượt VIP đã lỡ. Hạn của offer đã phát vẫn trôi. Đơn thường không deadline. Xem [lịch VIP](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2691-L2696) |
+| Qua kỳ VIP hoặc hết hạn event | Không chạy bù lượt VIP. Ẩn tab xóa lượt chờ, trở lại không sinh lượt. Rush và offer đã phát giữ hạn UTC. Thử [vắng 60 phút và vắng ngắn](../testing/INTEGRATION_TESTS.md#vip-off-01). Đơn thường không deadline. Xem [lịch VIP](../../MY_FARM_MARKET_WEB_2D_MASTER_PLAN.md#L2691-L2696) |
 
 ## Giao thức worker và thử ngắt giữa chừng
 
