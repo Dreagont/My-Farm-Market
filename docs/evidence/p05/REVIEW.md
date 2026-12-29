@@ -13,7 +13,7 @@ The root and isolated preview share build **0.1.0-7debb02448f7**. Save schema 2,
 
 ## Domain, counterfactuals and regressions
 
-The tests use deterministic seed `[92,7,13,2026]`. [Rush](../../../tests/sim/rush.test.ts) constructs F02 from 60 prior paid carrots and 400 on hand, then pays 200 and 800 for the two tiers. [Mega](../../../tests/sim/mega.test.ts) constructs F03 from the same historical inputs, buying plot two at 150 and sowing at 900,000 UTC ms. The [browser fixture](../../../tests/fixtures/p05.ts) uses elapsed time relative to import. Test builders are isolated from shipped commands.
+The tests use deterministic seed `[92,7,13,2026]`. Rush (`tests/sim/rush.test.ts`) constructs F02 from 60 prior paid carrots and 400 on hand, then pays 200 and 800 for the two tiers. Mega (`tests/sim/mega.test.ts`) constructs F03 from the same historical inputs, buying plot two at 150 and sowing at 900,000 UTC ms. The browser fixture (`tests/fixtures/p05.ts`) uses elapsed time relative to import. Test builders are isolated from shipped commands.
 
 | Task | Input changed and observed consequence | Regression |
 |---|---|---|
@@ -34,7 +34,7 @@ The 70% offline Rush retained its UTC end and offered 140 tier-three services. M
 
 ## Ownership and failure recovery
 
-[Integration](../../../tests/integration/events.test.ts) imports schema 1, backs up the exact previous bytes, verifies schema 2 rejects downgrading an in-flight event, aborts an IndexedDB write after put success and transfers the writer lease. The next writer recovered the same pending snapshot. Identical retries replayed, changed intent conflicted, stale revision and new competing choice were rejected. The integration fault uses fake-indexeddb. Browser reloads and transfer use real IndexedDB. Validation reconciles cumulative donations, consumed supplies, protected ownership, recognized revenue and retained receipt identities. An unrelated Mega sale during empty Rush earned no Rush revenue. [Decisions](../../decisions.md) describe the timestamp and migration policy.
+Integration (`tests/integration/events.test.ts`) imports schema 1, backs up the exact previous bytes, verifies schema 2 rejects downgrading an in-flight event, aborts an IndexedDB write after put success and transfers the writer lease. The next writer recovered the same pending snapshot. Identical retries replayed, changed intent conflicted, stale revision and new competing choice were rejected. The integration fault uses fake-indexeddb. Browser reloads and transfer use real IndexedDB. Validation reconciles cumulative donations, consumed supplies, protected ownership, recognized revenue and retained receipt identities. An unrelated Mega sale during empty Rush earned no Rush revenue. [Decisions](../../decisions.md) describe the timestamp and migration policy.
 
 The independent domain review identified a possible miscount if a Mega sale and a long Rush shared a lifetime revenue baseline. Report validation now subtracts Mega proceeds. The reciprocal review tightened single-sale and retained receipt checks. The lead aligned fractional service credit in the simultaneous-event fixture, preserving the exact checkout timestamp.
 
@@ -46,7 +46,7 @@ The [report](7debb02448f7/full-rush-report.png) shows 200 of 200 checkouts, 12,0
 
 ## Visual and motion review
 
-All fourteen [browser case](../../../tests/e2e/p05.spec.ts) captures have matching JSON files with the current build, viewport, focus and world state. These use the Medium preset at DPR 1. Reproduce by setting `P05_EVIDENCE` to an empty output directory and running `npm run test:e2e`. Browser time advances in steps for the late stock case. Hardware observations above use real time.
+All fourteen browser case (`tests/e2e/p05.spec.ts`) captures have matching JSON files with the current build, viewport, focus and world state. These use the Medium preset at DPR 1. Reproduce by setting `P05_EVIDENCE` to an empty output directory and running `npm run test:e2e`. Browser time advances in steps for the late stock case. Hardware observations above use real time.
 
 - At 1920×1080 the [warning](7debb02448f7/warning.png) pairs a teal bus and 30-second countdown with the empty shelf, available stock and direct restock button. The same bus in [arrivals](7debb02448f7/arrivals.png) leads to a queue beside the path. The timer changes to an amber restock alert. The player can keep moving.
 - At 1024×768 [restock](7debb02448f7/restock.png) separates zero paid sales from 97 opportunities. [Checkout](7debb02448f7/checkout.png) shows carrots on the counter, a coin above the register, a ten-person queue and receipt #62 for 120. The shelf hint retains the standing cumulative revenue counter. Use the event panel for the event subtotal. The [report](7debb02448f7/report.png) shows 10/120 and 55.108 seconds empty. The already-paid explanation and Done fit without covering the numbers.
@@ -59,3 +59,5 @@ Review corrections enlarged the crane crop, moved leaves in front of the fence, 
 ## Local gates
 
 154 runtime tests, 47 Chromium cases, 79 validator tests, 8 QA tests, 6 rejection controls, types, lint, content, assets and production build passed. See the [build and test record](7debb02448f7/gates.txt), [browser run](7debb02448f7/browser.txt) and [isolated fault controls](7debb02448f7/negative.json). Node 24.22.1 and npm 11.19.1 ran on the Windows checkout. The additional browser overlap fixture and assertion received a separate type and lint check before the full Chromium run. They do not enter the production build.
+
+After the review was added, CI 52582827172 caught relative Markdown links to tests omitted from the isolated validator copy. The references now give repository paths as code. The original tests and validator remain unchanged.
