@@ -1,0 +1,5 @@
+Running 3 tests using 1 worker
+  ok 1 [chromium] › tests\e2e\family.spec.ts:242:1 › CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduced motion (23.6s)
+  ok 2 [chromium] › tests\e2e\family.spec.ts:242:1 › CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduced motion (23.1s)
+  ok 3 [chromium] › tests\e2e\family.spec.ts:242:1 › CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduced motion (24.0s)
+  3 passed (1.2m)

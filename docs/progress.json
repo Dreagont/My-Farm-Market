@@ -2,7 +2,7 @@
   "checkpoint": {
     "phase": "P04",
     "task": "P04.12",
-    "identity": "P04 local Family Farm review on main from 23a8245547800912b3328b70fbfd02039cf3c6d6. Integrated prior work and three independent reviews.",
+    "identity": "P04 Family Farm root release on main at 2b6d366c140f8e0019053f685cc9752ac92b2dc1. CI 52571689493 and Pages 52573755546 verified with the full publication workflow.",
     "build": "0.1.0-742f6105f373",
     "content": "3.1.1 / WEB_BALANCE_V3 orchard-1",
     "schema": "Schema 1, layout v2, separate my-farm-market and my-farm-market-preview. Explicit transfer only.",
@@ -26,20 +26,24 @@
     "results": [
       "128 runtime tests and 42 Chromium tests passed with actual root and preview browser storage.",
       "Eight release regressions and six negative controls passed. Hardware p95 7.1 ms for the full-farm drag sample.",
-      "All 22 new screenshots inspected. Demand and spending checks, legacy settlement, duplicate chime and quantity labeling corrected and reviewed."
+      "All 22 new screenshots inspected. Demand and spending checks, legacy settlement, duplicate chime and quantity labeling corrected and reviewed.",
+      "Web artifact 18165663981 sha256:7fdfc2afe651873370fc0b519e83723214825d293650c2d2adaf68aa8cf2c502. Publication receipt live-42bc67c7e87f047b9ccbb199cdd4358f045d2c0d1821b7cf202c6d6ef3b2a93c.",
+      "Three public browser walkthroughs passed. Root and preview kept independent checkouts and transferred a farm by explicit import. The interrupted reveal resumed without a second charge."
     ],
     "defects": [
-      "Long lists scroll. Sound was toggled without listening."
+      "Long lists scroll. Sound was toggled without listening.",
+      "The first CI run pressed Enter while the prior acknowledgement still had the dialog marked busy. The corrected keyboard test checks readiness, focus and visible confirmation. A second run exposed delayed frames in software rendering. Both reveals now assert real CSS completion, duration and focus. Repeated checks and the full browser gate passed."
     ],
-    "remaining": "Verify full CI, Pages artifact and real root transactions before closing P04.",
-    "next": "Confirm live build, isolated export and reload. Then record publication through a full root gate.",
+    "remaining": "No open P04 implementation gates. Verify the acceptance commit, immutable phase tag and repeated full root publication.",
+    "next": "P05 is next after publication verification. No P05 work included.",
     "docs": [
       "AGENTS.md",
       "docs/phases/P04/OVERVIEW.md",
       "docs/phases/P04/TEST_PLAN.md",
       "docs/gameplay/SEED_CHESTS.md",
       "docs/release.md",
-      "docs/evidence/p04/REVIEW.md"
+      "docs/evidence/p04/REVIEW.md",
+      "docs/evidence/p04/LIVE.md"
     ]
   },
   "phases": {
@@ -203,20 +207,20 @@
       }
     },
     "P04": {
-      "status": "IN_REVIEW",
+      "status": "DEPLOYED",
       "evidence": {
         "build": "0.1.0-742f6105f373",
-        "utc": "2026-12-29T16:39:03.944Z",
+        "utc": "2026-12-29T17:26:47.647Z",
         "review": "self-review",
         "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
         "scope": "Family land, placement, permanent seeds, earned chests, T2 and T3 retail, storage and supplies.",
-        "result": "Twelve local task reviews complete. Public release checks pending.",
-        "verdict": "PENDING_LIVE",
+        "result": "All twelve Family tasks verified. CI 52571689493 and Pages 52573755546 passed. Both public profiles completed fresh checkout and reload. Root restored ten ordered results and the exported farm resumed independently in preview.",
+        "verdict": "PASS",
         "automated": "128 runtime and 42 Chromium tests, eight release-tool tests, build, lint, types, content, art and fault controls passed.",
         "manual": "Lead and independent AI reviews of source, both references, 22 current captures, motion timing and transfer data. Independent route and economy probes repeated the key rejections.",
         "balance": "3.1.1 orchard-1. Three plain sales pay 120. Saving funds plot two at four, buying the singleton delays it to seven. Twelve further payments guarantee each missing eligible type.",
         "gaps": "One RTX laptop and software rendering. No human playtest or listening test. Future expansion, production and automation systems retain their later gates.",
-        "next": "P05 only after root publication and the annotated phase tag.",
+        "next": "P05 is the next scheduled phase after verification of the annotated P04 tag.",
         "smoke": [
           "Check the root and preview build identifiers and profile separation.",
           "Plant free carrots, harvest and stock three, then inspect the 120-coin choice.",
@@ -235,8 +239,18 @@
           "docs/evidence/p04/742f6105f373/timing.json",
           "docs/evidence/p04/742f6105f373/transfer.json",
           "docs/evidence/p04/742f6105f373/negative.json",
-          "docs/evidence/p04/742f6105f373/browser.txt"
-        ]
+          "docs/evidence/p04/742f6105f373/browser.txt",
+          "docs/evidence/p04/LIVE.md",
+          "docs/evidence/p04/742f6105f373/live.json",
+          "docs/evidence/p04/742f6105f373/public.txt",
+          "docs/evidence/p04/742f6105f373/keyboard.txt",
+          "docs/evidence/p04/742f6105f373/motion.txt",
+          "docs/evidence/p04/742f6105f373/browser-final.txt"
+        ],
+        "url": "https://dreagont.github.io/My-Farm-Market/",
+        "liveBuild": "0.1.0-742f6105f373",
+        "publicationScope": "root",
+        "workflow": "https://github.com/Dreagont/My-Farm-Market/actions/runs/52573755546"
       }
     },
     "P05": {
@@ -1633,7 +1647,7 @@
       "status": "VERIFIED",
       "evidence": {
         "build": "0.1.0-742f6105f373",
-        "utc": "2026-12-29T16:39:03.944Z",
+        "utc": "2026-12-29T17:26:47.647Z",
         "review": "self-review",
         "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
         "intent": "Commit earned-coin batches before revealing permanent rewards.",
@@ -1647,7 +1661,10 @@
         "files": [
           "docs/evidence/p04/REVIEW.md",
           "docs/evidence/p04/742f6105f373/rare-compact.png",
-          "docs/evidence/p04/742f6105f373/browser.txt"
+          "docs/evidence/p04/742f6105f373/browser.txt",
+          "docs/evidence/p04/LIVE.md",
+          "docs/evidence/p04/742f6105f373/live.json",
+          "docs/evidence/p04/742f6105f373/public.txt"
         ]
       }
     },
@@ -1743,7 +1760,7 @@
       "status": "VERIFIED",
       "evidence": {
         "build": "0.1.0-742f6105f373",
-        "utc": "2026-12-29T16:39:03.944Z",
+        "utc": "2026-12-29T17:26:47.647Z",
         "review": "self-review",
         "save": "Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.",
         "intent": "Preserve earlier saves and separate both browser entries.",
@@ -1757,7 +1774,10 @@
         "files": [
           "docs/evidence/p04/REVIEW.md",
           "docs/evidence/p04/742f6105f373/rare.png",
-          "docs/evidence/p04/742f6105f373/browser.txt"
+          "docs/evidence/p04/742f6105f373/browser.txt",
+          "docs/evidence/p04/LIVE.md",
+          "docs/evidence/p04/742f6105f373/live.json",
+          "docs/evidence/p04/742f6105f373/public.txt"
         ]
       }
     },

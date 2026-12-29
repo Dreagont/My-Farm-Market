@@ -1,0 +1,105 @@
+{
+  "sha": "2b6d366c140f8e0019053f685cc9752ac92b2dc1",
+  "ci": 52571689493,
+  "pages": 52573755546,
+  "build": "0.1.0-742f6105f373",
+  "url": "https://dreagont.github.io/My-Farm-Market/",
+  "artifact": 18165663981,
+  "digest": "sha256:7fdfc2afe651873370fc0b519e83723214825d293650c2d2adaf68aa8cf2c502",
+  "receipt": "live-42bc67c7e87f047b9ccbb199cdd4358f045d2c0d1821b7cf202c6d6ef3b2a93c",
+  "utc": "2026-12-29T17:26:12.802Z",
+  "family": {
+    "base": "https://dreagont.github.io/My-Farm-Market/",
+    "build": {
+      "buildId": "0.1.0-742f6105f373",
+      "schema": 1,
+      "content": "WEB_BALANCE_V3",
+      "stage": "family",
+      "root": "release"
+    },
+    "utc": "2026-12-29T17:23:41.680Z",
+    "browser": "161.0.8219.4",
+    "fixture": "fullFarm",
+    "coins": [
+      "13730",
+      "12650",
+      "12650",
+      "12530"
+    ],
+    "release": {
+      "size": 10,
+      "cursor": "22",
+      "plots": 12,
+      "tier": 3,
+      "sequence": "1",
+      "acknowledged": true
+    },
+    "preview": {
+      "sequence": "2"
+    },
+    "errors": []
+  },
+  "entries": [
+    {
+      "entry": "",
+      "database": "my-farm-market",
+      "buildId": "0.1.0-742f6105f373",
+      "browser": "161.0.8219.4",
+      "seed": [
+        2232319454,
+        3856263125,
+        3372370870,
+        1723572462
+      ],
+      "variant": "willow",
+      "sales": [
+        {
+          "type": "RetailSaleRecorded",
+          "eventId": "retail:1",
+          "sourceOperationId": "retail:1",
+          "occurredAtUtc": 1798565077676,
+          "targetId": "entity:2",
+          "sku": "carrot",
+          "qty": "1",
+          "demandBps": 10000,
+          "multiplier": 1,
+          "unitPrice": "40",
+          "total": "40",
+          "period": "5995216"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "entry": "preview/",
+      "database": "my-farm-market-preview",
+      "buildId": "0.1.0-742f6105f373",
+      "browser": "161.0.8219.4",
+      "seed": [
+        1078088703,
+        2201490882,
+        2634816002,
+        770402072
+      ],
+      "variant": "orchard",
+      "sales": [
+        {
+          "type": "RetailSaleRecorded",
+          "eventId": "retail:1",
+          "sourceOperationId": "retail:1",
+          "occurredAtUtc": 1798565109007,
+          "targetId": "entity:2",
+          "sku": "carrot",
+          "qty": "1",
+          "demandBps": 10000,
+          "multiplier": 1,
+          "unitPrice": "40",
+          "total": "40",
+          "period": "5995217"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "promotion": "P16.12 transfer PASS https://dreagont.github.io/My-Farm-Market/ 0.1.0-742f6105f373 [ 3938129074, 1055716214, 206472969, 3098250023 ] separate databases, cancel, confirmed transfer, backup, reload, independent writes, preserved demo live entries"
+}

@@ -1,0 +1,5 @@
+Running 3 tests using 1 worker
+  ok 1 [chromium] › tests\e2e\commerce.spec.ts:5:1 › P04 root · depot, orchard, T2–3 retail, supply watermark, warehouse and durable policy (14.5s)
+  ok 2 [chromium] › tests\e2e\family.spec.ts:158:1 › Family Farm · guaranteed first duplicate, seven paid units and the same crop after moving (10.0s)
+  ok 3 [chromium] › tests\e2e\family.spec.ts:274:1 › CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduced motion (26.5s)
+  3 passed (51.7s)

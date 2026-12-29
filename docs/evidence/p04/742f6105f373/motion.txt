@@ -1,0 +1,6 @@
+Running 4 tests using 1 worker
+  ok 1 [chromium] › tests\e2e\family.spec.ts:158:1 › Family Farm · guaranteed first duplicate, seven paid units and the same crop after moving (9.2s)
+  ok 2 [chromium] › tests\e2e\family.spec.ts:274:1 › CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduced motion (23.9s)
+  ok 3 [chromium] › tests\e2e\family.spec.ts:158:1 › Family Farm · guaranteed first duplicate, seven paid units and the same crop after moving (9.3s)
+  ok 4 [chromium] › tests\e2e\family.spec.ts:274:1 › CHEST-04 · durable paid ten, Rare row ten, motion, reload, skip and reduced motion (22.9s)
+  4 passed (1.1m)

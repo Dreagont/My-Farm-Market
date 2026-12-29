@@ -2,7 +2,7 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-87/268 VERIFIED hoặc DEPLOYED. Tiếp theo P04 (review và đóng phase)
+87/268 VERIFIED hoặc DEPLOYED. Tiếp theo P05.01
 
 | Phase | State | Verified tasks | Gate | Live |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@
 | [P02](phases/P02/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P02/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P03](phases/P03/OVERVIEW.md) | DEPLOYED | 13/13 | [ACCEPTANCE](phases/P03/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/preview/ |
 | [P16](phases/P16/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P16/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
-| [P04](phases/P04/OVERVIEW.md) | IN_REVIEW | 12/12 | [ACCEPTANCE](phases/P04/ACCEPTANCE.md) | Not verified live |
+| [P04](phases/P04/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P04/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P05](phases/P05/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P05/ACCEPTANCE.md) | Not verified live |
 | [P06](phases/P06/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P06/ACCEPTANCE.md) | Not verified live |
 | [P07](phases/P07/OVERVIEW.md) | PLANNED | 0/16 | [ACCEPTANCE](phases/P07/ACCEPTANCE.md) | Not verified live |
@@ -152,3 +152,24 @@
 - gaps — Repeated meadow, straight channel, two customer costumes, scrolling tall machine states. Reviewed slice RTX gameplay p95 7.9 ms with 73.2 ms maximum under contention. No endgame art or full release performance claim.
 - next — P04 is eligible for a separate session. Preserve release and preview isolation.
 - smoke — Open root and preview in an isolated profile and check English build footers and preserved demo. · Resume a prior preview and confirm root has no automatic copy. · Export, cancel import, then confirm and check the previous release backup. · Plant the free carrot, wait for readiness, harvest four and stock three. · Verify retail:1 pays 40 once and reload both profiles to compare stock and coins. · Compare compact Follow and Fit with wide play and confirm the gold action remains visible.
+
+## P04
+
+- build — 0.1.0-742f6105f373
+- utc — 2026-12-29T17:26:47.647Z
+- review — self-review
+- save — Schema 1 and layout v2, validated prior carrot work, retained IDs, orders, revision fences and independent release and preview saves.
+- scope — Family land, placement, permanent seeds, earned chests, T2 and T3 retail, storage and supplies.
+- result — All twelve Family tasks verified. CI 52571689493 and Pages 52573755546 passed. Both public profiles completed fresh checkout and reload. Root restored ten ordered results and the exported farm resumed independently in preview.
+- verdict — PASS
+- automated — 128 runtime and 42 Chromium tests, eight release-tool tests, build, lint, types, content, art and fault controls passed.
+- manual — Lead and independent AI reviews of source, both references, 22 current captures, motion timing and transfer data. Independent route and economy probes repeated the key rejections.
+- balance — 3.1.1 orchard-1. Three plain sales pay 120. Saving funds plot two at four, buying the singleton delays it to seven. Twelve further payments guarantee each missing eligible type.
+- gaps — One RTX laptop and software rendering. No human playtest or listening test. Future expansion, production and automation systems retain their later gates.
+- next — P05 is the next scheduled phase after verification of the annotated P04 tag.
+- smoke — Check the root and preview build identifiers and profile separation. · Plant free carrots, harvest and stock three, then inspect the 120-coin choice. · Buy a single, replant at zero, buy plot two after sale seven and move the growing field. · Upgrade storage and retail, pin Apple and check a 160-coin payment. · Import a full farm, purchase ten and reload during the reveal. · Acknowledge, export, import into preview and check that a second purchase affects preview only.
+- files — docs/evidence/p04/REVIEW.md · docs/evidence/p04/742f6105f373/overview.png · docs/evidence/p04/742f6105f373/rare.png · docs/evidence/p04/742f6105f373/hardware.json · docs/evidence/p04/742f6105f373/drag.json · docs/evidence/p04/742f6105f373/commerce.json · docs/evidence/p04/742f6105f373/timing.json · docs/evidence/p04/742f6105f373/transfer.json · docs/evidence/p04/742f6105f373/negative.json · docs/evidence/p04/742f6105f373/browser.txt · docs/evidence/p04/LIVE.md · docs/evidence/p04/742f6105f373/live.json · docs/evidence/p04/742f6105f373/public.txt · docs/evidence/p04/742f6105f373/keyboard.txt · docs/evidence/p04/742f6105f373/motion.txt · docs/evidence/p04/742f6105f373/browser-final.txt
+- url — https://dreagont.github.io/My-Farm-Market/
+- liveBuild — 0.1.0-742f6105f373
+- publicationScope — root
+- workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52573755546
