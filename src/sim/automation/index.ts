@@ -74,10 +74,12 @@ export function canStock(s: GameState) {
   const o = s.operations;
   return (
     o?.stock &&
+    s.store.tier <= 3 &&
     s.inventory.stacks.some(
       (i) =>
         i.place === 'warehouse.free' &&
         i.owner === '' &&
+        !i.sample?.pinned &&
         count(s.inventory, 'warehouse.free', i.sku) > (o.minimum[i.sku] ?? 0n),
     )
   );
@@ -120,22 +122,22 @@ export function automate(s: GameState, beforeCheckout = false) {
     .filter((f) => plots.includes(f.id) && o.fields[f.id])
     .sort((a, b) => (a.id < b.id ? -1 : 1));
   const l = s.inventory;
-  for (const f of fields) {
-    if (
-      o.fields[f.id]!.harvest &&
-      f.crop.kind === 'ripe' &&
-      (warehouseUsed(l) < l.capacity || (o.stock && count(l, 'store.shelf') < l.shelfCapacity))
-    ) {
-      harvest(s, f, f.crop.cycleId);
-      o.changes++;
+  const reap = () => {
+    for (const f of fields) {
+      if (o.fields[f.id]!.harvest && f.crop.kind === 'ripe' && warehouseUsed(l) < l.capacity) {
+        harvest(s, f, f.crop.cycleId);
+        o.changes++;
+      }
     }
-  }
+  };
+  reap();
   route(s);
   if (beforeCheckout) return;
   // Revisit only when a transfer freed capacity or a batch started.
   let previous: bigint;
   do {
     previous = o.changes;
+    reap();
     for (const u of [...o.units].sort(compare)) {
       if (!u.repeat || !u.enabled || u.batch || u.pending || !siteOf(s, u)) continue;
       if (animal(u.kind) ? feed(s, u, true) : start(s, u)) o.changes++;

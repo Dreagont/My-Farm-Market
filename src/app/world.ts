@@ -59,6 +59,7 @@ export function mapSession(
           sale: latest.sale,
         },
         action: latest.lastAction,
+        producers: latest.production.units,
         press: latest.press,
         watered: latest.watered,
         carrying: latest.available > 0n,
@@ -140,8 +141,7 @@ export function mapSession(
         camera.restoreDetail({ x: player.foot.x, y: 195 });
         try {
           const data = JSON.parse(localStorage.getItem(key) ?? 'null') as
-            | (Snapshot & { position?: { x: number; y: number } })
-            | null;
+            (Snapshot & { position?: { x: number; y: number } }) | null;
           if (!data) return;
           const pos = data.position;
           if (pos && Number.isInteger(pos.x) && Number.isInteger(pos.y) && player.grid.open(pos.x, pos.y))

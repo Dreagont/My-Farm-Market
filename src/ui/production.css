@@ -1,0 +1,99 @@
+.family-manager .mill-strip {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) minmax(115px, auto);
+  align-items: center;
+  gap: 14px;
+  padding: 12px 15px;
+  background: linear-gradient(112deg, #234345, #1a2c3e 72%);
+  border: 2px solid #467067;
+  box-shadow: inset 0 -4px #10202a;
+  border-radius: 6px;
+}
+.mill-strip > img {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(2px 3px 0 #10202a);
+}
+.mill-strip strong {
+  color: #ffdf92;
+  font-size: 17px;
+}
+.mill-strip p {
+  margin: 4px 0 0;
+}
+.mill-strip .mill-gate {
+  max-width: 170px;
+  color: #f7d7a6;
+}
+.mill-strip:is(.Blocked, .Starved) {
+  background: linear-gradient(110deg, #603d35, #2c2434);
+  border-color: #c58852;
+}
+.mill-strip.Running {
+  border-color: #80d3b3;
+}
+.mill-strip progress {
+  width: 100%;
+  height: 14px;
+  accent-color: #79e6af;
+}
+.mill-stats {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.mill-stats div {
+  background: #122133;
+  padding: 8px 5px;
+  flex: 1;
+  text-align: center;
+  color: #b1c8d7;
+  font-size: 13px;
+}
+.mill-stats strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 16px;
+  color: #a0ead0;
+}
+.mill-number,
+.mill-select {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 14px;
+  background: #152338;
+  min-height: 44px;
+}
+.mill-number input {
+  margin-left: auto;
+  width: 45%;
+  min-height: 40px;
+  color: #f9e0a1;
+  background: #121821;
+  border: 2px solid #66849b;
+  padding: 6px;
+  font: inherit;
+}
+.mill-select input {
+  width: 22px;
+  height: 22px;
+  accent-color: #489b75;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mill-strip.Running.motion > img {
+    animation: working 1.2s ease-in-out infinite;
+  }
+  @keyframes working {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    45% {
+      transform: translateY(-5px) rotate(-7deg);
+    }
+    70% {
+      transform: translateY(1px) rotate(4deg);
+    }
+  }
+}

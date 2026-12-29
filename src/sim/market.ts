@@ -83,8 +83,8 @@ export function priceOf(id: string) {
       getCrop(id).salePrice,
   );
 }
-export function retailPrice(id: string, quality: number, demand: number) {
-  return (priceOf(id) * BigInt(quality) * BigInt(demand)) / 10_000n;
+export function retailPrice(id: string, quality: number, demand: number, masteryBps = 10000) {
+  return (priceOf(id) * BigInt(quality) * BigInt(demand) * BigInt(masteryBps)) / 100_000_000n;
 }
 
 export function warehouseCost(n: number) {

@@ -1,3 +1,4 @@
+import { animalValue } from '../animals';
 import { balance } from '../../content/catalog';
 import { stand } from '../../content/foundation';
 import { ceilDiv } from '../../core/numeric';
@@ -23,6 +24,7 @@ export { multiplierFor };
 interface Candidate {
   item: Stack;
   demandBps: number;
+  masteryBps?: number;
   multiplier: number;
   unitPrice: bigint;
 }
@@ -38,7 +40,8 @@ function rotation(s: GameState, shelf: Stack[]) {
     const { sku } = item;
     const demandBps = f?.demand[sku] ?? 10_000;
     const multiplier = multiplierFor(item.sample);
-    const unitPrice = retailPrice(sku, multiplier, demandBps);
+    const masteryBps = animalValue(s, sku);
+    const unitPrice = retailPrice(sku, multiplier, demandBps, masteryBps);
     let score = 0n;
     if (f?.policy === 'demand') score = BigInt(demandBps);
     if (f?.policy === 'price') score = unitPrice;
@@ -48,12 +51,19 @@ function rotation(s: GameState, shelf: Stack[]) {
       best = score;
       choices.clear();
     }
-    if (!choices.has(sku)) choices.set(sku, { item, demandBps, multiplier, unitPrice });
+    if (!choices.has(sku))
+      choices.set(sku, {
+        item,
+        demandBps,
+        multiplier,
+        unitPrice,
+        ...(masteryBps > 10000 ? { masteryBps } : {}),
+      });
   }
   const last = f?.last ?? '';
   const keys = [...choices.keys()].sort();
-  return [...keys.filter((id) => id > last), ...keys.filter((id) => id <= last)].map(
-    (id) => choices.get(id)!,
+  return [...keys.filter((id) => id > last), ...keys.filter((id) => id <= last)].map((id) =>
+    choices.get(id)!,
   );
 }
 
@@ -96,6 +106,12 @@ export function settle(
     const beforeRollover = (initial + BigInt(through - start) * speed) / unit - served;
     let n = limitByDiscovery(s, beforeRollover);
     for (const { item } of group) if (item.qty * width < n) n = item.qty * width;
+    const apple = group.findIndex(({ item }) => item.sku === 'apple');
+    const untilEligible = 5n - (f?.sold.apple ?? 0n);
+    if (f && apple >= 0 && untilEligible > 0n) {
+      const cut = (untilEligible - 1n) * width + BigInt(apple + 1);
+      if (cut < n) n = cut;
+    }
 
     // The bounded save trail records exact per-buyer timestamps regardless
     // of chunk size. The output ledger can aggregate repeated rotations.

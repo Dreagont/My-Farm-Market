@@ -98,6 +98,21 @@ export async function createPreviewRenderer(
         : flow
           ? Math.floor((time * (resolution === 1 ? 8 : 30)) / 1000)
           : Number(time % 4000 > 3750);
+      const animateProducer =
+        !reduce.matches &&
+        projection.retail?.effects !== false &&
+        projection.producers?.some((u) => {
+          if (!u.site || (u.kind !== 'chicken' && u.state !== 'Running')) return false;
+          const box = scene.map.sites.find((site) => site.id === u.site)?.box;
+          return (
+            box &&
+            c.x + (box.x + box.w) * 16 * c.scale >= 0 &&
+            c.x + box.x * 16 * c.scale < c.width + c.overscan &&
+            c.y + (box.y + box.h) * 16 * c.scale >= 0 &&
+            c.y + box.y * 16 * c.scale < c.height
+          );
+        }) &&
+        !document.querySelector('dialog[open]');
       const signature = [
         c.width,
         c.overscan,
@@ -118,6 +133,8 @@ export async function createPreviewRenderer(
         ...(projection.fields ?? []).map((f) => f.plot + f.stageIndex),
         projection.watered,
         projection.carrying,
+        ...(projection.producers ?? []).map((u) => u.site + u.state + u.made),
+        animateProducer ? Math.floor(time / 125) : 0,
         projection.press?.state,
         projection.press?.state === 'running' && !reduce.matches ? Math.floor(time / 125) : 0,
         projection.action?.eventId,

@@ -1,5 +1,5 @@
 import { recipeFor } from '../../content/recipes';
-import { moveItems, type Stack } from '../inventory';
+import { moveItems, receive, type Stack } from '../inventory';
 import { above, capacity, compare, min, type Producer } from '../production';
 import { juiceOwner } from '../shops/truck';
 import type { GameState } from '../state';
@@ -23,13 +23,9 @@ export function release(s: GameState, u: Producer) {
   if (!r) return;
   const i = ordinary(s, r.input, u.id);
   if (i) {
-    i.place = 'warehouse.free';
-    i.owner = '';
-    const free = ordinary(s, r.input);
-    if (free && free !== i) {
-      free.qty += i.qty;
-      s.inventory.stacks.splice(s.inventory.stacks.indexOf(i), 1);
-    }
+    const qty = i.qty;
+    consume(s, i, qty);
+    receive(s.inventory, { place: 'warehouse.free', owner: '', sku: r.input, qty, sample: null });
   }
 }
 export function materials(s: GameState, u: Producer) {
@@ -46,7 +42,8 @@ export function reserve(s: GameState) {
     const r = recipeFor(u.kind);
     if (!r || !u.enabled || !u.reserve) continue;
     const { held, gift, free, full } = materials(s, u);
-    const n = min(above(full * BigInt(u.reserve) * r.amount, held + gift), (free / r.amount) * r.amount);
+    const size = (u.partial ? 1n : full) * r.amount;
+    const n = (min(above(full * BigInt(u.reserve) * r.amount, held + gift), free) / size) * size;
     if (n)
       moveItems(
         s.inventory,

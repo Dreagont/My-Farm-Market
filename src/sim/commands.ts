@@ -275,6 +275,19 @@ export function prepare(
 }
 
 const payloadKeys: Record<string, string> = {
+  Restaurant: 'action,qty',
+  BuyFeed: 'price,qty',
+  BuildProducer: 'kind,price',
+  MoveProducer: 'site',
+  ConfigureProducer: 'enabled,limit,partial,premium,priority,recipe,repeat,reserve',
+  StartBatch: 'recipe',
+  UpgradeProducer: 'habitat,price',
+  BuyTool: 'price',
+  FieldPolicy: 'harvest,plant,water',
+  StockPolicy: 'active,priority',
+  FeedBudget: 'active,cap,hold',
+  KeepStock: 'qty',
+  BulkHarvest: 'rows',
   Harvest: 'cycleId',
   MarkSeen: 'best',
   LockSpecimen: 'action,confirmed',
@@ -286,6 +299,7 @@ const payloadKeys: Record<string, string> = {
 };
 export function commandKey(type: Command['type'], payload: object) {
   if (jobs.some((j) => j === type)) {
+    if (Object.keys(payload).sort().join(',') !== payloadKeys[type]) throw Error('INVALID_COMMAND');
     const key = JSON.stringify(Object.entries(payload).sort(([a], [b]) => (a < b ? -1 : 1)));
     if (key.length > 16384) throw Error('INVALID_COMMAND');
     return key;

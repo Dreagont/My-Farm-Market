@@ -75,7 +75,8 @@ export function inventoryPanel(
         (seed.owned
           ? ' · Seed level ' + seed.level + ' · Free to plant · ' + number(seed.mastery) + ' mastery XP'
           : ' · See Seed chests for unlocks')
-      : 'Apple Juice · Processed goods';
+      : item.name +
+        (['egg', 'honey', 'milk'].includes(item.sku) ? ' · Animal products' : ' · Processed goods');
     warehouse.textContent =
       'Warehouse · ' + number(p.used) + ' / ' + number(p.capacity) + ' · Available ' + number(item.available);
     split.textContent =

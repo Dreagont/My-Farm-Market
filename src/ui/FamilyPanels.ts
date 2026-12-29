@@ -1,3 +1,4 @@
+import { productionPanels } from './Production';
 import { truckTime } from './Truck';
 import { control, number, units } from './components/controls';
 import { cropName } from '../content/crops';
@@ -68,6 +69,9 @@ export function familyPanels(
       p.offers[0]?.period,
       p.truck.open,
       p.lastAction?.eventId,
+      p.production.changes,
+      p.production.period,
+      p.production.hint?.target,
       p.shelf,
       p.used,
       ...p.fields.map((f) => f.kind),
@@ -141,8 +145,9 @@ export function familyPanels(
     if (events.update()) return;
     if (seed.check()) return;
     if (!active || !d.modal.open || !d.modal.classList.contains('family-manager')) return;
+    production.update();
     const clock = d.body.querySelector('.truck-clock');
-    if (clock && clock.textContent !== truckTime(p.truck)) clock.textContent=truckTime(p.truck);
+    if (clock && clock.textContent !== truckTime(p.truck)) clock.textContent = truckTime(p.truck);
     const timer = d.body.querySelector('time');
     if (timer) {
       const secs = Math.ceil((300000 - (p.utc % 300000)) / 1000);
@@ -159,7 +164,17 @@ export function familyPanels(
   }
   const fieldAt = (id: string) => read().fields.find((f) => f.plot === id);
   const label = (id: string) => map.sites.find((s) => s.id === id)?.name ?? 'Depot';
-  const empty = (s: Site) => read().owned.includes(s.id) && !fieldAt(s.id);
+  const production = productionPanels(
+    ctx,
+    label,
+    (id) => {
+      d.modal.close();
+      focus(id);
+    },
+    () => options.effects,
+  );
+  const unitAt = (id: string) => read().production.units.find((u) => u.site === id);
+  const empty = (s: Site) => read().owned.includes(s.id) && !fieldAt(s.id) && !unitAt(s.id);
   const land = map.sites.filter((s) => s.type === 'plot');
   const name = (f: Field) => (f.building === 'field' ? 'Field' : 'Orchard') + ' · Level ' + number(f.level);
   function summary(s: Site) {
@@ -174,6 +189,7 @@ export function familyPanels(
         ' · ' +
         (f.cropId ? cropName(f.cropId) + ' ' + (f.kind === 'output_blocked' ? 'pending' : f.kind) : 'Empty')
       );
+    if (unitAt(s.id)) return s.name + ' · Chicken coop · ' + unitAt(s.id)!.state;
     if (empty(s)) return s.name + ' · Open for building';
     return (
       s.name +
@@ -190,6 +206,7 @@ export function familyPanels(
     );
     const content: HTMLElement[] = [
       row,
+      production.nav(),
       note(number(p.plots) + ' / 12 plots · ' + cash(p.cash), 'key-figure'),
       note(
         'Pick an owned garden to plant, move or pack. Select a linked garden to preview its purchase on the map.',
@@ -231,7 +248,7 @@ export function familyPanels(
       plot = s.id;
     const why = !p.owned.includes(plot)
       ? 'You must own this plot first.'
-      : fieldAt(plot)
+      : fieldAt(plot) || unitAt(plot)
         ? 'Already occupied. Choose an empty garden.'
         : p.placementError;
     const title = f ? (f.plot ? 'Move' : 'Place stored') : 'Build';
@@ -264,7 +281,11 @@ export function familyPanels(
     if (s.id === 'seed') return seed.open();
     if (s.id === 'store') return market.shop();
     if (s.id === 'warehouse') return market.storage();
-    if (s.id === 'equipment' || s.id === 'animal') return market.supplies();
+    const unit = unitAt(s.id);
+    if (unit) return production.inspect(unit.id);
+    if (s.id === 'equipment') return production.tools();
+    if (s.id === 'animal') return production.animals();
+    if (s.id.startsWith('home.proc.')) return production.factory();
     if (s.type !== 'plot') return build();
     const p = read(),
       plot = s.id,
@@ -299,6 +320,7 @@ export function familyPanels(
       if (p.placementError) content.push(note(p.placementError, 'caution'));
     } else if (!f) {
       content.push(
+        control('Animal Shop', '', production.animals),
         note('Choose a building · 6 × 6 tiles', 'key-figure'),
         note(
           'Fields grow annual crops. Orchards grow Apple trees that bear fruit again. You can pack an empty building at any time.',

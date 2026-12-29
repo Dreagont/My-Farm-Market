@@ -55,6 +55,16 @@ export function tutorial(s: GameState) {
                 ? 'Wait for ripe carrots'
                 : 'Plant carrots for free');
   const target = BigInt(balance.land.homePriceByOrdinal[1]!);
-  const goal = paid && plots === 1 && firstPlaced ? 'Plot 2 · ' + target + ' coins' : action;
+  const production =
+    s.family?.appleGift && paid && !repair
+      ? !s.operations?.delivered
+        ? 'Production · Give 8 carrots'
+        : s.operations.kit
+          ? 'Animal Shop · Place the coop'
+          : !s.operations.units.some((u) => u.kind === 'juicer' && u.starts)
+            ? 'Factory · Make Apple Juice'
+            : ''
+      : '';
+  const goal = production || (paid && plots === 1 && firstPlaced ? 'Plot 2 · ' + target + ' coins' : action);
   return { completed, goal, action, repair };
 }

@@ -95,6 +95,7 @@ export function placement(s: GameState, c: Placement) {
   const { from, to, building } = quotePlacement(s, c);
   const home = s.world.maps.farm_home!;
   if (from) delete home.placements[from];
+  if (s.operations && c.type === 'PackBuilding') delete s.operations.fields[c.targetId];
   if (c.type === 'PlaceBuilding') {
     const id = entityId(BigInt(s.fields.length + 3)); // IDs 2 and 3 are the store and Juicer.
     s.fields.push({ id, building, level: 1n, crop: { kind: 'empty' }, rng: allocate(s.rng.allocator) });

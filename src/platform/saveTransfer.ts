@@ -1,5 +1,5 @@
 import { jobs, cargo, offered, restaurant, siteOf, unlocked } from '../sim/automation/orders';
-import { animal, animalYield, mastery } from '../sim/animals';
+import { animal, animalValue, animalYield, mastery, species } from '../sim/animals';
 import { recipeFor } from '../content/recipes';
 import { capacity, levelStats, tickHour } from '../sim/production';
 import { workForDuration } from '../core/time';
@@ -440,6 +440,7 @@ const schema = record({
             total: positive,
             period: z.string().max(20),
             demandBps: demand.optional(),
+            masteryBps: z.literal(10500).optional(),
           }),
         )
         .min(1)
@@ -1104,6 +1105,11 @@ function validate(s: GameState) {
     invariant(
       !!s.family &&
         o.since <= h.simulatedThroughUtc &&
+        h.simulatedThroughUtc - o.since < 60000 &&
+        (!o.previous || o.previous.ms === 60000) &&
+        o.hintAt <= h.simulatedThroughUtc &&
+        o.startMade <= units.reduce((n, u) => n + u.made, 0n) &&
+        o.startInput <= units.reduce((n, u) => n + u.used, 0n) &&
         o.budget.hour <= tickHour(s) &&
         o.budget.spent <= s.wallet.lifetimeSpending,
     );
@@ -1155,7 +1161,9 @@ function validate(s: GameState) {
               l.stacks.some((i) => i.owner === u.pending && i.place.endsWith('pendingOutput')))),
       );
       invariant(
-        u.level <= 1 + Number(h.revision) && u.level <= 1400000 && u.limit <= levelStats(u.level).capacity,
+        u.level <= 1 + Number(h.revision) &&
+          u.level <= 1000 + 100 * (s.wallet.lifetimeSpending + 1n).toString(2).length &&
+          u.limit <= levelStats(u.level).capacity,
       );
       const base = (a ?? r)!.buildPrice;
       investment += BigInt(base);
@@ -1206,6 +1214,11 @@ function validate(s: GameState) {
               b.output === animalYield(a.baseYield, b.quantity, b.premium, b.habitat, b.mastery),
           );
       }
+    }
+    for (const row of species) {
+      const completed = units.filter((u) => u.kind === row.id).reduce((n, u) => n + u.completed, 0n);
+      const earned = o.xp[row.id] ?? 0n;
+      invariant(earned >= completed * 11n && earned <= completed * 110n);
     }
     if (o.delivered && !o.kit) investment -= BigInt(animal('chicken')!.buildPrice);
     invariant(investment === o.investment);
@@ -1392,7 +1405,8 @@ function validate(s: GameState) {
           : sale.period === String(periodAt(sale.occurredAtUtc)) && sale.demandBps !== undefined) &&
         (periodAt(sale.occurredAtUtc) !== s.family?.period ||
           (sale.demandBps ?? 10000) === (s.family.demand[sale.sku] ?? 10000)) &&
-        sale.unitPrice === retailPrice(sale.sku, sale.multiplier, sale.demandBps ?? 10000) &&
+        (!sale.masteryBps || animalValue(s, sale.sku) === sale.masteryBps) &&
+        sale.unitPrice === retailPrice(sale.sku, sale.multiplier, sale.demandBps ?? 10000, sale.masteryBps) &&
         sizes.some((row) =>
           Object.values(mutations).some((f) => [1, 2].some((d) => row[4] * f * d === sale.multiplier)),
         ),
@@ -1446,15 +1460,13 @@ export function importSave(text: string): GameState {
   const result = schema.safeParse(parsed);
   if (result.success) return validate(result.data.save);
   const v3 = schemaThree.safeParse(parsed);
-  if (v3.success) {
-    const s = v3.data.save;
+  const prior = v3.success ? v3 : schemaTwo.safeParse(parsed);
+  const older = prior.success ? prior : schemaOne.safeParse(parsed);
+  if (older.success) {
+    const s = older.data.save;
     if ((s.family?.sold.apple ?? 0n) >= 5n && s.family) s.family.eligible.strawberry ??= s.stats.sold;
     return validate(s);
   }
-  const v2 = schemaTwo.safeParse(parsed);
-  if (v2.success) return validate(v2.data.save);
-  const v1 = schemaOne.safeParse(parsed);
-  if (v1.success) return validate(v1.data.save);
   const old = legacy.safeParse(parsed);
   if (!old.success) throw new SaveInputError('Unsupported or damaged save. Choose another export.');
   const s = old.data.save;

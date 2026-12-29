@@ -81,6 +81,8 @@ export function hud(
         }[field.kind]
       );
     }
+    const unit = p.production.units.find((u) => u.site === s.id);
+    if (unit) return (unit.pen ? 'Chicken coop' : 'Juicer') + ' · ' + unit.state;
     if (s.type === 'plot') {
       if (p.owned.includes(s.id)) return s.name + ' · Owned land';
       const source = frontier(map, p.owned).get(s.id);
@@ -97,7 +99,8 @@ export function hud(
     }
     if (s.id === 'mega' || s.id === 'crane') return 'Mega Crop · Inspect the pedestal';
     if (s.id === 'seed') return 'Seed kiosk · Chests & discovery';
-    if (s.id === 'equipment' || s.id === 'animal') return s.name + ' · Supply shop';
+    if (s.id === 'equipment') return 'Automation · Tools and policies';
+    if (s.id === 'animal') return 'Animal Shop · Pens and feed';
     if (s.id === 'store')
       return (
         s.name + ' · ' + (p.stock ? 'Stock ' + units(p.stock, 'carrot') : 'On shelf: ' + number(p.shelf))
@@ -141,8 +144,8 @@ export function hud(
       control('Store · Tier ' + profile().tier, '', panels.shop),
       control('Manage warehouse', '', panels.storage),
       ...panel.content,
-      control('Open collection','',panels.collection),
-      control('Mystery Truck · View stock','',panels.truck),
+      control('Open collection', '', panels.collection),
+      control('Mystery Truck · View stock', '', panels.truck),
     ]);
   });
   dialog.modal.addEventListener('close', () => {

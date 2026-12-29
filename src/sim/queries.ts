@@ -1,3 +1,5 @@
+import { animalValue } from './animals';
+import { production } from './queries/production';
 import { collectionView } from './specimens/collection';
 import { truckView } from './shops/truck';
 import { eventPriority } from './events/coordinator';
@@ -101,9 +103,10 @@ export function farm(s: GameState, epoch = '0') {
   }
   return Object.freeze({
     ...summary(s),
+    production: production(s),
     collection: collectionView(s),
     truck: truckView(s),
-    appleGrant: family?.appleGrant ? {...family.appleGrant} : undefined,
+    appleGrant: family?.appleGrant ? { ...family.appleGrant } : undefined,
     priority,
     rush,
     mega: megaView(s),
@@ -121,7 +124,9 @@ export function farm(s: GameState, epoch = '0') {
         reason: entry
           ? ''
           : gateMessage[id] +
-            (['potato', 'corn', 'apple', 'tomato'].includes(id) ? '.' : '. Available in a later update.'),
+            (['potato', 'corn', 'apple', 'tomato', 'wheat', 'strawberry'].includes(id)
+              ? '.'
+              : '. Available in a later update.'),
         owned: copies !== undefined,
         eligible: !!entry,
         fragments: copies ?? 0n,
@@ -153,7 +158,7 @@ export function farm(s: GameState, epoch = '0') {
         available: count(l, 'warehouse.free', sku),
         shelf: count(l, 'store.shelf', sku),
         demand,
-        price: retailPrice(sku, 1, demand),
+        price: retailPrice(sku, 1, demand, animalValue(s, sku)),
       };
     }),
     storeUpgrade: nextTier(s),
@@ -187,7 +192,8 @@ export function farm(s: GameState, epoch = '0') {
     locked: count(l, 'warehouse.locked'),
     reserved: count(l, 'warehouse.reserved'),
     escrow: count(l, 'order.escrow'),
-    pending: count(l, 'field.pendingOutput'),
+    pending:
+      count(l, 'field.pendingOutput') + count(l, 'animal.pendingOutput') + count(l, 'machine.pendingOutput'),
     used: warehouseUsed(l),
     capacity: l.capacity,
     shelfCapacity: l.shelfCapacity,

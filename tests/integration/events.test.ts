@@ -25,7 +25,7 @@ function planted() {
   return commit(fullFarm(start), sow);
 }
 
-it('schema 1 → 3 preserves a paid farm, never invents elapsed events or consumes either entitlement', () => {
+it('schema 1 → 4 preserves a paid farm, never invents elapsed events or consumes either entitlement', () => {
   const original = fullFarm(start);
   const v1 = JSON.parse(exportSave(original, start));
   v1.schemaVersion = 1;

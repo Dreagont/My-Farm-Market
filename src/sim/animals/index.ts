@@ -26,12 +26,16 @@ export function mastery(xp: bigint) {
   }
   return lo;
 }
+export function animalValue(s: GameState, sku: string) {
+  const a = species.find((a) => a.product === sku);
+  return a && mastery(s.operations?.xp[a.id] ?? 0n) >= 25n ? 10500 : 10000;
+}
 export function animalYield(base: number, n: bigint, premium: boolean, habitat: number, m: bigint) {
   return (
     (BigInt(base) *
       n *
-      (premium ? 12500n : 10000n) *
-      BigInt(10000 + 500 * habitat) *
+      (premium ? BigInt(balance.feed.premiumYieldBps) : 10000n) *
+      BigInt(10000 + balance.feed.habitatYieldBpsPerLevel * habitat) *
       (10000n + (m >= 10n ? 500n : 0n) + (m >= 100n ? 500n : 0n))) /
     1000000000000n
   );
@@ -44,7 +48,7 @@ export function feedQuote(s: GameState, u: Producer, automatic: boolean) {
   const have = s.family!.supplies[a.feed] ?? 0n;
   const keep = automatic ? (o.minimum[a.feed] ?? 0n) : 0n;
   const available = above(have, keep);
-  const per = BigInt(a.feedQuantity) * (u.premium ? 2n : 1n);
+  const per = BigInt(a.feedQuantity) * (u.premium ? BigInt(balance.feed.premiumInputMultiplier) : 1n);
   const full = capacity(u);
   const need = above(per * full, available);
   const cost = need * feedPrice(a.feed);
@@ -67,6 +71,7 @@ export function feedQuote(s: GameState, u: Producer, automatic: boolean) {
     m,
     quantity,
     output: yieldAt(quantity, u.premium),
+    standardCost: BigInt(a.feedQuantity) * full * feedPrice(a.feed),
     standard: yieldAt(full, false),
     premium: yieldAt(full, true),
   };

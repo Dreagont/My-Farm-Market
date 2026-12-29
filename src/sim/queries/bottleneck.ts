@@ -37,7 +37,7 @@ export function advise(s: GameState) {
   const o = s.operations;
   if (!o) return;
   const hint = bottleneck(s);
-  if (hint && (!o.hint || s.header.simulatedThroughUtc - o.hintAt >= 60000)) {
+  if (hint && hint.target !== o.hint && (!o.hint || s.header.simulatedThroughUtc - o.hintAt >= 60000)) {
     o.hint = hint.target;
     o.hintAt = s.header.simulatedThroughUtc;
   }

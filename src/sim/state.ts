@@ -111,6 +111,7 @@ export interface Sale extends Event {
   total: bigint;
   period: string;
   demandBps?: number | undefined;
+  masteryBps?: number | undefined;
 }
 export interface Receipt {
   intentKey?: string | undefined;

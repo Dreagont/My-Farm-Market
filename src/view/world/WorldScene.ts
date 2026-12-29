@@ -81,7 +81,8 @@ export function buildScene(
   const soil: { sprite: Sprite; frame: number; plot: string }[] = [];
   const markers = new Map<string, Sprite>();
   const pending = new Map<string, Sprite>();
-  const machines: { sprite: Sprite; bay: string }[] = [];
+  const machines: { sprite: Sprite; bay: string; empty: Texture; fixed: boolean }[] = [];
+  const coops = new Map<string, { house: Sprite; hens: Sprite[] }>();
   const planted = new Map<string, Sprite[]>();
   const dirt = map.id === 'ranch' ? 'terrain.pasture_grass' : 'terrain.soil_dry';
   const store = map.sites.find((s) => s.id === 'store');
@@ -289,6 +290,11 @@ export function buildScene(
         }
       }
       if (map.id === 'farm_home') {
+        const house = actor(texture('pen.chicken.building'), x, y, y + 49, site.id);
+        const hens = Array.from({ length: high ? 3 : medium ? 2 : 1 }, (_, i) =>
+          actor(texture('animal.chicken.body'), x + 6 + i * 26, y + 52, y + 80, site.id),
+        );
+        coops.set(site.id, { house, hens });
         const crops = [];
         for (let i = 0; i < nearby * nearby; i++)
           crops.push(actor(texture('crop.carrot.growth'), x, y, y + 96, site.id));
@@ -380,7 +386,7 @@ export function buildScene(
         );
         shadows.contact(x + 24, y + 32, 52);
         shadows.cast(module.texture, x + 24, y + 32);
-        if (active) machines.push({ sprite: module, bay: id });
+        machines.push({ sprite: module, bay: id, empty: module.texture, fixed: !!active });
       }
       continue;
     }
@@ -560,9 +566,46 @@ export function buildScene(
               tile.frame,
             );
     }
-    for (const { sprite, bay } of machines) {
-      const state = projection.press?.bay === bay ? projection.press.state : 'idle';
-      sprite.texture = animation('machine.juicer.body', state, motion ? Math.floor(t * 8) : 0);
+    const producers = new Map(projection.producers?.filter((u) => u.site).map((u) => [u.site, u]));
+    const animate = motion && projection.retail?.effects !== false;
+    for (const { sprite, bay, empty, fixed } of machines) {
+      const u = producers.get(bay);
+      const state =
+        projection.press?.bay === bay
+          ? projection.press.state
+          : u && u.state !== 'Off'
+            ? u.state.toLowerCase()
+            : 'idle';
+      sprite.texture =
+        fixed || u ? animation('machine.juicer.body', state, animate ? Math.floor(t * 8) : 0) : empty;
+    }
+    for (const [plot, { house, hens }] of coops) {
+      const u = producers.get(plot);
+      house.visible = !!u;
+      if (u)
+        house.texture = animation(
+          'pen.chicken.building',
+          u.state === 'Off' ? 'idle' : u.state.toLowerCase(),
+          0,
+        );
+      hens.forEach((hen, i) => {
+        hen.visible = !!u && (camera.scale >= 1 || !i);
+        if (!hen.visible || !u) return;
+        const phase = animate ? t + i * 1.3 : 0;
+        const pose =
+          u.state === 'Off'
+            ? 'rest'
+            : u.state === 'Blocked'
+              ? 'output_ready'
+              : u.state !== 'Running'
+                ? 'idle'
+                : phase % 6 < 2
+                  ? 'feed'
+                  : 'walk';
+        hen.texture = animation('animal.chicken.body', pose, Math.floor(phase * (pose === 'idle' ? 2 : 8)));
+        hen.x = house.x + 8 + i * 26 + Math.round(5 * Math.sin(phase));
+        hen.y = house.y + 51 + (i % 2) * 9 + Math.round(4 * Math.cos(phase));
+      });
     }
     if (giant && projection.mega) {
       const { phase, scale } = projection.mega;
@@ -610,7 +653,8 @@ export function buildScene(
       const side = orchard ? Math.min(3, density) : density;
       const a = anchor(site);
       const flag = markers.get(site.id)!;
-      flag.visible = !!projection.fields && (!field || (!!orchard && crop === 'empty'));
+      flag.visible =
+        !producers.has(site.id) && !!projection.fields && (!field || (!!orchard && crop === 'empty'));
       if (flag.visible) flag.texture = orchard ? texture('product.apple.icon') : materials.get('stake');
       pending.get(site.id)!.visible = crop === 'output_blocked';
       const show =

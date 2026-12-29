@@ -1,7 +1,7 @@
 import { balance } from '../../content/catalog';
 import { recipeFor } from '../../content/recipes';
 import { ceilDiv } from '../../core/numeric';
-import { animal } from '../animals';
+import { animal, feedQuote } from '../animals';
 import { siteOf } from '../automation/orders';
 import { warehouseUsed } from '../inventory';
 import { capacity } from '../production';
@@ -41,8 +41,9 @@ export function throughput(s: GameState) {
   for (const u of s.operations?.units ?? []) {
     if (!siteOf(s, u)) continue;
     const a = animal(u.kind);
-    potential +=
-      (capacity(u) * BigInt(a?.baseYield ?? 1) * 60000n) / BigInt((a ?? recipeFor(u.kind))!.cycleSeconds);
+    const q = a ? feedQuote(s, u, u.repeat) : undefined;
+    const amount = q ? (u.premium ? q.premium : q.standard) : capacity(u);
+    potential += (amount * 60000n) / BigInt((a ?? recipeFor(u.kind))!.cycleSeconds);
   }
   for (const f of s.fields) {
     if (!('yieldSnapshot' in f.crop)) continue;
