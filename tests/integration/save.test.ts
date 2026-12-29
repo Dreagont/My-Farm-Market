@@ -163,3 +163,31 @@ it('P02 legacy IDB binding is durable once and preserves active cycle, authority
  await a.refresh();
  expect((await snapshot(db)).main).toBe(disk.main);
 });
+
+it('F41 SAVE-03 and SHOP-02 abort at checkout, reopen, retry and lose the lease after commit',async()=>{
+  const s=F00_NEW();
+  s.inventory.stacks=[{place:'store.shelf',owner:s.store.id,sku:'carrot',qty:3n,sample:null}];
+  s.stats.harvested=3n;
+  await a.replace(s,a.durable);
+  const before=await snapshot(db);
+  const put=IDBObjectStore.prototype.put;
+  const spy=vi.spyOn(IDBObjectStore.prototype,'put').mockImplementation(function(this:IDBObjectStore,...args){
+    const req=put.apply(this,args);
+    if(this.name==='profiles') req.onsuccess=()=>this.transaction.abort();
+    return req;
+  });
+  now=5000;
+  await expect(a.tick(now,'online')).rejects.toThrow();
+  expect(await snapshot(db)).toEqual(before);
+  expect(a.state?.wallet.coins).toBe(0n);
+  spy.mockRestore();
+  await a.release();
+  await b.heartbeat(true);
+  await b.tick(now,'online');
+  const paid=await snapshot(db);
+  expect(importSave(paid.main!)).toMatchObject({stats:{sold:1n},wallet:{coins:40n},inventory:{stacks:[{qty:2n}]}});
+  await b.refresh();
+  await b.tick(now,'online');
+  expect(await snapshot(db)).toEqual(paid);
+  expect(b.state!.store.sales).toHaveLength(1);
+});

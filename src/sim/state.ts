@@ -49,6 +49,14 @@ export interface Event {
   targetId: string;
   qty: bigint;
 }
+export interface Sale extends Event {
+  type: 'RetailSaleRecorded';
+  sku: string;
+  unitPrice: bigint;
+  multiplier: number;
+  total: bigint;
+  period: 'base';
+}
 export interface Receipt {
   commandId: string;
   receiptId: string;
@@ -74,7 +82,7 @@ export interface GameState {
   wallet: Wallet;
   inventory: Ledger;
   fields: Field[];
-  store: { id: string; tier: number; serviceQ: bigint; lot: number[]; footprint: number[] };
+  store: { sales?: Sale[] | undefined; id: string; tier: number; serviceQ: bigint; lot: number[]; footprint: number[] };
   employees: string[];
   automation: { autoBuyFeed: boolean };
   grants: { golden: boolean };

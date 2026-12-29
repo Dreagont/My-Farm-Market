@@ -9,7 +9,7 @@ import { RNG_VERSION } from '../core/rng';
 import { workAtLevel, seedLevel } from '../sim/seeds';
 import { count, locations, warehouseUsed } from '../sim/inventory';
 import { fieldId, firstPlot, storeId } from '../sim/newGame';
-import { serviceUnit } from '../sim/scheduler';
+import { serviceUnit, receiptLimit } from '../sim/retail';
 import { commandTypes, type GameState } from '../sim/state';
 
 export const maxBytes = 16 * 1024 * 1024;
@@ -146,6 +146,11 @@ const schema = record({
       id: z.literal(storeId),
       tier: z.literal(stand.tier),
       serviceQ: big,
+      sales: z.array(record({
+        eventId:z.string().max(4104),sourceOperationId:z.string().max(4104),
+        type:z.literal('RetailSaleRecorded'), occurredAtUtc:utc, targetId:z.literal(storeId),
+        sku,qty:positive,unitPrice:positive,multiplier:uint.positive(),total:positive,period:z.literal('base'),
+      })).min(1).max(receiptLimit).optional(),
       lot: same(storeLot),
       footprint: same(stand.footprint),
     }),
@@ -171,6 +176,7 @@ const prior = schema.shape.save.shape;
 const legacy = schema.extend({
   contentVersion: z.literal('3.0.0'),
   save: schema.shape.save.omit({ seedBook: true }).extend({
+    store:prior.store.omit({sales:true}),
     automation: prior.automation.extend({ autoBuySeeds: z.literal(false) }),
     grants: prior.grants.extend({ 'grant.initial_carrot_seed': z.boolean() }),
     stats: prior.stats.extend({ carrotSeeds: big, galaxySeeds: big }),
@@ -266,6 +272,18 @@ function validate(s: GameState) {
         order.quota,
     );
   const w = s.wallet;
+  const sales=s.store.sales??[];
+  let sequence=s.stats.sold-BigInt(sales.length), previousTime=-1, revenue=0n;
+  invariant(sequence>=0n);
+  for(const sale of sales) {
+    invariant(sale.eventId==='retail:'+(++sequence) && sale.sourceOperationId===sale.eventId &&
+      sale.occurredAtUtc>previousTime && sale.occurredAtUtc<=h.simulatedThroughUtc &&
+      sale.qty===1n && sale.total===sale.unitPrice && sale.unitPrice===BigInt(starter.salePrice)*BigInt(sale.multiplier) &&
+      sizes.some(row=>[1,2,3,6].some(f=>row[4]*f===sale.multiplier)));
+    previousTime=sale.occurredAtUtc;
+    revenue+=sale.total;
+  }
+  invariant(revenue<=w.lifetimeRetailRevenue && (BigInt(sales.length)!==s.stats.sold || revenue===w.lifetimeRetailRevenue));
   invariant(
     w.coins + w.lifetimeSpending === w.lifetimeRetailRevenue + w.lifetimeGiftCoins + w.lifetimeExportRevenue,
   );

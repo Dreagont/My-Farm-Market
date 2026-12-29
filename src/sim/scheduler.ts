@@ -1,49 +1,11 @@
-import { stand, starter, sizes } from '../content/foundation';
 import { ceilDiv } from '../core/numeric';
-import { efficiencyBps, elapsedWorkQ, utcMs, workForDuration } from '../core/time';
+import { efficiencyBps, elapsedWorkQ, utcMs } from '../core/time';
 import { count } from './inventory';
-import type { GameState, Event } from './state';
+import type { GameState, Event, Sale } from './state';
 
-export const serviceUnit = workForDuration(stand.rateDen * 1000);
+import { serviceSpeed, serviceUnit, settle } from './retail';
+export { serviceUnit };
 export type Mode = 'online' | 'offline';
-type Sale = Event & { sku: string; unitPrice: bigint; total: bigint; period: 'base' };
-
-function settle(s: GameState, work: bigint, end: number, events: (Event | Sale)[]) {
-  const credit = s.store.serviceQ + work * BigInt(stand.rateNum);
-  s.store.serviceQ = credit % serviceUnit;
-  let capacity = credit / serviceUnit;
-  for (const stack of s.inventory.stacks) {
-    if (!capacity) break;
-    if (stack.place !== 'store.shelf') continue;
-    const qty = stack.qty < capacity ? stack.qty : capacity;
-    const sample = stack.sample;
-    const multiplier = sample
-      ? sizes.find((r) => r[0] === sample.size)![4] * (sample.double ? 2 : 1) * (sample.golden ? 3 : 1)
-      : 1;
-    const unitPrice = BigInt(starter.salePrice) * BigInt(multiplier);
-    const total = unitPrice * qty;
-    stack.qty -= qty;
-    capacity -= qty;
-    s.wallet.coins += total;
-    s.wallet.lifetimeRetailRevenue += total;
-    s.stats.sold += qty;
-    const id = 'retail:' + s.stats.sold;
-    events.push({
-      type: 'RetailSaleRecorded',
-      eventId: id,
-      sourceOperationId: id,
-      occurredAtUtc: end,
-      targetId: s.store.id,
-      sku: stack.sku,
-      qty,
-      unitPrice,
-      total,
-      period: 'base',
-    });
-  }
-  s.inventory.stacks = s.inventory.stacks.filter((x) => x.qty > 0n);
-}
-
 // Operates only on a caller-owned draft. Integrate [start,end), then resolve
 // priority 20 in stable entity order, followed by 60. Manual commands run last.
 export function advanceTo(s: GameState, target: number, mode: Mode) {
@@ -64,8 +26,9 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
     if (onShelf)
       deadline(
         serviceUnit * (s.stats.sold === 0n ? 1n : onShelf) - s.store.serviceQ,
-        BigInt(rate * stand.rateNum),
+        serviceSpeed(rate),
       );
+    const start=h.simulatedThroughUtc;
     const work = elapsedWorkQ(h.simulatedThroughUtc, end, rate);
     h.workQ += work;
     h.simulatedThroughUtc = end;
@@ -84,7 +47,7 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
         qty: snapshot.yieldSnapshot,
       });
     }
-    settle(s, work, end, events);
+    settle(s, start, end, serviceSpeed(rate), events);
   }
   return events;
 }

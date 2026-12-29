@@ -4,17 +4,17 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**56/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.07**
+**57/268 VERIFIED hoặc DEPLOYED. Tiếp theo P03.08**
 
-Checkpoint P03 / [P03.06](phases/P03/TASKS.md#task-p03-06) · P03 on 0d8c2ab. One writer, preview only.
+Checkpoint P03 / [P03.07](phases/P03/TASKS.md#task-p03-07) · P03 on 0d8c2ab. One writer, preview only.
 
-- Build — 0.1.0-57690a943f34
+- Build — 0.1.0-3b341dd7f968
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
 - Schema — Preview schema 1, layout v2. Legacy data binds on read and persists on write.
 
 ## Next action
 
-Review P03.07 and continue P03 only.
+Review P03.08 and continue P03 only.
 
 Remaining — Hardware and independent slice review remain open for P16. Later district transactions and complete art follow the existing phase graph.
 
@@ -33,7 +33,7 @@ D311-A permanent crop rights, discovery and earned-coin chests. · D311-B author
 
 ## Observed results
 
-- Moved three from four, with one free and zero coins before service.
+- After five empty minutes four base carrots pay at 305, 310, 315 and 320 seconds. Total 160.
 
 ## Defects and limits
 
@@ -93,6 +93,7 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P03.04](phases/P03/TASKS.md#task-p03-04) — 30, 60 and 120 partitions reach stages 0 through 3 and one Ready transition. · [P03_LOOP](evidence/P03_LOOP.md)
 - [P03.05](phases/P03/TASKS.md#task-p03-05) — One harvest, one stream and mastery delta. Collect after making space clears the source exactly once. · [P03_LOOP](evidence/P03_LOOP.md)
 - [P03.06](phases/P03/TASKS.md#task-p03-06) — Moved three from four, with one free and zero coins before service. · [P03_LOOP](evidence/P03_LOOP.md) · [inventory-wide.png](evidence/p03/inventory-wide.png) · [inventory.png](evidence/p03/inventory.png)
+- [P03.07](phases/P03/TASKS.md#task-p03-07) — After five empty minutes four base carrots pay at 305, 310, 315 and 320 seconds. Total 160. · [P03_LOOP](evidence/P03_LOOP.md)
 - [P15.01](phases/P15/TASKS.md#task-p15-01) — Both original digests match. Measurements and the new layout are documented. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png)
 - [P15.02](phases/P15/TASKS.md#task-p15-02) — 16 px terrain, 96 px bed, 16×24 avatar and explicit foot anchors. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)
 - [P15.03](phases/P15/TASKS.md#task-p15-03) — 22 native reviews and 226 planned entries. Full release remains gated. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [native.png](evidence/p15/native.png)

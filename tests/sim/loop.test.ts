@@ -100,3 +100,28 @@ it('CF-P03.06 INV-01 available plus one, invalid quantities, full shelf, reserva
   expect(farm(after)).toMatchObject({used:6n,available:4n,shelf:10n,reserved:1n,locked:1n,escrow:1n});
   expect(after.wallet).toEqual(s.wallet);
 });
+
+it('CF-P03.07 LOG-04 and SHOP-02 discarded demand, exact checkout receipts and preserved fraction',()=>{
+  const s=F00_NEW();
+  add(s,4n);
+  advanceTo(s,300000,'online');
+  expect(s.wallet.coins).toBe(0n);
+  const a=apply(s,{...stock,type:'StockShelf',payload:{sku:'carrot',qty:'4'}});
+  advanceTo(a,304999,'online');
+  expect(a.stats.sold).toBe(0n);
+  const b=reload(a);
+  advanceTo(b,305000,'online');
+  expect(farm(b)).toMatchObject({shelf:3n,sold:1n,coins:'40'});
+  const c=reload(b);
+  advanceTo(c,320000,'online');
+  expect(c.store.sales?.map(x=>x.occurredAtUtc)).toEqual([305000,310000,315000,320000]);
+  expect(c.wallet.coins).toBe(160n);
+  advanceTo(a,320000,'online');
+  expect(reload(a)).toEqual(c);
+  const bad=structuredClone(c);
+  bad.store.sales![0]!.total=80n;
+  expect(()=>reload(bad)).toThrow();
+  const d=apply(s,stock);
+  advanceTo(d,305000,'online');
+  expect(farm(reload(d))).toMatchObject({shelf:2n,sold:1n,coins:'40'});
+});

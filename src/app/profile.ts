@@ -87,12 +87,13 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
     now = anchor(clock);
     if (now() < s.header.simulatedThroughUtc) warning = 'Your clock moved back. The saved time is unchanged.';
     await host.tick(now(), 'offline', true);
-    if (s.stats.sold > sold)
+    const resumed=host.state!;
+    if (resumed.stats.sold > sold)
       message =
         'While away, you sold ' +
-        units(s.stats.sold - sold, 'item') +
+        units(resumed.stats.sold - sold, 'item') +
         ' for ' +
-        units(s.wallet.coins - coins, 'coin') +
+        units(resumed.wallet.coins - coins, 'coin') +
         '.';
     screen = 'play';
     active = true;

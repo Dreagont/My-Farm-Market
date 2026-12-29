@@ -126,13 +126,20 @@ export class SaveCoordinator {
   async tick(now: number, mode: Mode, flush = false) {
     const s = this.state;
     if (!s || !this.writer || this.blocked) return;
-    const first = s.stats.sold === 0n;
+    const sold = s.stats.sold;
     if (now > s.header.simulatedThroughUtc) {
-      advanceTo(s, now, mode);
+      const draft=structuredClone(s);
+      advanceTo(draft,now,mode);
+      if (draft.stats.sold!==sold) {
+        draft.header.revision++;
+        await this.persist(draft);
+        return;
+      }
+      this.state=draft;
       this.dirty = true;
     }
-    if (this.dirty && (flush || this.wall() - this.lastFlush >= 10000 || (first && s.stats.sold > 0n))) {
-      const draft = structuredClone(s);
+    if (this.dirty && (flush || this.wall() - this.lastFlush >= 10000)) {
+      const draft = structuredClone(this.state!);
       draft.header.revision++;
       await this.persist(draft);
     }
