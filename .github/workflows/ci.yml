@@ -16,12 +16,15 @@ concurrency:
 
 jobs:
   checks:
+    outputs:
+      tags: ${{ steps.gate.outputs.tags }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -35,12 +38,20 @@ jobs:
       - name: Unit and content checks
         run: npm test && npm run test:content
       - name: Specification and validator regression
-        run: npm run docs:check && npm run test:docs && node --test tools/qa/tag-completed-phases.test.mjs
+        run: npm run docs:check && npm run test:docs && node --test tools/qa/*.test.mjs
       - name: Build both entries
         run: npm run build
+      - name: Verify publication eligibility
+        id: gate
+        run: node tools/qa/closure.mjs check
+      - name: Confirm evidence-only closure
+        if: steps.gate.outputs.route == 'closure'
+        run: echo "Reuse the verified parent publication. No new build will be published." >> "$GITHUB_STEP_SUMMARY"
       - name: Install browser
-        run: npx playwright install --with-deps chromium
+        if: steps.gate.outputs.route != 'closure'
+        run: npx playwright install --with-deps --only-shell chromium
       - name: Browser acceptance under repository base
+        if: steps.gate.outputs.route != 'closure'
         run: npm run test:e2e
       - name: Record existing Pages publisher without changing it
         env:
@@ -52,7 +63,7 @@ jobs:
             echo '::warning::Pages metadata is unavailable. This is not publication evidence; the deployment gate remains closed until its own check succeeds.'
           fi
       - name: Upload browser evidence and diagnostics
-        if: always()
+        if: always() && steps.gate.outputs.route != 'closure'
         uses: actions/upload-artifact@v4
         with:
           name: browser-evidence-${{ github.sha }}
@@ -61,6 +72,7 @@ jobs:
             test-results
           retention-days: 7
       - name: Upload verified web artifact
+        if: steps.gate.outputs.route != 'closure'
         uses: actions/upload-artifact@v4
         with:
           name: web-${{ github.sha }}
@@ -82,5 +94,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+      - name: Check previous phase history
+        env:
+          EXPECTED_TAGS: ${{ needs.checks.outputs.tags }}
+        run: node tools/qa/closure.mjs tags
       - name: Tag newly verified phases without moving existing tags
         run: node tools/tag-completed-phases.mjs

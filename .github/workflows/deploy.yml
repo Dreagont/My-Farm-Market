@@ -17,8 +17,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  route:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      route: ${{ steps.gate.outputs.route }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Read the exact CI attempt
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/qa/closure.mjs route
+
+  publish:
+    needs: route
+    if: needs.route.outputs.route == 'full'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -102,8 +125,20 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps --only-shell chromium
       - name: Verify live build, demo and local preview save in a fresh browser
         run: node tools/qa/smoke-profile.mjs https://dreagont.github.io/My-Farm-Market/
       - name: Verify live fresh farm through checkout, receipt and reload
         run: node tools/qa/loop-smoke.mjs https://dreagont.github.io/My-Farm-Market/
+      - name: Seal live acceptance
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/qa/closure.mjs seal
+      - name: Store publication receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.live.outputs.receipt }}
+          path: publication.json
+          if-no-files-found: error
+          retention-days: 14

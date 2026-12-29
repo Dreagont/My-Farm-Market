@@ -12,13 +12,16 @@ const excluded = new Set(['.git', 'node_modules', 'dist', 'test-results', 'playw
 const records = [];
 
 function run(script, expectedSuccess) {
-  const result = spawnSync('npm', ['run', script], {
+  // Reuse the invoking npm CLI directly, including Windows where npm.cmd is a shell shim.
+  const npm = process.env.npm_execpath;
+  const result = spawnSync(npm ? process.execPath : 'npm', [...(npm ? [npm] : []), 'run', script], {
     cwd: temporary,
     encoding: 'utf8',
     timeout: 120_000,
     env: { ...process.env, NO_COLOR: '1' },
   });
   const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;
+  if (result.error) throw result.error;
   assert.equal(result.signal, null, `${script} terminated instead of finishing`);
   assert.equal(result.status === 0, expectedSuccess, output);
   records.push({ script, expected: expectedSuccess ? 'PASS' : 'REJECT', exitCode: result.status, output: output.trim() });
@@ -30,7 +33,7 @@ try {
     recursive: true,
     filter: (source) => !path.relative(root, source).split(path.sep).some((name) => excluded.has(name)),
   });
-  await symlink(path.join(root, 'node_modules'), path.join(temporary, 'node_modules'), 'dir');
+  await symlink(path.join(root, 'node_modules'), path.join(temporary, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
 
   run('typecheck', true);
   run('build', true);
