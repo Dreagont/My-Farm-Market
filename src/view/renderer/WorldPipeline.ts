@@ -98,19 +98,9 @@ export function buildWorld(app: Application, bundle: Bundle, pool: RenderTexture
     shadows.cast(lamp.texture, x + 8, 142);
   }
   const crops: Sprite[] = [];
-  const limit = medium ? 5 : 3;
+  const limit = medium ? 4 : 3;
   if (surface === 'map.home')
-    for (let j = 0; j < limit; j++)
-      for (let k = 0; k < limit; k++)
-        crops.push(
-          place(
-            actors,
-            'crop.carrot.growth',
-            Math.round(48 + ((k + 0.5) * 96) / limit) - 8,
-            Math.round(16 + ((j + 1) * 96) / limit) - 24,
-            4,
-          ),
-        );
+    for (let k = 0; k < limit * limit; k++) crops.push(place(actors, 'crop.carrot.growth', 0, 0, 4));
   const actor = place(actors, 'character.avatar', 159, 114);
   const feet = shadows.contact(167, 137),
     silhouette = shadows.cast(actor.texture, 167, 137);
@@ -125,19 +115,27 @@ export function buildWorld(app: Application, bundle: Bundle, pool: RenderTexture
   const target = pool.take(320, 192);
   const output = new Sprite(target);
   let last: Crop | undefined;
+  let lastSide = 0;
   function draw(t: number, crop: Crop) {
-    if (crop !== last) {
+    const side = output.scale.x < 1 ? (medium ? 2 : 1) : limit;
+    if (crop !== last || side !== lastSide) {
       crops.forEach((s, k) => {
-        s.visible = crop !== 'empty';
+        s.visible = crop !== 'empty' && k < side * side;
+        if (!s.visible) return;
+        const x = Math.round(48 + (((k % side) + 0.5) * 96) / side);
+        const y = Math.round(16 + ((Math.floor(k / side) + 0.5) * 96) / side + 9);
+        s.position.set(x - 8, y - 24);
+        s.zIndex = y - 1;
         const frame =
           crop === 'study'
-            ? Math.min(4, Math.floor(k / limit) + (medium ? 0 : 2) + (k % limit > 1 ? 1 : 0))
+            ? Math.min(4, Math.floor(k / side) + (side < 4 ? 2 : 0) + (k % side > 1 ? 1 : 0))
             : crop === 'growing'
               ? 2
               : 4;
         s.texture = texture('crop.carrot.growth', frame);
       });
       last = crop;
+      lastSide = side;
     }
     const walk = settings.walk && t > 0;
     const path = Math.round(t * 32) % 160;
@@ -170,5 +168,13 @@ export function buildWorld(app: Application, bundle: Bundle, pool: RenderTexture
   function sprites(node: Container): number {
     return node instanceof Sprite ? 1 : node.children.reduce((sum, child) => sum + sprites(child), 0);
   }
-  return { output, draw, dispose, sprites: sprites(world) };
+  return {
+    output,
+    draw,
+    dispose,
+    sprites: sprites(world),
+    get visibleCrops() {
+      return crops.filter((s) => s.visible).length;
+    },
+  };
 }

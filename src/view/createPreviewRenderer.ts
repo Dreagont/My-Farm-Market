@@ -54,6 +54,7 @@ export async function createPreviewRenderer(
     s.scale.set(zoom);
     s.position.set(Math.round((320 - 320 * zoom) / 2 + pan), Math.round((192 - 192 * zoom) / 2));
     render(performance.now());
+    canvas.dataset.crops = String(active.visibleCrops);
   }
   async function configure(options: Study) {
     const token = ++generation;
@@ -139,6 +140,7 @@ export async function createPreviewRenderer(
       if (value !== crop) {
         crop = value;
         render(performance.now());
+        if (active) canvas.dataset.crops = String(active.visibleCrops);
       }
     },
   };

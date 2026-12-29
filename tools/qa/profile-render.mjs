@@ -10,6 +10,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
 const cdp = await page.context().newCDPSession(page);
 const results = {
+  utc: new Date().toISOString(),
   browser: browser.version(),
   cpu: cpus()[0].model,
   os: release(),
@@ -71,18 +72,35 @@ try {
   results.payload = await page.evaluate(() =>
     performance.getEntriesByType('resource').reduce((s, r) => s + r.encodedBodySize, 0),
   );
-  for (const quality of ['Medium', 'Low']) {
+  await page.selectOption('#pose', 'Walk');
+  for (const [quality, width, height] of [
+    ['Medium', 1366, 768],
+    ['Low', 1366, 768],
+    ['Medium', 1920, 1080],
+    ['Medium', 1024, 768],
+  ]) {
+    await page.setViewportSize({ width, height });
     await page.selectOption('#quality', quality);
     await page.waitForSelector('canvas[data-preset=' + quality + ']');
     await page.waitForTimeout(1200);
     const trace = await page.evaluate(async () => {
-      window.measure = { draw: [], long: [], frames: [], heap: [] };
+      window.measure = { draw: [], long: [], frames: [], heap: [], inputToFrame: [] };
       const data = window.measure;
       const frame = () => new Promise(requestAnimationFrame);
       const first = await frame();
       let last = first;
+      const pan = document.querySelector('#pan');
+      let step = 0;
       while (last - first < 60000) {
+        let start;
+        if (last - first >= step * 1000 && step < 60) {
+          pan.value = String(8 - Math.abs((step % 32) - 16));
+          start = performance.now();
+          pan.dispatchEvent(new Event('input', { bubbles: true }));
+          step++;
+        }
         const t = await frame();
+        if (start !== undefined) data.inputToFrame.push(Math.round((performance.now() - start) * 10) / 10);
         data.frames.push(Math.round((t - last) * 100) / 100);
         last = t;
         if (data.frames.length % 60 === 0) data.heap.push(performance.memory?.usedJSHeapSize);
@@ -96,10 +114,12 @@ try {
       cpuSubmitMs: stats(trace.draw.map((x) => x[0])),
       drawCalls: stats(trace.draw.map((x) => x[1])),
       long: trace.long.length,
+      inputToFrameMs: stats(trace.inputToFrame),
     };
-    results.passes[quality] = { summary, trace };
-    console.log(quality, summary);
+    results.passes[quality + width] = { width, height, quality, summary, trace };
+    console.log(quality, width, summary);
   }
+  await page.setViewportSize({ width: 1366, height: 768 });
   await page.selectOption('#quality', 'Medium');
   await page.waitForSelector('canvas[data-preset=Medium]');
   for (let j = 0; j < 110; j++) {

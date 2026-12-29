@@ -189,6 +189,7 @@ test('CF-P15.07/08/09 light, bridge, post and saved projection', async ({ page: 
   await capture(p, 'low');
   for (const zoom of ['0.5', '1', '2', '3', '4']) {
     await setting(p, 'zoom', zoom);
+    await expect(canvas).toHaveAttribute('data-crops', zoom === '0.5' ? '1' : '9');
     await setting(p, 'view', 'Bridge');
     await expect(canvas).toBeVisible();
     if (zoom === '2') await capture(p, 'bridge');
@@ -309,6 +310,7 @@ for (const dpr of [1, 1.25, 1.5, 2]) {
       const frames: Buffer[] = [];
       for (const z of ['0.5', '1', '2', '3', '4']) {
         await setting(p, 'zoom', z);
+        await expect(p.locator('canvas')).toHaveAttribute('data-crops', z === '0.5' ? '4' : '16');
         if (z === '2') {
           await p.locator('#pan').focus();
           for (let i = 0; i < 8; i++) await p.keyboard.press('ArrowRight');
