@@ -4,10 +4,17 @@ import { writeFileSync } from 'node:fs';
 import { cpus, release } from 'node:os';
 import assert from 'node:assert/strict';
 // Repeat the same 60 s Medium route without the switch stress test or replacing the original trace.
-const repeat = process.argv.includes('--repeat-1366');
+// Isolate browser composition on the software renderer. The WebGL pipeline stays enabled.
+const compositor = process.argv.includes('--compositor-1920');
+const repeat = compositor || process.argv.includes('--repeat-1366');
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
-  args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  args: [
+    '--no-sandbox',
+    '--use-angle=swiftshader',
+    '--enable-unsafe-swiftshader',
+    ...(compositor ? ['--disable-gpu-compositing'] : []),
+  ],
 });
 const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
 const cdp = await page.context().newCDPSession(page);
@@ -82,7 +89,7 @@ try {
     ['Medium', 1920, 1080],
     ['Medium', 1024, 768],
   ]) {
-    if (repeat && (width !== 1366 || quality !== 'Medium')) continue;
+    if (repeat && (width !== (compositor ? 1920 : 1366) || quality !== 'Medium')) continue;
     await page.setViewportSize({ width, height });
     await page.selectOption('#quality', quality);
     await page.waitForSelector('canvas[data-preset=' + quality + ']');
@@ -150,7 +157,11 @@ try {
   assert.deepEqual(errors, []);
   console.log(results.warmMs, results.snapshots);
   writeFileSync(
-    repeat ? 'docs/evidence/p15/repeat-1366.json' : 'docs/evidence/p15/profile.json',
+    compositor
+      ? 'docs/evidence/p15/compositor-1920.json'
+      : repeat
+        ? 'docs/evidence/p15/repeat-1366.json'
+        : 'docs/evidence/p15/profile.json',
     JSON.stringify(results) + '\n',
   );
 } finally {

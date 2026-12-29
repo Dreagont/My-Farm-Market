@@ -4,9 +4,9 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**36/268 VERIFIED hoặc DEPLOYED. Tiếp theo P15.11**
+**38/268 VERIFIED hoặc DEPLOYED. Tiếp theo P02.01**
 
-Checkpoint P15 / [P15.11](phases/P15/TASKS.md#task-p15-11) · P15 on codex/p15-render-foundation from 98af418. Runtime f0f82bb. Lifecycle and technical scene review in progress.
+Checkpoint P02 / [P02.01](phases/P02/TASKS.md#task-p02-01) · P15 on codex/p15-render-foundation from 98af418. Runtime f0f82bb. Accepted by self-review.
 
 - Build — 0.1.0-dbff9d9eb6ed
 - Content — 3.0.0 / WEB_BALANCE_V3
@@ -14,9 +14,9 @@ Checkpoint P15 / [P15.11](phases/P15/TASKS.md#task-p15-11) · P15 on codex/p15-r
 
 ## Next action
 
-Verify trace and settled counters for P15.11 and P15.12 before acceptance.
+Stop at P15. P02.01 is next eligible in its own phase.
 
-Remaining — Complete P15 lifecycle and technical review.
+Remaining — P02 and later phases remain planned.
 
 ## Changed
 
@@ -39,15 +39,15 @@ Editable native sprites with digest-bound review. Low and Medium render a river 
 ## Observed results
 
 - 22 native samples, six atlases and preserved reference hashes. Corrected north oak, density limits and canopy turnaround.
-- Desktop browser captures and presubmit checks complete. Profiling the production build.
+- Twelve contracts verified. See the P15 report for actual desktop timing and limitations.
 
 ## Defects and limits
 
-- P15 is a Low/Medium technical study. No world, independent slice signoff, three-map economy, physical GPU matrix, long-session or full asset release claim.
+- P15 is a Low/Medium technical study. Headless SwiftShader p95 was 16.8 ms at 1366 and 50 ms at 1920. Retest on hardware in P16. No world, independent slice signoff, three-map economy, physical GPU matrix, long-session or full asset release claim.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md) · [decisions](decisions.md) · [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [OVERVIEW](phases/P15/OVERVIEW.md)
+[AGENTS](../AGENTS.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md) · [decisions](decisions.md) · [UI_DESIGN_SYSTEM](design/UI_DESIGN_SYSTEM.md) · [P01_FOUNDATION](evidence/P01_FOUNDATION.md) · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [OVERVIEW](phases/P02/OVERVIEW.md)
 
 ## Blocked
 
@@ -91,3 +91,5 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P15.08](phases/P15/TASKS.md#task-p15-08) — Directional cast masks reverse while contact stays anchored. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [sun-Day.png](evidence/p15/sun-Day.png) · [sun-Dusk.png](evidence/p15/sun-Dusk.png)
 - [P15.09](phases/P15/TASKS.md#task-p15-09) — Medium flow, strips and ripples plus Low tile animation and foam. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [rain.png](evidence/p15/rain.png) · [bridge.png](evidence/p15/bridge.png)
 - [P15.10](phases/P15/TASKS.md#task-p15-10) — English title, profile, recovery, save transfer and live selectors with explicit en-US. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [compact.png](evidence/p15/compact.png) · [recovery.png](evidence/p15/recovery.png) · [sampling.json](evidence/p15/sampling.json)
+- [P15.11](phases/P15/TASKS.md#task-p15-11) — Lease counts, bounded pooled targets, generation guards and context recovery. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [wide.png](evidence/p15/wide.png) · [profile.json](evidence/p15/profile.json)
+- [P15.12](phases/P15/TASKS.md#task-p15-12) — Twenty DPR and zoom samples, a walk sequence, trace and ownership review. · [P15_FOUNDATION](evidence/P15_FOUNDATION.md) · [nearest.png](evidence/p15/nearest.png) · [linear-reject.png](evidence/p15/linear-reject.png) · [walk.png](evidence/p15/walk.png) · [profile.json](evidence/p15/profile.json) · [sampling.json](evidence/p15/sampling.json)

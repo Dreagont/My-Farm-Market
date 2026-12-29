@@ -58,3 +58,45 @@ The original concepts and [native contact sheet](p15/native.png) were inspected 
 ## Defects found and corrections
 
 A shader link mismatch on the first integration left the channel black. High precision now matches the vertex input, the program is probed before mounting and the visual checks include the actual channel. A north oak previously covered the corner of the planting bed. It moved ten native pixels east. The initial Medium study drew 25 crops and missed the 16-sprite limit. The corrected near and overview cases explicitly assert Medium 16/4 and Low 9/1. The first walk turned around below the canopy. Extending that cosmetic route to the crown made the occlusion check observable. None of these corrections changes wall time, game collision, inventory or economic rates. The initial isolated documentation test omitted files referenced by the new source notes. Its copy list now includes those files and keeps the original link checks.
+
+## Timing and ownership · PERF-V3-10
+
+Reproduce with the production preview at port 4173 and `node tools/qa/profile-render.mjs`. The [full run](p15/profile.json) started 2026-12-29T10:39:54.040Z on AMD EPYC 9V74 80-Core Processor, Linux 6.18.64, Chromium 156.0.8078.79, ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver), DPR 1. Power state and hardware counters were unavailable. The [separate Medium repeat](p15/repeat-1366.json) used `--repeat-1366` at 2026-12-29T10:44:49.986Z. Other local tools had generated contact sheets during the first interval. Both runs are retained.
+
+Each 60 s pass used the same clock-driven walker, garden, 2× camera and one range input per second. Zoom and camera settings affect composition only. The columns give p50 / p95 / p99 in milliseconds except where marked. Draw count is WebGL calls per rendering callback. Input is synthetic slider dispatch to the following animation callback, including immediate camera submission. It excludes hardware and durable command latency.
+
+| Window | Preset | Intervals / draws sampled | rAF | CPU submit | Draw calls | Input → frame | Long tasks |
+|---|---|---|---|---|---|---|---|
+| 1366×768 | Medium | 3441 / 1781 | 16.7 / 16.8 / 33.4 | 0.5 / 1.1 / 4.4 | 7 / 7 / 7 | 17.1 / 26.1 / 33.7 | 0 |
+| 1366×768 | Low | 3579 / 480 | 16.7 / 16.8 / 16.8 | 0.4 / 1 / 6.6 | 3 / 3 / 3 | 16.7 / 21.6 / 22.2 | 0 |
+| 1920×1080 | Medium | 2127 / 1627 | 33.3 / 50 / 66.7 | 0.6 / 2 / 4.6 | 7 / 7 / 7 | 34.8 / 50 / 60 | 0 |
+| 1024×768 | Medium | 3588 / 1800 | 16.7 / 16.7 / 16.8 | 0.5 / 0.8 / 2.5 | 7 / 7 / 7 | 16.3 / 18.9 / 21.2 | 0 |
+| 1366×768 | Medium repeat | 3499 / 1781 | 16.7 / 16.8 / 33.4 | 0.5 / 0.9 / 2.3 | 7 / 7 / 7 | 16.5 / 19.8 / 26.6 | 0 |
+
+Browser callback intervals are distinct from new frames. Medium refreshes cosmetic animation at 30 Hz, Low at 8 Hz, with explicit redraw on interaction. The DOM is separate. The 16.7 ms desktop p95 target was exceeded in 4 of five windows. No hardware 60 FPS certification is inferred. The initial resource entries totaled 217602 encoded body bytes, excluding navigation, below the 8 MiB goal for this limited scene.
+
+During Medium presentation the material changed between shop floor, pasture and garden at nominal 400 ms spacing. Selection to observed resource publication took 27 / 64.5 / 80 ms after ten warm-ups, with 0 of 100 above 400 ms. This includes fetch, decode and view replacement on localhost. It does not time interactivity in a gameplay map.
+
+| Switch | Surface | Sprites | Views | Targets | Listeners | DOM nodes | Workers | Settled JS MiB |
+|---|---|---|---|---|---|---|---|---|
+| 10 | map.market | 391 | 1 | 2 | 56 | 399 | 0 | 6.24 |
+| 60 | map.home | 407 | 1 | 2 | 56 | 399 | 0 | 6.38 |
+| 110 | map.ranch | 391 | 1 | 2 | 56 | 399 | 0 | 6.39 |
+
+Sampled JS heap ranged from 6.95 to 11.16 MiB across the timing passes. CDP garbage collection preceded each ownership snapshot. Heap dimensions are browser estimates and the three snapshots do not constitute a long-session leak proof.
+
+Each snapshot has exactly one lease each for shared.core, content.crops, fx.river and one surface. Each RGBA8 1024² atlas accounts for 4 MiB. Four live sources total 16 MiB, with one extra 4 MiB surface during a normal transition. Two 320×192 RGBA8 scene targets cost 0.47 MiB combined. The native color buffer is another 0.23 MiB. Up to three 80×48 lighting masks add 0.044 MiB per Medium view. A 64×192 water filter region can occupy 0.063 MiB at 64×256. The controlled color resources are roughly 17 MiB settled, below both 64 and 96 MiB limits. This is an estimate. Driver allocations, filter-pool retention, browser back buffers, GPU completion, upload, layout and GC pause times were not isolated.
+
+One outer animation scheduler handles the active scene. Disposal frees the old sprite tree, filter, lighting textures and leases, returning the native target to the bounded pool. No actor callback is owned outside its scene. These samples have one avatar, two lamps, five glints and up to four rain rings. There is no map-owned audio, particle engine, employee navigation or gameplay map simulation here. F53 and F55, three-map ledger parity, 30-minute play, advanced effects, hardware and cross-browser tests remain future work.
+
+The 1366 repeat reproduced 16.8 ms, so screenshot processing does not explain the full difference. A separate [1920 diagnostic](p15/compositor-1920.json) used `--compositor-1920`, changing only Chromium composition with `--disable-gpu-compositing` and retaining the same WebGL2 SwiftShader renderer, camera route and seven calls. Its frame p95 was 16.8 ms and CPU submit p95 was 1 ms, with seven observed long tasks (50–108 ms). This points to compositor sensitivity in this software setup. It does not replace the default 50 ms result or justify modifying browser settings. No browser launch flags changed in the shipped application.
+
+PERF-V3-10 is the P15 ownership check. Its counters remain bounded through the repeated selection stress. The representative gameplay frame target is still open under PERF-V3-06 and the hardware matrix. In particular, repeat at 1920×1080 with hardware acceleration before relying on these timings for the gameplay slice. No target, effect or simulation rule was relaxed.
+
+## Acceptance record
+
+[Development CI](https://github.com/Dreagont/My-Farm-Market/actions/runs/52503404502/job/162430763017) at `dcf4307` passed type and module checks, 56 runtime tests, the content and deterministic pack checks, 65 validator cases, one tag regression, the production build and all 26 browser cases. The prior parallel run timed out during Chromium context creation before a boot test. The replacement uses one worker without retries, timing or assertion changes. The runtime assets, code and build inputs are identical to the inspected `f0f82bb` revision. Subsequent changes only record evidence, synchronize status and add the optional profiler diagnostic.
+
+The local browser matrix ran the 14 boot and profile cases plus 11 render cases before the cosmetic route correction. The local rerun on the accepted build covered all 12 render cases, the profile smoke, motion sampling and the traces above. CI repeated the complete suite on the corrected build. The local controlled negative suite exercised invalid boundaries and content. The expected refusal of a full-catalog release remains separate from these foundation checks.
+
+Self-review accepts P15.01–P15.12 for the technical scene. P02.01 is eligible. No P02 implementation, Family gameplay slice, production art approval, frame-rate certification, or change to the publisher is included.
