@@ -6,7 +6,7 @@
 
 **74/268 VERIFIED hoặc DEPLOYED. Tiếp theo P16.12**
 
-Checkpoint P16 / [P16.12](phases/P16/TASKS.md#task-p16-12) · Family Farm root candidate prepared after independent acceptance of the P16.11 visual slice. Publication and final identity review pending.
+Checkpoint P16 / [P16.12](phases/P16/TASKS.md#task-p16-12) · Family Farm release live from f9a037f3f1dd164262c0dd501416990de921644d. Independent P16.12 release review pending.
 
 - Build — 0.1.0-d471dc9cbe47
 - Content — 3.1.1 / WEB_BALANCE_V3 orchard-1
@@ -14,9 +14,9 @@ Checkpoint P16 / [P16.12](phases/P16/TASKS.md#task-p16-12) · Family Farm root c
 
 ## Next action
 
-P16.12 only. Complete publication, review and phase tag. No later work in this session.
+P16.12 only. Inspect docs/evidence/P16/LIVE.md and CUTOVER.md. Keep the task in review until the independent release decision.
 
-Remaining — Verify full main CI and Pages, public continuity and transfer, then obtain independent confirmation on the exact release identity before closure.
+Remaining — Obtain independent review of the exact live release 0.1.0-d471dc9cbe47 and cutover evidence, then verify the phase tag and full closure publication.
 
 ## Changed
 
@@ -39,6 +39,8 @@ P16-A Keep the 16 px world and existing simulation. Native detail follows commit
 - CF-P16.12 rejects missing or changed review evidence before build. Original demo preserved byte for byte.
 - Root and preview both completed a 40-coin sale, reload and independent profile checks. Cancel, explicit transfer and pre-import backup passed.
 - 90 runtime tests, eight QA tests, negative gates, module boundaries, atlas repack and production build passed.
+- Full CI 52549343604 passed including 39 browser and 79 documentation cases. Full Pages 52551591714 and public receipt verification passed.
+- The synthetic P03 farm resumed in preview. Release stayed empty until explicit confirmation. Harvest changed release alone. Both public checkout loops resumed with 40 coins.
 
 ## Defects and limits
 
@@ -46,7 +48,7 @@ P16-A Keep the 16 px world and existing simulation. Native detail follows commit
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) · [OVERVIEW](phases/P16/OVERVIEW.md) · [TEST_PLAN](phases/P16/TEST_PLAN.md) · [REVIEW](evidence/P16/REVIEW.md) · [release](release.md) · [REVISION](evidence/P16/REVISION.md) · [ACCEPTED](evidence/P16/ACCEPTED.md) · [CUTOVER](evidence/P16/CUTOVER.md)
+[AGENTS](../AGENTS.md) · [decisions](decisions.md) · [VISUAL_VERTICAL_SLICE](design/VISUAL_VERTICAL_SLICE.md) · [OVERVIEW](phases/P16/OVERVIEW.md) · [TEST_PLAN](phases/P16/TEST_PLAN.md) · [REVIEW](evidence/P16/REVIEW.md) · [release](release.md) · [REVISION](evidence/P16/REVISION.md) · [ACCEPTED](evidence/P16/ACCEPTED.md) · [CUTOVER](evidence/P16/CUTOVER.md) · [LIVE](evidence/P16/LIVE.md)
 
 ## Blocked
 

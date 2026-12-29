@@ -1,0 +1,34 @@
+Preview before publication 0.1.0-199fe0742c63 {
+  id: 'f6615d85-20fb-40b3-9db0-46fa3bcd64b0',
+  seed: [ 1350838577, 820479894, 3808785049, 3487354060 ],
+  starter: 'carrot',
+  coins: '0',
+  cycle: 'cycle:1',
+  events: [ 'Plant' ]
+}
+Preview retained, release isolated, explicit import and harvest 0.1.0-d471dc9cbe47 {
+  old: {
+    id: 'f6615d85-20fb-40b3-9db0-46fa3bcd64b0',
+    seed: [ 1350838577, 820479894, 3808785049, 3487354060 ],
+    starter: 'carrot',
+    coins: '0',
+    cycle: 'cycle:1',
+    events: [ 'Plant' ]
+  },
+  resumed: {
+    id: 'f6615d85-20fb-40b3-9db0-46fa3bcd64b0',
+    seed: [ 1350838577, 820479894, 3808785049, 3487354060 ],
+    starter: 'carrot',
+    coins: '0',
+    cycle: 'cycle:1',
+    events: [ 'Plant' ]
+  },
+  current: {
+    id: 'f6615d85-20fb-40b3-9db0-46fa3bcd64b0',
+    seed: [ 1350838577, 820479894, 3808785049, 3487354060 ],
+    starter: 'carrot',
+    coins: '0',
+    cycle: undefined,
+    events: [ 'Plant', 'Harvest' ]
+  }
+}
