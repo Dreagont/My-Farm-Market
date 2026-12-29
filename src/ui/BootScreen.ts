@@ -14,7 +14,7 @@ export function createBootScreen(root: HTMLElement, buildId: string, onRetry: ()
   shell.className = 'boot-shell';
   shell.innerHTML = `
     <header class="boot-header">
-      <a class="wordmark" href="${import.meta.env.BASE_URL}" aria-label="My Farm Market — bản demo tham khảo">
+      <a class="wordmark" href="${import.meta.env.BASE_URL}" aria-label="My Farm Market — original demo">
         <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>MY FARM <strong>MARKET</strong></span>
       </a>
@@ -22,24 +22,39 @@ export function createBootScreen(root: HTMLElement, buildId: string, onRetry: ()
     </header>
     <section class="boot-main" aria-labelledby="boot-title">
       <div class="boot-intro">
-        <p class="eyebrow">TỪ MỘT HẠT GIỐNG NHỎ</p>
-        <h1 id="boot-title">Một nông trại.<br><span>Cả một hành trình.</span></h1>
-        <p class="boot-description">Gieo trồng, chăm sóc và xây dựng cửa hàng của riêng bạn.</p>
+        <p class="eyebrow">FAMILY FARM</p>
+        <h1 id="boot-title">My Farm <span>Market</span></h1>
+        <p class="boot-description">Plant your first carrots and stock your roadside stall.</p>
         <div class="boot-card">
           <div class="boot-status-line">
             <span class="status-symbol" aria-hidden="true"></span>
-            <h2 data-testid="boot-status" data-state="loading" role="status" aria-live="polite">Đang chuẩn bị…</h2>
+            <h2 data-testid="boot-status" data-state="loading" role="status" aria-live="polite">Getting ready…</h2>
           </div>
-          <p class="boot-detail">Đang tải tài nguyên khởi động.</p>
+          <p class="boot-detail">Loading farm assets.</p>
           <div class="boot-progress" aria-hidden="true"><span></span></div>
-          <button class="boot-retry" data-testid="boot-retry" type="button" hidden>Thử lại</button>
-          <p class="boot-scope" hidden>Đây là bản kiểm tra nền tảng V3. Vòng chơi nông trại sẽ được nối ở các phase tiếp theo.</p>
+          <button class="boot-retry" data-testid="boot-retry" type="button" hidden>Retry</button>
+          <p class="boot-scope" hidden>Preview build</p>
         </div>
-        <a class="demo-link" href="${import.meta.env.BASE_URL}">Mở bản demo tham khảo <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" /></svg></a>
+        <a class="demo-link" href="${import.meta.env.BASE_URL}">Open original demo <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" /></svg></a>
       </div>
-      <aside class="boot-art" aria-label="Biểu tượng hạt giống của My Farm Market">
+      <aside class="boot-art" aria-label="River scene study">
         <div class="boot-canvas-host"></div>
-        <div class="art-caption"><span class="caption-line"></span><p>BẮT ĐẦU NHỎ.<br><strong>VUN TRỒNG MỖI NGÀY.</strong></p></div>
+        <div class="scene-options">
+          <details><summary>River study · Display settings</summary>
+            <div class="study-controls">
+              <label>Light<select id="sky"><option>Day</option><option>Dusk</option><option>Night</option><option>Dawn</option><option>Rain</option></select></label>
+              <label>Graphics<select id="quality"><option>Medium</option><option>Low</option></select></label>
+              <label>Material sample<select id="surface"><option value="map.home">Garden</option><option value="map.market">Shop floor</option><option value="map.ranch">Pasture</option></select></label>
+              <label>Bloom<select id="bloom"><option>On</option><option>Off</option></select></label>
+              <label>Zoom<select id="zoom"><option>0.5</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
+              <label>View<select id="view"><option>Center</option><option>Bridge</option></select></label>
+              <label>Avatar<select id="pose"><option>Idle</option><option>Walk</option></select></label>
+              <label>Fine pan<input type="range" min="-16" max="16" value="0" id="pan" /></label>
+            </div>
+          </details>
+          <span class="scene-note" role="status"></span>
+          <button id="retry-graphics" type="button" hidden>Retry graphics</button>
+        </div>
       </aside>
     </section>
     <footer class="boot-footer"><span>MY FARM MARKET <span class="footer-dot" aria-hidden="true">·</span> WEB 2D</span><span class="build-label">Build <code data-testid="build-id"></code></span></footer>
@@ -68,10 +83,10 @@ export function createBootScreen(root: HTMLElement, buildId: string, onRetry: ()
 
   return {
     canvasHost,
-    setLoading(message) { setPhase('loading', 'Đang chuẩn bị…', message); },
-    setReady() { setPhase('ready', 'Nền tảng đã sẵn sàng', 'Tài nguyên và bộ hiển thị đã tải thành công.'); },
+    setLoading(message) { setPhase('loading', 'Getting ready…', message); },
+    setReady() { setPhase('ready', 'Ready', 'Graphics loaded.'); },
     setError(message) {
-      setPhase('error', 'Chưa thể mở bản xem trước', message);
+      setPhase('error', 'Could not open preview', message);
       retry.focus({ preventScroll: true });
     },
     destroy() {

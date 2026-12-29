@@ -1,6 +1,7 @@
+import type { Study, Crop } from '../view/renderer/WorldPipeline';
 import { mountProfile } from './profile';
 import { createBootScreen } from '../ui/BootScreen';
-import { createPreviewRenderer, type PreviewRenderer } from '../view/createPreviewRenderer';
+import type { PreviewRenderer } from '../view/createPreviewRenderer';
 
 export interface BootHandle {
   retry(): Promise<void>;
@@ -39,6 +40,89 @@ export async function bootstrap(
     void run();
   });
 
+  const retry = root.querySelector<HTMLButtonElement>('#retry-graphics')!;
+  const note = root.querySelector<HTMLElement>('.scene-note')!;
+  const controls = root.querySelector<HTMLElement>('.study-controls')!;
+  const select = (id: string) => controls.querySelector<HTMLSelectElement>('#' + id)!;
+  const settings = (): Study => ({
+    walk: select('pose').value === 'Walk',
+    sky: select('sky').value as Study['sky'],
+    medium: select('quality').value === 'Medium',
+    surface: select('surface').value as Study['surface'],
+    post: select('bloom').value === 'On',
+  });
+  try {
+    if (localStorage.getItem('mfm.preview.quality') === 'Low') select('quality').value = 'Low';
+  } catch {
+    /* Storage unavailable. */
+  }
+  let projected: Crop = 'study',
+    request = 0;
+  function status(message: string, show: boolean, paused = false) {
+    note.textContent = message;
+    retry.hidden = !show;
+    if (paused) controls.inert = true;
+  }
+  function camera() {
+    const zoom = Number(select('zoom').value);
+    const limit = Math.max(0, 160 * (zoom - 1));
+    const offset = (select('view').value === 'Bridge' && zoom > 1 ? -80 * zoom : 0) + Number(pan.value);
+    renderer?.camera(zoom, Math.max(-limit, Math.min(limit, offset)));
+  }
+  const pan = controls.querySelector<HTMLInputElement>('#pan')!;
+  pan.oninput = camera;
+  async function graphics() {
+    const token = ++request;
+    retry.hidden = true;
+    controls.inert = true;
+    const old = renderer;
+    const { createPreviewRenderer } = await import('../view/createPreviewRenderer');
+    if (disposed || token !== request) return;
+    const next = await createPreviewRenderer(screen.canvasHost, settings(), status, () => void recover());
+    if (disposed || token !== request) {
+      next.dispose();
+      return;
+    }
+    old?.dispose();
+    renderer = next;
+    next.update(projected);
+    camera();
+  }
+  async function recover() {
+    try {
+      await graphics();
+    } catch {
+      status(
+        'Could not restore graphics. Check WebGL and your connection. Your farm is still available.',
+        true,
+      );
+    } finally {
+      controls.inert = false;
+    }
+  }
+  retry.onclick = () => void recover();
+  controls.onchange = async (event) => {
+    if (event.target === pan || event.target === select('zoom') || event.target === select('view')) {
+      camera();
+      return;
+    }
+    if (!renderer) return;
+    if (event.target === select('quality')) {
+      try {
+        localStorage.setItem('mfm.preview.quality', select('quality').value);
+      } catch {
+        /* Temporary preference. */
+      }
+    }
+    const token = ++request;
+    status('Loading scene…', false);
+    try {
+      await renderer.configure(settings());
+    } catch {
+      if (token === request) status('Could not load this sample. The previous scene is still active.', true);
+    }
+  };
+
   async function run(): Promise<void> {
     if (disposed || loading) return;
     loading = true;
@@ -49,8 +133,8 @@ export async function bootstrap(
     disposeProfile = undefined;
     renderer?.dispose();
     renderer = undefined;
-    screen.setLoading('Đang tải tài nguyên khởi động.');
-    let next: PreviewRenderer | undefined;
+    screen.setLoading('Loading farm assets.');
+
     try {
       const response = await fetch(`${import.meta.env.BASE_URL}boot/manifest.json`, {
         signal: controller.signal,
@@ -59,30 +143,28 @@ export async function bootstrap(
       if (!response.ok) throw new Error('BOOT_MANIFEST_UNAVAILABLE');
       readManifest(await response.json());
       if (disposed || current !== generation) return;
-      screen.setLoading('Đang khởi động bộ hiển thị.');
-      next = await createPreviewRenderer(screen.canvasHost);
-      if (disposed || current !== generation) {
-        next.dispose();
-        return;
-      }
-      renderer = next;
+      screen.setLoading('Preparing the river scene.');
+      await recover();
+      if (disposed || current !== generation) return;
       screen.setReady();
       const card = root.querySelector<HTMLElement>('.boot-card')!;
       try {
-        const close = await mountProfile(card);
+        const close = await mountProfile(card, (kind) => {
+          projected = kind;
+          renderer?.update(kind);
+        });
         if (disposed || current !== generation) close();
         else disposeProfile = close;
       } catch {
-        screen.setError('Không thể mở bộ nhớ. Kiểm tra quyền lưu trữ rồi thử lại.');
+        screen.setError('Allow browser storage and try again.');
       }
     } catch (error) {
-      next?.dispose();
       if (disposed || current !== generation) return;
       const isManifestFailure = error instanceof Error && error.message.startsWith('BOOT_MANIFEST');
       screen.setError(
         isManifestFailure
-          ? 'Tài nguyên khởi động chưa tải được. Kiểm tra kết nối rồi thử lại.'
-          : 'Không thể tải tài nguyên hoặc khởi động đồ họa. Kiểm tra kết nối và WebGL rồi thử lại.',
+          ? 'Check your connection and retry loading the farm assets.'
+          : 'Check your connection and enable WebGL, then retry.',
       );
     } finally {
       if (current === generation) loading = false;

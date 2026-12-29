@@ -26,7 +26,7 @@
     "verify": "npm run typecheck && npm run lint && npm test && npm run test:content && npm run docs:check && npm run build && npm run test:e2e",
     "art:export": "node --import tsx tools/assets/export.mjs",
     "art:pack": "node --import tsx tools/assets/pack-atlases.ts",
-    "art:check": "npm run art:pack -- --check",
+    "art:check": "npm run art:pack -- --check && npm run art:pack -- --test-repack",
     "prebuild": "npm run art:check"
   },
   "dependencies": {

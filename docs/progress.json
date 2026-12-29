@@ -2,7 +2,7 @@
   "checkpoint": {
     "phase": "P15",
     "task": "P15.01",
-    "identity": "P15 on codex/p15-render-foundation from 98af418. Review pending integrated captures.",
+    "identity": "P15 on codex/p15-render-foundation from 98af418. Technical study and profile flows under integrated review.",
     "build": "0.1.0-e51ad94b19e1",
     "content": "3.0.0 / WEB_BALANCE_V3",
     "schema": "Preview IndexedDB schema 1. Atomic snapshots, separate device settings and release DB. No prior public profile schema.",
@@ -11,22 +11,25 @@
       "public/assets/",
       "references/assets/",
       "src/",
-      "tools/assets/",
+      "preview/",
+      "tools/",
+      "tests/",
       "docs/",
       "package.json",
-      "package-lock.json"
+      "package-lock.json",
+      "playwright.config.ts"
     ],
     "decisions": [
-      "Original native stamps, six hashed bundles. Keep approval scoped to inspected exports."
+      "One committed crop projection from the P01 coordinator. Material samples only. WebGL Medium and Low, device-local quality selection."
     ],
     "results": [
-      "Reference bytes matched and native review recorded. Asset tests passed. Pixi 8.24 WebGL 2 target smoke passed."
+      "Native review and six bundles. Inspected 1920 and 1024 captures on 0.1.0-029b0a973482. Existing P01 suite and new context, locale, zoom and blur cases exercised."
     ],
     "defects": [
-      "Integrated scene, English copy and runtime gates pending."
+      "Move the north oak off the corner of the bed, then repeat integrated review. No gameplay map, release or device benchmark certification."
     ],
-    "remaining": "P15 technical scene and integrated acceptance.",
-    "next": "Continue P15 only. Record task verdicts after inspection on the same build.",
+    "remaining": "P15 acceptance on corrected production build.",
+    "next": "Finish P15 evidence and verify gates before main.",
     "docs": [
       "AGENTS.md",
       "docs/phases/P01/TASKS.md",

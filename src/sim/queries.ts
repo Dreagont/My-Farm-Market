@@ -14,7 +14,7 @@ export function summary(s: GameState) {
     name: h.farmName,
     revision: String(h.revision),
     utc: h.simulatedThroughUtc,
-    coins: w.coins.toLocaleString('vi-VN'),
+    coins: w.coins.toLocaleString('en-US'),
     rank: rank(w.lifetimeRetailRevenue + w.lifetimeExportRevenue),
   });
 }

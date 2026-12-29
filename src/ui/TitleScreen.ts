@@ -1,3 +1,4 @@
+import { control, number, units } from './components/controls';
 import { describe, type Profile } from './SavePanel';
 import type { farm } from '../sim/queries';
 
@@ -18,7 +19,7 @@ export interface TitleModel {
 export function titleScreen(root: HTMLElement, send: (action: string, input?: File | string) => void) {
   const panel = document.createElement('section');
   panel.className = 'farm-panel';
-  panel.setAttribute('aria-label', 'Hồ sơ nông trại');
+  panel.setAttribute('aria-label', 'Farm profile');
   root.append(panel);
   const node = (tag: string, text: string, cls = '') => {
     const el = document.createElement(tag);
@@ -28,6 +29,7 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
     return el;
   };
   let last = '';
+  let source = 'new';
   function draw(m: TitleModel) {
     const signature = JSON.stringify(
       m.screen === 'play' ? { ...m, profile: { ...m.profile, utc: 0 } } : m,
@@ -37,78 +39,107 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
     last = signature;
     const focus =
       document.activeElement instanceof HTMLElement ? document.activeElement.dataset.action : undefined;
+    if (focus === 'new' || focus === 'file' || focus?.startsWith('restore-')) source = focus;
     const typed = panel.querySelector<HTMLInputElement>('input[type=text]')?.value;
     panel.replaceChildren();
+    const modal = (m.screen === 'new' || m.screen === 'preview') && m.writer && !m.blocked && !m.incompatible;
+    panel.setAttribute('role', modal ? 'dialog' : 'region');
+    if (modal) panel.setAttribute('aria-modal', 'true');
+    else panel.removeAttribute('aria-modal');
+    root
+      .closest('.boot-shell')
+      ?.querySelectorAll<HTMLElement>('.wordmark,.demo-link,.scene-options')
+      .forEach((el) => {
+        el.inert = modal;
+      });
     const p = m.profile,
       write = m.writer && !m.blocked && !m.incompatible;
     function button(label: string, action: string, enabled = true, primary = false, callback?: () => void) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = label;
-      b.dataset.action = action;
-      b.disabled = !enabled;
-      b.className = primary ? 'primary' : '';
-      b.onclick = callback ?? (() => send(action));
+      const b = control(label, action, callback ?? (() => send(action)), enabled, primary);
+      if (!enabled) {
+        const reason = !m.writer
+          ? 'Another tab controls this save.'
+          : m.blocked
+            ? 'Retry saving first.'
+            : m.incompatible
+              ? 'Open this save in a newer version.'
+              : 'Earn more coins at the stall.';
+        const hint = node('p', reason, 'reason');
+        hint.id = 'why-' + action;
+        b.setAttribute('aria-describedby', hint.id);
+      }
       panel.append(b);
     }
     function back() {
-      button('Quay lại', 'back');
+      button('Back', 'back');
     }
     if (m.warning) node('p', m.warning, 'warning').setAttribute('role', 'alert');
     if (m.message) node('p', m.message, 'notice').setAttribute('role', 'status');
-    if (m.blocked) button('Thử lưu lại', 'retry', true, true);
+    if (m.blocked) button('Retry save', 'retry', true, true);
     if (!m.writer) {
-      node('p', 'Chỉ xem · Quyền ghi đang ở tab khác.', 'warning');
-      button('Chơi ở tab này', 'claim');
-      button('Đọc lại', 'refresh');
+      node('p', 'Read only · Another tab controls this save.', 'warning');
+      button('Play in this tab', 'claim');
+      button('Refresh', 'refresh');
     }
     if (m.screen === 'new' && write) {
-      const label = node('label', 'Tên nông trại');
+      const label = node('label', 'Farm name');
       const name = document.createElement('input');
       name.type = 'text';
       name.maxLength = 64;
-      name.value = typed ?? 'Nông trại của tôi';
+      name.value = typed ?? 'My farm';
       name.dataset.action = 'name';
       label.append(name);
       if (p || m.recovery)
-        node('p', 'Tạo mới sẽ thay toàn bộ hồ sơ trên máy. Bạn có thể xuất tệp trước.', 'warning');
-      button('Xác nhận tạo', 'create', true, true, () => send('create', name.value));
+        node('p', 'This replaces the local farm. Export your save first to keep a copy.', 'warning');
+      button('Confirm', 'create', true, true, () => send('create', name.value));
       back();
       name.onkeydown = (e) => {
-        if (e.key === 'Enter') send('create', name.value);
+        if (!e.repeat && e.key === 'Enter') send('create', name.value);
       };
     } else if (m.screen === 'preview' && m.preview && write) {
-      node('h2', 'Xem trước · Phiên bản 1');
+      node('h2', 'Import preview · Version 1');
       node('p', describe(m.preview), 'amount');
-      if (p) node('p', 'Sẽ thay thế ' + describe(p) + '. Cài đặt máy được giữ nguyên.');
-      else node('p', 'Chỉ thay hồ sơ sau khi xác nhận.');
-      button('Xác nhận nhập', 'confirm', true, true);
+      if (p) node('p', 'This will replace ' + describe(p) + '. Device settings stay the same.');
+      else node('p', 'Your farm changes only after confirmation.');
+      button('Confirm import', 'confirm', true, true);
       back();
     } else if (m.screen === 'play' && p) {
       node('h2', p.name);
-      node('p', p.coins + ' xu · ' + p.plots + ' ô đất · Hạng ' + p.rank, 'amount');
-      node('p', 'Hàng có sẵn ' + p.available + ' · Trên kệ: ' + p.shelf + ' · Đã bán: ' + p.sold);
-      if (p.protected) node('p', 'Mẫu được bảo vệ: ' + p.protected);
+      node(
+        'p',
+        p.coins +
+          (p.coins === '1' ? ' coin · ' : ' coins · ') +
+          units(p.plots, 'plot') +
+          ' · Rank ' +
+          number(p.rank),
+        'amount',
+      );
+      node(
+        'p',
+        'Available ' + number(p.available) + ' · On shelf: ' + number(p.shelf) + ' · Sold: ' + number(p.sold),
+      );
+      if (p.protected) node('p', 'Protected samples: ' + number(p.protected));
       if (p.kind === 'empty')
         button(
-          'Gieo cà rốt · ' + (p.price ? p.price + ' xu' : 'Miễn phí'),
+          'Plant carrots · ' + (p.price ? units(p.price, 'coin') : 'Free'),
           'plant',
           write && p.canPlant,
           !p.stock,
         );
-      if (p.kind === 'growing') node('p', 'Cà rốt chín sau ' + p.seconds + ' giây.');
-      if (p.kind === 'ripe') button('Thu hoạch', 'harvest', write, true);
-      if (p.kind === 'output_blocked') button('Nhận hàng chờ', 'pending', write);
-      if (p.stock) button('Bày lên kệ · ' + p.stock, 'stock', write, true);
-      if (p.shelf) node('p', 'Quầy đang phục vụ khách.');
-      if (p.sold && p.plots === 1) button('Mua ô đất · ' + p.land + ' xu', 'buy', write && p.canBuy);
-      button('Về tiêu đề', 'back');
+      if (p.kind === 'growing') node('p', 'Carrots ready in ' + units(p.seconds, 'second') + '.');
+      if (p.kind === 'ripe') button('Harvest', 'harvest', write, true);
+      if (p.kind === 'output_blocked') button('Collect pending goods', 'pending', write);
+      if (p.stock) button('Stock shelf · ' + number(p.stock), 'stock', write, true);
+      if (p.shelf) node('p', 'The stall is serving customers.');
+      if (p.sold && p.plots === 1) button('Buy plot · ' + units(p.land, 'coin'), 'buy', write && p.canBuy);
+      button('Back to title', 'back');
     } else {
-      if (m.recovery) node('h2', 'Khôi phục hồ sơ');
+      if (m.recovery) node('h2', 'Recover farm');
       if (p) node('p', describe(p), 'amount');
-      if (!p && !m.recovery) node('p', 'Lưu trên trình duyệt này. Hãy xuất tệp khi chuyển máy.');
-      if (p) button('Tiếp tục', 'continue', !m.blocked, true);
-      button('Farm mới', 'new', write, !p && !m.recovery);
+      if (!p && !m.recovery)
+        node('p', 'Saves stay in this browser. Export a copy to play on another computer.');
+      if (p) button('Continue', 'continue', !m.blocked, true);
+      button('New Farm', 'new', write, !p && !m.recovery);
       if (write) {
         const file = document.createElement('input');
         file.type = 'file';
@@ -120,22 +151,42 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
           file.value = '';
         };
         panel.append(file);
-        button('Nhập tệp', 'file', true, false, () => file.click());
-        for (const [i, save] of m.backups.entries()) button('Khôi phục · ' + describe(save), 'restore-' + i);
-        if (p) button(m.compact ? 'Hiện mô tả' : 'Thu gọn mô tả', 'compact');
+        button('Import save', 'file', true, false, () => file.click());
+        for (const [i, save] of m.backups.entries()) button('Restore · ' + describe(save), 'restore-' + i);
+        if (p) button(m.compact ? 'Show description' : 'Hide description', 'compact');
       }
     }
-    if (p) button('Sao lưu', 'export');
-    if (m.damaged) button('Xuất dữ liệu lỗi', 'damaged');
-    if (focus) {
+    if (p) button('Export save', 'export');
+    if (m.damaged) button('Export damaged data', 'damaged');
+    if (focus || modal) {
+      const restore =
+        m.screen === 'preview'
+          ? 'back'
+          : m.screen === 'home' && ['back', 'name', 'confirm', 'create'].includes(focus ?? '')
+            ? source
+            : (focus ?? 'name');
       const next =
-        panel.querySelector<HTMLElement>('[data-action="' + CSS.escape(focus) + '"]') ??
+        panel.querySelector<HTMLElement>('[data-action="' + CSS.escape(restore) + '"]') ??
         panel.querySelector<HTMLElement>('input[type=text],button:enabled');
-      next?.focus({ preventScroll: true });
+      next?.focus();
     }
   }
   panel.onkeydown = (e) => {
+    if (e.key === 'Tab' && panel.getAttribute('role') === 'dialog') {
+      const fields = panel.querySelectorAll<HTMLElement>('button:enabled,input[type=text]');
+      const first = fields[0],
+        last = fields[fields.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
+    }
+    if (e.repeat && ['Enter', ' '].includes(e.key)) e.preventDefault();
     if (e.key === 'Escape') send('back');
+    e.stopPropagation();
   };
   return { draw, dispose: () => panel.remove() };
 }

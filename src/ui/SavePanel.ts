@@ -1,7 +1,15 @@
 import type { summary } from '../sim/queries';
 export type Profile = ReturnType<typeof summary>;
 export function describe(p: Profile) {
-  return p.name + ' · ' + p.coins + ' xu · Hạng ' + p.rank + ' · ' + new Date(p.utc).toLocaleString('vi-VN');
+  return (
+    p.name +
+    ' · ' +
+    p.coins +
+    (p.coins === '1' ? ' coin · Rank ' : ' coins · Rank ') +
+    p.rank.toLocaleString('en-US') +
+    ' · ' +
+    new Date(p.utc).toLocaleString('en-US')
+  );
 }
 export function download(text: string, name: string) {
   const slug = name

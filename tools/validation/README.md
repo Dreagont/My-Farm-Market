@@ -1,6 +1,6 @@
 # V3 documentation, dependency and evidence validation
 
-Run from the repository root with a compatible Node.js runtime supporting ESM and `node:test`. These tools have no npm dependencies. The baseline was tested with Node 24.24.0; record the actual runtime when collecting new evidence.
+Run from the repository root with a compatible Node.js runtime supporting ESM and `node:test`. The documentation-only commands need no packages. Run `npm ci` before the integrated `check` and asset tests for the pinned PNG decoder. The baseline was tested with Node 24.24.0; record the actual runtime when collecting new evidence.
 
 ```sh
 node tools/validation/run.mjs check

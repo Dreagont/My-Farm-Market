@@ -6,7 +6,7 @@
 
 **26/268 VERIFIED hoặc DEPLOYED. Tiếp theo P15.01**
 
-Checkpoint P15 / [P15.01](phases/P15/TASKS.md#task-p15-01) · P15 on codex/p15-render-foundation from 98af418. Review pending integrated captures.
+Checkpoint P15 / [P15.01](phases/P15/TASKS.md#task-p15-01) · P15 on codex/p15-render-foundation from 98af418. Technical study and profile flows under integrated review.
 
 - Build — 0.1.0-e51ad94b19e1
 - Content — 3.0.0 / WEB_BALANCE_V3
@@ -14,9 +14,9 @@ Checkpoint P15 / [P15.01](phases/P15/TASKS.md#task-p15-01) · P15 on codex/p15-r
 
 ## Next action
 
-Continue P15 only. Record task verdicts after inspection on the same build.
+Finish P15 evidence and verify gates before main.
 
-Remaining — P15 technical scene and integrated acceptance.
+Remaining — P15 acceptance on corrected production build.
 
 ## Changed
 
@@ -24,22 +24,25 @@ Remaining — P15 technical scene and integrated acceptance.
 - public/assets/
 - references/assets/
 - src/
-- tools/assets/
+- preview/
+- tools/
+- tests/
 - docs/
 - package.json
 - package-lock.json
+- playwright.config.ts
 
 ## Decisions
 
-Original native stamps, six hashed bundles. Keep approval scoped to inspected exports. · [Decision log](decisions.md)
+One committed crop projection from the P01 coordinator. Material samples only. WebGL Medium and Low, device-local quality selection. · [Decision log](decisions.md)
 
 ## Observed results
 
-- Reference bytes matched and native review recorded. Asset tests passed. Pixi 8.24 WebGL 2 target smoke passed.
+- Native review and six bundles. Inspected 1920 and 1024 captures on 0.1.0-029b0a973482. Existing P01 suite and new context, locale, zoom and blur cases exercised.
 
 ## Defects and limits
 
-- Integrated scene, English copy and runtime gates pending.
+- Move the north oak off the corner of the bed, then repeat integrated review. No gameplay map, release or device benchmark certification.
 
 ## Context
 

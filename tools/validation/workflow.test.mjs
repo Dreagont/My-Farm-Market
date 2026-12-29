@@ -29,7 +29,7 @@ before(()=>{
  for(const entry of readdirSync(root,{withFileTypes:true})) {
   if(entry.isFile()&&/\.(md|html|json)$/.test(entry.name)||entry.isDirectory()&&['docs','references','tools','.agents'].includes(entry.name)) cpSync(join(root,entry.name),path(entry.name),{recursive:true})
  }
- for(const file of ['art/source/README.md','art/export/README.md','tests/fixtures/README.md','tests/e2e/profile.spec.ts']) cpSync(join(root,file),path(file))
+ for(const file of ['art/source/river.mjs','src/content/palettes.ts','art/source/README.md','art/export/README.md','tests/fixtures/README.md','tests/e2e/profile.spec.ts']) cpSync(join(root,file),path(file))
  mkdirSync(path('docs/evidence'),{recursive:true})
  write('docs/evidence/test.txt','Synthetic isolated validator fixture. This is not gameplay, visual approval or a live result.\n')
  writeFileSync(path('docs/evidence/test.png'),Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aG1sAAAAASUVORK5CYII=','base64'))

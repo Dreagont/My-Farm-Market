@@ -2,7 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir: './tests',
+  testMatch: ['**/e2e/**/*.spec.ts','**/render/**/*.spec.ts'],
   timeout: 30_000,
   fullyParallel: false,
   workers: process.env.CI ? 2 : 1,

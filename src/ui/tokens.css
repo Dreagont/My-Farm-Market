@@ -1,0 +1,110 @@
+:root {
+  --bg: #111823;
+  --panel: #1a2535;
+  --raised: #29374b;
+  --border: #536079;
+  --primary: #fff5db;
+  --secondary: #d6cebb;
+  --text-muted: #a6afbe;
+  --gold: #e9b843;
+  --gold-light: #ffe58d;
+  --focus: #77dfeb;
+  --success: #91d675;
+  --warning: #f1be58;
+  --error: #ef747a;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+button,
+select,
+input {
+  font: inherit;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  border-radius: 4px;
+  border: 2px solid #8798af;
+  padding: 8px 12px;
+  color: var(--primary);
+  background: var(--raised);
+}
+button,
+select {
+  cursor: pointer;
+  box-shadow: 0 3px #090e16;
+  font-size: 14px;
+  font-weight: 650;
+  transition: border-color 80ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+button:hover:enabled,
+select:hover {
+  border-color: var(--focus);
+}
+button:active:enabled {
+  transform: translateY(2px);
+  box-shadow: 0 1px #090e16;
+}
+button.primary:enabled {
+  background: var(--gold);
+  color: var(--bg);
+  border-color: var(--gold-light);
+  box-shadow: 0 3px #a86624;
+}
+button.primary:hover:enabled {
+  background: var(--gold-light);
+}
+button:disabled {
+  color: var(--text-muted);
+  background: var(--panel);
+  cursor: default;
+}
+button:disabled::before,
+.amount::before {
+  content: '';
+  background: url('/assets/sprites/ui.lock.png') center/contain no-repeat;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  display: inline-block;
+  vertical-align: middle;
+  image-rendering: pixelated;
+}
+.amount::before {
+  background-image: url('/assets/sprites/ui.coin.png');
+  width: 24px;
+  height: 24px;
+}
+select {
+  appearance: none;
+  padding-right: 28px;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--gold-light) 50%) right 13px center / 6px 6px no-repeat,
+    linear-gradient(135deg, var(--gold-light) 50%, transparent 50%) right 7px center / 6px 6px no-repeat,
+    var(--raised);
+}
+@media (prefers-reduced-motion: reduce) {
+  button,
+  select {
+    transition: none;
+  }
+  button:active:enabled {
+    transform: none;
+  }
+}
+#pan {
+  appearance: none;
+  width: 108px;
+  background:
+    linear-gradient(var(--text-muted), var(--text-muted)) center/80% 2px no-repeat,
+    var(--raised);
+}
+#pan::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--gold);
+  border: 2px solid var(--gold-light);
+  width: 14px;
+  height: 20px;
+  cursor: ew-resize;
+}

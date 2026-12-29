@@ -6,11 +6,11 @@ Mở đúng checkout của repo trong Codex và dùng nguyên [MASTER_EXECUTION_
 
 ## Hiện trạng cần hiểu trước
 
-Root vẫn là demo cũ. Preview P01 đã có profile và lưu dữ liệu. [Quyết định V3.1.0](docs/decisions.md#scope-310) chỉ sửa kế hoạch sau P01. Bản đang chạy chưa chuyển sang tiếng Anh.
+Root vẫn là demo cũ. Preview P01 đã có profile và lưu dữ liệu. [Quyết định V3.1.0](docs/decisions.md#scope-310) chỉ sửa kế hoạch sau P01. P15 chuyển preview sang tiếng Anh và bổ sung cảnh thử nghiệm đồ họa.
 
 ## Tìm việc kế
 
-Công cụ dùng Node.js có ESM và `node:test`, không cần npm package cho phần tài liệu. Runtime đã dùng cho revision được ghi trong [báo cáo](docs/V3_REVISION_REPORT.md). Xem .nvmrc và package.json cho runtime/dependency đã chốt.
+Công cụ dùng Node.js có ESM và `node:test`, không cần npm package cho phần tài liệu. Chạy `npm ci` trước `check` để kiểm tra cả PNG. Runtime đã dùng cho revision được ghi trong [báo cáo](docs/V3_REVISION_REPORT.md). Xem .nvmrc và package.json cho runtime/dependency đã chốt.
 
 ```sh
 node tools/validation/run.mjs check

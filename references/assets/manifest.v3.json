@@ -248,12 +248,13 @@
       ],
       "approvalStatus": "approved",
       "requiredForRelease": true,
+      "materialRamp": "soil",
       "review": {
         "reviewer": "Codex (self-review, native P15 samples)",
         "date": "2026-12-29",
         "artifact": "docs/evidence/p15/native.png",
         "evidence": "docs/evidence/p15/art.md",
-        "digest": "ea6d434294094f57964a7975bc891b0980c539059934f61771c6f5cc724648c6"
+        "digest": "aca7c0d86d9c1701d871964b2afae486c30381a5f32b8ce414b5280112ec2c86"
       }
     },
     {
@@ -964,12 +965,13 @@
       ],
       "approvalStatus": "approved",
       "requiredForRelease": true,
+      "materialRamp": "stone",
       "review": {
         "reviewer": "Codex (self-review, native P15 samples)",
         "date": "2026-12-29",
         "artifact": "docs/evidence/p15/native.png",
         "evidence": "docs/evidence/p15/art.md",
-        "digest": "9a29b746e1386c601cc857ebb8ebbb5b868cd235cd346ac1514f7e0b657e89a1"
+        "digest": "b39e1ca413ee7bfc872e1d49c013a2f63c1400759290e477460e15f4c37c0d1f"
       }
     },
     {
@@ -1074,7 +1076,7 @@
         8,
         15
       ],
-      "palette": "emerald",
+      "palette": "warm_timber",
       "shadowBehavior": "none",
       "atlasGroup": "map.market",
       "licenseOrigin": {
@@ -1095,7 +1097,7 @@
         "date": "2026-12-29",
         "artifact": "docs/evidence/p15/native.png",
         "evidence": "docs/evidence/p15/art.md",
-        "digest": "7e0dd6cabae8e6769079fbccd5e7cf24af5bc78c59aee4e9f4c11f04eaaa34c8"
+        "digest": "6e83ae78f6d127ccb489fda4fec9ced87faa89ff964cc8503e4421364dfaaa2c"
       }
     },
     {
@@ -1643,8 +1645,8 @@
         8,
         15
       ],
-      "palette": "emerald",
-      "shadowBehavior": "none",
+      "palette": "warm_timber",
+      "shadowBehavior": "cast",
       "atlasGroup": "shared.core",
       "licenseOrigin": {
         "type": "original",
@@ -1664,7 +1666,7 @@
         "date": "2026-12-29",
         "artifact": "docs/evidence/p15/native.png",
         "evidence": "docs/evidence/p15/art.md",
-        "digest": "131c96ac305f2661d5ffca8484a665fe337d94d97e0c25243acaacc463bbc526"
+        "digest": "8e5894c13feab89f7b166be613a1971b1ac74e4a491443f2bf32e24297e7eadb"
       }
     },
     {
@@ -1710,7 +1712,7 @@
         8,
         15
       ],
-      "palette": "emerald",
+      "palette": "warm_timber",
       "shadowBehavior": "none",
       "atlasGroup": "shared.core",
       "licenseOrigin": {
@@ -1731,7 +1733,7 @@
         "date": "2026-12-29",
         "artifact": "docs/evidence/p15/native.png",
         "evidence": "docs/evidence/p15/art.md",
-        "digest": "f2188915927d22cb31a990fe1164b819dbac9206a52b08b2530ee0e826aa5bbe"
+        "digest": "2ed0d1f6ce9f2af514b15e0b4cd832e240b96bf1469db828a7deddff2c5411f7"
       }
     },
     {
@@ -2349,8 +2351,8 @@
         8,
         15
       ],
-      "palette": "warm_timber",
-      "shadowBehavior": "cast",
+      "palette": "crop_leaves",
+      "shadowBehavior": "none",
       "atlasGroup": "shared.core",
       "licenseOrigin": {
         "type": "original",
@@ -2370,7 +2372,7 @@
         "date": "2026-12-29",
         "artifact": "docs/evidence/p15/native.png",
         "evidence": "docs/evidence/p15/art.md",
-        "digest": "88959d911258da3409ee767c3bd28686e0d09ab2bf73bc3a868ae719bf703afb"
+        "digest": "7ff4dfe397a129c38a8ed85cd7e6e934b78f513a0aec90cf4e7bee03aca3e2ee"
       }
     },
     {
@@ -14525,7 +14527,7 @@
         12,
         23
       ],
-      "palette": "navy",
+      "palette": "gold",
       "shadowBehavior": "none",
       "atlasGroup": "shared.core",
       "licenseOrigin": {
@@ -14545,7 +14547,7 @@
         "date": "2026-12-29",
         "artifact": "docs/evidence/p15/native.png",
         "evidence": "docs/evidence/p15/art.md",
-        "digest": "9a0685b77003981e0c5fc9d614ad94f49f59ef773b3e7c92bfc415de70c9a730"
+        "digest": "584714661d565d2e171bb770f455265bc929fb28ea2f8ccfef4c098e4665707d"
       }
     },
     {
@@ -16923,7 +16925,7 @@
         4,
         7
       ],
-      "palette": "gold",
+      "palette": "water",
       "shadowBehavior": "none",
       "atlasGroup": "fx.river",
       "licenseOrigin": {
@@ -16942,7 +16944,7 @@
         "date": "2026-12-29",
         "artifact": "docs/evidence/p15/native.png",
         "evidence": "docs/evidence/p15/art.md",
-        "digest": "19b39251698556b89926dba3be9925cd3654ae2782b06ee0dbbef83b6a6c0f00"
+        "digest": "b61f2e79bd3939d4ca1fc79af4b49848cf2cafdc4ba6ad25571b01cc4985e73e"
       }
     },
     {
@@ -17162,7 +17164,7 @@
         8,
         7
       ],
-      "palette": "gold",
+      "palette": "emerald",
       "shadowBehavior": "none",
       "atlasGroup": "fx.river",
       "licenseOrigin": {
@@ -17181,7 +17183,7 @@
         "date": "2026-12-29",
         "artifact": "docs/evidence/p15/native.png",
         "evidence": "docs/evidence/p15/art.md",
-        "digest": "327c2b49d1b944ee7da0237c55d0eecbbd8e3cb749c1e2d3ea428a3590f7433a"
+        "digest": "0be70fc04a1ab01bde933d409c05e623e1137fe895569c6085548fb483c445ef"
       }
     },
     {
@@ -17228,7 +17230,7 @@
         63
       ],
       "palette": "gold",
-      "shadowBehavior": "none",
+      "shadowBehavior": "emissive",
       "atlasGroup": "fx.river",
       "licenseOrigin": {
         "type": "original",
@@ -17246,7 +17248,7 @@
         "date": "2026-12-29",
         "artifact": "docs/evidence/p15/native.png",
         "evidence": "docs/evidence/p15/art.md",
-        "digest": "60d002fbdd2608aa4c0990a87846637328eb5bbd650a6fef2de6f73ad2e0b9e2"
+        "digest": "74f9ada0e13bf157c67e0e0d7f6c859f8119df70e32d9a671ed37f8199d6381b"
       }
     },
     {

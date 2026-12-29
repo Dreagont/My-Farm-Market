@@ -12,7 +12,7 @@ const browser = await chromium.launch({
 });
 try {
   for (let attempt = 1; attempt <= 8; attempt++) {
-    const page = await browser.newPage();
+    const page = await browser.newPage({ locale: 'vi-VN' });
     try {
       const errors = [];
       page.on('pageerror', (e) => errors.push(e.message));
@@ -28,19 +28,21 @@ try {
       await page.goto(url('preview/'));
       const footer = page.getByTestId('build-id');
       assert.equal(await footer.innerText(), buildId);
-      await page.getByRole('button', { name: 'Farm mới' }).click();
-      await page.getByRole('button', { name: 'Xác nhận tạo' }).click();
-      await page.getByRole('button', { name: /Gieo cà rốt/ }).waitFor();
+      assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+      await page.getByRole('button', { name: 'New Farm' }).click();
+      await page.getByLabel('Farm name').fill('Đồi xanh');
+      await page.getByRole('button', { name: 'Confirm' }).click();
+      await page.getByRole('button', { name: /Plant carrots/ }).waitFor();
       await page.reload();
-      await page.getByRole('button', { name: 'Tiếp tục' }).waitFor();
+      await page.getByRole('button', { name: 'Continue' }).waitFor();
       assert.equal(await footer.innerText(), buildId);
+      await page
+        .getByText(/Đồi xanh/)
+        .first()
+        .waitFor();
+      await page.locator('canvas').waitFor();
       assert.deepEqual(errors, []);
-      console.log(
-        'Profile smoke PASS',
-        base.href,
-        buildId,
-        'legacy cash, preview footer, new farm and reload',
-      );
+      console.log('Profile smoke PASS', base.href, buildId, 'legacy cash, preview footer, new farm and reload');
       break;
     } catch (error) {
       if (attempt === 8) throw error;

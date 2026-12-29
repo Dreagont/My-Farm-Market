@@ -99,3 +99,16 @@ rejectsManifest('CF-P15.04 reject concept backdrop',m=> {
 rejectsManifest('frame change invalidates native review',m=>{
   m.assets.find(a=>a.assetId==='crop.carrot.growth').animationStates[4].frames=[0];
 },/stale review digest/);
+
+test('CF-P15.01 reference provenance remains independent of layout and missing inputs stop review',async()=>{
+  const {createHash}=await import('node:crypto');
+  const dir=path.join(root,'references/approved');
+  const {references}=JSON.parse(fs.readFileSync(path.join(dir,'provenance.json')));
+  const verify=(read)=>references.map(ref=>{
+    const bytes=read(path.join(dir,ref.file));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),ref.sha256);
+    return ref.file;
+  });
+  assert.deepEqual(verify(fs.readFileSync),['ART_STYLE_MASTER.png','FARM_ENDGAME_REFERENCE.png']);
+  assert.throws(()=>verify(file=>fs.readFileSync(file+'.absent')),/ENOENT.*ART_STYLE_MASTER/);
+});

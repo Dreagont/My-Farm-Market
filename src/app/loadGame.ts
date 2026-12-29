@@ -1,11 +1,14 @@
-import { importSave } from '../platform/saveTransfer';
+import { importSave, SaveInputError, FutureSaveError } from '../platform/saveTransfer';
 import { type snapshot, backupKeys } from '../platform/save/database';
 function inspect(raw: string | undefined) {
   if (raw === undefined) return {};
   try {
     return { state: importSave(raw) };
   } catch (err) {
-    return { error: err instanceof Error ? err.message : 'Lỗi dữ liệu' };
+    return {
+      error: err instanceof SaveInputError ? err.message : 'Could not read this save.',
+      future: err instanceof FutureSaveError,
+    };
   }
 }
 export function loadGame(disk: Awaited<ReturnType<typeof snapshot>>) {
@@ -20,6 +23,6 @@ export function loadGame(disk: Awaited<ReturnType<typeof snapshot>>) {
     current,
     backups,
     recovery: !current.state && (disk.main !== undefined || disk.backups.some((v) => v !== undefined)),
-    incompatible: current.error?.includes('mới hơn') === true,
+    incompatible: current.future === true,
   };
 }

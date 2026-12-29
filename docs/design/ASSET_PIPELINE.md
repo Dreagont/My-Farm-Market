@@ -45,3 +45,9 @@ P15 nối validator vào content/build pipeline thật; dữ liệu enabled như
 ## 6. Missing asset và runtime recovery
 
 Boot critical UI/shared assets fail thì hiện panel tải lại với lỗi đọc được. Map bundle fail giữ map cũ, state/sim sống; generation token chặn load cũ mount. Nếu source mới phá compatibility, dừng enable content, không tự xóa feature. Artifact có thể tiếp tục disabled content đang làm nhưng release 1.0 phải bật toàn scope cam kết. Packed atlas unused cần xác minh dynamic alias/state trước khi xóa.
+
+## P15 enabled subset
+
+Run `npm ci` before asset verification. The editable native drawing program is [river.mjs](../../art/source/river.mjs) with material ramps in [palettes.ts](../../src/content/palettes.ts). Each drawing emits one sheet with explicit layers or poses. This preserves the authored pixel stamps and masks without a proprietary editor. `npm run art:export` intentionally resets those reviews. After visual inspection, set the reviewer, UTC date, proof, review note and approved status, then compute each review digest with the exported `fingerprint(asset)` in the validator. Never derive approval from a packing run.
+
+`npm run art:pack` writes six 1024² RGBA pages plus two HTML icon files. Use `npm run art:check` for byte comparison and an in-memory reverse-order repack checking all UVs, two-pixel edge extrusion and alias membership. Both content checks and production builds run it. All sample leases evict immediately at final release. No reference PNG is copied into the artifact. The complete catalog still rejects release.

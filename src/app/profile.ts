@@ -1,3 +1,4 @@
+import { units } from '../ui/components/controls';
 import { anchor } from '../core/clock';
 import type { Words } from '../core/rng';
 import { plotId } from '../core/ids';
@@ -5,7 +6,7 @@ import { starter } from '../content/foundation';
 import { heartbeatMs } from '../platform/ownership';
 import { openDatabase, previewDatabase } from '../platform/save/database';
 import { SaveCoordinator } from '../platform/save/saveCoordinator';
-import { importSave, maxBytes } from '../platform/saveTransfer';
+import { importSave, maxBytes, SaveInputError } from '../platform/saveTransfer';
 import type { Command } from '../sim/commands';
 import { newGame } from '../sim/newGame';
 import { farm, summary } from '../sim/queries';
@@ -14,7 +15,10 @@ import { titleScreen, type TitleModel } from '../ui/TitleScreen';
 import { loadGame } from './loadGame';
 
 const clock = { nowUtcMs: () => Date.now(), nowMonotonicMs: () => performance.now() };
-export async function mountProfile(root: HTMLElement) {
+export async function mountProfile(
+  root: HTMLElement,
+  project: (kind: ReturnType<typeof farm>['kind'] | 'study') => void,
+) {
   const db = await openDatabase(previewDatabase);
   const owner = crypto.randomUUID();
   const host = new SaveCoordinator(db, owner, clock.nowUtcMs);
@@ -35,6 +39,7 @@ export async function mountProfile(root: HTMLElement) {
   function render() {
     const p = host.state ? farm(host.state) : undefined;
     root.closest('.boot-shell')?.classList.toggle('compact', disk.compact);
+    project(screen === 'play' && p ? p.kind : 'study');
     ui.draw({
       profile: p,
       writer: host.writer,
@@ -46,7 +51,7 @@ export async function mountProfile(root: HTMLElement) {
       preview: preview ? summary(importSave(preview)) : undefined,
       screen,
       compact: disk.compact,
-      message: host.dirty ? 'Đang chờ lưu…' : message,
+      message: host.dirty ? 'Saving…' : message,
       warning: warning || loaded.current.error || '',
     });
   }
@@ -58,12 +63,12 @@ export async function mountProfile(root: HTMLElement) {
       } catch (e) {
         if (host.blocked) {
           warning =
-            'Không thể lưu. Kiểm tra dung lượng và quyền ghi. ' +
+            'Could not save. Check storage space and permissions. ' +
             (host.lastSaved !== undefined
-              ? 'Lần lưu cuối ' + new Date(host.lastSaved).toLocaleString('vi-VN')
+              ? 'Last saved ' + new Date(host.lastSaved).toLocaleString('en-US')
               : '');
           message = '';
-        } else warning = e instanceof Error ? e.message : 'Không thể đọc hồ sơ.';
+        } else warning = e instanceof SaveInputError ? e.message : 'Unable to read your farm. Try again.';
       }
       if (!disposed) render();
     });
@@ -81,11 +86,15 @@ export async function mountProfile(root: HTMLElement) {
     const coins = s.wallet.coins,
       sold = s.stats.sold;
     now = anchor(clock);
-    if (now() < s.header.simulatedThroughUtc) warning = 'Đồng hồ lùi. Giữ mốc thời gian đã lưu.';
+    if (now() < s.header.simulatedThroughUtc) warning = 'Your clock moved back. The saved time is unchanged.';
     await host.tick(now(), 'offline', true);
     if (s.stats.sold > sold)
       message =
-        'Trong lúc vắng, đã bán ' + (s.stats.sold - sold) + ' món, thu ' + (s.wallet.coins - coins) + ' xu.';
+        'While away, you sold ' +
+        units(s.stats.sold - sold, 'item') +
+        ' for ' +
+        units(s.wallet.coins - coins, 'coin') +
+        '.';
     screen = 'play';
     active = true;
   }
@@ -139,11 +148,15 @@ export async function mountProfile(root: HTMLElement) {
     const r = await host.dispatch(c, now());
     if (!r.ok) {
       if (r.code === 'SAVE_FAILED') throw Error(r.code);
-      warning =
-        r.code === 'CAPACITY_FULL'
-          ? 'Kho đã đầy. Hãy bày hàng lên kệ.'
-          : 'Không thực hiện được. Kiểm tra lại hồ sơ.';
-    } else message = 'Đã lưu · Lần ghi ' + r.revision;
+      const reasons: Record<string, string> = {
+        CAPACITY_FULL: 'Storage is full. Stock the shelf first.',
+        STALE_STATE: 'Your farm changed. Review the updated values and try again.',
+        NOT_ENOUGH_MONEY: 'Earn more coins at the stall first.',
+        NOT_ENOUGH_ITEMS: 'Harvest more carrots before stocking the shelf.',
+        READ_ONLY_TAB: 'Another tab controls this save. Request control to continue.',
+      };
+      warning = reasons[r.code] ?? 'The action is unavailable. Refresh your farm and try again.';
+    } else message = 'Saved · Revision ' + BigInt(r.revision).toLocaleString('en-US');
   }
   async function handle(action: string, input?: File | string) {
     if (!host.blocked) {
@@ -161,7 +174,7 @@ export async function mountProfile(root: HTMLElement) {
     if (action === 'damaged') {
       download(
         JSON.stringify({ current: disk.main, backups: disk.backups, previous: disk.damaged }),
-        'du-lieu-loi',
+        'damaged-data',
       );
       return;
     }
@@ -170,7 +183,7 @@ export async function mountProfile(root: HTMLElement) {
       await heartbeat();
       if (!host.writer) {
         channel?.postMessage({ type: 'request', owner });
-        message = 'Đang chờ tab kia lưu và chuyển quyền.';
+        message = 'Waiting for the other tab to save and transfer control.';
       }
       return;
     }
@@ -185,14 +198,14 @@ export async function mountProfile(root: HTMLElement) {
     if (action === 'back') {
       await flush();
       await reload();
-      if (host.writer && host.state && !host.blocked) message = 'Đã lưu trên máy này.';
+      if (host.writer && host.state && !host.blocked) message = 'Saved on this computer.';
       return;
     }
     if (!host.writer || loaded.incompatible) return;
     if (action === 'retry') {
       await host.retry(now(), active ? 'online' : 'offline', disk.compact);
       warning = '';
-      message = 'Đã kiểm tra quyền ghi. Vui lòng thực hiện lại thao tác.';
+      message = 'Storage is available. Try your action again.';
       return;
     }
     if (host.blocked) return;
@@ -201,7 +214,7 @@ export async function mountProfile(root: HTMLElement) {
         await host.settings(!disk.compact);
         disk.compact = !disk.compact;
       } catch {
-        warning = 'Không thể lưu cài đặt. Hãy kiểm tra quyền ghi và thử lại.';
+        warning = 'Could not save settings. Check storage permissions and retry.';
       }
       return;
     }
@@ -213,7 +226,8 @@ export async function mountProfile(root: HTMLElement) {
     if (action === 'file' || action.startsWith('restore-')) {
       let text: string;
       if (input instanceof File) {
-        if (input.size > maxBytes) throw Error('Tệp vượt 16 MiB.');
+        if (input.size > maxBytes)
+          throw new SaveInputError('Choose a save file smaller than or equal to 16 MiB.');
         text = await input.text();
       } else text = loaded.backups[Number(action.slice(8))]!.raw;
       importSave(text);
@@ -224,7 +238,8 @@ export async function mountProfile(root: HTMLElement) {
     }
     if (action === 'create' || action === 'confirm') {
       const create = action === 'create';
-      if (create && (typeof input !== 'string' || !input.trim())) throw Error('Hãy nhập tên nông trại.');
+      if (create && (typeof input !== 'string' || !input.trim()))
+        throw new SaveInputError('Enter a farm name.');
       const next = create
         ? newGame(
             crypto.randomUUID(),
@@ -239,9 +254,9 @@ export async function mountProfile(root: HTMLElement) {
       now = anchor(clock);
       active = true;
       screen = 'play';
-      message = 'Đã lưu trên máy này.';
+      message = 'Saved on this computer.';
       if (host.state && host.state.stats.sold > sold)
-        message += ' Đã bán thêm ' + (host.state.stats.sold - sold) + ' món trong lúc vắng.';
+        message += ' You sold ' + units(host.state.stats.sold - sold, 'item') + ' while away.';
       return;
     }
     await command(action);

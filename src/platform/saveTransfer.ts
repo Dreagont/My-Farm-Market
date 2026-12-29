@@ -14,6 +14,8 @@ import { commandTypes, type GameState } from '../sim/state';
 export const maxBytes = 16 * 1024 * 1024;
 export const schemaVersion = 1;
 const format = 'my-farm-market-save';
+export class SaveInputError extends Error {}
+export class FutureSaveError extends SaveInputError {}
 const record = z.strictObject;
 const uint = z.int().nonnegative();
 const big = z
@@ -162,7 +164,7 @@ const schema = record({
 });
 
 function invariant(valid: boolean) {
-  if (!valid) throw Error('Dữ liệu sở hữu hoặc số lượng không nhất quán.');
+  if (!valid) throw new SaveInputError('The save contains inconsistent ownership or quantities.');
 }
 function validate(s: GameState) {
   const h = s.header,
@@ -275,12 +277,12 @@ function validate(s: GameState) {
 
 export function importSave(text: string): GameState {
   if (typeof text !== 'string' || new TextEncoder().encode(text).length > maxBytes)
-    throw Error('Tệp vượt 16 MiB.');
+    throw new SaveInputError('Choose a save file smaller than or equal to 16 MiB.');
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
   } catch {
-    throw Error('Tệp JSON không hợp lệ.');
+    throw new SaveInputError('Invalid JSON. Choose a valid farm export.');
   }
   if (
     typeof parsed === 'object' &&
@@ -289,10 +291,10 @@ export function importSave(text: string): GameState {
     typeof parsed.schemaVersion === 'number' &&
     parsed.schemaVersion > schemaVersion
   )
-    throw Error('Cần phiên bản mới hơn. Hãy giữ tệp gốc.');
+    throw new FutureSaveError('This save requires a newer version. Keep the original file.');
   const result = schema.safeParse(parsed);
   if (!result.success)
-    throw Error('Sai phiên bản hoặc dữ liệu tại ' + result.error.issues[0]?.path.join('.'));
+    throw new SaveInputError('Unsupported or damaged save. Choose another export.');
   return validate(result.data.save);
 }
 export function exportSave(save: GameState, exportedAtUtc: number) {
