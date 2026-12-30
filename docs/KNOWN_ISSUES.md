@@ -34,3 +34,9 @@ Khi có lỗi runtime mới, ghi severity, task/build, setup, steps, expected/ac
 - The owner flagged changing farmer outfit and silhouette across directions, and whole carrot roots visible above soil. Revisit the directional sheets together and distinguish a rooted crop from the harvested icon in a future crop and character art pass. P06 uses existing crop icons in the journal. Planted sprites and farmer sheets remain open for review.
 - The truck appears beside the road without changing walkability or requesting camera focus. Recheck the full vehicle lineup with live export orders. Recheck the shared harvest path with scheduled automation and the frozen profile with live weather and map switching in their own phases.
 - The P06 review covers desktop Chromium on Cloud software rendering. Hardware performance, human listening and independent playtesting remain open.
+
+## Grand Opening follow-up
+
+- Review the farmer's directional outfit against the approved reference and keep carrot roots covered until harvest. P07 introduced new crop sheets. P17 changes the store and surrounding terrain and leaves those character and crop sheets unchanged. Final art approval remains open.
+- The two-district trace uses desktop Chromium with software graphics. Repeat the profile on physical desktop GPUs before accepting hardware frame budgets. No audio listening or physical power-loss test is claimed.
+- Order and allocation preservation can be checked with accepted input snapshots. Export dispatch, route advancement, cancellation and the later ranch transition remain separate phase work. Tiers 5 and 6 keep their catalog requirements.

@@ -1,37 +1,35 @@
 {
   "checkpoint": {
-    "phase": "P07",
-    "task": "P07.16",
-    "identity": "P07 first public proof on 5f2df9afbb56229b80ba75c60621e6bc522a667e",
-    "build": "0.1.0-0b4f73330e69",
+    "phase": "P17",
+    "task": "P17.12",
+    "identity": "P17 Grand Opening on the P07 release baseline",
+    "build": "0.1.0-5f6fe5583901",
     "content": "3.1.1 / WEB_BALANCE_V3",
-    "schema": "Schema 4, prior 1 to 3 supported",
+    "schema": "Schema 5, prior 1 to 4 supported",
     "changed": [
       "src/",
       "tests/",
-      "public/",
-      "art/",
       "tools/",
-      "docs/"
+      "docs/",
+      "vite.config.ts"
     ],
     "decisions": [
-      "Preserve later-stage gates. No export unlock or cross-map shipping in Family.",
-      "Use a single physical ledger, producer snapshots and minute measurements."
+      "The same store and global ledger serve both districts. The purchase includes the Tier 4 crew.",
+      "Later export counters are fixture inputs only. Keep the ranch locked."
     ],
     "results": [
-      "All 16 tasks verified. CI 52638713389 and Pages 52640874035 passed.",
-      "127 of 268 tasks verified or deployed. The public juice sale and receipt seal matched."
+      "Targeted migration, two-map, desktop and fault comparisons are recorded in docs/evidence/p17/REVIEW.md."
     ],
     "defects": [
-      "Prevented automatic rolls without a storage route. Restricted producer animation redraws to visible sites outside dialogs."
+      "Retained a stable payment button while sales settle and corrected management actions queued behind a till save."
     ],
-    "remaining": "Final exact-main CI, annotated v3-p07 and Pages verification in the release handoff. Later phases remain outside this scope.",
-    "next": "Stop at the accepted P07 boundary.",
+    "remaining": "Hosted CI, Pages, live Grand Opening and exact seal verification.",
+    "next": "Verify the public Grand Opening receipt and deployment before phase acceptance.",
     "docs": [
       "AGENTS.md",
-      "docs/phases/P07/TASKS.md",
-      "docs/phases/P07/TEST_PLAN.md",
-      "docs/phases/P07/ACCEPTANCE.md",
+      "docs/phases/P17/TASKS.md",
+      "docs/phases/P17/ACCEPTANCE.md",
+      "docs/phases/P17/TEST_PLAN.md",
       "docs/decisions.md",
       "docs/KNOWN_ISSUES.md"
     ]
@@ -507,7 +505,7 @@
       }
     },
     "P17": {
-      "status": "PLANNED"
+      "status": "IN_REVIEW"
     },
     "P18": {
       "status": "PLANNED"
@@ -3773,40 +3771,292 @@
       }
     },
     "P17.01": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Explain the catalog gates.",
+        "result": "Three distinct paid products and ten owned plots qualify before ninety minutes.",
+        "counterfactual": "A thousand duplicates and the Apple gift did not count as new paid SKUs. Withhold the third sale or remove one gate to block.",
+        "regression": "No filler building or pen count required.",
+        "checks": "CF-P17.01 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "All six economic rows show actual and required amounts.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/preview.png",
+          "docs/evidence/p17/5f6fe5583901/preview.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P17.02": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Price and plan relocation before spending.",
+        "result": "A repeat query returns the same revision, placement token, balance version and 20,000 fee.",
+        "counterfactual": "An intervening checkout can settle. Changing the layout or price token rejects the old quote.",
+        "regression": "One coin short rejects, exact funds leave zero.",
+        "checks": "CF-P17.02 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "The wallet projection and three cost components fit together above the payment.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/preview.png",
+          "docs/evidence/p17/5f6fe5583901/preview.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P17.03": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Commit the entire business once.",
+        "result": "A single durable receipt binds the backup, placements, crew, stage and payment.",
+        "counterfactual": "An aborted transaction preserved the old profile. Lost acknowledgement and replay after eviction returned the original receipt.",
+        "regression": "Chest draw order, level changes and RNG survive the writer transition.",
+        "checks": "CF-P17.03 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "The overview opens from the new district after saving.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/overview.png",
+          "docs/evidence/p17/5f6fe5583901/overview.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P17.04": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Transfer retail and production without resetting work.",
+        "result": "The Juicer retains its ID in Market Bay 1 while the pen remains at home.",
+        "counterfactual": "A batch waiting for space remained pending after its apples were consumed and delivered once when space opened.",
+        "regression": "The original ten purchased plots remain owned. The twelve original positions remain eligible.",
+        "checks": "CF-P17.04 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "The former store footprint is a paved plaza with no retail fixtures.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/mixed.png",
+          "docs/evidence/p17/5f6fe5583901/mixed.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P17.05": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Recover from quota, abort, reload and writer takeover.",
+        "result": "Reload finds the original farm or the complete expanded business and its separate backup.",
+        "counterfactual": "Quota exhaustion and abort after individual puts produced no partial records. The epoch check rejected the stale owner.",
+        "regression": "Retry debited the fee exactly once.",
+        "checks": "CF-P17.05 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "The loaded market has one active store and two staffed lanes.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/market.png",
+          "docs/evidence/p17/5f6fe5583901/market.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P17.06": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Switch districts with independent cameras.",
+        "result": "The two tabs and keyboard switch without replacing the document. Both districts use the same clock.",
+        "counterfactual": "One hundred changes retained one active view and the split simulation matched the fixed timeline.",
+        "regression": "Selection and zoom restored by map after resize.",
+        "checks": "CF-P17.06 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "The compact frame keeps the service controls and both map tabs accessible.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/compact.png",
+          "docs/evidence/p17/5f6fe5583901/compact.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P17.07": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Validate display plans, capacities and logistics.",
+        "result": "The three commercial layouts total 600, 2,000 and 8,000 spaces.",
+        "counterfactual": "Overlapping fixtures reject. The stocker left locked, reserved and escrow goods in place after free items ran out.",
+        "regression": "Assignment and quantities survived both synthetic tier upgrades.",
+        "checks": "CF-P17.07 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "The floor editor shows numbered fixtures, queue strips and checkout locations.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/plan.png",
+          "docs/evidence/p17/5f6fe5583901/plan.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P17.08": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Bound real checkout by stock, customers and staffing.",
+        "result": "Shelf units, paid receipts and crew work agree. Category substitutions are counted.",
+        "counterfactual": "A saturated Rush with closed lanes sold nothing. Reopening one lane released only earned service.",
+        "regression": "Rendering reads the checkout and cannot mint cash.",
+        "checks": "CF-P17.08 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "The shopping bag and checkout feedback use paid product data.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/market.png",
+          "docs/evidence/p17/5f6fe5583901/market.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P17.09": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Keep staff roles and progression durable.",
+        "result": "Training a cashier increased capacity by five percent and survived reload.",
+        "counterfactual": "Pausing the only restocker removed transfers without banking the missed work.",
+        "regression": "Tier upgrades add only the extra included staff.",
+        "checks": "CF-P17.09 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "The crew panel identifies roles, levels, lane, handled units and price.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/crew.png",
+          "docs/evidence/p17/5f6fe5583901/crew.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P17.10": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Resolve current business alerts by stable ID.",
+        "result": "The processor warning points to its relocated market bay. Harvest and feed alerts point home.",
+        "counterfactual": "Clearing pending output removed the old target. A stale action cannot create a second machine.",
+        "regression": "Remote training went through the same writer and survived reload.",
+        "checks": "CF-P17.10 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "The overview separates bottlenecks and revenue sources from available actions.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/overview.png",
+          "docs/evidence/p17/5f6fe5583901/overview.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P17.11": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Reveal a committed store and offer one separate opening ticket.",
+        "result": "The browser observed the fee on disk before Skip. One explicit call schedules a 30-second warning and 60-second Rush.",
+        "counterfactual": "Skip, hide, replay and reload leave grant and expense history alone. A second spend rejects.",
+        "regression": "The tutorial ticket has its own consumption record.",
+        "checks": "CF-P17.11 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "A moving transport precedes the market reveal. Reduced motion uses a static card.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/market.png",
+          "docs/evidence/p17/5f6fe5583901/market.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P17.12": {
-      "status": "PLANNED"
+      "status": "VERIFIED",
+      "evidence": {
+        "build": "0.1.0-5f6fe5583901",
+        "utc": "2026-12-30T01:08:52.239Z",
+        "review": "self-review",
+        "save": "Schema 5. Migration backup, one-writer fault controls, ordered chest history, import and reload compared.",
+        "intent": "Reconcile all migration assets and rejection paths.",
+        "result": "The conservation check compares the complete simulation outside the explicit expansion delta.",
+        "counterfactual": "Deleting an order, producer, stack, seed right or RNG draw invalidated a clone even with the correct wallet.",
+        "regression": "Orders retain their terms and escrow. No later phase is implemented.",
+        "checks": "CF-P17.12 comparison and regression in REVIEW.md.",
+        "visual": "inspected",
+        "observations": "Display assignment reads physical stock with a compatible return preview.",
+        "files": [
+          "docs/evidence/p17/REVIEW.md",
+          "docs/evidence/p17/5f6fe5583901/displays.png",
+          "docs/evidence/p17/5f6fe5583901/displays.json",
+          "docs/evidence/p17/5f6fe5583901/gates.txt",
+          "docs/evidence/p17/5f6fe5583901/desktop.txt"
+        ],
+        "verdict": "PASS"
+      }
     },
     "P18.01": {
       "status": "PLANNED"

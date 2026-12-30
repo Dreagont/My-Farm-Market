@@ -1,0 +1,41 @@
+{
+  "id": "market",
+  "x": -190,
+  "y": -352,
+  "z": 2,
+  "detail": 2,
+  "fit": false,
+  "follow": false,
+  "selection": "store",
+  "culled": 4539,
+  "live": 742,
+  "bounds": {
+    "x": 31,
+    "y": 112,
+    "w": 640,
+    "h": 484
+  },
+  "atlasBytes": 20971520,
+  "materials": 1120128,
+  "lights": 0,
+  "water": 0,
+  "opacity": 0,
+  "foot": {
+    "x": 296,
+    "y": 1160
+  },
+  "order": 11601000,
+  "walking": false,
+  "retail": {
+    "basket": "carrot",
+    "paid": "retail:1227",
+    "amount": "40",
+    "visible": 7,
+    "coin": false,
+    "phase": "checkout"
+  },
+  "megaWidth": 0,
+  "stageIndex": -1,
+  "facing": "down",
+  "carrying": true
+}

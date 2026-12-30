@@ -1,0 +1,33 @@
+{
+  "id": "farm_home",
+  "x": 0,
+  "y": 0,
+  "z": 2,
+  "detail": 2,
+  "fit": false,
+  "follow": false,
+  "selection": "",
+  "culled": 1676,
+  "live": 1088,
+  "bounds": {
+    "x": -64,
+    "y": -64,
+    "w": 848,
+    "h": 550
+  },
+  "atlasBytes": 20971520,
+  "materials": 592256,
+  "lights": 0,
+  "water": 327680,
+  "opacity": 0,
+  "foot": {
+    "x": 248,
+    "y": 232
+  },
+  "order": 2321002,
+  "walking": false,
+  "megaWidth": 0,
+  "stageIndex": -1,
+  "facing": "down",
+  "carrying": true
+}

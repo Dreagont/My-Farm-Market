@@ -2,7 +2,7 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-127/268 VERIFIED hoặc DEPLOYED. Tiếp theo P17.01
+139/268 VERIFIED hoặc DEPLOYED. Tiếp theo P17 (review và đóng phase)
 
 | Phase | State | Verified tasks | Gate | Live |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@
 | [P05](phases/P05/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P05/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P06](phases/P06/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P06/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P07](phases/P07/OVERVIEW.md) | DEPLOYED | 16/16 | [ACCEPTANCE](phases/P07/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
-| [P17](phases/P17/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P17/ACCEPTANCE.md) | Not verified live |
+| [P17](phases/P17/OVERVIEW.md) | IN_REVIEW | 12/12 | [ACCEPTANCE](phases/P17/ACCEPTANCE.md) | Not verified live |
 | [P08](phases/P08/OVERVIEW.md) | PLANNED | 0/16 | [ACCEPTANCE](phases/P08/ACCEPTANCE.md) | Not verified live |
 | [P09](phases/P09/OVERVIEW.md) | PLANNED | 0/16 | [ACCEPTANCE](phases/P09/ACCEPTANCE.md) | Not verified live |
 | [P18](phases/P18/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P18/ACCEPTANCE.md) | Not verified live |

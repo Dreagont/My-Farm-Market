@@ -4,45 +4,43 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**127/268 VERIFIED hoặc DEPLOYED. Tiếp theo P17.01**
+**139/268 VERIFIED hoặc DEPLOYED. Tiếp theo P17 (review và đóng phase)**
 
-Checkpoint P07 / [P07.16](phases/P07/TASKS.md#task-p07-16) · P07 first public proof on 5f2df9afbb56229b80ba75c60621e6bc522a667e
+Checkpoint P17 / [P17.12](phases/P17/TASKS.md#task-p17-12) · P17 Grand Opening on the P07 release baseline
 
-- Build — 0.1.0-0b4f73330e69
+- Build — 0.1.0-5f6fe5583901
 - Content — 3.1.1 / WEB_BALANCE_V3
-- Schema — Schema 4, prior 1 to 3 supported
+- Schema — Schema 5, prior 1 to 4 supported
 
 ## Next action
 
-Stop at the accepted P07 boundary.
+Verify the public Grand Opening receipt and deployment before phase acceptance.
 
-Remaining — Final exact-main CI, annotated v3-p07 and Pages verification in the release handoff. Later phases remain outside this scope.
+Remaining — Hosted CI, Pages, live Grand Opening and exact seal verification.
 
 ## Changed
 
 - src/
 - tests/
-- public/
-- art/
 - tools/
 - docs/
+- vite.config.ts
 
 ## Decisions
 
-Preserve later-stage gates. No export unlock or cross-map shipping in Family. · Use a single physical ledger, producer snapshots and minute measurements. · [Decision log](decisions.md)
+The same store and global ledger serve both districts. The purchase includes the Tier 4 crew. · Later export counters are fixture inputs only. Keep the ranch locked. · [Decision log](decisions.md)
 
 ## Observed results
 
-- All 16 tasks verified. CI 52638713389 and Pages 52640874035 passed.
-- 127 of 268 tasks verified or deployed. The public juice sale and receipt seal matched.
+- Targeted migration, two-map, desktop and fault comparisons are recorded in docs/evidence/p17/REVIEW.md.
 
 ## Defects and limits
 
-- Prevented automatic rolls without a storage route. Restricted producer animation redraws to visible sites outside dialogs.
+- Retained a stable payment button while sales settle and corrected management actions queued behind a till save.
 
 ## Context
 
-[AGENTS](../AGENTS.md) · [TASKS](phases/P07/TASKS.md) · [TEST_PLAN](phases/P07/TEST_PLAN.md) · [ACCEPTANCE](phases/P07/ACCEPTANCE.md) · [decisions](decisions.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md)
+[AGENTS](../AGENTS.md) · [TASKS](phases/P17/TASKS.md) · [ACCEPTANCE](phases/P17/ACCEPTANCE.md) · [TEST_PLAN](phases/P17/TEST_PLAN.md) · [decisions](decisions.md) · [KNOWN_ISSUES](KNOWN_ISSUES.md)
 
 ## Blocked
 
@@ -177,3 +175,15 @@ Không có blocker được ghi; trạng thái PLANNED không có nghĩa runtime
 - [P16.10](phases/P16/TASKS.md#task-p16-10) — Production IDB retained growth, sales, imports, backup identity and pending output. · [REVISION](evidence/P16/REVISION.md) · [blocked.png](evidence/P16/0.1.0-e41d0595c09c/blocked.png) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [parity.json](evidence/P16/0.1.0-e41d0595c09c/parity.json)
 - [P16.11](phases/P16/TASKS.md#task-p16-11) — Dot accepted the revised Family Farm vertical slice after identifying the first submission deficiencies. · [ACCEPTED](evidence/P16/ACCEPTED.md) · [REVISION](evidence/P16/REVISION.md) · [manifest.json](evidence/P16/0.1.0-e41d0595c09c/manifest.json) · [review-a.png](evidence/P16/0.1.0-e41d0595c09c/review-a.png) · [review-b.png](evidence/P16/0.1.0-e41d0595c09c/review-b.png) · [starter.png](evidence/P16/0.1.0-e41d0595c09c/starter.png) · [checkout.png](evidence/P16/0.1.0-e41d0595c09c/checkout.png) · [orchard-wide-fit.png](evidence/P16/0.1.0-e41d0595c09c/orchard-wide-fit.png) · [willow-compact-fit.png](evidence/P16/0.1.0-e41d0595c09c/willow-compact-fit.png) · [night-play.png](evidence/P16/0.1.0-e41d0595c09c/night-play.png) · [play.json](evidence/P16/0.1.0-e41d0595c09c/play.json) · [device.json](evidence/P16/0.1.0-e41d0595c09c/device/device.json)
 - [P16.12](phases/P16/TASKS.md#task-p16-12) — Full CI 52549343604 and Pages 52551591714 passed. Dot verified the live build and root receipt against the public commit. · [ACCEPTED](evidence/P16/ACCEPTED.md) · [CUTOVER](evidence/P16/CUTOVER.md) · [LIVE](evidence/P16/LIVE.md) · [candidate.png](evidence/P16/0.1.0-d471dc9cbe47/candidate.png) · [confirm.png](evidence/P16/0.1.0-d471dc9cbe47/confirm.png) · [wide.png](evidence/P16/0.1.0-d471dc9cbe47/live/wide.png) · [compact.png](evidence/P16/0.1.0-d471dc9cbe47/live/compact.png) · [compact-fit.png](evidence/P16/0.1.0-d471dc9cbe47/live/compact-fit.png) · [loops.json](evidence/P16/0.1.0-d471dc9cbe47/live/loops.json) · [continuity.txt](evidence/P16/0.1.0-d471dc9cbe47/live/continuity.txt) · [root-frames.json](evidence/P16/0.1.0-d471dc9cbe47/live/root-frames.json)
+- [P17.01](phases/P17/TASKS.md#task-p17-01) — Three distinct paid products and ten owned plots qualify before ninety minutes. · [REVIEW](evidence/p17/REVIEW.md) · [preview.png](evidence/p17/5f6fe5583901/preview.png) · [preview.json](evidence/p17/5f6fe5583901/preview.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
+- [P17.02](phases/P17/TASKS.md#task-p17-02) — A repeat query returns the same revision, placement token, balance version and 20,000 fee. · [REVIEW](evidence/p17/REVIEW.md) · [preview.png](evidence/p17/5f6fe5583901/preview.png) · [preview.json](evidence/p17/5f6fe5583901/preview.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
+- [P17.03](phases/P17/TASKS.md#task-p17-03) — A single durable receipt binds the backup, placements, crew, stage and payment. · [REVIEW](evidence/p17/REVIEW.md) · [overview.png](evidence/p17/5f6fe5583901/overview.png) · [overview.json](evidence/p17/5f6fe5583901/overview.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
+- [P17.04](phases/P17/TASKS.md#task-p17-04) — The Juicer retains its ID in Market Bay 1 while the pen remains at home. · [REVIEW](evidence/p17/REVIEW.md) · [mixed.png](evidence/p17/5f6fe5583901/mixed.png) · [mixed.json](evidence/p17/5f6fe5583901/mixed.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
+- [P17.05](phases/P17/TASKS.md#task-p17-05) — Reload finds the original farm or the complete expanded business and its separate backup. · [REVIEW](evidence/p17/REVIEW.md) · [market.png](evidence/p17/5f6fe5583901/market.png) · [market.json](evidence/p17/5f6fe5583901/market.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
+- [P17.06](phases/P17/TASKS.md#task-p17-06) — The two tabs and keyboard switch without replacing the document. Both districts use the same clock. · [REVIEW](evidence/p17/REVIEW.md) · [compact.png](evidence/p17/5f6fe5583901/compact.png) · [compact.json](evidence/p17/5f6fe5583901/compact.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
+- [P17.07](phases/P17/TASKS.md#task-p17-07) — The three commercial layouts total 600, 2,000 and 8,000 spaces. · [REVIEW](evidence/p17/REVIEW.md) · [plan.png](evidence/p17/5f6fe5583901/plan.png) · [plan.json](evidence/p17/5f6fe5583901/plan.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
+- [P17.08](phases/P17/TASKS.md#task-p17-08) — Shelf units, paid receipts and crew work agree. Category substitutions are counted. · [REVIEW](evidence/p17/REVIEW.md) · [market.png](evidence/p17/5f6fe5583901/market.png) · [market.json](evidence/p17/5f6fe5583901/market.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
+- [P17.09](phases/P17/TASKS.md#task-p17-09) — Training a cashier increased capacity by five percent and survived reload. · [REVIEW](evidence/p17/REVIEW.md) · [crew.png](evidence/p17/5f6fe5583901/crew.png) · [crew.json](evidence/p17/5f6fe5583901/crew.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
+- [P17.10](phases/P17/TASKS.md#task-p17-10) — The processor warning points to its relocated market bay. Harvest and feed alerts point home. · [REVIEW](evidence/p17/REVIEW.md) · [overview.png](evidence/p17/5f6fe5583901/overview.png) · [overview.json](evidence/p17/5f6fe5583901/overview.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
+- [P17.11](phases/P17/TASKS.md#task-p17-11) — The browser observed the fee on disk before Skip. One explicit call schedules a 30-second warning and 60-second Rush. · [REVIEW](evidence/p17/REVIEW.md) · [market.png](evidence/p17/5f6fe5583901/market.png) · [market.json](evidence/p17/5f6fe5583901/market.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
+- [P17.12](phases/P17/TASKS.md#task-p17-12) — The conservation check compares the complete simulation outside the explicit expansion delta. · [REVIEW](evidence/p17/REVIEW.md) · [displays.png](evidence/p17/5f6fe5583901/displays.png) · [displays.json](evidence/p17/5f6fe5583901/displays.json) · [gates.txt](evidence/p17/5f6fe5583901/gates.txt) · [desktop.txt](evidence/p17/5f6fe5583901/desktop.txt)
