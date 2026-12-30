@@ -1,0 +1,79 @@
+{
+  "buildId": "0.1.0-780f5a9f1751",
+  "base": "http://127.0.0.1:4173/My-Farm-Market/",
+  "elapsedMs": 78588,
+  "fee": "20000",
+  "plots": 10,
+  "bays": {
+    "storeServiceLot": "entity:2",
+    "market.proc.00": "producer:1"
+  },
+  "staff": [
+    {
+      "id": "crew:1",
+      "role": "cashier",
+      "lane": 0,
+      "active": true,
+      "included": true,
+      "level": 1,
+      "work": "29"
+    },
+    {
+      "id": "crew:2",
+      "role": "cashier",
+      "lane": 1,
+      "active": true,
+      "included": true,
+      "level": 0,
+      "work": "29"
+    },
+    {
+      "id": "crew:3",
+      "role": "restocker",
+      "lane": 0,
+      "active": true,
+      "included": true,
+      "level": 0,
+      "work": "0"
+    }
+  ],
+  "sale": {
+    "type": "RetailSaleRecorded",
+    "eventId": "retail:1219",
+    "sourceOperationId": "retail:1219",
+    "occurredAtUtc": 1798594456087,
+    "targetId": "entity:2",
+    "sku": "carrot",
+    "qty": "1",
+    "demandBps": 10000,
+    "multiplier": 1,
+    "unitPrice": "40",
+    "total": "40",
+    "period": "5995314"
+  },
+  "soldAtCommit": "1205",
+  "soldOnReload": "1262",
+  "wallet": {
+    "coins": "9515",
+    "researchPoints": "0",
+    "lifetimeRetailRevenue": "51165",
+    "lifetimeExportRevenue": "0",
+    "lifetimeGiftCoins": "0",
+    "lifetimeSpending": "41650"
+  },
+  "spentAtOpening": "40150",
+  "entitlementAfterReload": true,
+  "rush": {
+    "phase": "Warning",
+    "commandId": "bbad00ed-e4d2-40ba-abed-e26745740a96",
+    "startUtc": 1798594537270,
+    "endUtc": 1798594597270,
+    "baselineSold": "1264",
+    "baselineRevenue": "51285",
+    "potential": "0",
+    "units": "0",
+    "revenue": "0",
+    "emptyMs": 0
+  },
+  "errors": []
+}

@@ -3,7 +3,7 @@
     "phase": "P17",
     "task": "P17.12",
     "identity": "P17 Grand Opening on the P07 release baseline",
-    "build": "0.1.0-5f6fe5583901",
+    "build": "0.1.0-780f5a9f1751",
     "content": "3.1.1 / WEB_BALANCE_V3",
     "schema": "Schema 5, prior 1 to 4 supported",
     "changed": [
@@ -18,10 +18,12 @@
       "Later export counters are fixture inputs only. Keep the ranch locked."
     ],
     "results": [
-      "Targeted migration, two-map, desktop and fault comparisons are recorded in docs/evidence/p17/REVIEW.md."
+      "Targeted migration, two-map, desktop and fault comparisons are recorded in docs/evidence/p17/REVIEW.md.",
+      "The 0.1.0-780f5a9f1751 native recheck is in docs/evidence/p17/780f5a9f1751. The review explains compatibility with the earlier desktop captures."
     ],
     "defects": [
-      "Retained a stable payment button while sales settle and corrected management actions queued behind a till save."
+      "Retained a stable payment button while sales settle and corrected management actions queued behind a till save.",
+      "Let each Rush group change reach the canvas before pausing the management backdrop. Verified 15 groups and 200 real sales through Summary."
     ],
     "remaining": "Hosted CI, Pages, live Grand Opening and exact seal verification.",
     "next": "Verify the public Grand Opening receipt and deployment before phase acceptance.",

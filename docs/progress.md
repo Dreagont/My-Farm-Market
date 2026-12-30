@@ -8,7 +8,7 @@
 
 Checkpoint P17 / [P17.12](phases/P17/TASKS.md#task-p17-12) · P17 Grand Opening on the P07 release baseline
 
-- Build — 0.1.0-5f6fe5583901
+- Build — 0.1.0-780f5a9f1751
 - Content — 3.1.1 / WEB_BALANCE_V3
 - Schema — Schema 5, prior 1 to 4 supported
 
@@ -33,10 +33,12 @@ The same store and global ledger serve both districts. The purchase includes the
 ## Observed results
 
 - Targeted migration, two-map, desktop and fault comparisons are recorded in docs/evidence/p17/REVIEW.md.
+- The 0.1.0-780f5a9f1751 native recheck is in docs/evidence/p17/780f5a9f1751. The review explains compatibility with the earlier desktop captures.
 
 ## Defects and limits
 
 - Retained a stable payment button while sales settle and corrected management actions queued behind a till save.
+- Let each Rush group change reach the canvas before pausing the management backdrop. Verified 15 groups and 200 real sales through Summary.
 
 ## Context
 

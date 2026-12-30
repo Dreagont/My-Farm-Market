@@ -1,0 +1,50 @@
+
+> my-farm-market@0.1.0 prebuild
+> node tools/qa/promotion.mjs && node --import tsx tools/validate-content.ts && npm run art:check
+
+Accepted P16 slice: 0.1.0-e41d0595c09c
+Runtime content valid: 3.1.1/WEB_BALANCE_V3; 17 crops, 7 species, 6 recipes, 51 asset bindings. Asset bytes/approval are a separate release gate.
+
+> my-farm-market@0.1.0 art:check
+> npm run art:pack -- --check && npm run art:pack -- --test-repack
+
+
+> my-farm-market@0.1.0 art:pack
+> node --import tsx tools/assets/pack-atlases.ts --check
+
+Reviewed frames checked: 62 assets in 6 bundles
+
+> my-farm-market@0.1.0 art:pack
+> node --import tsx tools/assets/pack-atlases.ts --test-repack
+
+Reviewed frames checked: 62 assets in 6 bundles
+
+> my-farm-market@0.1.0 build
+> npm run typecheck && vite build
+
+
+> my-farm-market@0.1.0 typecheck
+> tsc --noEmit
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 972 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/.nojekyll                                   0.00 kB
+dist/build-meta.json                             0.10 kB │ gzip:   0.12 kB
+dist/preview/index.html                          0.95 kB │ gzip:   0.54 kB
+dist/index.html                                  0.97 kB │ gzip:   0.54 kB
+dist/demo.html                                  19.53 kB │ gzip:   8.37 kB
+dist/assets/main-Cd4mm7Z7.css                   36.51 kB │ gzip:   9.82 kB
+dist/assets/WebGLRenderer-Dm32qRjG.js            0.06 kB │ gzip:   0.08 kB
+dist/assets/webworkerAll-CuXXLZJR.js             0.07 kB │ gzip:   0.08 kB
+dist/assets/canvasUtils-DQieDeqC.js              5.86 kB │ gzip:   1.95 kB
+dist/assets/init-CGOa4aYf.js                    15.23 kB │ gzip:   4.76 kB
+dist/assets/CanvasRenderer-Bd-8Hx2Q.js          17.23 kB │ gzip:   5.68 kB
+dist/assets/browserAll-Czefo1AS.js              43.63 kB │ gzip:  11.27 kB
+dist/assets/WebGPURenderer-BnYqR86I.js          61.12 kB │ gzip:  17.45 kB
+dist/assets/main-CtiORaIm.js                   407.36 kB │ gzip: 130.89 kB
+dist/assets/createPreviewRenderer-B__TL2LB.js  436.54 kB │ gzip: 133.13 kB
+
+✓ built in 602ms

@@ -32,7 +32,8 @@ export async function createPreviewRenderer(
     | { scene: WorldScene; input: ReturnType<Session['attach']>; session: Session; resolution: number }
     | undefined;
   let lastFrame = 0,
-    lastView = '';
+    lastView = '',
+    lastRushGroup = 0;
 
   function leave() {
     playing?.input.dispose();
@@ -40,6 +41,7 @@ export async function createPreviewRenderer(
     playing = undefined;
     lastFrame = 0;
     lastView = '';
+    lastRushGroup = 0;
     delete canvas.dataset.world;
     canvas.removeAttribute('tabindex');
     canvas.removeAttribute('aria-label');
@@ -88,10 +90,15 @@ export async function createPreviewRenderer(
       input.step(lastFrame ? Math.max(0, time - lastFrame) : 0);
       lastFrame = time;
       const c = scene.camera;
+      // The report can open on the very tick the final group leaves.
+      // Draw each group boundary, including the empty checkout at Summary,
+      // before freezing the background behind a dialog.
+      const rushGroup = projection.rush?.phase === 'Active' ? projection.rush.groups : 0;
       // The focused management dialog owns input. Keep its live data ticking,
       // but avoid competing for GPU time with an obscured animated backdrop.
       if (
         lastView &&
+        rushGroup === lastRushGroup &&
         (projection.commerce || projection.tier === 3) &&
         width === canvas.width &&
         height === canvas.height &&
@@ -174,6 +181,7 @@ export async function createPreviewRenderer(
         return;
       }
       lastView = signature;
+      lastRushGroup = rushGroup;
       scene.draw(reduce.matches ? 0 : time / 1000);
       app.render();
       canvas.dataset.world = JSON.stringify({
