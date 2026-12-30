@@ -127,33 +127,54 @@ test('Reduced motion · replay and hide only dismiss the opening report', async 
 });
 test('Map coordinates · Fit, wheel, resize and per-map selection', async ({ page: p }) => {
   await load(p, true);
-  const canvas = p.locator('canvas[data-world]');
-  await expect.poll(async () => (await world(p)).id).toBe('market');
-  const point = async () => {
-    const { x, y, z } = await world(p);
-    const box = (await canvas.boundingBox())!;
-    return { x: box.x + x + 11 * 16 * z, y: box.y + y + 18.5 * 16 * z };
+  const shelf = 't4.shelf.00';
+  // Sample the rendered projection and its CSS rectangle in the same frame.
+  // Keep the standard 5 s assertion budget for each transition.
+  const sample = async (want: {
+    id?: string;
+    fit?: boolean;
+    selection?: string;
+    z?: number;
+    compact?: boolean;
+  }) => {
+    const hit = await p.waitForFunction(
+      (target) => {
+        const canvas = document.querySelector<HTMLCanvasElement>('canvas[data-world]');
+        if (!canvas) return false;
+        const { id, fit, selection, x, y, z, bounds } = JSON.parse(canvas.dataset.world!);
+        if (
+          (target.id !== undefined && id !== target.id) ||
+          (target.fit !== undefined && fit !== target.fit) ||
+          (target.selection !== undefined && selection !== target.selection) ||
+          (target.z !== undefined && z !== target.z) ||
+          (target.compact && !(bounds.w < 410))
+        )
+          return false;
+        const box = canvas.getBoundingClientRect();
+        return { x: box.x + x + 11 * 16 * z, y: box.y + y + 18.5 * 16 * z };
+      },
+      want,
+      { timeout: 5000 },
+    );
+    return hit.jsonValue();
   };
-  await b(p, 'Fit Map').click();
-  await expect.poll(async () => (await world(p)).fit).toBe(true);
-  const first = await point();
+  await sample({ id: 'market' });
+  await b(p, 'Fit Map').press('Enter');
+  const first = await sample({ fit: true });
   await p.mouse.click(first.x, first.y);
-  await expect.poll(async () => (await world(p)).selection).toBe('t4.shelf.00');
-  const here = await point();
+  const here = await sample({ selection: shelf, fit: false });
   await p.mouse.move(here.x, here.y);
   await p.mouse.wheel(0, -1500);
-  await expect.poll(async () => (await world(p)).z).toBe(4);
-  const zoomed = await point();
+  const zoomed = await sample({ z: 4 });
   expect(Math.abs(zoomed.x - here.x)).toBeLessThan(2);
   expect(Math.abs(zoomed.y - here.y)).toBeLessThan(2);
+  await p.keyboard.press('Escape');
   await p.setViewportSize({ width: 1024, height: 768 });
-  await expect.poll(async () => (await world(p)).bounds.w).toBeLessThan(410);
-  const last = await point();
+  const last = await sample({ compact: true, selection: '', z: 4 });
   await p.mouse.click(last.x, last.y);
-  await expect.poll(async () => (await world(p)).selection).toBe('t4.shelf.00');
-  await b(p, '2 Mixed Farm').click();
-  await expect.poll(async () => (await world(p)).id).toBe('farm_home');
-  await b(p, '1 Market').click();
-  await expect.poll(async () => (await world(p)).selection).toBe('t4.shelf.00');
-  expect((await world(p)).z).toBe(4);
+  await sample({ selection: shelf });
+  await p.keyboard.press('2');
+  await sample({ id: 'farm_home' });
+  await b(p, '1 Market').press('Enter');
+  await sample({ id: 'market', selection: shelf, z: 4 });
 });
