@@ -41,7 +41,8 @@
   width: 216px;
   image-rendering: pixelated;
   top: 51%;
-  animation: deliver 1.75s both;
+  left: calc(50% - 108px);
+  animation: deliver 2.3s both;
 }
 .grand-opening button {
   position: absolute;
@@ -83,39 +84,34 @@
 }
 @keyframes deliver {
   0%,
-  30% {
-    left: -220px;
+  10% {
+    transform: translateX(calc(50vw + 110px));
   }
-  54% {
-    left: calc(50% - 108px);
+  44% {
     transform: translateY(-5px);
   }
-  64% {
+  51% {
     transform: translateY(3px);
   }
+  57% {
+    transform: translateY(0);
+  }
   100% {
-    left: 104%;
+    transform: translateX(calc(-50vw - 110px));
   }
 }
 @keyframes unroll {
   0%,
-  11% {
+  7% {
     transform: scaleX(0);
   }
-  22%,
-  42% {
+  19%,
+  45% {
     transform: scaleX(1);
   }
-  55%,
-  69% {
-    transform: translateY(-40vh);
-  }
-  76%,
-  96% {
-    transform: translateY(0);
-  }
+  60%,
   100% {
-    opacity: 0;
+    transform: translateY(-40vh);
   }
 }
 @keyframes shower {

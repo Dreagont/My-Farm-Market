@@ -100,6 +100,9 @@ try {
   await expect.poll(async () => (await view()).id, { timeout: 15000 }).toBe('market');
   await shot('compact');
   await p.reload();
+  // A reload can interrupt pagehide before its lease release commits.
+  // Continue also works in a read-only tab, so verify actual write access.
+  await expect(button('New Farm')).toBeEnabled({ timeout: 30000 });
   await button('Continue').click();
   await canvas.waitFor();
   expect((await view()).id).toBe('market');
@@ -111,7 +114,13 @@ try {
   expect(after.receipts.filter((r) => r.events[0].type === 'ExpandBusiness')).toHaveLength(1);
   await expect(button('Skip celebration')).toHaveCount(0);
   await button('Business overview').click();
-  await button(/Use opening Rush/).press('Enter');
+  const ticket = button(/Use opening Rush/);
+  await expect(ticket).toBeEnabled();
+  await ticket.focus();
+  await expect(ticket).toBeFocused();
+  await p.keyboard.press('Enter');
+  await expect(p.locator('.panel-body[aria-busy=true]')).toHaveCount(0, { timeout: 15000 });
+  await expect(p.locator('.panel-error')).toHaveText('');
   await expect
     .poll(async () => (await disk(p)).grants['grant.grand_opening_rush'], { timeout: 15000 })
     .toBe(false);
