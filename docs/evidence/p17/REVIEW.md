@@ -12,7 +12,7 @@ One agent reviewed the release root in Cloud. The baseline was clean at main and
 
 ## Acceptance comparisons
 
-The direct tests are in [grand-opening.test.ts](../../../tests/integration/grand-opening.test.ts) and [business-expansion-faults.test.ts](../../../tests/integration/business-expansion-faults.test.ts). The [browser tests](../../../tests/e2e/p17.spec.ts) inspect IndexedDB, wait for the busy panel to settle and use the normal desktop controls. The [release walkthrough](../../../tools/qa/opening-smoke.mjs) runs on the unmodified browser clock from the existing Pages profile job before sealing.
+The direct tests are in `tests/integration/grand-opening.test.ts` and `tests/integration/business-expansion-faults.test.ts`. The browser tests in `tests/e2e/p17.spec.ts` inspect IndexedDB, wait for the busy panel to settle and use the normal desktop controls. The release walkthrough in `tools/qa/opening-smoke.mjs` runs on the unmodified browser clock from the existing Pages profile job before sealing.
 
 | Gate | Observation and counterfactual |
 | --- | --- |
