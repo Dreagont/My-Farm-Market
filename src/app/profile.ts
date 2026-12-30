@@ -184,6 +184,10 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
     if (!r.ok) {
       if (r.code === 'SAVE_FAILED') throw Error(r.code);
       const reasons: Record<string, string> = {
+        NOT_UNLOCKED: 'Review the requirements or unlock this product first.',
+        LANE_FULL: 'This lane already has two cashiers.',
+        COLD_DISPLAY_REQUIRED: 'Use a chilled display for milk or cheese.',
+        MIGRATION_CAPACITY: 'There are not enough market bays. Your farm has not moved.',
         PIN_LIMIT: 'Unpin a find before keeping another exact specimen.',
         PROTECTED: 'This find is protected. Review its current location first.',
         ALREADY_CLAIMED: 'You already collected this Apple pack.',
@@ -315,7 +319,37 @@ export async function mountProfile(root: HTMLElement, project: (play: Play | und
   function send(action: string, input?: File | string) {
     if (busy) return;
     busy = true;
-    void enqueue(() => handle(action, input)).finally(() => {
+    // A till can finish an autosave while a management click waits in this
+    // writer's queue. Bind that click to the current revision only if this
+    // writer, save, layout and last accepted player command are unchanged.
+    const seen = host.state,
+      epoch = host.epoch;
+    void enqueue(() => {
+      const latest = host.state;
+      if (
+        action === 'command' &&
+        typeof input === 'string' &&
+        seen?.store.market &&
+        latest &&
+        seen !== latest &&
+        host.epoch === epoch &&
+        seen.header.saveId === latest.header.saveId &&
+        seen.world.layoutRevision === latest.world.layoutRevision &&
+        seen.receipts.at(-1)?.commandId === latest.receipts.at(-1)?.commandId
+      ) {
+        const order = JSON.parse(input) as Command;
+        if (
+          order.expectedRevision === String(seen.header.revision) &&
+          ['Train', 'Hire', 'AssignWorker', 'AssignShelfProduct', 'ApplyStoreLayout', 'OpeningRush'].includes(
+            order.type,
+          )
+        ) {
+          order.expectedRevision = String(latest.header.revision);
+          input = JSON.stringify(order);
+        }
+      }
+      return handle(action, input);
+    }).finally(() => {
       busy = false;
     });
   }

@@ -1,0 +1,128 @@
+.grand-opening[open] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  overflow: hidden;
+  background: transparent;
+  padding: 0;
+}
+.grand-opening::backdrop {
+  background: #102032;
+  animation: unveil 3.8s both;
+}
+.grand-opening div {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(0deg, #9b2742, #d24643);
+  box-shadow:
+    inset 0 3px #ffc35b,
+    inset 0 -3px #ffc35b,
+    0 6px #311e3288;
+  color: #fff2c2;
+  text-shadow: 1px 2px #691630;
+  text-align: center;
+  animation: unroll 3.8s both;
+}
+.grand-opening strong {
+  display: block;
+  font:
+    bold 34px Georgia,
+    serif;
+}
+.grand-opening canvas {
+  position: absolute;
+  width: 216px;
+  image-rendering: pixelated;
+  top: 51%;
+  animation: deliver 1.75s both;
+}
+.grand-opening button {
+  position: absolute;
+  right: 5%;
+  bottom: 8%;
+  min-height: 46px;
+  z-index: 1;
+}
+.grand-opening i {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 13px;
+  animation: shower 1s both;
+}
+.grand-opening.still::backdrop {
+  animation: none;
+  background: #10203288;
+}
+.grand-opening.still :is(i, canvas) {
+  display: none;
+}
+.grand-opening.still div {
+  animation: none;
+}
+@keyframes unveil {
+  0% {
+    opacity: 0.3;
+  }
+  15%,
+  40% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes deliver {
+  0%,
+  30% {
+    left: -220px;
+  }
+  54% {
+    left: calc(50% - 108px);
+    transform: translateY(-5px);
+  }
+  64% {
+    transform: translateY(3px);
+  }
+  100% {
+    left: 104%;
+  }
+}
+@keyframes unroll {
+  0%,
+  11% {
+    transform: scaleX(0);
+  }
+  22%,
+  42% {
+    transform: scaleX(1);
+  }
+  55%,
+  69% {
+    transform: translateY(-40vh);
+  }
+  76%,
+  96% {
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes shower {
+  0% {
+    transform: translateY(-25px) rotate(0);
+  }
+  100% {
+    transform: translateY(105vh) rotate(680deg);
+  }
+}

@@ -3,7 +3,7 @@ import { control, number, units } from './components/controls';
 import { balance } from '../content/catalog';
 import { cropName } from '../content/crops';
 
-export function merchant(ctx: Actions) {
+export function merchant(ctx: Actions, preview: () => void, displays: () => void) {
   const { open, read, submit, write, inventory } = ctx;
   function shop() {
     const p = read(),
@@ -23,9 +23,9 @@ export function merchant(ctx: Actions) {
           tier.footprint.join(' × ') +
           ' tiles · ' +
           units(tier.shelfFixtures, 'shelf fixture') +
-          ' · One checkout every ' +
-          tier.rateDen +
-          ' s',
+          (p.business.market
+            ? ' · ' + p.business.market.checkout + ' checkouts/s'
+            : ' · One checkout every ' + tier.rateDen + ' s'),
         'key-figure',
       ),
       note('Sold ' + number(p.sold) + ' · ' + cash(p.revenue) + ' earned · ' + cash(p.cash) + ' available'),
@@ -39,14 +39,16 @@ export function merchant(ctx: Actions) {
           'key-figure',
         ),
         note(
-          number(p.sold) +
+          number(q.progress) +
             ' / ' +
             number(q.need) +
-            ' paid units · ' +
+            (p.tier === 4 ? ' exports · ' : p.tier === 5 ? ' route · ' : ' paid units · ') +
             t.footprint.join(' × ') +
             ' tiles · Capacity ' +
             t.shelfCapacity +
-            ' · One checkout every ' +
+            ' · ' +
+            t.rateNum +
+            ' checkouts per ' +
             t.rateDen +
             ' s',
         ),
@@ -87,7 +89,8 @@ export function merchant(ctx: Actions) {
           true,
         ),
       );
-    } else content.push(note('Tier 4 opens with the Grand Opening expansion.'));
+    } else if (p.tier === 3) content.push(control('Grand Opening preview', '', preview));
+    if (p.business.market) content.push(control('Displays and assignments', '', displays));
     content.push(
       note(
         'Checkout priority · ' + number(p.shelf) + ' / ' + number(p.shelfCapacity) + ' on display',

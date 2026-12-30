@@ -46,7 +46,7 @@ it('CF-P06.12 failed Golden commit does not advance the field, consume entitleme
     expect(await other.dispatch(command, 60000)).toMatchObject({ ok: true, replayed: false });
     const saved = await snapshot(db);
     expect(saved.backups[2]).toBe(raw);
-    expect(JSON.parse(saved.main!).schemaVersion).toBe(4);
+    expect(JSON.parse(saved.main!).schemaVersion).toBe(5);
     await other.refresh();
     for (let i = 0; i < 30; i++)
       expect(await other.dispatch(command, 60000)).toMatchObject({ ok: true, replayed: true });

@@ -11,7 +11,17 @@ import { frontier } from '../content/world';
 
 export type Farm = ReturnType<typeof farm>;
 export type HudAction =
-  'fit' | 'detail' | 'follow' | 'interact' | 'quality' | 'watch' | 'focus' | 'map' | 'command';
+  | 'fit'
+  | 'detail'
+  | 'follow'
+  | 'interact'
+  | 'quality'
+  | 'watch'
+  | 'focus'
+  | 'map'
+  | 'command'
+  | 'switch'
+  | 'recap';
 const line = (text: string) => {
   const p = document.createElement('p');
   p.textContent = text;
@@ -101,6 +111,8 @@ export function hud(
     if (s.id === 'seed') return 'Seed kiosk · Chests & discovery';
     if (s.id === 'equipment') return 'Automation · Tools and policies';
     if (s.id === 'animal') return 'Animal Shop · Pens and feed';
+    if (s.id.includes('.shelf.')) return s.name + ' · Manage displays and stock';
+    if (s.id.includes('.checkout.')) return 'Checkout · Manage employees';
     if (s.id === 'store')
       return (
         s.name + ' · ' + (p.stock ? 'Stock ' + units(p.stock, 'carrot') : 'On shelf: ' + number(p.shelf))
@@ -129,7 +141,30 @@ export function hud(
     options,
     preset === 'Low',
     chime,
+    () => act('recap'),
   );
+  const business = control(
+    profile().stage === 'family' ? 'Grand Opening' : 'Business overview',
+    '',
+    panels.business,
+  );
+  business.className = 'business-link';
+  if (profile().stage === 'growing') {
+    name.remove();
+    const tabs = document.createElement('nav');
+    tabs.className = 'district-tabs';
+    tabs.setAttribute('aria-label', 'Districts');
+    for (const [key, label] of [
+      ['market', '1 Market'],
+      ['farm_home', '2 Mixed Farm'],
+    ] as const) {
+      const tab = control(label, '', () => act('switch', key));
+      tab.setAttribute('aria-current', String(map.id === key));
+      tabs.append(tab);
+    }
+    header.append(tabs);
+  }
+  header.append(business);
   const build = control('Build & land', '', panels.build);
   let refreshInventory: (() => void) | undefined;
   const inventory = control('Inventory', '', () => {
@@ -203,7 +238,11 @@ export function hud(
       line(
         'High and Ultra preview the slice lighting and river. Advanced weather and reflections are still in development.',
       ),
-      line('Keyboard shortcut 1 returns to Family Farm. Reduced motion follows your system settings.'),
+      line(
+        profile().stage === 'family'
+          ? 'Keyboard shortcut 1 returns to Family Farm. Reduced motion follows your system settings.'
+          : '1 Market · 2 Mixed Farm · Reduced motion follows your system settings.',
+      ),
     ]);
   });
   bar.append(
@@ -211,7 +250,7 @@ export function hud(
     button('Detail', 'detail', 'Return to your last detail scale'),
     button('Follow', 'follow', 'Center the camera on the player'),
     interact,
-    control('Watch stall', '', () => act('watch', 'store')),
+    control(profile().stage === 'family' ? 'Watch stall' : 'Watch store', '', () => act('watch', 'store')),
     inventory,
     build,
     control('Seed chests', '', panels.seeds),
@@ -246,7 +285,8 @@ export function hud(
       clock.dateTime = clock.textContent;
     }
     if (!write() && shell.classList.contains('folded')) fold.click();
-    const goal = hideHints ? 'Wallet' : p.tutorial.goal;
+    business.hidden = p.tier < 3;
+    const goal = hideHints ? 'Wallet' : (p.business.market?.bottleneck ?? p.tutorial.goal);
     const text = goal;
     if (objective.textContent !== text) objective.textContent = text;
     const zoom = Math.round(z * 100) + '%';

@@ -1,3 +1,5 @@
+import { marketBays } from '../../content/stores';
+import { services } from '../business/previewExpansion';
 import { balance, getCrop } from '../../content/catalog';
 import { familyBays } from '../../content/slices/familySlice';
 import { recipeFor } from '../../content/recipes';
@@ -20,6 +22,7 @@ import {
 } from '../production';
 import type { GameState } from '../state';
 
+const homeLimit = (s: GameState) => (s.store.market ? 36 : 12);
 export const jobs = [
   'Restaurant',
   'BuyFeed',
@@ -98,7 +101,7 @@ export function paidTypes(s: GameState) {
 }
 export function siteOf(s: GameState, u: Producer) {
   const home = s.world.maps.farm_home!,
-    table = animal(u.kind) ? home.placements : home.serviceBayAssignments;
+    table = animal(u.kind) ? home.placements : services(s);
   return Object.keys(table).find((k) => table[k] === u.id) ?? '';
 }
 export function unlocked(s: GameState, kind: string) {
@@ -158,7 +161,7 @@ export const cargo = (s: GameState) =>
 function place(s: GameState, u: Producer, site: string) {
   const home = s.world.maps.farm_home!,
     pen = !!animal(u.kind);
-  const table = pen ? home.placements : home.serviceBayAssignments,
+  const table = pen ? home.placements : services(s),
     from = siteOf(s, u);
   if (!site) {
     if (!from || u.batch || u.pending) throw Error('BUSY');
@@ -166,7 +169,8 @@ function place(s: GameState, u: Producer, site: string) {
     u.repeat = false;
     release(s, u);
   } else {
-    if (!(pen ? home.ownedPlotIds : familyBays).includes(site) || table[site]) throw Error('INVALID_TARGET');
+    if (!(pen ? home.ownedPlotIds : s.store.market ? marketBays : familyBays).includes(site) || table[site])
+      throw Error('INVALID_TARGET');
     table[site] = u.id;
   }
   if (from) delete table[from];
@@ -329,7 +333,7 @@ export function runJob(s: GameState, c: Job & { targetId: string }) {
         id !== s.store.id ||
         !Array.isArray(rows) ||
         !rows.length ||
-        rows.length > 12 ||
+        rows.length > homeLimit(s) ||
         new Set(rows.map((i) => i.id)).size !== rows.length
       )
         throw Error('INVALID_COMMAND');

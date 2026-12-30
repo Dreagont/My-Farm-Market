@@ -1,3 +1,4 @@
+import { supermarket } from './Supermarket';
 import { stallView } from '../customers/Stall';
 import { Container, Sprite, Graphics, type Application, type Texture } from 'pixi.js';
 import { contains, overlap, type District, type Site, type Rect } from '../../content/world';
@@ -93,6 +94,14 @@ export function buildScene(
     const p = { x, y };
     if (map.glades.some((r) => contains(r, p)) || beds.some((b) => contains(b.site.box, p))) return false;
     if (store && contains(store.box, p)) return true;
+    if (map.id === 'market' && store) {
+      const b = store.box;
+      if (x >= b.x - 1 && x <= b.x + b.w && y >= b.y - 1 && y <= b.y + b.h + 3) return true;
+      if (Math.abs(x - b.x - Math.floor(b.w / 2)) <= 1 && y >= b.y + b.h && y < 71) return true;
+      if (y >= b.y + b.h + 3 && y < b.y + b.h + 6 && x >= b.x && x < 94) return true;
+      if (x >= 8 && x < 80 && y >= 76 && y < 100) return true;
+    }
+    if (map.kind === 'mixed' && y > 5 && y < 13 && x >= 8 && x < 22) return true;
     return (
       (map.id === 'farm_home' &&
         ((family && x >= 9 && x <= 10 && y >= 7 && y < 13) ||
@@ -174,6 +183,7 @@ export function buildScene(
             }
           } else {
             make(chunk, texture('terrain.grass_base', noise % 4), X, Y);
+            if (map.kind === 'mixed' || map.id === 'market') make(chunk, materials.meadow(x, y), X, Y);
             if (family) {
               make(chunk, materials.meadow(x, y), X, Y);
               // An apron of low flowers guides the eye from the crossroads to the shop.
@@ -241,7 +251,7 @@ export function buildScene(
         }
       watch(chunk, { x: left * 16, y: top * 16, w: 256, h: 256 }, chunk.children.length);
     }
-  if (family && map.river) {
+  if (map.river && map.id === 'farm_home') {
     for (let y = 1; y < map.height - 1; y++) {
       if (map.bridge && y >= map.bridge.y - 1 && y <= map.bridge.y + map.bridge.h) continue;
       for (const west of [false, true]) {
@@ -369,8 +379,15 @@ export function buildScene(
         for (let i = 0; i < w; i += 16) make(ground, materials.get('water'), x + i, y + j);
       continue;
     }
-    if (family && s.type === 'fixture') {
-      if (id.startsWith('home.proc.')) {
+    if (map.id === 'market' && id === 'store') {
+      for (const xx of [x + 9, x + w - 10]) {
+        lamp(xx, y + h + 6);
+        lamp(xx, y + 12);
+      }
+      continue;
+    }
+    if ((family || map.id === 'market') && s.type === 'fixture') {
+      if (id.includes('.proc.')) {
         const active = initial.press?.bay === id || initial.occupiedBays?.includes(id);
         const module = actor(
           active
@@ -390,7 +407,7 @@ export function buildScene(
       }
       continue;
     }
-    if (family) {
+    if (family || (map.kind === 'mixed' && id !== 'agriculturalResearch')) {
       if (id === 'store') {
         const tile = texture('building.store_t' + (initial.tier ?? 1) + '.front');
         const edge = y + (initial.tier === 3 ? 16 : initial.tier === 2 ? 0 : 16);
@@ -464,8 +481,31 @@ export function buildScene(
       make(ground, texture('environment.flowers_pink', 2), 15 * 16 - 10, 12 * 16 - 7);
     }
   }
+  if (map.kind === 'mixed') {
+    // The old grocery footprint stays walkable. Border the new paved plaza.
+    for (const col of [8, 21]) {
+      for (const row of [6, 11]) lamp(col * 16 + 6, row * 16 + 10);
+      for (let j = 0; j < 5; j++) {
+        make(ground, texture('environment.bush', j % 4), col * 16, (j + 6) * 16);
+        make(
+          ground,
+          texture(j % 2 ? 'environment.flowers_white' : 'environment.flowers_pink', j % 4),
+          col * 16,
+          (j + 6) * 16 + 6,
+        );
+      }
+    }
+    for (let col = 9; col < 21; col++) {
+      make(ground, texture('environment.fence_straight', col % 2), col * 16, 5 * 16 + 2);
+      make(ground, texture('environment.flowers_pink', col % 4), col * 16, 5 * 16 + 10);
+    }
+  }
+  const commerce =
+    map.id === 'market' && store && initial.commerce
+      ? supermarket(map, ground, bodies, bundle, materials, initial)
+      : undefined;
   const stall =
-    store && initial.retail
+    family && store && initial.retail
       ? stallView(
           bodies,
           bundle,
@@ -614,6 +654,7 @@ export function buildScene(
       giant.width = width;
       giant.height = Math.round((width * 56) / 48);
     }
+    commerce?.draw(projection, t, motion);
     if (projection.retail) stall?.draw(projection.retail, t, motion, projection.rush, projection.truck);
     if (lastAction !== projection.action?.eventId) {
       lastAction = projection.action?.eventId;
@@ -728,6 +769,7 @@ export function buildScene(
     player.cancel();
     root.destroy({ children: true });
     clearLight();
+    commerce?.destroy();
     materials.destroy();
     water?.layer.destroy({ children: true });
     water?.destroy();
@@ -746,7 +788,7 @@ export function buildScene(
       projection = value;
     },
     animating(t: number) {
-      return t - started < 0.7 || !!stall?.stats.paid;
+      return !!commerce || t - started < 0.7 || !!stall?.stats.paid;
     },
     get selection() {
       return selected;
@@ -757,7 +799,7 @@ export function buildScene(
         live,
         bounds: bounds(),
         atlasBytes: bundle.bytes,
-        materials: materials.bytes,
+        materials: materials.bytes + (commerce?.bytes ?? 0),
         lights: medium
           ? map.width *
             map.height *
@@ -769,7 +811,7 @@ export function buildScene(
         foot: player.foot,
         order: avatar.zIndex,
         walking: player.walking,
-        retail: stall?.stats,
+        retail: commerce?.stats ?? stall?.stats,
         megaWidth: giant?.visible ? giant.width : 0,
         stageIndex: projection.stageIndex,
         machine: projection.press?.state,

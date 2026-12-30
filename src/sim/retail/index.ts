@@ -1,3 +1,5 @@
+import { preferred } from './customers';
+import { recordWork } from '../employees';
 import { animalValue } from '../animals';
 import { balance } from '../../content/catalog';
 import { stand } from '../../content/foundation';
@@ -46,6 +48,7 @@ function rotation(s: GameState, shelf: Stack[]) {
     if (f?.policy === 'demand') score = BigInt(demandBps);
     if (f?.policy === 'price') score = unitPrice;
     if (f?.policy === 'pinned' && f.pins.includes(sku)) score = BigInt(f.pins.length - f.pins.indexOf(sku));
+    if (s.store.market && preferred(s, sku)) score += 1n << 100n;
     if (score < best) continue;
     if (score > best) {
       best = score;
@@ -92,7 +95,12 @@ export function settle(
   const capacity = credit / unit;
   const checkoutAt = (index: bigint) => start + Number(ceilDiv(index * unit - initial, speed));
   const shelf = capacity
-    ? s.inventory.stacks.filter((i) => i.place === 'store.shelf' && i.owner === s.store.id)
+    ? s.inventory.stacks.filter(
+        (i) =>
+          i.place === 'store.shelf' &&
+          i.owner === s.store.id &&
+          (!s.store.market || s.store.market.shelves.some((r) => r.enabled && r.id === i.fixture)),
+      )
     : [];
   let served = 0n;
   while (served < capacity && shelf.length) {
@@ -105,6 +113,8 @@ export function settle(
     const through = Math.min(end, (periodAt(first) + 1) * 300_000 - 1);
     const beforeRollover = (initial + BigInt(through - start) * speed) / unit - served;
     let n = limitByDiscovery(s, beforeRollover);
+    // A category change ends an aggregate run. Single-SKU runs are bounded by the stock ledger.
+    if (s.store.market && shelf.some((i) => i.qty && i.sku !== group[0]!.item.sku)) n = 1n;
     for (const { item } of group) if (item.qty * width < n) n = item.qty * width;
     const apple = group.findIndex(({ item }) => item.sku === 'apple');
     const untilEligible = 5n - (f?.sold.apple ?? 0n);
@@ -148,6 +158,20 @@ export function settle(
       s.wallet.lifetimeRetailRevenue += unitPrice * qty;
       if (f) f.sold[item.sku] = (f.sold[item.sku] ?? 0n) + qty;
       if (n > tail) events.push(receipt(i, qty));
+    }
+    if (s.store.market) {
+      const m = s.store.market;
+      if (n > 1n) {
+        const k = group[0]!.item.sku;
+        const start = m.cashier;
+        for (let i = 0n; i < 10n && i < n; i++) {
+          m.cashier = start + i;
+          if (!preferred(s, k)) m.substitutions += ceilDiv(n - i, 10n);
+        }
+        m.cashier = start;
+      } else if (!preferred(s, group[0]!.item.sku)) m.substitutions++;
+      m.sold += n;
+      recordWork(s, 'cashier', n);
     }
     s.stats.sold += n;
     served += n;

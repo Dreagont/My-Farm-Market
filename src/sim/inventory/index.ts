@@ -16,6 +16,7 @@ export const locations = [
 ] as const;
 export type Place = (typeof locations)[number];
 export interface Stack {
+  fixture?: string | undefined;
   sku: string;
   place: Place;
   owner: string;
@@ -53,7 +54,14 @@ function isWarehouse(p: Place) {
 function add(l: Ledger, item: Stack) {
   const pile =
     !item.sample &&
-    l.stacks.find((s) => !s.sample && s.place === item.place && s.owner === item.owner && s.sku === item.sku);
+    l.stacks.find(
+      (s) =>
+        !s.sample &&
+        s.place === item.place &&
+        s.owner === item.owner &&
+        s.fixture === item.fixture &&
+        s.sku === item.sku,
+    );
   if (pile) pile.qty += item.qty;
   else l.stacks.push(item);
 }
@@ -68,10 +76,22 @@ export function receive(l: Ledger, item: Stack) {
     throw Error('CAPACITY_FULL');
   add(l, structuredClone(item));
 }
+export function splitStock(l: Ledger, source: Stack, qty: bigint) {
+  if (qty <= 0n || qty >= source.qty || (source.sample && !source.sample.pile)) throw Error('INVALID_STACK');
+  source.qty -= qty;
+  const part = { ...source, qty };
+  if (source.sample?.pile) {
+    let suffix = 1;
+    const key = 'pile:' + source.sample.pile.first + ':';
+    while (l.stacks.some((i) => i.sample?.id === key + suffix)) suffix++;
+    part.sample = { ...structuredClone(source.sample), id: key + suffix };
+  }
+  return part;
+}
 export function moveItems(
   l: Ledger,
   source: Stack,
-  destination: { place: Place; owner: string },
+  destination: { place: Place; owner: string; fixture?: string },
   qty: bigint,
   reason: string,
 ) {
@@ -85,7 +105,13 @@ export function moveItems(
     (source.place === 'warehouse.locked' && source.sample)
   )
     throw Error('PROTECTED');
-  if (source.place !== 'warehouse.free' && destination.place !== 'warehouse.free') throw Error('PROTECTED');
+  const direct =
+    reason === 'DirectRestock' &&
+    destination.place === 'store.shelf' &&
+    source.place.endsWith('.pendingOutput') &&
+    !source.sample?.pinned;
+  if (!direct && source.place !== 'warehouse.free' && destination.place !== 'warehouse.free')
+    throw Error('PROTECTED');
   if (
     destination.place === 'order.escrow' ||
     destination.place.endsWith('pendingOutput') ||
@@ -98,16 +124,14 @@ export function moveItems(
     throw Error('CAPACITY_FULL');
   if (destination.place === 'store.shelf' && count(l, 'store.shelf') + qty > l.shelfCapacity)
     throw Error('CAPACITY_FULL');
-  source.qty -= qty;
-  if (!source.qty) l.stacks.splice(l.stacks.indexOf(source), 1);
-  const next = { ...source, ...destination, qty };
-  if (source.sample?.pile && source.qty) {
-    // A partial transfer is still an aggregate, never a new exact specimen.
-    let suffix = 1;
-    const key = 'pile:' + source.sample.pile.first + ':';
-    while (l.stacks.some((i) => i.sample?.id === key + suffix)) suffix++;
-    next.sample = { ...structuredClone(source.sample), id: key + suffix };
+  const whole = qty === source.qty;
+  const part = whole ? { ...source } : splitStock(l, source, qty);
+  if (whole) {
+    source.qty = 0n;
+    l.stacks.splice(l.stacks.indexOf(source), 1);
   }
+  const next = { ...part, ...destination };
+  if (destination.place !== 'store.shelf') delete next.fixture;
   add(l, next);
   return { reason, qty, sku: source.sku, from: source.place, to: destination.place };
 }

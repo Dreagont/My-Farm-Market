@@ -1,3 +1,4 @@
+import { rates, scale } from '../employees';
 import { balance } from '../../content/catalog';
 import { recipeFor } from '../../content/recipes';
 import { ceilDiv } from '../../core/numeric';
@@ -62,7 +63,9 @@ export function throughput(s: GameState) {
     potential,
     input: rate(data?.input ?? 0n),
     retail: rate(data?.sold ?? 0n),
-    checkout: (60000n * BigInt(config.rateNum)) / BigInt(config.rateDen),
+    checkout: s.store.market
+      ? (rates(s).checkout * 60000n) / scale
+      : (60000n * BigInt(config.rateNum)) / BigInt(config.rateDen),
     net: rate(data ? data.income - data.cost : 0n),
     exports: 0n,
     eta: !space ? 0n : data?.ms && growth > 0n ? ceilDiv(space * BigInt(data.ms), 1000n * growth) : undefined,

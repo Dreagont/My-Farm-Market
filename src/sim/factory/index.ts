@@ -1,3 +1,4 @@
+import { services } from '../business/previewExpansion';
 import { juiceOwner } from '../shops/truck';
 import { juice } from '../../content/recipes';
 import { count, moveItems, receive, warehouseUsed } from '../inventory';
@@ -26,9 +27,7 @@ export function pressView(s: GameState) {
   const apples = count(s.inventory, 'warehouse.free', 'apple');
   const reserved = count(s.inventory, 'warehouse.reserved', 'apple');
   return {
-    bay: Object.keys(s.world.maps.farm_home!.serviceBayAssignments).find(
-      (k) => s.world.maps.farm_home!.serviceBayAssignments[k] === p.id,
-    )!,
+    bay: Object.keys(services(s)).find((k) => services(s)[k] === p.id)!,
     state: p.pending
       ? 'blocked'
       : p.batch

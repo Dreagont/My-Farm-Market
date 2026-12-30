@@ -1,0 +1,68 @@
+.opening-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.opening-grid div {
+  background: #142939;
+  padding: 9px;
+  border-left: 3px solid #f9ad67;
+}
+.opening-grid .met {
+  border-color: #82d990;
+  color: #bcf69e;
+}
+.opening-grid .short {
+  color: #ffcf79;
+}
+.family-manager summary {
+  cursor: pointer;
+  color: #a4e4eb;
+  padding: 8px;
+}
+.playing .farm-header .district-tabs {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 6px;
+}
+.playing .farm-header .district-tabs button {
+  min-height: 44px;
+  flex: 1;
+  font-size: 14px;
+}
+.district-tabs button[aria-current='true'] {
+  background: #26574c;
+  box-shadow: inset 0 -3px #92df9d;
+}
+.farm-header .business-link {
+  grid-column: 1/-1;
+  min-height: 44px;
+  color: #ffdc93 !important;
+}
+.floor-plan {
+  display: grid;
+  width: min(100%, 410px);
+  margin: auto;
+  background: #f1cd96;
+  border: 6px solid #904338;
+}
+.family-manager .floor-plan button,
+.floor-plan span {
+  min-height: 0;
+  font: bold 13px system-ui;
+  text-align: center;
+  padding: 0;
+  line-height: 1;
+  box-shadow: none;
+}
+.floor-plan span {
+  background: #558988;
+  color: #fff;
+  align-content: end;
+}
+.floor-plan button[aria-pressed='true'] {
+  background: #187849;
+}
+.blocked.floor-plan button[aria-pressed='true'] {
+  background: #a12f29;
+}

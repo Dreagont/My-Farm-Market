@@ -66,7 +66,7 @@ export async function bootstrap(
     play: Play | undefined,
     activeMap: MapId = 'farm_home';
   const shell = root.querySelector<HTMLElement>('.boot-shell')!;
-  function change(id: MapId, toggle?: string) {
+  function change(id: MapId, toggle?: string, focus?: string) {
     if (!play || !mapsAt(play.farm.stage).some((m) => m.id === id)) return;
     if (toggle) {
       if (toggle.startsWith('sky:')) select('sky').value = toggle.slice(4);
@@ -78,9 +78,9 @@ export async function bootstrap(
       }
     }
     activeMap = id;
-    void present();
+    void present(focus);
   }
-  async function present() {
+  async function present(focus?: string) {
     if (!renderer) return;
     const token = ++request;
     const current = play,
@@ -89,7 +89,7 @@ export async function bootstrap(
     if (current)
       options.surface = ({ farm_home: 'map.home', market: 'map.market', ranch: 'map.ranch' } as const)[id];
     const session = current
-      ? mapSession(shell, () => play ?? current, id, change, options.preset!, options.sky)
+      ? mapSession(shell, () => play ?? current, id, change, options.preset!, options.sky, focus)
       : undefined;
     status('Loading scene…', false);
     try {
@@ -105,8 +105,10 @@ export async function bootstrap(
     if (
       previous?.farm.saveId === next?.farm.saveId &&
       previous?.farm.plots === next?.farm.plots &&
-        previous?.farm.tier === next?.farm.tier &&
-      previous?.farm.stage === next?.farm.stage
+      previous?.farm.tier === next?.farm.tier &&
+      previous?.farm.stage === next?.farm.stage &&
+      (next?.farm.lastAction?.type !== 'ApplyStoreLayout' ||
+        previous?.farm.lastAction?.eventId === next.farm.lastAction.eventId)
     )
       return;
     shell.classList.toggle('playing', !!play);
@@ -121,7 +123,13 @@ export async function bootstrap(
       }
       activeMap = isMapId(saved) && mapsAt(play.farm.stage).some((m) => m.id === saved) ? saved : 'farm_home';
     }
-    void present();
+    const opening =
+      previous?.farm.stage === 'family' &&
+      play?.farm.stage === 'growing' &&
+      previous.farm.saveId === play.farm.saveId &&
+      play.farm.lastAction?.type === 'ExpandBusiness';
+    if (opening) activeMap = 'market';
+    void present(opening ? 'celebrate' : undefined);
   }
   function status(message: string, show: boolean, paused = false) {
     note.textContent = message;

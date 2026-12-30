@@ -1,3 +1,9 @@
+import { district } from '../content/world';
+import { marketBays, growing, spec, commercial, opening } from '../content/stores';
+import { services } from '../sim/business/previewExpansion';
+import { eligibility } from '../sim/business/expansionEligibility';
+import { hireCost, trainingCost, serviceDen } from '../sim/employees';
+import { checkLayout, shelfRoom, compatible } from '../sim/retail/layout';
 import { jobs, cargo, offered, restaurant, siteOf, unlocked } from '../sim/automation/orders';
 import { animal, animalValue, animalYield, mastery, species } from '../sim/animals';
 import { recipeFor } from '../content/recipes';
@@ -41,7 +47,7 @@ import { eventKey, isEventCommand } from '../sim/events/coordinator';
 import { commandTypes, type GameState, type Receipt } from '../sim/state';
 
 export const maxBytes = 16 * 1024 * 1024;
-export const schemaVersion = 4;
+export const schemaVersion = 5;
 const format = 'my-farm-market-save';
 export class SaveInputError extends Error {}
 export class FutureSaveError extends SaveInputError {}
@@ -105,7 +111,7 @@ const event = record({
   sourceOperationId: id,
   occurredAtUtc: utc,
   type: z.enum(commandTypes),
-  targetId: z.union([id, z.literal(restaurant), z.enum(familyBays)]),
+  targetId: z.union([id, z.literal(restaurant), z.enum([...familyBays, ...marketBays])]),
   qty: positive,
 });
 const receipt = record({
@@ -317,7 +323,7 @@ const operations = record({
   budget: record({ hour: uint, spent: big, cap: big, hold: big }),
   changes: big,
   investment: big,
-  bulk: z.array(record({ id, result: z.enum(['Harvested', 'Not ready', 'Changed']), qty: big })).max(12),
+  bulk: z.array(record({ id, result: z.enum(['Harvested', 'Not ready', 'Changed']), qty: big })).max(36),
   startMade: big,
   startInput: big,
   previous: record({
@@ -339,9 +345,9 @@ const operations = record({
   hint: z.string().max(128),
   hintAt: utc,
 });
-const schema = record({
+const schemaFour = record({
   format: z.literal(format),
-  schemaVersion: z.literal(schemaVersion),
+  schemaVersion: z.literal(4),
   contentVersion: z.literal(CONTENT_VERSION),
   balanceVersion: z.literal(BALANCE_VERSION),
   rngVersion: z.literal(RNG_VERSION),
@@ -469,12 +475,121 @@ const schema = record({
 // Existing farms have no committed event, a free first sow and an unused
 // Rush entitlement derived from their actual sales. No new RNG draws. Parse the former envelope
 // before translating unspent items. A paid in-flight cycle keeps its old work.
-const prior = schema.shape.save.shape;
+const prior = schemaFour.shape.save.shape;
+const moved = record({ id, from: z.string(), to: z.string() });
+const openingData = record({
+  expansionId: z.literal('grand_opening'),
+  operationId: id,
+  committedRevision: positive,
+  tConfirm: utc,
+  fee: positive,
+  reportId: z.string(),
+  grantedPlots: z.array(id).max(0),
+  receipt,
+  moves: z.array(moved).min(1).max(15),
+  placements: z.record(id, record({ mapId: z.literal('market'), location: z.string() })),
+  assets: record({
+    fields: uint,
+    pens: uint,
+    employees: uint,
+    machines: uint,
+    orders: z.array(id),
+    cycles: z.array(id),
+    batches: z.array(z.string()),
+    inventory: z.record(z.enum(locations), z.string().regex(/^\d+$/)),
+    policy: z.enum(policies),
+    autoStock: z.boolean(),
+    placements: z.record(id, id),
+    owned: z.array(id).min(10).max(36),
+    warehouse: z.string().regex(/^\d+$/),
+  }),
+});
+const marketData = record({
+  shelves: z
+    .array(
+      record({
+        id,
+        x: uint,
+        y: uint,
+        vertical: z.boolean(),
+        sku: z.union([product, z.literal('')]),
+        priority: uint.max(100),
+        floor: big,
+        enabled: z.boolean(),
+      }),
+    )
+    .max(20),
+  cashier: big,
+  restocker: big,
+  transferQ: big,
+  demandQ: big,
+  since: utc,
+  demand: big,
+  sold: big,
+  substitutions: big,
+  score: uint.max(100),
+  openingRush: receipt.optional(),
+  tutorialUsed: z.boolean(),
+});
+const schema = schemaFour.extend({
+  schemaVersion: z.literal(schemaVersion),
+  save: schemaFour.shape.save.extend({
+    world: z.union([
+      prior.world,
+      record({
+        businessStage: z.literal('growing'),
+        layoutRevision: big,
+        completedExpansions: record({ grand_opening: openingData }),
+        maps: record({
+          farm_home: home.extend({
+            kind: z.literal('mixed'),
+            bounds: same(growing.maps[0]!.size),
+            ownedPlotIds: z.array(id).min(10).max(36),
+            layoutVersion: z.literal(2),
+            serviceBayAssignments: record({}),
+          }),
+          market: home.extend({
+            kind: z.literal('supermarket'),
+            bounds: same(growing.maps[1]!.size),
+            ownedPlotIds: z.array(id).max(0),
+            placements: record({}),
+            layoutVersion: z.literal(2),
+          }),
+        }),
+      }),
+    ]),
+    inventory: prior.inventory.extend({
+      stacks: z.array(prior.inventory.shape.stacks.element.extend({ fixture: id.optional() })).max(4096),
+    }),
+    fields: z.array(prior.fields.element).min(1).max(72),
+    employees: z
+      .array(
+        record({
+          id,
+          role: z.enum(['cashier', 'restocker']),
+          lane: uint,
+          active: z.boolean(),
+          included: z.boolean(),
+          level: uint.max(balance.employee.maxRoleTrainingLevel),
+          work: big,
+        }),
+      )
+      .max(14),
+    store: prior.store.extend({
+      tier: uint.min(1).max(6),
+      market: marketData.optional(),
+      lot: z.array(uint).length(4),
+    }),
+    grants: prior.grants.extend({ 'grant.grand_opening_rush': z.boolean().optional() }),
+    stats: prior.stats.extend({ exports: big.optional(), route: uint.min(1).max(10).optional() }),
+  }),
+});
+
 // P05 has no collection journal or truck purchases. Existing exact samples
 // remain intact, without inventing their harvest timestamps or new rolls.
-const schemaThree = schema.extend({
+const schemaThree = schemaFour.extend({
   schemaVersion: z.literal(3),
-  save: schema.shape.save
+  save: schemaFour.shape.save
     .omit({ operations: true })
     .extend({ automation: record({ autoBuyFeed: z.literal(false) }) }),
 });
@@ -569,7 +684,9 @@ function validateFamily(s: GameState) {
   }
   invariant((s.store.tier !== 1 || f.fraction === 0n) && (s.store.tier !== 2 || f.fraction % 4n === 0n));
   invariant(
-    s.store.tier === 1 || sold >= BigInt(balance.storeTiers[s.store.tier - 1]!.unlock.split(' ').at(-1)!),
+    s.store.tier >= 4 ||
+      s.store.tier === 1 ||
+      sold >= BigInt(balance.storeTiers[s.store.tier - 1]!.unlock.split(' ').at(-1)!),
   );
   invariant(f.eligible.carrot === 0n && f.rights.carrot === undefined && !f.discoveries.carrot);
   invariant(
@@ -790,6 +907,12 @@ function validTarget(s: GameState, r: Receipt, ids: Set<string>) {
         (e.type === 'Harvest' ? !e.sku : !!e.sku)
       )
         return false;
+      if (
+        ['ExpandBusiness', 'OpeningRush', 'AssignShelfProduct', 'ApplyStoreLayout', 'Hire'].includes(e.type)
+      )
+        return !!s.store.market && e.targetId === storeId;
+      if (e.type === 'Train' || e.type === 'AssignWorker')
+        return s.employees.some((w) => w.id === e.targetId);
       if (jobs.some((j) => j === e.type)) {
         const o = s.operations;
         if (!o) return false;
@@ -806,7 +929,9 @@ function validTarget(s: GameState, r: Receipt, ids: Set<string>) {
             return ids.has(e.targetId);
           case 'BuildProducer':
             return (
-              s.world.maps.farm_home!.ownedPlotIds.includes(e.targetId) || familyBays.includes(e.targetId)
+              s.world.maps.farm_home!.ownedPlotIds.includes(e.targetId) ||
+              familyBays.includes(e.targetId) ||
+              (!!s.store.market && marketBays.includes(e.targetId))
             );
           case 'FeedBudget':
           case 'StockPolicy':
@@ -886,7 +1011,114 @@ function validTarget(s: GameState, r: Receipt, ids: Set<string>) {
   }
 }
 
+function validateBusiness(s: GameState) {
+  const m = s.store.market,
+    t = spec(s.store.tier),
+    report = s.world.completedExpansions.grand_opening;
+  const grant = s.grants['grant.grand_opening_rush'];
+  invariant(t.stage === s.world.businessStage && !!m === !!report);
+  const expected = m ? [...commercial.storeOrigin, ...t.footprint] : storeLot;
+  invariant(expected.every((v, i) => s.store.lot[i] === v));
+  for (const item of s.inventory.stacks) invariant((!!m && item.place === 'store.shelf') === !!item.fixture);
+  if (!m || !report) {
+    invariant(
+      !s.employees.length &&
+        grant === undefined &&
+        s.stats.exports === undefined &&
+        s.stats.route === undefined,
+    );
+    return 0n;
+  }
+  const h = s.world.maps.farm_home!,
+    r = report.receipt!;
+  invariant(
+    !!s.family &&
+      s.world.maps.market!.layoutRevision <= s.world.layoutRevision &&
+      s.world.layoutRevision <= s.header.revision,
+  );
+  invariant(
+    eligibility(s)
+      .slice(2, -1)
+      .every((g) => g.pass) &&
+      report.assets.owned.every((v, i) => h.ownedPlotIds[i] === v) &&
+      report.fee === BigInt(opening.cost) &&
+      report.operationId === r.commandId &&
+      report.reportId === 'opening:' + r.commandId &&
+      report.committedRevision === r.revision &&
+      r.revision <= s.header.revision &&
+      report.tConfirm === r.appliedAtUtc &&
+      r.appliedAtUtc <= s.header.simulatedThroughUtc &&
+      r.events[0]?.type === 'ExpandBusiness' &&
+      r.events[0].qty === report.fee &&
+      r.events[0].targetId === storeId &&
+      r.receiptId === 'receipt:' + r.commandId &&
+      report.moves.length === Object.keys(report.placements).length &&
+      report.moves.every(
+        (v, i) =>
+          report.placements[v.id]?.location === v.to &&
+          (i
+            ? v.to === marketBays[i - 1] && familyBays.includes(v.from)
+            : v.id === storeId && v.to === 'storeServiceLot'),
+      ),
+  );
+  invariant(
+    grant === !m.openingRush &&
+      (!m.openingRush || (!!s.rush && m.openingRush.events[0]?.type === 'OpeningRush')) &&
+      (!m.tutorialUsed || !!s.rush) &&
+      (!s.rush || !!m.openingRush || m.tutorialUsed),
+  );
+  for (const archived of [r, m.openingRush]) {
+    if (!archived) continue;
+    const current = s.receipts.find((x) => x.commandId === archived.commandId);
+    invariant(
+      current
+        ? current.revision === archived.revision &&
+            current.intentKey === archived.intentKey &&
+            current.events[0]?.type === archived.events[0]?.type
+        : s.receipts.length === 512 && archived.revision < s.receipts[0]!.revision,
+    );
+  }
+  invariant(s.store.tier < 5 || (s.stats.exports ?? 0n) >= 3n);
+  invariant(s.store.tier < 6 || (s.stats.route ?? 0) >= 3);
+  invariant(
+    m.since <= s.header.simulatedThroughUtc &&
+      m.demandQ < serviceDen &&
+      m.transferQ < serviceDen &&
+      m.substitutions <= m.cashier &&
+      m.cashier <= s.stats.sold,
+  );
+  checkLayout(s.store.tier, m.shelves);
+  for (const row of m.shelves) invariant(shelfRoom(s, row) >= 0n && compatible(row, row.sku));
+  for (const item of s.inventory.stacks)
+    if (item.fixture)
+      invariant(m.shelves.some((row) => item.fixture === row.id && compatible(row, item.sku)));
+  invariant(
+    s.employees.length <= t.employeeCapacity &&
+      s.employees.filter((w) => w.included).length === t.includedCrew,
+  );
+  let spent = 0n;
+  for (const role of ['cashier', 'restocker'] as const) {
+    const team = s.employees.filter((w) => w.role === role);
+    invariant(
+      team.filter((w) => w.included).length ===
+        (role === 'cashier' ? t.checkoutLanes : t.includedCrew - t.checkoutLanes),
+    );
+    invariant(team.reduce((n, w) => n + w.work, 0n) === m[role]);
+    for (const w of team) {
+      invariant(
+        w.id === 'crew:' + (s.employees.indexOf(w) + 1) &&
+          w.lane < t.checkoutLanes &&
+          (role === 'cashier' ? team.filter((x) => x.lane === w.lane).length <= 2 : w.lane === 0),
+      );
+      if (!w.included) spent += hireCost(w.role);
+      for (let level = 0; level < w.level; level++) spent += trainingCost({ ...w, level });
+    }
+  }
+  return spent;
+}
+
 function validate(s: GameState) {
+  const staffCost = validateBusiness(s);
   const h = s.header,
     map = s.world.maps.farm_home!,
     l = s.inventory;
@@ -902,7 +1134,15 @@ function validate(s: GameState) {
     map.layoutVersion = 2;
     map.variant = variantFor(s.rng.seed[0]);
   } else invariant(map.layoutVersion === 2 && map.variant === variantFor(s.rng.seed[0]));
-  for (let i = 1; i < owned.length; i++) invariant(frontier(familyMap, owned.slice(0, i)).has(owned[i]!));
+  for (let i = 1; i < owned.length; i++)
+    invariant(
+      frontier(
+        i < (s.world.completedExpansions.grand_opening?.assets.owned.length ?? 13)
+          ? familyMap
+          : district('growing', 'farm_home', map.variant!),
+        owned.slice(0, i),
+      ).has(owned[i]!),
+    );
   const tier = balance.storeTiers[s.store.tier - 1]!;
   if (!s.family) {
     invariant(
@@ -984,7 +1224,7 @@ function validate(s: GameState) {
     );
   }
   invariant(
-    s.store.serviceQ < serviceRate(s.store.tier, 10000).unit &&
+    s.store.serviceQ < (s.store.market ? serviceDen : serviceRate(s.store.tier, 10000).unit) &&
       s.store.footprint.every((n, i) => tier.footprint[i] === n) &&
       l.capacity === BigInt(balance.starting.storageCapacity) * 2n ** BigInt(s.family?.warehouse ?? 0) &&
       l.shelfCapacity === BigInt(tier.shelfCapacity),
@@ -1095,7 +1335,8 @@ function validate(s: GameState) {
     }
   }
   const p = s.press,
-    bays = map.serviceBayAssignments;
+    bays = services(s),
+    bayIds = s.store.market ? marketBays : familyBays;
   const o = s.operations;
   const units = o?.units ?? [];
   const machines = units.filter((u) => recipeFor(u.kind) && siteOf(s, u));
@@ -1151,7 +1392,7 @@ function validate(s: GameState) {
         site = siteOf(s, u),
         b = u.batch;
       invariant(u.id === 'producer:' + (index + 1) && unlocked(s, u.kind) && !!(a || r));
-      invariant(site ? (a ? owned : familyBays).includes(site) : !u.enabled && !u.repeat && !b && !u.pending);
+      invariant(site ? (a ? owned : bayIds).includes(site) : !u.enabled && !u.repeat && !b && !u.pending);
       invariant(
         u.starts === u.completed + BigInt(!!b) &&
           (!u.pending ||
@@ -1225,7 +1466,7 @@ function validate(s: GameState) {
   }
 
   if (p) {
-    invariant(familyBays.some((k) => bays[k] === p.id));
+    invariant(bayIds.some((k) => bays[k] === p.id));
     invariant(p.supplied <= 3n);
     invariant(
       l.stacks.filter((i) => i.place === 'machine.pendingOutput' && i.owner === p.pending).length ===
@@ -1372,7 +1613,7 @@ function validate(s: GameState) {
     );
   const w = s.wallet;
   // Prior versions may also have spent coins on consumable seeds.
-  let minimum = (s.family?.chest.spent ?? 0n) + (o?.investment ?? 0n);
+  let minimum = staffCost + (s.family?.chest.spent ?? 0n) + (o?.investment ?? 0n);
   for (let i = 1; i < owned.length; i++) minimum += BigInt(balance.land.homePriceByOrdinal[i]!);
   for (let i = 1; i < s.store.tier; i++) minimum += BigInt(balance.storeTiers[i]!.price);
   for (const item of supplies) {
@@ -1459,6 +1700,8 @@ export function importSave(text: string): GameState {
     throw new FutureSaveError('This save requires a newer version. Keep the original file.');
   const result = schema.safeParse(parsed);
   if (result.success) return validate(result.data.save);
+  const v4 = schemaFour.safeParse(parsed);
+  if (v4.success) return validate(v4.data.save);
   const v3 = schemaThree.safeParse(parsed);
   const prior = v3.success ? v3 : schemaTwo.safeParse(parsed);
   const older = prior.success ? prior : schemaOne.safeParse(parsed);

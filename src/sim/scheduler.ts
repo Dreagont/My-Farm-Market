@@ -1,3 +1,6 @@
+import { checkout, recordDemand, saleable } from './retail/customers';
+import { rates, serviceDen } from './employees';
+import { waiting, transfer } from './retail/restock';
 import { animal } from './animals';
 import { sample } from './queries/throughput';
 import { advise } from './queries/bottleneck';
@@ -7,7 +10,7 @@ import { discover, fragments } from './chests';
 import { workPress, routeJuice } from './factory';
 import { ceilDiv } from '../core/numeric';
 import { efficiencyBps, elapsedWorkQ, utcMs } from '../core/time';
-import { count, warehouseUsed } from './inventory';
+import { warehouseUsed } from './inventory';
 import type { GameState, Event, Sale } from './state';
 
 import { rushBoundary, rushFactor, settleRush } from './events/rush';
@@ -25,7 +28,9 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
   const legacy = !s.family && s.world.maps.farm_home!.ownedPlotIds.length >= 2;
   if (legacy && mode === 'online') discover(s);
   const rate = efficiencyBps(mode, 0);
-  const baseService = serviceRate(s.store.tier, rate);
+  const m = s.store.market;
+  const baseService = m ? checkout(s, rate) : serviceRate(s.store.tier, rate);
+  const restock = m && s.operations?.stock ? rates(s).restock : 0n;
   const fields = [...s.fields].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   while (h.simulatedThroughUtc < utcMs(target)) {
     let end = Math.min(target, rushBoundary(s));
@@ -56,10 +61,20 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
             (u) => animal(u.kind) && u.repeat && u.enabled && !u.pending && !u.batch,
           )) ||
         Object.values(s.operations.fields).some((p) => p.plant && fragments(s, p.plant) === undefined));
-    const onShelf = count(s.inventory, 'store.shelf');
-    if (onShelf)
+    const onShelf = saleable(s);
+    const transferring = restock && waiting(s);
+    if (m && transferring) deadline(serviceDen - m.transferQ, restock * BigInt(rate));
+    if (m && ((onShelf && service.speed) || m.sold || m.demand || h.simulatedThroughUtc !== m.since))
+      end = Math.min(end, m.since + 60000);
+    if (onShelf && service.speed)
       deadline(
-        service.unit * (s.stats.sold === 0n || awaitingSale ? 1n : onShelf) - s.store.serviceQ,
+        service.unit *
+          (s.stats.sold === 0n ||
+          awaitingSale ||
+          (restock && s.inventory.stacks.some((i) => i.place === 'warehouse.free'))
+            ? 1n
+            : onShelf) -
+          s.store.serviceQ,
         service.speed,
       );
     if (s.operations) {
@@ -67,7 +82,7 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
       if (o.hint && h.simulatedThroughUtc < o.hintAt + 60000) end = Math.min(end, o.hintAt + 60000);
       const active =
         fields.some((f) => f.crop.kind === 'growing') ||
-        onShelf ||
+        (onShelf && service.speed) ||
         o.units.some((u) => u.batch) ||
         !o.previous ||
         o.startUsed !== warehouseUsed(s.inventory) ||
@@ -86,6 +101,16 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
     }
     const start = h.simulatedThroughUtc;
     const work = elapsedWorkQ(h.simulatedThroughUtc, end, rate);
+    const factor = rushFactor(s);
+    let allowance = 0n;
+    if (m && restock) {
+      const credit = m.transferQ + work * restock;
+      m.transferQ = credit % serviceDen;
+      // Idle whole credits expire. New production may use only this boundary's work.
+      allowance = transferring
+        ? credit / serviceDen
+        : credit / serviceDen - (credit - restock * BigInt(rate)) / serviceDen;
+    }
     h.workQ += work;
     h.simulatedThroughUtc = end;
     for (const f of fields) {
@@ -113,10 +138,11 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
       const ripe = events.length !== priorEvents;
       const finished = o.units.some((u) => u.batch && u.batch.progressQ + work >= u.batch.requiredQ);
       // Output cannot pay a customer whose checkout was due before completion.
-      if ((ripe || finished) && end > start + 1) settleRush(s, start, end - 1, service, events);
+      if ((ripe || finished || allowance) && end > start + 1) settleRush(s, start, end - 1, service, events);
       complete(s, work);
       if (ripe || finished) automate(s, true);
-      settleRush(s, ripe || finished ? end - 1 : start, end, service, events);
+      if (allowance) transfer(s, allowance);
+      settleRush(s, ripe || finished || allowance ? end - 1 : start, end, service, events);
       // Delivery and starts wake only at economic boundaries, never per frame.
       const changed =
         ripe ||
@@ -127,6 +153,7 @@ export function advanceTo(s: GameState, target: number, mode: Mode) {
       sample(s);
       if (changed || end === o.hintAt + 60000) advise(s);
     } else settleRush(s, start, end, service, events);
+    if (m) recordDemand(s, work, factor);
   }
   if (legacy && mode === 'offline') discover(s);
   if (s.truck) s.truck = visit(s);

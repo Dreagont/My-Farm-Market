@@ -197,4 +197,5 @@ if (process.argv[2]) {
   await import('./events-smoke.mjs');
   await import('./finds-smoke.mjs');
   await import('./production-smoke.mjs');
+  await import('./opening-smoke.mjs');
 }

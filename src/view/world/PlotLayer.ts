@@ -1,3 +1,5 @@
+import type { overview } from '../../sim/queries/businessOverview';
+
 import type { pressView } from '../../sim/factory';
 import type { Demand } from '../customers/queue';
 import { frontier, type District, type Site } from '../../content/world';
@@ -7,6 +9,8 @@ import type { Crop } from '../renderer/WorldPipeline';
 import type { rushView } from '../../sim/events/rush';
 import type { megaView } from '../../sim/mega';
 export interface Projection {
+  openingAnimation?: boolean;
+  commerce?: ReturnType<typeof overview>['market'] | undefined;
   producers?: readonly { site: string; kind: string; state: string; made: bigint }[];
   truck?: boolean;
   rush?: ReturnType<typeof rushView>;

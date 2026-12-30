@@ -103,7 +103,7 @@ test('WEB-02 create, plant, harvest, shelf, sale, reload and WEB-03 explicit imp
   await page.keyboard.press('Escape');
   await expect(button(page, 'New Farm')).toBeEnabled({ timeout: 24000 });
   expect((await disk(page)).main).toBe(before.main);
-  await upload(page, text.replace('"schemaVersion":4', '"schemaVersion":5'));
+  await upload(page, text.replace('"schemaVersion":5', '"schemaVersion":6'));
   await expect(panel(page)).toContainText('newer version');
   expect(await disk(page)).toEqual(before);
   await upload(page, text);

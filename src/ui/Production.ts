@@ -1,3 +1,4 @@
+import { marketBays } from '../content/stores';
 import { balance, getCrop } from '../content/catalog';
 import { cropName } from '../content/crops';
 import { familyBays } from '../content/slices/familySlice';
@@ -79,7 +80,11 @@ export function productionPanels(
   const { read, open, submit, inventory, build, write } = ctx;
   const data = () => read().production;
   const siteName = (site: string) =>
-    familyBays.includes(site) ? 'Bay ' + (familyBays.indexOf(site) + 1) : label(site);
+    marketBays.includes(site)
+      ? 'Market bay ' + (marketBays.indexOf(site) + 1)
+      : familyBays.includes(site)
+        ? 'Bay ' + (familyBays.indexOf(site) + 1)
+        : label(site);
   const own = (id: string) => !!data().tools.find((t) => t.id === id)?.owned;
   const nav = () =>
     row(

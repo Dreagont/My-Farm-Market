@@ -1,3 +1,7 @@
+import type { previewExpansion } from './business/previewExpansion';
+import type { Market } from './retail/layout';
+import type { Worker } from './employees';
+
 import { jobs } from './automation/orders';
 import type { Operations } from './production';
 import type { Collection } from './specimens/collection';
@@ -29,6 +33,9 @@ export interface ExpansionReceipt {
   tConfirm: number;
   fee: bigint;
   reportId: string;
+  assets: ReturnType<typeof previewExpansion>['assets'];
+  moves: { id: string; from: string; to: string }[];
+  receipt?: Receipt | undefined;
   grantedPlots: string[];
   placements: Record<string, { mapId: MapId; location: string }>;
 }
@@ -65,6 +72,13 @@ export const eventCommands = [
 ] as const;
 export const commandTypes = [
   ...eventCommands,
+  'ExpandBusiness',
+  'Hire',
+  'Train',
+  'AssignWorker',
+  'AssignShelfProduct',
+  'ApplyStoreLayout',
+  'OpeningRush',
   ...jobs,
   'MarkSeen',
   'LockSpecimen',
@@ -191,6 +205,7 @@ export interface GameState {
   inventory: Ledger;
   fields: Field[];
   store: {
+    market?: Market | undefined;
     sales?: Sale[] | undefined;
     id: string;
     tier: number;
@@ -198,13 +213,14 @@ export interface GameState {
     lot: number[];
     footprint: number[];
   };
-  employees: string[];
+  employees: Worker[];
   automation: { autoBuyFeed: boolean };
-  grants: { golden: boolean };
+  grants: { golden: boolean; 'grant.grand_opening_rush'?: boolean | undefined };
   seedBook: { starter: 'carrot'; carrotDuplicates: bigint; galaxyCopies: bigint };
   stats: {
     cycles?: bigint | undefined;
     exports?: bigint | undefined;
+    route?: number | undefined;
     harvested: bigint;
     sold: bigint;
 

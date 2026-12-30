@@ -35,7 +35,7 @@ it('schema 1 → 4 preserves a paid farm, never invents elapsed events or consum
   expect(farm(restored).mega.tutorial).toBe(true);
   const active = commit(commit(restored, sow), call);
   const next = JSON.parse(exportSave(active, start));
-  expect(next.schemaVersion).toBe(4);
+  expect(next.schemaVersion).toBe(5);
   expect(importSave(JSON.stringify(next))).toEqual(active);
   next.schemaVersion = 1;
   expect(() => importSave(JSON.stringify(next))).toThrow();
@@ -59,7 +59,7 @@ it('first write migrates an existing schema 1 profile with a byte-exact backup',
     ).toMatchObject({ ok: true });
     const disk = await snapshot(db);
     expect(disk.backups[2]).toBe(raw);
-    expect(JSON.parse(disk.main!).schemaVersion).toBe(4);
+    expect(JSON.parse(disk.main!).schemaVersion).toBe(5);
     expect(importSave(disk.main!).mega?.cycle?.seedSource).toBe('tutorial');
   } finally {
     db.close();

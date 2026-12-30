@@ -1,3 +1,5 @@
+import { overview } from './queries/businessOverview';
+import { checkout } from './retail/customers';
 import { animalValue } from './animals';
 import { production } from './queries/production';
 import { collectionView } from './specimens/collection';
@@ -82,11 +84,11 @@ export function farm(s: GameState, epoch = '0') {
   const price = BigInt(balance.seedChests.productionCost);
   const plots = s.world.maps.farm_home!.ownedPlotIds.length;
   const home = s.world.maps.farm_home!;
-  const land = plots >= 12 ? 0n : BigInt(balance.land.homePriceByOrdinal[plots] ?? 0);
+  const land = plots >= (s.store.market ? 36 : 12) ? 0n : BigInt(balance.land.homePriceByOrdinal[plots] ?? 0);
   const family = s.family,
     fields = fieldViews(s),
     pool = poolFor(s);
-  const service = serviceRate(s.store.tier, 10000);
+  const service = s.store.market ? checkout(s, 10000) : serviceRate(s.store.tier, 10000);
   service.speed *= rushFactor(s);
   const priority = eventPriority(s);
   const rush = { ...rushView(s) };
@@ -103,6 +105,8 @@ export function farm(s: GameState, epoch = '0') {
   }
   return Object.freeze({
     ...summary(s),
+    business: overview(s),
+    chestSpent: s.family?.chest.spent ?? 0n,
     production: production(s),
     collection: collectionView(s),
     truck: truckView(s),
@@ -167,7 +171,7 @@ export function farm(s: GameState, epoch = '0') {
     tutorial: tutorial(s),
     sale: s.store.sales?.length ? Object.freeze({ ...s.store.sales.at(-1)! }) : undefined,
     revenue: s.wallet.lifetimeRetailRevenue,
-    serviceMs: Number(ceilDiv(service.unit - s.store.serviceQ, service.speed)),
+    serviceMs: service.speed ? Number(ceilDiv(service.unit - s.store.serviceQ, service.speed)) : 0,
     lastAction: s.receipts.length ? Object.freeze({ ...s.receipts.at(-1)!.events[0]! }) : undefined,
     saveId: s.header.saveId,
     stage: s.world.businessStage,
@@ -203,6 +207,6 @@ export function farm(s: GameState, epoch = '0') {
     sold: s.stats.sold,
     plots,
     land,
-    canBuy: plots < 12 && land > 0n && s.wallet.coins >= land && !placementError,
+    canBuy: plots < (s.store.market ? 36 : 12) && land > 0n && s.wallet.coins >= land && !placementError,
   });
 }

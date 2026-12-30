@@ -1,3 +1,5 @@
+import { marketBays } from '../../content/stores';
+import { services } from '../business/previewExpansion';
 import { balance } from '../../content/catalog';
 import { recipeFor, recipes } from '../../content/recipes';
 import { familyBays } from '../../content/slices/familySlice';
@@ -70,7 +72,7 @@ export function production(s: GameState) {
       };
     }),
     plots: home.ownedPlotIds.filter((p) => !home.placements[p]),
-    bays: familyBays.filter((k) => !home.serviceBayAssignments[k]),
+    bays: (s.store.market ? marketBays : familyBays).filter((k) => !services(s)[k]),
     fields: structuredClone(o.fields),
     priority: [...o.priority],
     minimum: { ...o.minimum },

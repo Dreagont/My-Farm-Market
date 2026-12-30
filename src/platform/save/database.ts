@@ -54,7 +54,12 @@ export function transact<T>(
     );
   });
 }
-export const backupKeys = ['last_good', 'before_import', 'before_migration'] as const;
+export const backupKeys = [
+  'last_good',
+  'before_import',
+  'before_migration',
+  'before_business_expansion:grand_opening',
+] as const;
 export async function snapshot(db: IDBDatabase) {
   return transact(db, ['profiles', 'backups', 'settings', 'diagnostics'], 'readonly', async (tx) => {
     const [main, backups, settings, damaged] = await Promise.all([

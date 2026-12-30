@@ -1,5 +1,6 @@
+import { saleable } from '../retail/customers';
 import { products } from '../market';
-import { count } from '../inventory';
+
 import { ceilDiv } from '../../core/numeric';
 import { efficiencyBps } from '../../core/time';
 import { serviceRate, settle } from '../retail';
@@ -9,6 +10,7 @@ import type { GameState } from '../state';
 const rules = { warningMs: 30_000, activeMs: 60_000, speed: 10n, groups: 15, combo: 50n } as const;
 
 export type RushIntent =
+  | { type: 'OpeningRush'; payload: { sequence: string } }
   | { type: 'CallRush'; payload: { sequence: string } }
   | { type: 'CloseRush'; payload: { sequence: string } };
 
@@ -44,7 +46,7 @@ function hasStock(s: GameState) {
 
 export function rushView(s: GameState) {
   const r = s.rush;
-  const ticket = !r && s.stats.sold > 0n;
+  const ticket = (!r || (r.phase === 'Idle' && s.store.market?.tutorialUsed === false)) && s.stats.sold > 0n;
   const canCall = ticket && hasStock(s);
   const phase: RushState['phase'] | 'WaitingForStock' =
     r?.phase ?? (ticket && !canCall ? 'WaitingForStock' : 'Idle');
@@ -53,7 +55,7 @@ export function rushView(s: GameState) {
   const remainingMs = Number.isFinite(deadline) ? deadline - now : 0;
   const units = r?.units ?? 0n;
   const emptyMs = r?.emptyMs ?? 0;
-  const hasReport = !!r && (phase === 'Summary' || phase === 'Idle');
+  const hasReport = !ticket && !!r && (phase === 'Summary' || phase === 'Idle');
   const reason: string = canCall
     ? ''
     : phase === 'WaitingForStock'
@@ -65,7 +67,14 @@ export function rushView(s: GameState) {
           : 'Make your first sale to earn a ticket.';
   return {
     phase,
+    reportId: r?.commandId ?? '',
     sequence: r ? '1' : '0',
+    opening: !!s.grants['grant.grand_opening_rush'],
+    canOpen:
+      !!s.grants['grant.grand_opening_rush'] &&
+      hasStock(s) &&
+      (!r || r.phase === 'Idle') &&
+      !s.mega?.cycle?.pending,
     ticket,
     canCall,
     reason,
@@ -96,7 +105,14 @@ export function rushCommand(s: GameState, c: RushIntent & { targetId: string; co
     s.rush.phase = 'Idle';
     return 1n;
   }
-  if (s.rush || !s.stats.sold) throw Error('LOCKED');
+  if (c.type === 'OpeningRush') {
+    if (!s.grants['grant.grand_opening_rush'] || !s.store.market || (s.rush && s.rush.phase !== 'Idle'))
+      throw Error('LOCKED');
+    s.grants['grant.grand_opening_rush'] = false;
+  } else {
+    if (!rushView(s).ticket) throw Error('LOCKED');
+    if (s.store.market) s.store.market.tutorialUsed = true;
+  }
   if (!hasStock(s)) throw Error('NOT_ENOUGH_ITEMS');
   const startUtc = s.header.simulatedThroughUtc + rules.warningMs;
   const endUtc = startUtc + rules.activeMs;
@@ -134,7 +150,7 @@ export function settleRush(...args: Parameters<typeof settle>) {
   const [s, start, end, , events] = args;
   const r = s.rush;
   const before = events.length;
-  if (r?.phase === 'Active' && !count(s.inventory, 'store.shelf')) r.emptyMs += end - start;
+  if (r?.phase === 'Active' && !saleable(s)) r.emptyMs += end - start;
   const capacity = settle(...args);
   if (r?.phase === 'Warning' && end === r.startUtc) {
     r.phase = 'Active';
@@ -158,7 +174,7 @@ function check(condition: boolean) {
 
 export function validateRush(s: GameState) {
   const r = s.rush;
-  const calls = s.receipts.filter((receipt) => receipt.events[0]?.type === 'CallRush');
+  const calls = s.receipts.filter((receipt) => ['CallRush', 'OpeningRush'].includes(receipt.events[0]!.type));
   const closes = s.receipts.filter((receipt) => receipt.events[0]?.type === 'CloseRush');
   if (!r) {
     check(!calls.length && !closes.length);
@@ -171,13 +187,20 @@ export function validateRush(s: GameState) {
   else if (now < r.endUtc) check(r.phase === 'Active');
   else check(r.phase === 'Idle' || r.phase === 'Summary');
 
-  const call = calls[0];
-  const close = closes[0];
+  const call = calls.at(-1);
+  const close = closes.filter((c) => c.appliedAtUtc >= r.endUtc).at(-1);
   const evicted = s.receipts.length === 512;
-  check(calls.length <= 1 && closes.length <= 1);
+  const allowed = s.store.market?.openingRush ? 2 : 1;
+  check(
+    calls.length <= allowed &&
+      closes.length <= allowed &&
+      new Set(calls.map((c) => c.events[0]!.type)).size === calls.length,
+  );
   if (call) {
     check(call.commandId === r.commandId && call.appliedAtUtc === callUtc && call.events[0]?.qty === 1n);
-    check(call.intentKey === '[["sequence","0"]]');
+    check(
+      call.intentKey === '[["sequence","0"]]' || (allowed === 2 && call.intentKey === '[["sequence","1"]]'),
+    );
   } else check(evicted);
   if (close) {
     check(r.phase === 'Idle' && close.appliedAtUtc >= r.endUtc && close.events[0]?.qty === 1n);
@@ -189,7 +212,7 @@ export function validateRush(s: GameState) {
   const low = serviceRate(1, efficiencyBps('offline', 0));
   const high = serviceRate(s.store.tier, efficiencyBps('online', 0));
   const duration = BigInt(elapsed) * rules.speed;
-  check(r.potential >= (duration * low.speed) / low.unit);
+  if (!s.store.market) check(r.potential >= (duration * low.speed) / low.unit);
   check(r.potential <= ceilDiv(duration * high.speed, high.unit));
   check(r.emptyMs <= elapsed && r.units <= r.potential && !!r.units === !!r.revenue);
   check(r.units === r.potential || r.emptyMs > 0);

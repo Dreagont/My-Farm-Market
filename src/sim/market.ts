@@ -1,3 +1,5 @@
+import { fill, blueprint, checkLayout } from './retail/layout';
+import { commission } from './employees';
 import { juiceOwner, appleGrant, visit, truckView, type TruckIntent } from './shops/truck';
 import { balance, getCrop } from '../content/catalog';
 import { crops } from '../content/crops';
@@ -92,9 +94,15 @@ export function warehouseCost(n: number) {
 }
 export function nextTier(s: GameState) {
   const target = balance.storeTiers[s.store.tier];
-  if (!target || target.stage !== 'family' || s.world.businessStage !== 'family') return;
+  if (!target || target.stage !== s.world.businessStage) return;
   const need = BigInt(target.unlock.split(' ').at(-1)!);
-  return { target, need, ready: s.stats.sold >= need && s.wallet.coins >= BigInt(target.price) };
+  const progress =
+    target.tier === 5
+      ? (s.stats.exports ?? 0n)
+      : target.tier === 6
+        ? BigInt(s.stats.route ?? 0)
+        : s.stats.sold;
+  return { target, need, progress, ready: progress >= need && s.wallet.coins >= BigInt(target.price) };
 }
 export const policies = ['rotation', 'price', 'demand', 'pinned'];
 export const products = [...crops.map((c) => c.id), 'apple_juice', 'bread', 'cheese', 'egg', 'milk', 'honey'];
@@ -106,7 +114,7 @@ export type MarketIntent =
   | { type: 'BuySupply'; payload: { period: number; price: string; qty: string } }
   | { type: 'ClaimApple'; payload: Record<string, never> }
   | { type: 'SetPolicy'; payload: { policy: string; pins: string[] } }
-  | { type: 'StockShelf'; payload: { sku: string; qty: string } };
+  | { type: 'StockShelf'; payload: { sku: string; qty: string; fixture?: string } };
 
 type Spend = (wallet: Wallet, price: bigint) => void;
 
@@ -115,10 +123,24 @@ function upgradeStore(s: GameState, tier: number, price: string, spend: Spend) {
   if (!quote) throw Error('INVALID_TIER');
   const { target, need } = quote;
   if (target.tier !== tier || String(target.price) !== price) throw Error('STALE_STATE');
-  if (s.stats.sold < need) throw Error('LOCKED');
+  if (quote.progress < need) throw Error('LOCKED');
   const home = s.world.maps.farm_home!;
   const { store, inventory } = s;
   const current = balance.storeTiers[store.tier - 1]!;
+  if (store.market) {
+    const draft = blueprint(tier, store.market.shelves);
+    checkLayout(tier, draft);
+    accessible(district('growing', 'market', home.variant!, tier));
+    spend(s.wallet, BigInt(target.price));
+    store.market.shelves = draft;
+    store.footprint = [...target.footprint];
+    store.lot.splice(2, 2, ...target.footprint);
+    store.tier = tier;
+    inventory.shelfCapacity = BigInt(target.shelfCapacity);
+    commission(s, current.tier);
+    home.layoutRevision = s.world.maps.market!.layoutRevision = ++s.world.layoutRevision;
+    return 1n;
+  }
   const layout = district('family', 'farm_home', home.variant!, tier);
   const box = layout.sites.find((site) => site.id === 'store')!.box;
   if (
@@ -247,6 +269,10 @@ export function trade(s: GameState, c: MarketIntent & { targetId: string }, spen
   const qty = decodeInteger(c.payload.qty);
   if (!qty || count(ledger, 'warehouse.free', sku) < qty) throw Error('NOT_ENOUGH_ITEMS');
   if (count(ledger, 'store.shelf') + qty > ledger.shelfCapacity) throw Error('CAPACITY_FULL');
+  if (s.store.market) {
+    if (fill(s, sku, qty, c.payload.fixture) !== qty) throw Error('CAPACITY_FULL');
+    return qty;
+  }
   let left = qty;
   for (const item of [...ledger.stacks]) {
     if (!left) break;

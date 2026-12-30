@@ -1,9 +1,10 @@
+import { businessPanels } from './Business';
 import { productionPanels } from './Production';
 import { truckTime } from './Truck';
 import { control, number, units } from './components/controls';
 import { cropName } from '../content/crops';
 import { getCrop } from '../content/catalog';
-import { frontier, type Site, type District } from '../content/world';
+import { frontier, district, type Site, type District } from '../content/world';
 import type { Command } from '../sim/commands';
 import type { Farm } from './Hud';
 import type { panelManager } from './PanelManager';
@@ -52,6 +53,7 @@ export function familyPanels(
   options: { effects: boolean; muted: boolean },
   low: boolean,
   chime: Page,
+  recap: Page,
 ) {
   let refresh: Page | undefined,
     last = '',
@@ -109,7 +111,23 @@ export function familyPanels(
     build,
   };
   const seed = seedCounter(ctx, d, options, low, chime);
-  const market = merchant(ctx);
+  const business = businessPanels(
+    ctx,
+    (entity) => {
+      const alert = read().business.alerts.find((a) => a.entity === entity);
+      if (!alert) {
+        error.textContent = 'This notification is no longer active.';
+        return;
+      }
+      d.modal.close();
+      focus(alert.map + '|' + alert.site);
+    },
+    () => {
+      d.modal.close();
+      recap();
+    },
+  );
+  const market = merchant(ctx, business.preview, business.displays);
   const events = eventPanels(ctx, d, options, chime, market.supplies, (site) => {
     d.modal.close();
     focus(site);
@@ -158,12 +176,14 @@ export function familyPanels(
       const y = d.body.scrollTop,
         index = [...d.body.querySelectorAll('button')].findIndex((b) => b === document.activeElement);
       refresh();
+      last = signature();
       d.body.scrollTop = y;
       if (index >= 0) d.body.querySelectorAll('button')[index]?.focus({ preventScroll: true });
     }
   }
   const fieldAt = (id: string) => read().fields.find((f) => f.plot === id);
-  const label = (id: string) => map.sites.find((s) => s.id === id)?.name ?? 'Depot';
+  const home = map.id === 'market' ? district(read().stage, 'farm_home', read().variant, read().tier) : map;
+  const label = (id: string) => home.sites.find((s) => s.id === id)?.name ?? 'Depot';
   const production = productionPanels(
     ctx,
     label,
@@ -175,12 +195,12 @@ export function familyPanels(
   );
   const unitAt = (id: string) => read().production.units.find((u) => u.site === id);
   const empty = (s: Site) => read().owned.includes(s.id) && !fieldAt(s.id) && !unitAt(s.id);
-  const land = map.sites.filter((s) => s.type === 'plot');
+  const land = home.sites.filter((s) => s.type === 'plot');
   const name = (f: Field) => (f.building === 'field' ? 'Field' : 'Orchard') + ' · Level ' + number(f.level);
   function summary(s: Site) {
     const p = read(),
       f = fieldAt(s.id),
-      source = frontier(map, p.owned).get(s.id);
+      source = frontier(home, p.owned).get(s.id);
     if (f)
       return (
         s.name +
@@ -207,7 +227,7 @@ export function familyPanels(
     const content: HTMLElement[] = [
       row,
       production.nav(),
-      note(number(p.plots) + ' / 12 plots · ' + cash(p.cash), 'key-figure'),
+      note(number(p.plots) + ' / ' + land.length + ' plots · ' + cash(p.cash), 'key-figure'),
       note(
         'Pick an owned garden to plant, move or pack. Select a linked garden to preview its purchase on the map.',
       ),
@@ -285,15 +305,16 @@ export function familyPanels(
     if (unit) return production.inspect(unit.id);
     if (s.id === 'equipment') return production.tools();
     if (s.id === 'animal') return production.animals();
-    if (s.id.startsWith('home.proc.')) return production.factory();
+    if (s.id.includes('.shelf.') || s.id.includes('.checkout.')) return business.displays();
+    if (s.id.includes('.proc.')) return production.factory();
     if (s.type !== 'plot') return build();
     const p = read(),
       plot = s.id,
       f = fieldAt(plot);
     const content: HTMLElement[] = [control('Back to land', '', build)];
     if (!p.owned.includes(plot)) {
-      const source = frontier(map, p.owned).get(plot);
-      const neighbors = map.links
+      const source = frontier(home, p.owned).get(plot);
+      const neighbors = home.links
         .filter((pair) => pair.includes(plot))
         .flat()
         .filter((id) => id !== plot);
@@ -440,6 +461,7 @@ export function familyPanels(
     build,
     manage,
     update,
+    business: business.overview,
     dock: events.dock,
     collection: events.collection,
     truck: events.truck,

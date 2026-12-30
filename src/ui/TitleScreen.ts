@@ -2,7 +2,7 @@ import { toolIcon } from './toolIcon';
 import { cropName } from '../content/crops';
 import { balance } from '../content/catalog';
 import { starter } from '../content/foundation';
-import { frontier, familyMap } from '../content/world';
+import { frontier, familyMap as starterMap, district } from '../content/world';
 import { control, number, units } from './components/controls';
 import { describe, type Profile } from './SavePanel';
 import type { farm } from '../sim/queries';
@@ -126,6 +126,7 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
     } else if (m.screen === 'play' && p) {
       const stand = balance.storeTiers[p.tier - 1]!;
       const first = p.fields[0]!;
+      const familyMap = p.stage === 'family' ? starterMap : district(p.stage, 'farm_home', p.variant, p.tier);
       const growingName = first.cropId ? cropName(first.cropId) : 'Carrot';
       const growingLabel =
         ({ Potato: 'Potatoes', Tomato: 'Tomatoes', Corn: 'Corn' } as Record<string, string>)[growingName] ??
@@ -289,7 +290,11 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
       }
       const hint = document.createElement('span');
       hint.textContent = p.shelf
-        ? (p.rush.phase === 'Active' ? 'Rush ×10 · ' : 'Serving · 1 every ' + stand.rateDen + ' s · ') +
+        ? (p.rush.phase === 'Active'
+            ? 'Rush ×10 · '
+            : p.business.market
+              ? 'Checkout ' + p.business.market.checkout + '/s · '
+              : 'Serving · 1 every ' + stand.rateDen + ' s · ') +
           number(p.revenue) +
           ' coins earned'
         : p.tutorial.action;

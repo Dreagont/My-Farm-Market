@@ -55,7 +55,7 @@ it('SAVE-04/05 negative, unknown, future, truncated, oversized and orphaned inpu
     text.replace('"coins":"0"', '"coins":"-1"'),
     text.replace('farm_home', 'market'),
     text.replace('plot:farm_home:0:0', 'plot:ranch:0:0'),
-    text.replace('"schemaVersion":4', '"schemaVersion":5'),
+    text.replace('"schemaVersion":5', '"schemaVersion":6'),
     text.replace('"sequence":"0"', '"sequence":"' + '1'.repeat(4097) + '"'),
     ' '.repeat(16 * 1024 * 1024 + 1),
   ])

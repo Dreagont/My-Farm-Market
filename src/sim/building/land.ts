@@ -64,20 +64,24 @@ export function quotePlacement(s: GameState, c: Placement) {
   const { area: home, map } = productionMap(s, 'farm_home');
   const table = home.placements;
   const to = c.payload.plot;
-  if (map.kind !== 'family' || !home.ownedPlotIds.includes(to) ||
-      !map.sites.some((site) => site.type === 'plot' && site.id === to))
+  if (
+    !['family', 'mixed'].includes(map.kind) ||
+    !home.ownedPlotIds.includes(to) ||
+    !map.sites.some((site) => site.type === 'plot' && site.id === to)
+  )
     throw Error('INVALID_PLOT');
 
   const field = s.fields.find((f) => f.id === c.targetId);
   const from = Object.keys(table).find((k) => table[k] === c.targetId);
-  const building = c.type === 'PlaceBuilding' ? c.payload.building : field?.building ?? 'field';
+  const building = c.type === 'PlaceBuilding' ? c.payload.building : (field?.building ?? 'field');
   if (c.type === 'PackBuilding') {
     if (!field || from !== to) throw Error('INVALID_TARGET');
     if (field.crop.kind !== 'empty') throw Error('BUSY_FIELD');
   } else {
     if (table[to]) throw Error('OCCUPIED');
     if (c.type === 'PlaceBuilding') {
-      if (c.targetId !== to || (building !== 'field' && building !== 'orchard')) throw Error('INVALID_TARGET');
+      if (c.targetId !== to || (building !== 'field' && building !== 'orchard'))
+        throw Error('INVALID_TARGET');
       // Rebuilding from the depot must preserve the original ID and stream.
       // Free construction cannot be used to keep rolling new field streams.
       const deployed = new Set(Object.values(table));

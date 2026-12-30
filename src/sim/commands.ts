@@ -1,3 +1,6 @@
+import { expand, type ExpansionIntent } from './business/expandBusiness';
+import { staff, type StaffIntent } from './employees';
+import { layoutCommand, type LayoutIntent } from './retail/layout';
 import { jobs, runJob, type Job } from './automation/orders';
 import { advise } from './queries/bottleneck';
 import { automate } from './automation';
@@ -17,6 +20,9 @@ import { advanceTo } from './scheduler';
 import type { GameState, Receipt } from './state';
 
 type Intent =
+  | ExpansionIntent
+  | StaffIntent
+  | LayoutIntent
   | Job
   | RushIntent
   | MegaIntent
@@ -40,7 +46,7 @@ export interface Failure {
   currentRevision: string;
   details: Record<string, string>;
 }
-export type Draft = { ok: true; state: GameState; receipt: Receipt; replayed: boolean };
+export type Draft = { ok: true; state: GameState; receipt: Receipt; replayed: boolean; backup?: GameState };
 export function failure(s: GameState, id: string, code: string): Failure {
   return { ok: false, commandId: id, code, currentRevision: String(s.header.revision), details: {} };
 }
@@ -66,6 +72,15 @@ function reduce(s: GameState, c: Command) {
     return 1n;
   }
   switch (c.type) {
+    case 'ExpandBusiness':
+      return expand(s, c);
+    case 'Train':
+    case 'Hire':
+    case 'AssignWorker':
+      return staff(s, c);
+    case 'AssignShelfProduct':
+    case 'ApplyStoreLayout':
+      return layoutCommand(s, c);
     case 'Restaurant':
     case 'BuyFeed':
     case 'BuildProducer':
@@ -85,6 +100,7 @@ function reduce(s: GameState, c: Command) {
     case 'SellSpecimen':
     case 'ShowcaseSpecimen':
       return specimens(s, c);
+    case 'OpeningRush':
     case 'CallRush':
     case 'CloseRush':
       if (eventPriority(s) === 'mega') throw Error('MEGA_PENDING');
@@ -211,7 +227,10 @@ export function prepare(
     // Both choices target the same pedestal. Match the actual intent on
     // retry, even if a competing command reused the same operation ID.
     const intentKey = commandKey(c.type, c.payload);
-    const cached = s.receipts.find((r) => r.commandId === id);
+    const cached =
+      [s.world.completedExpansions.grand_opening?.receipt, s.store.market?.openingRush].find(
+        (r) => r?.commandId === id,
+      ) ?? s.receipts.find((r) => r.commandId === id);
     if (cached)
       return cached.events[0]?.type === c.type &&
         cached.events[0]?.targetId === c.targetId &&
@@ -219,7 +238,12 @@ export function prepare(
         ? { ok: true, state: s, receipt: cached, replayed: true }
         : fail('COMMAND_CONFLICT');
     if (c.type === 'OpenSeedChest' && c.payload.epoch !== epoch) return fail('READ_ONLY_TAB');
-    if (decodeInteger(c.expectedRevision) !== s.header.revision) return fail('STALE_STATE');
+    if (
+      c.type === 'ExpandBusiness'
+        ? decodeInteger(c.expectedRevision) > s.header.revision
+        : decodeInteger(c.expectedRevision) !== s.header.revision
+    )
+      return fail('STALE_STATE');
     const state = structuredClone(s);
     advanceTo(state, utc, 'online');
     const before = state.fields.find((f) => f.id === c.targetId)?.crop;
@@ -229,10 +253,13 @@ export function prepare(
         : c.type === 'Harvest' && before?.kind === 'ripe'
           ? before.cropId
           : undefined;
+    const backup = c.type === 'ExpandBusiness' ? structuredClone(state) : undefined;
     const qty = reduce(state, c);
-    routeJuice(state);
-    automate(state);
-    advise(state);
+    if (!backup) {
+      routeJuice(state);
+      automate(state);
+      advise(state);
+    }
     const receipt: Receipt = {
       commandId: id,
       ...(intentKey ? { intentKey } : {}),
@@ -267,14 +294,23 @@ export function prepare(
       chest.unread = id;
     }
     if (c.type === 'AcknowledgeChest') state.family!.chest.archive.at(-1)!.acknowledgement = receipt;
+    if (backup) state.world.completedExpansions.grand_opening!.receipt = receipt;
+    if (c.type === 'OpeningRush') state.store.market!.openingRush = receipt;
     state.receipts = [...state.receipts.slice(-511), receipt];
-    return { ok: true, state, receipt, replayed: false };
+    return { ok: true, state, receipt, replayed: false, ...(backup ? { backup } : {}) };
   } catch (e) {
     return fail(e instanceof Error && /^[A-Z_]+$/.test(e.message) ? e.message : 'INVALID_COMMAND');
   }
 }
 
 const payloadKeys: Record<string, string> = {
+  ExpandBusiness: 'expansionId,expectedBalanceVersion,expectedLayoutRevision,quoteId',
+  OpeningRush: 'sequence',
+  Hire: 'lane,price,role',
+  Train: 'price',
+  AssignWorker: 'active,lane',
+  ApplyStoreLayout: 'positions',
+  AssignShelfProduct: 'enabled,fixture,floor,priority,sku',
   Restaurant: 'action,qty',
   BuyFeed: 'price,qty',
   BuildProducer: 'kind,price',
@@ -298,7 +334,10 @@ const payloadKeys: Record<string, string> = {
   ReleaseApples: 'confirmed',
 };
 export function commandKey(type: Command['type'], payload: object) {
-  if (jobs.some((j) => j === type)) {
+  if (
+    jobs.some((j) => j === type) ||
+    ['Hire', 'AssignWorker', 'ApplyStoreLayout', 'AssignShelfProduct'].includes(type)
+  ) {
     if (Object.keys(payload).sort().join(',') !== payloadKeys[type]) throw Error('INVALID_COMMAND');
     const key = JSON.stringify(Object.entries(payload).sort(([a], [b]) => (a < b ? -1 : 1)));
     if (key.length > 16384) throw Error('INVALID_COMMAND');

@@ -80,12 +80,26 @@ export async function createPreviewRenderer(
     const tick = Math.floor((time * cadence) / 1000);
     if (playing) {
       const { scene, input, session, resolution } = playing;
+      const width = canvas.width,
+        height = canvas.height;
       resize(scene, resolution);
       const projection = session.snapshot();
       scene.update(projection);
       input.step(lastFrame ? Math.max(0, time - lastFrame) : 0);
       lastFrame = time;
       const c = scene.camera;
+      // The focused management dialog owns input. Keep its live data ticking,
+      // but avoid competing for GPU time with an obscured animated backdrop.
+      if (
+        lastView &&
+        width === canvas.width &&
+        height === canvas.height &&
+        document.querySelector('.family-manager[open]') &&
+        canvas.dataset.world
+      ) {
+        frame = requestAnimationFrame(animate);
+        return;
+      }
       // A static, off-river view has no cosmetic changes between blinks.
       // Input and simulation keep their own cadence, even in reduced motion.
       const river = scene.map.river;
@@ -114,6 +128,7 @@ export async function createPreviewRenderer(
         }) &&
         !document.querySelector('dialog[open]');
       const signature = [
+        scene.map.id,
         c.width,
         c.overscan,
         c.height,

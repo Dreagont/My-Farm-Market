@@ -65,7 +65,7 @@ export class SaveCoordinator {
     if (this.token) await release(this.db, this.token);
     this.token = undefined;
   }
-  private async persist(draft: GameState, replacing = false) {
+  private async persist(draft: GameState, replacing = false, backup?: GameState) {
     const token = this.token;
     if (!token) throw Error('READ_ONLY_TAB');
 
@@ -75,9 +75,10 @@ export class SaveCoordinator {
     const migrate = !replacing && (this.legacySchema || (!this.committed?.family && draft.family));
     try {
       text = exportSave(draft, this.wall());
+      const before = backup && exportSave(backup, this.wall());
       this.token = await transact(
         this.db,
-        ['profiles', 'backups', 'ownership', 'diagnostics'],
+        ['profiles', 'backups', 'ownership', 'diagnostics', 'reports'],
         'readwrite',
         async (tx) => {
           const [owner, current] = await Promise.all([
@@ -97,6 +98,11 @@ export class SaveCoordinator {
               if (migrate) backups.put(current, 'before_migration');
               backups.put(current, replacing ? 'before_import' : 'last_good');
             } else tx.objectStore('diagnostics').put(current, 'damaged');
+          }
+          if (before) {
+            const report = draft.world.completedExpansions.grand_opening!;
+            tx.objectStore('backups').put(before, 'before_business_expansion:grand_opening');
+            tx.objectStore('reports').put(report, report.reportId);
           }
           const next = {
             ...owner,
@@ -141,7 +147,8 @@ export class SaveCoordinator {
       const draft = structuredClone(s);
       advanceTo(draft, now, mode);
       if (
-        draft.stats.sold !== sold || draft.operations?.changes!==s.operations?.changes ||
+        draft.stats.sold !== sold ||
+        draft.operations?.changes !== s.operations?.changes ||
         draft.rush?.phase !== s.rush?.phase ||
         (s.press?.batch && !draft.press?.batch) ||
         (s.press?.pending && !draft.press?.pending)
@@ -167,7 +174,7 @@ export class SaveCoordinator {
     if (!r.ok) return r;
     if (!r.replayed) {
       try {
-        await this.persist(r.state);
+        await this.persist(r.state, false, r.backup);
       } catch {
         return failure(s, c.commandId, this.writer ? 'SAVE_FAILED' : 'READ_ONLY_TAB');
       }

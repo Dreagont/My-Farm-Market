@@ -93,7 +93,13 @@ export class BundleManager {
   }
   async open(surface: string) {
     const results = await Promise.allSettled(
-      ['shared.core', 'fx.river', 'content.crops', surface].map((k) => this.leases.acquire(k)),
+      [
+        'shared.core',
+        'fx.river',
+        'content.crops',
+        surface,
+        ...(surface === 'map.market' ? ['map.home'] : []),
+      ].map((k) => this.leases.acquire(k)),
     );
     const acquired = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
     const release = () => acquired.forEach((a) => a.release());

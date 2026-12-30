@@ -1,3 +1,4 @@
+import { celebrate } from '../view/celebrations/GrandOpening';
 import { requestFocus } from './eventFocus';
 import { FeedbackAudio } from '../platform/audio/FeedbackAudio';
 import { feedback } from '../view/feedback/receipts';
@@ -17,9 +18,10 @@ export function mapSession(
   shell: HTMLElement,
   profile: () => Play,
   id: MapId,
-  change: (id: MapId, quality?: string) => void,
+  change: (id: MapId, quality?: string, focus?: string) => void,
   preset: string,
   sky: string,
+  focus?: string,
 ): Session {
   const p = profile().farm;
   const presentation = { limit: (preset === 'Low' ? 8 : 16) as 0 | 8 | 16, effects: true, muted: true };
@@ -42,12 +44,34 @@ export function mapSession(
     }
   };
   const map = district(p.stage, id, p.variant, p.tier);
+  if (id === 'market' && p.business.market) {
+    const shelves = map.sites.filter((s) => s.id.includes('.shelf.'));
+    const store = map.sites.find((s) => s.id === 'store')!.box;
+    p.business.market.shelves.forEach((r, i) => {
+      const site = shelves[i]!;
+      Object.assign(site.box, {
+        x: store.x + r.x,
+        y: store.y + r.y,
+        w: r.vertical ? 1 : 2,
+        h: r.vertical ? 2 : 1,
+      });
+      site.entry = { x: site.box.x, y: site.box.y + site.box.h };
+      site.name = 'Display ' + (i + 1);
+    });
+  }
+  function target(site: Site) {
+    const a = anchor(site);
+    if (id === 'market' && site.id === 'store') a.y -= 30;
+    return a;
+  }
   const key = preferencePrefix + 'mapViews.' + p.saveId + '.' + id;
   return {
     map,
     snapshot() {
       const latest = profile().farm;
       return {
+        openingAnimation: focus === 'celebrate',
+        commerce: latest.business.market,
         truck: latest.truck.open && latest.sold > 0n,
         rush: latest.rush,
         mega: latest.mega,
@@ -138,7 +162,8 @@ export function mapSession(
         }
       }
       function restore() {
-        camera.restoreDetail({ x: player.foot.x, y: 195 });
+        if (id === 'market') camera.restoreDetail(target(map.sites.find((s) => s.id === 'store')!));
+        else camera.restoreDetail({ x: player.foot.x, y: 195 });
         try {
           const data = JSON.parse(localStorage.getItem(key) ?? 'null') as
             (Snapshot & { position?: { x: number; y: number } }) | null;
@@ -147,7 +172,12 @@ export function mapSession(
           if (pos && Number.isInteger(pos.x) && Number.isInteger(pos.y) && player.grid.open(pos.x, pos.y))
             player.position = { ...pos };
           camera.restore(data, player.foot);
-          select(map.sites.find((s) => s.id === data.selection && s.type !== 'tree' && s.type !== 'fixture'));
+          select(
+            map.sites.find(
+              (s) =>
+                s.id === data.selection && s.type !== 'tree' && (id === 'market' || s.type !== 'fixture'),
+            ),
+          );
         } catch {
           /* Damaged preferences leave the spawn and current save intact. */
         }
@@ -192,7 +222,7 @@ export function mapSession(
         }
         select(site);
         if (camera.overview) {
-          camera.restoreDetail(anchor(site));
+          camera.restoreDetail(target(site));
           return;
         }
         if (!profile().write) {
@@ -217,6 +247,14 @@ export function mapSession(
       }
       function act(action: HudAction, value?: string) {
         if (!active) return;
+        if (action === 'switch' || action === 'recap') {
+          const target = action === 'recap' || value === 'market' ? 'market' : 'farm_home';
+          if (target !== id || action === 'recap') {
+            cancel();
+            change(target, undefined, action === 'recap' ? 'celebrate' : undefined);
+          } else canvas.focus();
+          return;
+        }
         if (action === 'command') {
           profile().send(action, value);
           return;
@@ -230,10 +268,24 @@ export function mapSession(
           camera.restoreDetail(player.foot, true);
         }
         if (action === 'focus' || action === 'watch') {
+          if (value?.includes('|')) {
+            const [district, siteId] = value.split('|');
+            if (district !== id && (district === 'market' || district === 'farm_home')) {
+              cancel();
+              change(district, undefined, siteId);
+              return;
+            }
+            value = siteId;
+          }
           const site = map.sites.find((s) => s.id === value);
+          if (!site && value && p.stage === 'growing') {
+            cancel();
+            change(id === 'market' ? 'farm_home' : 'market', undefined, value);
+            return;
+          }
           if (
             site &&
-            requestFocus(camera, ui.modal.open ? profile().farm.priority : 'none', 'player', anchor(site))
+            requestFocus(camera, ui.modal.open ? profile().farm.priority : 'none', 'player', target(site))
           ) {
             player.cancel();
             select(action === 'watch' ? undefined : site);
@@ -242,7 +294,7 @@ export function mapSession(
         if (action === 'interact') interact();
         if (action === 'fit') camera.fit();
         if (action === 'detail')
-          camera.restoreDetail(scene.selection ? anchor(scene.selection) : player.foot);
+          camera.restoreDetail(scene.selection ? target(scene.selection) : player.foot);
         if (action === 'follow') camera.restoreDetail(player.foot, true);
         canvas.focus({ preventScroll: true });
       }
@@ -259,10 +311,14 @@ export function mapSession(
         },
         interact,
         map(index) {
-          const requested = mapsAt(profile().farm.stage)[index]?.id as MapId | undefined;
+          const requested = (
+            p.stage === 'growing' ? ['market', 'farm_home'][index] : mapsAt(profile().farm.stage)[index]?.id
+          ) as MapId | undefined;
           if (requested === id) act('map');
-          else if (requested) change(requested);
-          else ui.select(scene.selection, 'That district is still locked.');
+          else if (requested) {
+            cancel();
+            change(requested);
+          } else ui.select(scene.selection, 'That district is still locked.');
         },
       });
       const mouse = pointer(canvas, {
@@ -319,6 +375,9 @@ export function mapSession(
       restore();
       ui.select(scene.selection);
       if (!shell.querySelector('dialog[open]')) canvas.focus({ preventScroll: true });
+      if (focus) act('focus', focus === 'celebrate' ? 'store' : focus);
+      const dismiss = focus === 'celebrate' ? celebrate(canvas, p.plots, presentation.effects) : undefined;
+      save();
       let previous = '';
       return {
         step(ms) {
@@ -345,6 +404,7 @@ export function mapSession(
           if (!active) return;
           active = false;
           cancel();
+          dismiss?.();
           events.abort();
           audio.dispose();
           rewards.dispose();

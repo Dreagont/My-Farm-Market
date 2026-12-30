@@ -42,7 +42,7 @@ export default defineConfig({
       }];
     },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'build-meta.json', source: JSON.stringify({ buildId, schema: 4, content: 'WEB_BALANCE_V3', stage: 'family', root: 'release' }) });
+      this.emitFile({ type: 'asset', fileName: 'build-meta.json', source: JSON.stringify({ buildId, schema: 5, content: 'WEB_BALANCE_V3', stage: 'growing', root: 'release' }) });
       this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' });
     },
   }],

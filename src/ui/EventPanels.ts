@@ -190,7 +190,7 @@ export function eventPanels(
     const cards: HTMLElement[] = [banner, figures];
     let refresh: ((f: Farm) => void) | undefined;
     if (r.hasReport) {
-      shownReport = r.sequence;
+      shownReport = r.reportId;
       const done = control(
         'Done',
         '',
@@ -641,7 +641,7 @@ export function eventPanels(
     if (!d.modal.open && !document.querySelector('dialog[open]')) {
       if (f.priority === 'mega' && m.pending && m.pending.megaCycleId !== shownChoice)
         choice(m.pending, false);
-      else if (f.priority === 'rush' && !f.unread && shownReport !== r.sequence) rush();
+      else if (f.priority === 'rush' && !f.unread && shownReport !== r.reportId) rush();
     }
     if (skip && motion.matches) skip();
     if (d.modal.open && live && d.body.contains(live.root)) live.paint(f);

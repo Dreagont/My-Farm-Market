@@ -3,6 +3,10 @@ import type { Player } from '../player/Player';
 
 export function hit(map: District, p: Point) {
   const tile = { x: p.x / 16, y: p.y / 16 };
+  if (map.id === 'market') {
+    const fixture = map.sites.find((s) => s.type === 'fixture' && contains(s.box, tile));
+    if (fixture) return fixture;
+  }
   return map.sites.find((s) => s.type !== 'tree' && s.type !== 'fixture' && contains(s.box, tile));
 }
 export type Intent = { entity: string; cycle: string; action: string; quantity: string };
