@@ -53,6 +53,11 @@ export function titleScreen(root: HTMLElement, send: (action: string, input?: Fi
         : undefined;
     if (focus === 'new' || focus === 'file' || focus?.startsWith('restore-')) source = focus;
     const typed = panel.querySelector<HTMLInputElement>('input[type=text]')?.value;
+    // Frequent checkout updates replace these controls while Chromium can
+    // still retain the preceding paint. Retire handlers before detaching.
+    panel.querySelectorAll('button').forEach((b) => {
+      b.onclick = null;
+    });
     panel.replaceChildren();
     if (m.screen !== 'play') {
       delete panel.dataset.plot;

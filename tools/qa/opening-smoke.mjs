@@ -33,7 +33,7 @@ try {
   p.on('response', (r) => {
     if (r.status() >= 400) errors.push(r.url());
   });
-  if (dir) p.on('console', (e) => console.log(e.type(), e.text().slice(0, 90)));
+
   await p.goto(new URL('?opening=' + buildId, base).href);
   await expect(button('New Farm')).toBeEnabled({ timeout: 30000 });
   await expect(p.getByTestId('build-id')).toHaveText(buildId);
@@ -46,6 +46,19 @@ try {
   await canvas.waitFor();
   await button('Grand Opening').press('Enter');
   await shot('preview');
+  const capture = dir ? await p.context().newCDPSession(p) : undefined;
+  if (capture) {
+    let frame = 0;
+    mkdirSync(dir + '/frames', { recursive: true });
+    capture.on('Page.screencastFrame', ({ data, sessionId }) => {
+      void capture.send('Page.screencastFrameAck', { sessionId });
+      writeFileSync(
+        dir + '/frames/' + String(frame++).padStart(4, '0') + '.jpg',
+        Buffer.from(data, 'base64'),
+      );
+    });
+    await capture.send('Page.startScreencast', { format: 'jpeg', quality: 88, everyNthFrame: 1 });
+  }
   await button(/Open supermarket/).click();
   await expect.poll(async () => (await disk(p)).world.businessStage, { timeout: 15000 }).toBe('growing');
   const s = await disk(p),
@@ -59,6 +72,7 @@ try {
   expect(s.grants['grant.grand_opening_rush']).toBe(true);
   await expect.poll(async () => (await view()).id, { timeout: 15000 }).toBe('market');
   await expect(button('Skip celebration')).toHaveCount(0, { timeout: 10000 });
+  if (capture) await capture.send('Page.stopScreencast');
   await shot('market');
   const sale = (await disk(p)).store.sales.at(-1);
   expect(sale.sku).toBe('carrot');

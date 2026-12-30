@@ -106,6 +106,7 @@ export function rushCommand(s: GameState, c: RushIntent & { targetId: string; co
     return 1n;
   }
   if (c.type === 'OpeningRush') {
+    if (s.mega?.cycle?.pending) throw Error('MEGA_PENDING');
     if (!s.grants['grant.grand_opening_rush'] || !s.store.market || (s.rush && s.rush.phase !== 'Idle'))
       throw Error('LOCKED');
     s.grants['grant.grand_opening_rush'] = false;

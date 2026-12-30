@@ -334,6 +334,15 @@ const payloadKeys: Record<string, string> = {
   ReleaseApples: 'confirmed',
 };
 export function commandKey(type: Command['type'], payload: object) {
+  if (type === 'StockShelf' && 'fixture' in payload) {
+    if (
+      Object.keys(payload).sort().join(',') !== 'fixture,qty,sku' ||
+      typeof payload.fixture !== 'string' ||
+      !/^shelf:\d+$/.test(payload.fixture)
+    )
+      throw Error('INVALID_COMMAND');
+    return JSON.stringify(Object.entries(payload).sort(([a], [b]) => (a < b ? -1 : 1)));
+  }
   if (
     jobs.some((j) => j === type) ||
     ['Hire', 'AssignWorker', 'ApplyStoreLayout', 'AssignShelfProduct'].includes(type)

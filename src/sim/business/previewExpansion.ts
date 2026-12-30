@@ -50,7 +50,13 @@ export function previewExpansion(s: GameState, bays: readonly string[] = marketB
     placementToken,
   ]);
   const inventory = Object.fromEntries(locations.map((place) => [place, String(count(s.inventory, place))]));
+  const groups = new Map<string, { sku: string; place: (typeof locations)[number]; qty: string }>();
+  for (const { sku, place, qty } of s.inventory.stacks) {
+    const key = place + '/' + sku;
+    groups.set(key, { sku, place, qty: String(BigInt(groups.get(key)?.qty ?? 0) + qty) });
+  }
   const assets = {
+    stock: [...groups.values()],
     fields: s.fields.length,
     pens: s.operations?.units.filter((u) => Object.values(home.placements).includes(u.id)).length ?? 0,
     employees: s.employees.length,

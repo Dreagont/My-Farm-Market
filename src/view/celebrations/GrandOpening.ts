@@ -2,14 +2,18 @@ import { eventArt, eventSizes } from '../../content/eventArt';
 import './opening.css';
 
 // Purely presentational. The host mounts this after the durable expansion.
-export function celebrate(canvas: HTMLCanvasElement, owned: number, effects: boolean) {
+export function celebrate(canvas: HTMLCanvasElement, owned: number, effects: boolean, ticket: boolean) {
   const d = document.createElement('dialog');
   d.className = 'grand-opening';
   d.setAttribute('aria-label', 'Grand Opening');
   const title = document.createElement('strong'),
     summary = document.createElement('span');
   title.textContent = 'Grand Opening';
-  summary.textContent = 'Tier 4 · Market open · ' + owned + ' plots retained · Rush ticket saved';
+  summary.textContent =
+    'Tier 4 · Market open · ' +
+    owned +
+    ' plots retained · ' +
+    (ticket ? 'Rush ticket saved' : 'Rush ticket used');
   const skip = document.createElement('button');
   skip.textContent = 'Skip celebration';
   const van = document.createElement('canvas');

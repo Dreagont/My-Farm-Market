@@ -86,9 +86,27 @@ describe('Grand Opening', () => {
     };
     put(3n, 'warehouse.free', '', 'apple');
     s = commit(s, { type: 'StartBatch', targetId: 'producer:1', payload: { recipe: 'apple_juice' } });
+    const terms = {
+      reward: 1200n,
+      deadlineUtc: 440000,
+      cooldownUntilUtc: 480000,
+      repeat: true,
+      ratioRemainder: 4n,
+      sourceId: 'producer:1',
+    };
     s.orders = [
-      { id: 'active', sku: 'carrot', quota: 100n },
-      { id: 'ready', sku: 'carrot', quota: 2n },
+      {
+        id: 'active',
+        sku: 'carrot',
+        quota: 100n,
+        terms: { ...terms, status: 'Active', allocationId: 'allocation:1' },
+      },
+      {
+        id: 'ready',
+        sku: 'carrot',
+        quota: 2n,
+        terms: { ...terms, status: 'Ready', allocationId: 'allocation:2' },
+      },
     ];
     put(25n, 'order.escrow', 'active');
     put(2n, 'order.escrow', 'ready');
@@ -98,6 +116,7 @@ describe('Grand Opening', () => {
     advanceTo(s, 255000, 'online');
     const a = opened(reload(s));
     expect(a.operations).toEqual(s.operations);
+    expect(reload(a).orders).toEqual(s.orders);
     expect(a.world.maps.market!.serviceBayAssignments['market.proc.00']).toBe('producer:1');
     expect(a.inventory.stacks).toEqual(s.inventory.stacks);
     for (const remove of [
@@ -267,4 +286,73 @@ it('07 Auto Stocker respects locked, reserved and escrow priorities after free g
   expect(count(s.inventory, 'store.shelf', 'carrot')).toBe(4n);
   expect(reload(s).inventory.stacks.filter((i) => i.owner && i.owner !== storeId)).toEqual(keep);
   expect(s.store.market!.restocker).toBe(5n);
+});
+
+it('04 pending juice has one allocation before, during and after relocation', () => {
+  let s = ready();
+  const put = (sku: string, qty: bigint) => {
+    receive(s.inventory, { sku, qty, sample: null, place: 'warehouse.free', owner: '' });
+    s.stats.harvested += qty;
+    s.family!.harvested[sku] = (s.family!.harvested[sku] ?? 0n) + qty;
+  };
+  put('apple', 3n);
+  s = commit(s, { type: 'StartBatch', targetId: 'producer:1', payload: { recipe: 'apple_juice' } });
+  put('carrot', s.inventory.capacity - 5n);
+  advanceTo(s, 270000, 'online');
+  const id = s.operations!.units.find((u) => u.kind === 'juicer')!.pending;
+  expect(id).toBeTruthy();
+  const moved = reload(opened(s));
+  expect(moved.inventory.stacks.find((i) => i.owner === id)).toMatchObject({ sku: 'apple_juice', qty: 1n });
+  const next = reload(stock(moved, '1'));
+  expect(count(next.inventory, 'warehouse.free', 'apple_juice')).toBe(1n);
+  expect(next.operations!.units.find((u) => u.kind === 'juicer')).toMatchObject({ used: 6n, made: 2n });
+  expect(count(stock(next, '1').inventory, 'warehouse.free', 'apple_juice')).toBe(1n);
+});
+it('07 StockShelf targets a specific display, binds its ID and never refreshes a sale', () => {
+  let s = opened();
+  const op = {
+    type: 'StockShelf' as const,
+    targetId: storeId,
+    payload: { qty: '2', sku: 'carrot', fixture: 'shelf:4' },
+  };
+  s = reload(commit(s, op));
+  expect(s.inventory.stacks.find((i) => i.fixture === 'shelf:4')?.qty).toBe(2n);
+  const r = s.receipts.at(-1)!;
+  expect(
+    prepare(
+      s,
+      {
+        ...op,
+        commandId: r.commandId,
+        expectedRevision: String(r.revision),
+        payload: { ...op.payload, fixture: 'shelf:3' },
+      },
+      240000,
+      true,
+    ),
+  ).toMatchObject({ code: 'COMMAND_CONFLICT' });
+  const assign = {
+    type: 'AssignShelfProduct' as const,
+    targetId: storeId,
+    payload: { fixture: 'shelf:4', sku: 'egg', priority: 5, enabled: true, floor: '0' },
+  };
+  const sold = s.stats.sold;
+  s = reload(commit(s, assign));
+  expect(s.stats.sold).toBe(sold);
+  expect(count(s.inventory, 'warehouse.free', 'carrot')).toBe(4n);
+  expect(() => commit(s, op)).toThrow('CAPACITY_FULL');
+});
+it('08 saturated demand is bounded by active lanes with no idle credit or display-driven reward', () => {
+  let s = stock(opened());
+  s = toggle(toggle(s, 1, false), 2, false);
+  s = commit(s, { type: 'OpeningRush', targetId: storeId, payload: { sequence: '0' } });
+  advanceTo(s, 285000, 'online');
+  expect(s.rush!.potential).toBe(0n);
+  s = toggle(s, 2, true);
+  advanceTo(s, 285199, 'online');
+  expect(s.rush!.units).toBe(0n);
+  advanceTo(s, 285200, 'online');
+  expect(s.rush!.units).toBe(1n);
+  advanceTo(s, 286000, 'online');
+  expect(reload(s).rush!).toMatchObject({ units: 4n, potential: 5n });
 });

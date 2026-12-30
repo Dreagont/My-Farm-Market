@@ -305,6 +305,11 @@ export function hud(
       return dialog.modal;
     },
     dispose() {
+      for (const parent of [dialog.modal, header, panels.dock, bar]) {
+        parent.querySelectorAll('button').forEach((b) => {
+          b.onclick = null;
+        });
+      }
       dialog.dispose();
       shell.classList.remove('folded');
       header.remove();

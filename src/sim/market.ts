@@ -265,7 +265,8 @@ export function trade(s: GameState, c: MarketIntent & { targetId: string }, spen
     return 1n;
   }
   const { sku } = c.payload;
-  if (!products.includes(sku)) throw Error('INVALID_TARGET');
+  if (!products.includes(sku) || (c.payload.fixture !== undefined && !s.store.market))
+    throw Error('INVALID_TARGET');
   const qty = decodeInteger(c.payload.qty);
   if (!qty || count(ledger, 'warehouse.free', sku) < qty) throw Error('NOT_ENOUGH_ITEMS');
   if (count(ledger, 'store.shelf') + qty > ledger.shelfCapacity) throw Error('CAPACITY_FULL');

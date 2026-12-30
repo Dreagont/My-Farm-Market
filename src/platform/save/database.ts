@@ -22,8 +22,17 @@ export function openDatabase(name: typeof previewDatabase | typeof releaseDataba
 export function read<T>(tx: IDBTransaction, store: Store, key = 'main'): Promise<T | undefined> {
   return new Promise((resolve, reject) => {
     const req = tx.objectStore(store).get(key);
-    req.onsuccess = () => resolve(req.result as T | undefined);
-    req.onerror = () => reject(req.error);
+    const done = () => {
+      req.onsuccess = req.onerror = null;
+    };
+    req.onsuccess = () => {
+      done();
+      resolve(req.result as T | undefined);
+    };
+    req.onerror = () => {
+      done();
+      reject(req.error);
+    };
   });
 }
 
@@ -37,8 +46,17 @@ export function transact<T>(
   return new Promise<T>((resolve, reject) => {
     const tx = db.transaction(names, mode, { durability: 'strict' });
     let value: T, error: unknown;
-    tx.oncomplete = () => resolve(value);
-    tx.onabort = () => reject(error ?? tx.error ?? Error('SAVE_ABORTED'));
+    const done = () => {
+      tx.oncomplete = tx.onabort = null;
+    };
+    tx.oncomplete = () => {
+      done();
+      resolve(value);
+    };
+    tx.onabort = () => {
+      done();
+      reject(error ?? tx.error ?? Error('SAVE_ABORTED'));
+    };
     body(tx).then(
       (result) => {
         value = result;

@@ -305,7 +305,8 @@ export function familyPanels(
     if (unit) return production.inspect(unit.id);
     if (s.id === 'equipment') return production.tools();
     if (s.id === 'animal') return production.animals();
-    if (s.id.includes('.shelf.') || s.id.includes('.checkout.')) return business.displays();
+    if (s.id.includes('.checkout.')) return business.crew();
+    if (s.id.includes('.shelf.')) return business.edit(Number(s.id.split('.').at(-1)));
     if (s.id.includes('.proc.')) return production.factory();
     if (s.type !== 'plot') return build();
     const p = read(),

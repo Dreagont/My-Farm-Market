@@ -15,6 +15,17 @@ function row(...items: HTMLElement[]) {
   d.append(...items);
   return d;
 }
+function stockList(stock: { sku: string; place: string; qty: string }[]) {
+  return stock.map((i) =>
+    note(
+      cropName(i.sku) +
+        ' × ' +
+        number(BigInt(i.qty)) +
+        ' · ' +
+        i.place.replace('.', ' / ').replace('pendingOutput', 'waiting for space'),
+    ),
+  );
+}
 function moves(list: { id: string; from: string; to: string }[]) {
   return list.map(({ id, from, to }) =>
     note(
@@ -80,9 +91,7 @@ export function businessPanels(ctx: Actions, follow: (entity: string) => void, w
       note(
         'Seed Book, chest results, crew progress, reserved and protected items stay with you. Kiosks move east. The grocery lot becomes a plaza.',
       ),
-      ...Object.entries(data.inventory)
-        .filter(([, n]) => n !== '0')
-        .map(([key, n]) => note(key + ' · ' + n)),
+      ...stockList(data.stock),
     );
     const pay = btn(
       'Open supermarket · ' + cash(q.fee),
@@ -174,7 +183,10 @@ export function businessPanels(ctx: Actions, follow: (entity: string) => void, w
           r.receipt!.receiptId,
       ),
       ...moves(r.moves),
-      ...Object.entries(r.assets.inventory).map(([key, n]) => note(key + ' · ' + n)),
+      ...stockList(r.assets.stock),
+      ...r.assets.cycles.map((id) => note('Crop · ' + id)),
+      ...r.assets.batches.map((id) => note('Batch · ' + id)),
+      ...r.assets.orders.map((id) => note('Order · ' + id)),
       row(btn('Business', overview), btn('Replay celebration', watch)),
     ]);
   }
@@ -422,6 +434,25 @@ export function businessPanels(ctx: Actions, follow: (entity: string) => void, w
       field('Open for service', active),
       transfer,
       row(apply, btn('Back', displays)),
+      note('Stock this display · Current assignment'),
+      ...p.goods
+        .filter((g) => g.available && (!r.sku || r.sku === g.sku) && (i < 2 || category(g.sku) !== 'Chilled'))
+        .map((g) => {
+          const qty = r.room < g.available ? r.room : g.available;
+          return btn(
+            'Move ' + number(qty) + ' × ' + g.name,
+            () =>
+              submit(
+                {
+                  type: 'StockShelf',
+                  targetId: p.storeId,
+                  payload: { fixture: r.id, sku: g.sku, qty: String(qty) },
+                },
+                displays,
+              ),
+            write() && r.enabled && qty > 0n,
+          );
+        }),
     ]);
   }
   function layout() {
@@ -519,5 +550,5 @@ export function businessPanels(ctx: Actions, follow: (entity: string) => void, w
       row(apply, btn('Cancel', displays)),
     ]);
   }
-  return { preview, overview, displays };
+  return { preview, overview, displays, crew, edit };
 }

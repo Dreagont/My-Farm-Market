@@ -376,7 +376,8 @@ export function mapSession(
       ui.select(scene.selection);
       if (!shell.querySelector('dialog[open]')) canvas.focus({ preventScroll: true });
       if (focus) act('focus', focus === 'celebrate' ? 'store' : focus);
-      const dismiss = focus === 'celebrate' ? celebrate(canvas, p.plots, presentation.effects) : undefined;
+      const dismiss =
+        focus === 'celebrate' ? celebrate(canvas, p.plots, presentation.effects, p.rush.opening) : undefined;
       save();
       let previous = '';
       return {

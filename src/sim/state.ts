@@ -227,7 +227,25 @@ export interface GameState {
     maxGrams: number;
     masteryXp: bigint;
   };
-  orders: { id: string; sku: string; quota: bigint }[];
+  // Accepted order terms are preserved during relocation. Order creation
+  // and dispatch are separate from the opening transaction.
+  orders: {
+    id: string;
+    sku: string;
+    quota: bigint;
+    terms?:
+      | {
+          status: 'Active' | 'Ready';
+          reward: bigint;
+          deadlineUtc: number;
+          cooldownUntilUtc: number;
+          repeat: boolean;
+          ratioRemainder: bigint;
+          sourceId: string;
+          allocationId: string;
+        }
+      | undefined;
+  }[];
   rng: { seed: Words; allocator: Stream };
   receipts: Receipt[];
 }

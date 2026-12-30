@@ -496,6 +496,9 @@ const openingData = record({
     orders: z.array(id),
     cycles: z.array(id),
     batches: z.array(z.string()),
+    stock: z
+      .array(record({ sku: product, place: z.enum(locations), qty: z.string().regex(/^[1-9]\d*$/) }))
+      .max(4096),
     inventory: z.record(z.enum(locations), z.string().regex(/^\d+$/)),
     policy: z.enum(policies),
     autoStock: z.boolean(),
@@ -534,6 +537,22 @@ const marketData = record({
 const schema = schemaFour.extend({
   schemaVersion: z.literal(schemaVersion),
   save: schemaFour.shape.save.extend({
+    orders: z
+      .array(
+        prior.orders.element.extend({
+          terms: record({
+            status: z.enum(['Active', 'Ready']),
+            reward: big,
+            deadlineUtc: utc,
+            cooldownUntilUtc: utc,
+            repeat: z.boolean(),
+            ratioRemainder: big,
+            sourceId: id,
+            allocationId: id,
+          }).optional(),
+        }),
+      )
+      .max(32),
     world: z.union([
       prior.world,
       record({
@@ -904,13 +923,20 @@ function validTarget(s: GameState, r: Receipt, ids: Set<string>) {
         e.type === 'Ripe' ||
         e.type === 'RetailSaleRecorded' ||
         commandKey(e.type, data) !== r.intentKey ||
-        (e.type === 'Harvest' ? !e.sku : !!e.sku)
+        (e.type === 'Harvest' || e.type === 'StockShelf' ? !e.sku : !!e.sku)
       )
         return false;
       if (
         ['ExpandBusiness', 'OpeningRush', 'AssignShelfProduct', 'ApplyStoreLayout', 'Hire'].includes(e.type)
       )
         return !!s.store.market && e.targetId === storeId;
+      if (e.type === 'StockShelf')
+        return (
+          e.targetId === storeId &&
+          data.sku === e.sku &&
+          String(e.qty) === data.qty &&
+          !!s.store.market?.shelves.some((r) => r.id === data.fixture)
+        );
       if (e.type === 'Train' || e.type === 'AssignWorker')
         return s.employees.some((w) => w.id === e.targetId);
       if (jobs.some((j) => j === e.type)) {
@@ -1031,6 +1057,11 @@ function validateBusiness(s: GameState) {
   }
   const h = s.world.maps.farm_home!,
     r = report.receipt!;
+  for (const place of locations)
+    invariant(
+      report.assets.stock.filter((item) => item.place === place).reduce((n, i) => n + BigInt(i.qty), 0n) ===
+        BigInt(report.assets.inventory[place]!),
+    );
   invariant(
     !!s.family &&
       s.world.maps.market!.layoutRevision <= s.world.layoutRevision &&
@@ -1606,11 +1637,23 @@ function validate(s: GameState) {
         invariant(false);
     }
   }
-  for (const order of s.orders)
-    invariant(
-      l.stacks.reduce((n, i) => n + (i.place === 'order.escrow' && i.owner === order.id ? i.qty : 0n), 0n) <=
-        order.quota,
+  for (const order of s.orders) {
+    const held = l.stacks.reduce(
+      (n, i) => n + (i.place === 'order.escrow' && i.owner === order.id ? i.qty : 0n),
+      0n,
     );
+    invariant(held <= order.quota);
+    if (order.terms) {
+      const t = order.terms;
+      invariant((t.status === 'Ready') === (held === order.quota));
+      invariant(
+        t.sourceId === storeId ||
+          t.sourceId === s.press?.id ||
+          s.fields.some((f) => f.id === t.sourceId) ||
+          units.some((u) => u.id === t.sourceId),
+      );
+    }
+  }
   const w = s.wallet;
   // Prior versions may also have spent coins on consumable seeds.
   let minimum = staffCost + (s.family?.chest.spent ?? 0n) + (o?.investment ?? 0n);

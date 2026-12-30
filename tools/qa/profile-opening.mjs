@@ -44,18 +44,40 @@ try {
   await page.getByRole('button', { name: 'Confirm import' }).click();
   const canvas = page.locator('canvas[data-world]');
   await canvas.waitFor();
+  // Initialize Playwright's own per-world listeners before taking the baseline.
+  // Avoid further locator calls between samples (they install instrumentation).
+  await canvas.evaluate((e) => e.dataset.world);
   const stats = async () => {
+    // Let the outgoing canvas events, flights and IDB requests drain before measuring retained listeners.
+    await page.waitForTimeout(1100);
+    await cdp.send('HeapProfiler.collectGarbage');
+    const listeners = [];
+    for (const expression of [
+      'window',
+      'document',
+      'document.querySelector(".boot-shell")',
+      'document.querySelector("canvas[data-world]")',
+    ]) {
+      const { result } = await cdp.send('Runtime.evaluate', { expression });
+      const events = await cdp.send('DOMDebugger.getEventListeners', { objectId: result.objectId });
+      listeners.push(events.listeners.map((e) => e.type).sort());
+      await cdp.send('Runtime.releaseObject', { objectId: result.objectId });
+    }
     await cdp.send('HeapProfiler.collectGarbage');
     const { jsEventListeners, nodes } = await cdp.send('Memory.getDOMCounters');
     const { usedSize } = await cdp.send('Runtime.getHeapUsage');
     return {
+      listeners,
       jsEventListeners,
       nodes,
       usedSize,
-      ...(await canvas.evaluate((e) => ({
-        resources: JSON.parse(e.dataset.resources),
-        world: JSON.parse(e.dataset.world),
-      }))),
+      ...(await page.evaluate(() => {
+        const e = document.querySelector('canvas[data-world]');
+        return {
+          resources: JSON.parse(e.dataset.resources),
+          world: JSON.parse(e.dataset.world),
+        };
+      })),
     };
   };
   const roundTrips = [],
@@ -88,10 +110,12 @@ try {
     if (delay < 400) await page.waitForTimeout(400 - delay);
   }
   expect(await page.evaluate(() => performance.timeOrigin)).toBe(start);
+  console.error('Warm measurements', JSON.stringify({ roundTrips, marks }));
   expect(marks[4].resources).toEqual(marks[0].resources);
   expect(marks[5].resources).toEqual(marks[1].resources);
-  expect(marks[4].jsEventListeners).toBeLessThanOrEqual(marks[0].jsEventListeners + 2);
-  expect(marks[5].jsEventListeners).toBeLessThanOrEqual(marks[1].jsEventListeners + 2);
+  expect(marks[4].listeners).toEqual(marks[0].listeners);
+  expect(marks[5].listeners).toEqual(marks[1].listeners);
+
   await page.getByRole('button', { name: '1 Market' }).click();
   await page.waitForFunction(
     () => JSON.parse(document.querySelector('canvas[data-world]')?.dataset.world ?? '{}').id === 'market',
@@ -141,6 +165,8 @@ try {
       2,
     ),
   );
+  expect(marks[4].jsEventListeners).toBeLessThanOrEqual(marks[0].jsEventListeners + 2);
+  expect(marks[5].jsEventListeners).toBeLessThanOrEqual(marks[1].jsEventListeners + 2);
 } finally {
   await browser.close();
 }

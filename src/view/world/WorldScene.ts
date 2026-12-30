@@ -147,6 +147,14 @@ export function buildScene(
   for (let top = 0; top < map.height; top += 16)
     for (let left = 0; left < map.width; left += 16) {
       const chunk = ground.addChild(new Container());
+      const lawn = map.kind === 'mixed' || map.id === 'market';
+      if (lawn)
+        make(
+          chunk,
+          materials.lawn((i) => texture('terrain.grass_base', i)),
+          left * 16,
+          top * 16,
+        );
       for (let y = top; y < Math.min(top + 16, map.height); y++)
         for (let x = left; x < Math.min(left + 16, map.width); x++) {
           const p = { x, y },
@@ -182,8 +190,7 @@ export function buildScene(
               if (mask) make(chunk, texture('terrain.dirt_edge', mask), X, Y);
             }
           } else {
-            make(chunk, texture('terrain.grass_base', noise % 4), X, Y);
-            if (map.kind === 'mixed' || map.id === 'market') make(chunk, materials.meadow(x, y), X, Y);
+            if (!lawn) make(chunk, texture('terrain.grass_base', noise % 4), X, Y);
             if (family) {
               make(chunk, materials.meadow(x, y), X, Y);
               // An apron of low flowers guides the eye from the crossroads to the shop.

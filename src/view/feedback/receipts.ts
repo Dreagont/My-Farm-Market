@@ -46,6 +46,7 @@ export function feedback(shell: HTMLElement, scene: WorldScene, initial: Farm, c
         { duration: coin ? 600 : 450, delay: k * 26, easing: 'ease-in-out' },
       );
       flight.onfinish = () => {
+        flight.onfinish = null;
         active.delete(marker);
         marker.remove();
       };
@@ -77,7 +78,13 @@ export function feedback(shell: HTMLElement, scene: WorldScene, initial: Farm, c
       }
     },
     dispose() {
-      for (const el of active) el.remove();
+      for (const el of active) {
+        for (const animation of el.getAnimations()) {
+          animation.onfinish = null;
+          animation.cancel();
+        }
+        el.remove();
+      }
       active.clear();
     },
   };

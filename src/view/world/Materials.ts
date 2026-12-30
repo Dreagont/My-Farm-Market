@@ -64,6 +64,27 @@ export class Materials {
     }
     return this.patches[(y % 16) * 16 + (x % 16)]!;
   }
+  // Compose a repeat once for the expanded districts. The full hinterland
+  // then costs one sprite per culling chunk instead of two per grass tile.
+  lawn(grass: (frame: number) => Texture) {
+    const cached = this.cache.get('lawn');
+    if (cached) return cached;
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const ctx = c.getContext('2d')!;
+    for (let j = 0; j < 16; j++)
+      for (let i = 0; i < 16; i++) {
+        const base = grass((i * 7 + j * 11 + i * j) % 4);
+        const { x, y, width, height } = base.frame;
+        ctx.drawImage(base.source.resource as CanvasImageSource, x, y, width, height, i * 16, j * 16, 16, 16);
+      }
+    this.meadow(0, 0);
+    ctx.drawImage(this.cache.get('meadow')!.source.resource as CanvasImageSource, 0, 0);
+    const t = Texture.from(c, true);
+    t.source.scaleMode = 'nearest';
+    this.cache.set('lawn', t);
+    return t;
+  }
   get(
     name:
       | 'carrot'

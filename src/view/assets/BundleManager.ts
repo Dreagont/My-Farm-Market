@@ -91,14 +91,14 @@ export class BundleManager {
   get counters() {
     return this.leases.counters;
   }
-  async open(surface: string) {
+  async open(surface: string, districts = false) {
     const results = await Promise.allSettled(
       [
         'shared.core',
         'fx.river',
         'content.crops',
         surface,
-        ...(surface === 'map.market' ? ['map.home'] : []),
+        ...(districts ? [surface === 'map.market' ? 'map.home' : 'map.market'] : []),
       ].map((k) => this.leases.acquire(k)),
     );
     const acquired = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));

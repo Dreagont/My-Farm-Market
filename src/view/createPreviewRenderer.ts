@@ -92,6 +92,7 @@ export async function createPreviewRenderer(
       // but avoid competing for GPU time with an obscured animated backdrop.
       if (
         lastView &&
+        (projection.commerce || projection.tier === 3) &&
         width === canvas.width &&
         height === canvas.height &&
         document.querySelector('.family-manager[open]') &&
@@ -205,10 +206,12 @@ export async function createPreviewRenderer(
   async function configure(options: Study, session?: Session) {
     const token = ++generation;
     const fallback = options.medium && !medium;
-    const lease = await manager.open(options.surface).catch((e: unknown) => {
-      if (disposed || lost || token !== generation) return;
-      throw e;
-    });
+    const lease = await manager
+      .open(options.surface, session?.map.kind === 'mixed' || session?.map.kind === 'supermarket')
+      .catch((e: unknown) => {
+        if (disposed || lost || token !== generation) return;
+        throw e;
+      });
     if (!lease) return;
     if (disposed || lost || token !== generation) {
       lease.release();

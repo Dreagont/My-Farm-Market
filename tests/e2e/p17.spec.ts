@@ -103,3 +103,57 @@ test('Market and Mixed Farm · switch and manage staff remotely', async ({ page:
   expect((await disk(p)).employees[0].level).toBe(1);
   expect(errors).toEqual([]);
 });
+
+test('Reduced motion · replay and hide only dismiss the opening report', async ({ page: p }) => {
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  await load(p, true);
+  const initial = await disk(p);
+  for (const method of ['skip', 'hide'] as const) {
+    await b(p, 'Business overview').press('Enter');
+    await b(p, 'Opening report').press('Enter');
+    await b(p, 'Replay celebration').press('Enter');
+    const card = p.locator('.grand-opening.still[open]');
+    await expect(card.getByRole('button')).toBeFocused();
+    await expect(card.locator('canvas')).toBeHidden();
+    if (method === 'skip') await p.keyboard.press('Enter');
+    else await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await expect(card).toHaveCount(0);
+    const after = await disk(p);
+    expect(after.world.completedExpansions).toEqual(initial.world.completedExpansions);
+    expect(after.wallet.lifetimeSpending).toBe(initial.wallet.lifetimeSpending);
+    expect(after.grants['grant.grand_opening_rush']).toBe(true);
+    expect(after.receipts).toEqual(initial.receipts);
+  }
+});
+test('Map coordinates · Fit, wheel, resize and per-map selection', async ({ page: p }) => {
+  await load(p, true);
+  const canvas = p.locator('canvas[data-world]');
+  await expect.poll(async () => (await world(p)).id).toBe('market');
+  const point = async () => {
+    const { x, y, z } = await world(p);
+    const box = (await canvas.boundingBox())!;
+    return { x: box.x + x + 11 * 16 * z, y: box.y + y + 18.5 * 16 * z };
+  };
+  await b(p, 'Fit Map').click();
+  await expect.poll(async () => (await world(p)).fit).toBe(true);
+  const first = await point();
+  await p.mouse.click(first.x, first.y);
+  await expect.poll(async () => (await world(p)).selection).toBe('t4.shelf.00');
+  const here = await point();
+  await p.mouse.move(here.x, here.y);
+  await p.mouse.wheel(0, -1500);
+  await expect.poll(async () => (await world(p)).z).toBe(4);
+  const zoomed = await point();
+  expect(Math.abs(zoomed.x - here.x)).toBeLessThan(2);
+  expect(Math.abs(zoomed.y - here.y)).toBeLessThan(2);
+  await p.setViewportSize({ width: 1024, height: 768 });
+  await expect.poll(async () => (await world(p)).bounds.w).toBeLessThan(410);
+  const last = await point();
+  await p.mouse.click(last.x, last.y);
+  await expect.poll(async () => (await world(p)).selection).toBe('t4.shelf.00');
+  await b(p, '2 Mixed Farm').click();
+  await expect.poll(async () => (await world(p)).id).toBe('farm_home');
+  await b(p, '1 Market').click();
+  await expect.poll(async () => (await world(p)).selection).toBe('t4.shelf.00');
+  expect((await world(p)).z).toBe(4);
+});
