@@ -4,9 +4,9 @@
 
 [Editable data](progress.json) · [CLI](../tools/validation/README.md) · [Phase status](PHASE_STATUS.md)
 
-**127/268 VERIFIED hoặc DEPLOYED. Tiếp theo P07 (review và đóng phase)**
+**127/268 VERIFIED hoặc DEPLOYED. Tiếp theo P17.01**
 
-Checkpoint P07 / [P07.16](phases/P07/TASKS.md#task-p07-16) · P07 production and desktop play from 3d9872d
+Checkpoint P07 / [P07.16](phases/P07/TASKS.md#task-p07-16) · P07 first public proof on 5f2df9afbb56229b80ba75c60621e6bc522a667e
 
 - Build — 0.1.0-0b4f73330e69
 - Content — 3.1.1 / WEB_BALANCE_V3
@@ -14,9 +14,9 @@ Checkpoint P07 / [P07.16](phases/P07/TASKS.md#task-p07-16) · P07 production and
 
 ## Next action
 
-Verify the exact public build before accepting P07.
+Stop at the accepted P07 boundary.
 
-Remaining — P07 hosted CI, publication, receipt verification and release closure.
+Remaining — Final exact-main CI, annotated v3-p07 and Pages verification in the release handoff. Later phases remain outside this scope.
 
 ## Changed
 
@@ -33,7 +33,8 @@ Preserve later-stage gates. No export unlock or cross-map shipping in Family. ·
 
 ## Observed results
 
-- 180 runtime tests and two focused Chromium cases passed. The real-time walkthrough sold one juice and verified reload.
+- All 16 tasks verified. CI 52638713389 and Pages 52640874035 passed.
+- 127 of 268 tasks verified or deployed. The public juice sale and receipt seal matched.
 
 ## Defects and limits
 

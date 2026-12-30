@@ -2,7 +2,7 @@
   "checkpoint": {
     "phase": "P07",
     "task": "P07.16",
-    "identity": "P07 production and desktop play from 3d9872d",
+    "identity": "P07 first public proof on 5f2df9afbb56229b80ba75c60621e6bc522a667e",
     "build": "0.1.0-0b4f73330e69",
     "content": "3.1.1 / WEB_BALANCE_V3",
     "schema": "Schema 4, prior 1 to 3 supported",
@@ -19,13 +19,14 @@
       "Use a single physical ledger, producer snapshots and minute measurements."
     ],
     "results": [
-      "180 runtime tests and two focused Chromium cases passed. The real-time walkthrough sold one juice and verified reload."
+      "All 16 tasks verified. CI 52638713389 and Pages 52640874035 passed.",
+      "127 of 268 tasks verified or deployed. The public juice sale and receipt seal matched."
     ],
     "defects": [
       "Prevented automatic rolls without a storage route. Restricted producer animation redraws to visible sites outside dialogs."
     ],
-    "remaining": "P07 hosted CI, publication, receipt verification and release closure.",
-    "next": "Verify the exact public build before accepting P07.",
+    "remaining": "Final exact-main CI, annotated v3-p07 and Pages verification in the release handoff. Later phases remain outside this scope.",
+    "next": "Stop at the accepted P07 boundary.",
     "docs": [
       "AGENTS.md",
       "docs/phases/P07/TASKS.md",
@@ -342,7 +343,63 @@
       }
     },
     "P07": {
-      "status": "IN_REVIEW"
+      "status": "DEPLOYED",
+      "evidence": {
+        "build": "0.1.0-0b4f73330e69",
+        "utc": "2026-12-30T00:02:24.842Z",
+        "review": "self-review",
+        "save": "Schema 4. Previous bytes backed up, retry after abort, exact reservation and output, public reload verified.",
+        "verdict": "PASS",
+        "scope": "Family production, tutorial orders, animal and factory batches, automation, tractor and throughput.",
+        "result": "All sixteen P07 comparisons verified on 5f2df9afbb56229b80ba75c60621e6bc522a667e. CI 52638713389 and Pages 52640874035 passed. The live seal matched the local manifest and previous tags.",
+        "automated": "180 runtime tests, 79 validator cases, 8 QA checks, 51 Chromium cases, 6 negative controls, types, lint, content and two-entry build passed.",
+        "manual": "One AI reviewer inspected nine gameplay frames, motion transforms, desktop focus and resizing, the native artwork and the public receipt.",
+        "balance": "WEB_BALANCE_V3 unchanged. Three apples produced one paid juice. One feed produced two eggs. The long chain matched all state across split intervals in each mode.",
+        "gaps": "Later-tier producers tested with isolated predicates. Full F10 remains P09 work. Physical GPU, human listening and final art acceptance remain open. Software p95 is high.",
+        "next": "Stop at P07. Leave all later phases untouched.",
+        "smoke": [
+          "Give eight ordinary carrots and place the single coop kit.",
+          "Feed once and inspect the work indicator.",
+          "Place a Juicer and consume three reserved apples.",
+          "Wait for both completions. Stock juice and verify the paid receipt.",
+          "Reload and compare the counters, remaining supply and wallet.",
+          "Inspect waiting output, free space and turn the machine off."
+        ],
+        "files": [
+          "docs/evidence/p07/REVIEW.md",
+          "docs/evidence/p07/LIVE.md",
+          "docs/evidence/p07/art.md",
+          "docs/evidence/p07/native.png",
+          "docs/evidence/p07/0b4f73330e69/blocked.json",
+          "docs/evidence/p07/0b4f73330e69/blocked.png",
+          "docs/evidence/p07/0b4f73330e69/desktop.txt",
+          "docs/evidence/p07/0b4f73330e69/feed-motion.json",
+          "docs/evidence/p07/0b4f73330e69/feed-motion.png",
+          "docs/evidence/p07/0b4f73330e69/feed.json",
+          "docs/evidence/p07/0b4f73330e69/feed.png",
+          "docs/evidence/p07/0b4f73330e69/gates.txt",
+          "docs/evidence/p07/0b4f73330e69/hosted.json",
+          "docs/evidence/p07/0b4f73330e69/juicer.json",
+          "docs/evidence/p07/0b4f73330e69/juicer.png",
+          "docs/evidence/p07/0b4f73330e69/live.json",
+          "docs/evidence/p07/0b4f73330e69/loopback.json",
+          "docs/evidence/p07/0b4f73330e69/negative.json",
+          "docs/evidence/p07/0b4f73330e69/off.json",
+          "docs/evidence/p07/0b4f73330e69/off.png",
+          "docs/evidence/p07/0b4f73330e69/order.json",
+          "docs/evidence/p07/0b4f73330e69/order.png",
+          "docs/evidence/p07/0b4f73330e69/starved.json",
+          "docs/evidence/p07/0b4f73330e69/starved.png",
+          "docs/evidence/p07/0b4f73330e69/tools.json",
+          "docs/evidence/p07/0b4f73330e69/tools.png",
+          "docs/evidence/p07/0b4f73330e69/yard.json",
+          "docs/evidence/p07/0b4f73330e69/yard.png"
+        ],
+        "url": "https://dreagont.github.io/My-Farm-Market/",
+        "workflow": "https://github.com/Dreagont/My-Farm-Market/actions/runs/52640874035",
+        "liveBuild": "0.1.0-0b4f73330e69",
+        "publicationScope": "root"
+      }
     },
     "P08": {
       "status": "PLANNED"

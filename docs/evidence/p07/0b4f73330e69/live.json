@@ -1,0 +1,436 @@
+{
+  "proof": {
+    "source": "5f2df9afbb56229b80ba75c60621e6bc522a667e",
+    "ci": 52638713389,
+    "pages": 52640874035,
+    "artifact": 18193948424,
+    "digest": "sha256:601e6ae7882ab93d079901bbb7a345ac096d0d5caeca41759217ecf56a93d757",
+    "build": "0.1.0-0b4f73330e69"
+  },
+  "completedAt": "2026-12-30T00:01:29Z",
+  "receipt": "live-c3650bc8b6fd72de761b56a1164707dfda708e65ae5f2e43e4d22270fb19484c",
+  "receiptArtifact": 18194903597,
+  "checks": [
+    {
+      "id": 162894853631,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52638713389,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Pin npm",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install locked dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Types and module boundaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Unit and content checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Specification and validator regression",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Build both entries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify publication eligibility",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Confirm evidence-only closure",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Install browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Browser acceptance under repository base",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Record existing Pages publisher without changing it",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Upload browser evidence and diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Upload verified web artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        }
+      ]
+    },
+    {
+      "id": 162901873944,
+      "name": "phase-tags",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52638713389,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Check previous phase history",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Tag newly verified phases without moving existing tags",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": 162902063997,
+      "name": "route",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52640874035,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Read the exact CI attempt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": 162902240685,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52640874035,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Verify the approved commit is still main",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Require the existing artifact publisher",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Read existing Pages configuration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-pages-artifact@v3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Wait for this attempt's Pages artifact to be visible",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Publish the verified artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 162902514114,
+      "name": "profile-smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52640874035,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run npx playwright install --with-deps --only-shell chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify live build, demo and local preview save in a fresh browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Verify live fresh farm through checkout, receipt and reload",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Seal live acceptance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Store publication receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    }
+  ],
+  "fileCount": 47,
+  "refs": [
+    "02ef7e38f76bbf6580fce990b6dcc4a4c2373e6f\trefs/tags/v3-p00^{}",
+    "21b9cb1fa11ea3fb77a0532e94a6161d4f210367\trefs/tags/v3-p03",
+    "23a8245547800912b3328b70fbfd02039cf3c6d6\trefs/tags/v3-p16^{}",
+    "3289f4caa390d9c0c93a8a80cf1bbc1cf2419fe8\trefs/tags/v3-p04^{}",
+    "461f6e15957bbc83a024648d67783d56b91e45de\trefs/tags/v3-p03^{}",
+    "46c52f973b39b6183299a125478b7fcfdc8c7659\trefs/tags/v3-p04",
+    "47c4b90dc9c114a8ab6a5a99a0ae22ab018daebd\trefs/tags/v3-p06",
+    "5cff21ae8b7a3384a99a4fb8b80b7cf993abc1c3\trefs/tags/v3-p06^{}",
+    "5da40babe02d7becda7a693ca199406a8871324c\trefs/tags/v3-p01",
+    "7e55aa9c2a52b59b423d875b95c4383225456254\trefs/tags/v3-p16",
+    "866178f4a9990dd10b75c9c0e87e8bffce3e8c39\trefs/tags/v3-p05^{}",
+    "8e6f7284d0e4eff21d678380ab4e6be91f4b1d9a\trefs/tags/v3-p15",
+    "9a0d111b2392a0949d3f8d6cc321fe95e6c242b7\trefs/tags/v3-p01^{}",
+    "b7d5938af64d37e6ab364b3af52eff48df32a0b1\trefs/tags/v3-p02",
+    "b87072bdaf3b2cf080ab5b076dceb57190c4c4e6\trefs/tags/v3-p05",
+    "bceb2147202a2ba12668df3e82e5421b4b637775\trefs/tags/v3-p15^{}",
+    "de2d51ca569d530adad216af9608615cba1951c6\trefs/tags/v3-p00",
+    "dea32189d6ea2c7f4f2973fce9fc240ebaec5de7\trefs/tags/v3-p02^{}"
+  ]
+}

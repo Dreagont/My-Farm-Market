@@ -2,7 +2,7 @@
 
 <!-- Sinh từ nguồn và tools/validation. Chỉnh dữ liệu rồi chạy node tools/validation/run.mjs sync. -->
 
-127/268 VERIFIED hoặc DEPLOYED. Tiếp theo P07 (review và đóng phase)
+127/268 VERIFIED hoặc DEPLOYED. Tiếp theo P17.01
 
 | Phase | State | Verified tasks | Gate | Live |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@
 | [P04](phases/P04/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P04/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P05](phases/P05/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P05/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P06](phases/P06/OVERVIEW.md) | DEPLOYED | 12/12 | [ACCEPTANCE](phases/P06/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
-| [P07](phases/P07/OVERVIEW.md) | IN_REVIEW | 16/16 | [ACCEPTANCE](phases/P07/ACCEPTANCE.md) | Not verified live |
+| [P07](phases/P07/OVERVIEW.md) | DEPLOYED | 16/16 | [ACCEPTANCE](phases/P07/ACCEPTANCE.md) | https://dreagont.github.io/My-Farm-Market/ |
 | [P17](phases/P17/OVERVIEW.md) | PLANNED | 0/12 | [ACCEPTANCE](phases/P17/ACCEPTANCE.md) | Not verified live |
 | [P08](phases/P08/OVERVIEW.md) | PLANNED | 0/16 | [ACCEPTANCE](phases/P08/ACCEPTANCE.md) | Not verified live |
 | [P09](phases/P09/OVERVIEW.md) | PLANNED | 0/16 | [ACCEPTANCE](phases/P09/ACCEPTANCE.md) | Not verified live |
@@ -214,4 +214,25 @@
 - url — https://dreagont.github.io/My-Farm-Market/
 - workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52628935730
 - liveBuild — 0.1.0-f77878d7e92c
+- publicationScope — root
+
+## P07
+
+- build — 0.1.0-0b4f73330e69
+- utc — 2026-12-30T00:02:24.842Z
+- review — self-review
+- save — Schema 4. Previous bytes backed up, retry after abort, exact reservation and output, public reload verified.
+- verdict — PASS
+- scope — Family production, tutorial orders, animal and factory batches, automation, tractor and throughput.
+- result — All sixteen P07 comparisons verified on 5f2df9afbb56229b80ba75c60621e6bc522a667e. CI 52638713389 and Pages 52640874035 passed. The live seal matched the local manifest and previous tags.
+- automated — 180 runtime tests, 79 validator cases, 8 QA checks, 51 Chromium cases, 6 negative controls, types, lint, content and two-entry build passed.
+- manual — One AI reviewer inspected nine gameplay frames, motion transforms, desktop focus and resizing, the native artwork and the public receipt.
+- balance — WEB_BALANCE_V3 unchanged. Three apples produced one paid juice. One feed produced two eggs. The long chain matched all state across split intervals in each mode.
+- gaps — Later-tier producers tested with isolated predicates. Full F10 remains P09 work. Physical GPU, human listening and final art acceptance remain open. Software p95 is high.
+- next — Stop at P07. Leave all later phases untouched.
+- smoke — Give eight ordinary carrots and place the single coop kit. · Feed once and inspect the work indicator. · Place a Juicer and consume three reserved apples. · Wait for both completions. Stock juice and verify the paid receipt. · Reload and compare the counters, remaining supply and wallet. · Inspect waiting output, free space and turn the machine off.
+- files — docs/evidence/p07/REVIEW.md · docs/evidence/p07/LIVE.md · docs/evidence/p07/art.md · docs/evidence/p07/native.png · docs/evidence/p07/0b4f73330e69/blocked.json · docs/evidence/p07/0b4f73330e69/blocked.png · docs/evidence/p07/0b4f73330e69/desktop.txt · docs/evidence/p07/0b4f73330e69/feed-motion.json · docs/evidence/p07/0b4f73330e69/feed-motion.png · docs/evidence/p07/0b4f73330e69/feed.json · docs/evidence/p07/0b4f73330e69/feed.png · docs/evidence/p07/0b4f73330e69/gates.txt · docs/evidence/p07/0b4f73330e69/hosted.json · docs/evidence/p07/0b4f73330e69/juicer.json · docs/evidence/p07/0b4f73330e69/juicer.png · docs/evidence/p07/0b4f73330e69/live.json · docs/evidence/p07/0b4f73330e69/loopback.json · docs/evidence/p07/0b4f73330e69/negative.json · docs/evidence/p07/0b4f73330e69/off.json · docs/evidence/p07/0b4f73330e69/off.png · docs/evidence/p07/0b4f73330e69/order.json · docs/evidence/p07/0b4f73330e69/order.png · docs/evidence/p07/0b4f73330e69/starved.json · docs/evidence/p07/0b4f73330e69/starved.png · docs/evidence/p07/0b4f73330e69/tools.json · docs/evidence/p07/0b4f73330e69/tools.png · docs/evidence/p07/0b4f73330e69/yard.json · docs/evidence/p07/0b4f73330e69/yard.png
+- url — https://dreagont.github.io/My-Farm-Market/
+- workflow — https://github.com/Dreagont/My-Farm-Market/actions/runs/52640874035
+- liveBuild — 0.1.0-0b4f73330e69
 - publicationScope — root
